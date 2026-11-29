@@ -188,7 +188,14 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
   <meta property="og:image:width" content="2048">
   <meta property="og:image:height" content="2048">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/assets/tcm-logo.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/app/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/app/favicon-48.png">
+  <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TCM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -1656,6 +1663,65 @@ def thank_you_page():
     return h.replace('<script type="application/ld+json">{}</script>\n', '')
 
 
+
+# ---------------------------------------------------------------- installable app (PWA)
+PWA_ICONS = [
+    {'src': '/assets/app/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+    {'src': '/assets/app/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+    {'src': '/assets/app/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+]
+
+
+def pwa_manifest(zh=False):
+    pre = '/zh' if zh else ''
+    sc = [('Free AI Class', '免费 AI 课', '/webinar'), ('Membership', '会员', '/membership'),
+          ('AI Tools', 'AI 工具', '/ai-tools'), ('Insights', '营销文章', '/insights')]
+    return {
+        'id': pre + '/',
+        'name': 'Top Creation Media',
+        'short_name': 'TCM',
+        'description': ('马来西亚 AI 营销公司：营销服务、AI 课程与会员。' if zh else
+                        'AI marketing agency in Malaysia: marketing services, AI classes and membership.'),
+        'lang': 'zh-Hans' if zh else 'en',
+        'start_url': pre + '/?source=pwa',
+        'scope': '/',
+        'display': 'standalone',
+        'orientation': 'portrait',
+        'background_color': '#07051A',
+        'theme_color': '#07051A',
+        'categories': ['business', 'education', 'productivity'],
+        'icons': PWA_ICONS,
+        'shortcuts': [{'name': z if zh else e, 'url': pre + u + '?source=pwa',
+                       'icons': [{'src': '/assets/app/icon-192.png', 'sizes': '192x192'}]} for e, z, u in sc],
+    }
+
+
+OFFLINE_BODY = f'''    <section class="hero nf">
+      <div class="wrap nf-wrap">
+        <div class="eyebrow rise">Offline · 离线</div>
+        <h1 class="h1 rise" style="animation-delay:.05s">You are offline. <span class="accent">We will be here.</span></h1>
+        <p class="lede rise" style="animation-delay:.15s">Check your connection and try again. Pages you opened before still work.</p>
+        <p class="lede rise nf-zh" lang="zh-Hans" style="animation-delay:.2s"><span class="nb">目前没有网络。</span><span class="nb">请检查连接后再试，</span><span class="nb">之前打开过的页面仍然可以看。</span></p>
+        <div class="btn-row rise" style="animation-delay:.3s">
+          <a class="btn btn-primary btn-lg" href="/" onclick="location.reload();return false">Try again · 重试 {{ARROW}}</a>
+        </div>
+      </div>
+    </section>
+'''
+
+
+def build_pwa():
+    import re as _re
+    for name, zh in (('manifest.webmanifest', False), ('manifest-zh.webmanifest', True)):
+        with open(os.path.join(OUT, name), 'w', encoding='utf8') as f:
+            json.dump(pwa_manifest(zh), f, ensure_ascii=False, indent=2)
+    h = page('offline', 'Offline | Top Creation Media', 'You are offline.', '', {}, OFFLINE_BODY.replace('{ARROW}', ARROW))
+    h = _re.sub(r'  <link rel="(canonical|alternate)"[^>]*>\n', '', h)
+    h = h.replace('  <meta name="theme-color"', '  <meta name="robots" content="noindex">\n  <meta name="theme-color"', 1)
+    with open(os.path.join(OUT, 'offline.html'), 'w', encoding='utf8') as f:
+        f.write(h.replace('<script type="application/ld+json">{}</script>\n', ''))
+
+
 if __name__ == '__main__':
     for fname, slug, title, desc, cur, ld, body, scripts in PAGES:
         os.makedirs(os.path.dirname(os.path.join(OUT, fname)), exist_ok=True)
@@ -1675,3 +1741,5 @@ if __name__ == '__main__':
         f.write(thank_you_page())
     build_seo_files(PAGES)
     print('wrote sitemap.xml, robots.txt, llms.txt')
+    build_pwa()
+    print('wrote manifest.webmanifest, manifest-zh.webmanifest, offline.html')

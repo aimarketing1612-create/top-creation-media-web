@@ -1299,3 +1299,17 @@ html[lang^="zh"] :is(.wb-pain h3,.wb-turn .h2){font-family:var(--zh-serif)}
 .wb-pain h3{font-size:clamp(20px,1.65vw,24px)}
 @media (max-width:1000px){.wb-pains{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-pain,.wb-pain:nth-child(4),.wb-pain:nth-child(5){grid-column:auto}.wb-pain:nth-child(5){grid-column:1/-1}}
 @media (max-width:760px){.wb-pains{grid-template-columns:minmax(0,1fr)}.wb-pain:nth-child(5){grid-column:auto}}
+
+/* ---- Installable app: "add to home screen" card (phones only, shown by site.js) */
+.app-card{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px 14px;align-items:center;padding:14px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(38,27,85,.97),rgba(23,14,53,.97));border:1px solid rgba(157,123,255,.35);box-shadow:0 24px 60px -20px rgba(0,0,0,.85),0 0 30px -12px rgba(124,77,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .5s var(--ease),opacity .4s var(--ease)}
+.app-card.on{transform:none;opacity:1}
+.app-card img{width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.app-card-txt{min-width:0;display:grid;gap:3px}
+.app-card-txt strong{font-size:16px;line-height:1.3;color:var(--ink)}
+.app-card-txt span{font-size:14px;line-height:1.45;color:var(--ink-3)}
+.app-card-txt b{color:var(--ink)}
+.app-card-btns{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.app-later{background:none;border:0;color:var(--ink-3);font:inherit;font-size:14px;padding:10px 12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.app-card{transition:none}}
+/* Running as an installed app: leave room for the phone's status bar */
+@media (display-mode:standalone){.nav{padding-top:env(safe-area-inset-top)}}

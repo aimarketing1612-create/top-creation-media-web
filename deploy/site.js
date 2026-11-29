@@ -254,6 +254,72 @@
     }, { passive: true });
   }
 
+  // ---- Installable app: service worker + a gentle "add to home screen" card (phones only)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  (function () {
+    var zh = document.documentElement.lang.indexOf('zh') === 0;
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    var phone = window.matchMedia && matchMedia('(max-width: 820px) and (pointer: coarse)').matches;
+    if (standalone || !phone) return;
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var snooze = +get('tcm-app-snooze') || 0;
+    if (Date.now() < snooze) return;
+    var views = (+get('tcm-views') || 0) + 1;
+    set('tcm-views', views);
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) && !window.MSStream;
+    var iosSafari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|Line/.test(ua);
+    var deferred = null;
+    var T = zh ? {
+      title: '把 TCM 加到手机主屏幕', sub: '一按就打开，免费课程、AI 工具和文章随时看。',
+      add: '安装', later: '以后再说',
+      ios: '按下方的<b>分享</b>图标，再选<b class="nb">“加入主屏幕”</b>。'
+    } : {
+      title: 'Add TCM to your home screen', sub: 'One tap to free classes, AI tools and new articles.',
+      add: 'Install', later: 'Not now',
+      ios: 'Tap the <b>Share</b> icon below, then <b class="nb">"Add to Home Screen"</b>.'
+    };
+    function track(name) {
+      if (window.gtag) gtag('event', name, { event_category: 'pwa' });
+    }
+    function show() {
+      if (document.querySelector('.app-card')) return;
+      var el = document.createElement('div');
+      el.className = 'app-card';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-label', T.title);
+      el.innerHTML = '<img src="/assets/app/icon-192.png" alt="" width="48" height="48">' +
+        '<div class="app-card-txt"><strong>' + T.title + '</strong><span>' + (deferred ? T.sub : T.ios) + '</span></div>' +
+        '<div class="app-card-btns">' + (deferred ? '<button type="button" class="btn btn-primary btn-sm app-add">' + T.add + '</button>' : '') +
+        '<button type="button" class="app-later" aria-label="' + T.later + '">' + T.later + '</button></div>';
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('on'); });
+      track('pwa_prompt_shown');
+      function close(days) {
+        set('tcm-app-snooze', Date.now() + days * 864e5);
+        el.classList.remove('on');
+        setTimeout(function () { el.remove(); }, 400);
+      }
+      el.querySelector('.app-later').addEventListener('click', function () { close(14); track('pwa_prompt_later'); });
+      var add = el.querySelector('.app-add');
+      if (add) add.addEventListener('click', function () {
+        deferred.prompt();
+        deferred.userChoice.then(function (c) { track(c.outcome === 'accepted' ? 'pwa_installed' : 'pwa_prompt_dismissed'); close(c.outcome === 'accepted' ? 3650 : 14); deferred = null; });
+      });
+    }
+    // Ask only from the second page view, after the visitor has had time to read.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      if (views >= 2) setTimeout(show, 8000);
+    });
+    if (iosSafari && views >= 2) setTimeout(show, 12000);
+    window.addEventListener('appinstalled', function () { set('tcm-app-snooze', Date.now() + 3650 * 864e5); track('pwa_installed'); });
+  })();
+
   // ---- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

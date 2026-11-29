@@ -115,6 +115,8 @@ class Tr(HTMLParser):
                 v = zh_href_abs(v)
             elif k == 'href' and tag == 'link' and 'fonts.googleapis.com/css2' in v:
                 v = v.replace('&display=swap', '&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap')
+            elif k == 'href' and tag == 'link' and a.get('rel') == 'manifest':
+                v = '/manifest-zh.webmanifest'
             elif k == 'href' and tag == 'link':
                 pass
             elif k == 'href':
@@ -207,7 +209,7 @@ def build_all():
     files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')))
     for f in files:
         name = os.path.relpath(f, OUT)
-        if name in ('404.html', 'thank-you.html'):   # one bilingual 404 page, served by Vercel for any unknown path
+        if name in ('404.html', 'thank-you.html', 'offline.html'):   # one bilingual 404 page, served by Vercel for any unknown path
             continue
         slug = '' if name == 'index.html' else name[:-5]
         p = Tr('/' + slug)
