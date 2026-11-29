@@ -1329,7 +1329,7 @@ html[lang^="zh"] .app-title{font-family:inherit;font-size:23px}
 .app-steps li{display:flex;align-items:center;gap:11px;font-size:15px;line-height:1.35;color:var(--ink-2);min-width:0}
 .app-steps i{background:rgba(53,196,240,.16);color:#7FE3F7}
 .app-steps b{color:var(--ink)}
-.app-arrow{position:absolute;left:50%;bottom:-26px;width:16px;height:16px;margin-left:-8px;border-right:3px solid #7FE3F7;border-bottom:3px solid #7FE3F7;transform:rotate(45deg);animation:appbob 1.4s var(--ease) infinite;filter:drop-shadow(0 0 6px rgba(53,196,240,.8))}
+.app-arrow{position:absolute;left:50%;bottom:-30px;width:24px;height:16px;margin-left:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M3 3l9 9 9-9' fill='none' stroke='%237FE3F7' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:appbob 1.4s var(--ease) infinite;filter:drop-shadow(0 0 6px rgba(53,196,240,.8))}
 @keyframes appbob{0%,100%{translate:0 0}50%{translate:0 6px}}
 .app-card.is-ios{bottom:calc(36px + env(safe-area-inset-bottom))}
 body.app-open .wa-float{opacity:0;pointer-events:none;transition:opacity .3s}
