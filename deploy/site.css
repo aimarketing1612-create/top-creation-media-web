@@ -1301,15 +1301,38 @@ html[lang^="zh"] :is(.wb-pain h3,.wb-turn .h2){font-family:var(--zh-serif)}
 @media (max-width:760px){.wb-pains{grid-template-columns:minmax(0,1fr)}.wb-pain:nth-child(5){grid-column:auto}}
 
 /* ---- Installable app: "add to home screen" card (phones only, shown by site.js) */
-.app-card{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px 14px;align-items:center;padding:14px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(38,27,85,.97),rgba(23,14,53,.97));border:1px solid rgba(157,123,255,.35);box-shadow:0 24px 60px -20px rgba(0,0,0,.85),0 0 30px -12px rgba(124,77,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .5s var(--ease),opacity .4s var(--ease)}
+@property --app-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.app-card{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;padding:20px 18px 18px;border-radius:26px;color:var(--ink);
+  background:radial-gradient(120% 70% at 0% 0%,rgba(180,85,255,.28),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(53,196,240,.2),transparent 60%),linear-gradient(180deg,#221650,#140C30);
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.9),0 0 40px -14px rgba(124,77,255,.75);
+  transform:translateY(calc(100% + 40px));opacity:0;transition:transform .6s var(--ease),opacity .45s var(--ease)}
+.app-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--app-a),#B455FF,#5C8DFF,#35C4F0,#F472B6,#B455FF);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:appspin 6s linear infinite}
+@keyframes appspin{to{--app-a:360deg}}
 .app-card.on{transform:none;opacity:1}
-.app-card img{width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-.app-card-txt{min-width:0;display:grid;gap:3px}
-.app-card-txt strong{font-size:16px;line-height:1.3;color:var(--ink)}
-.app-card-txt span{font-size:14px;line-height:1.45;color:var(--ink-3)}
-.app-card-txt b{color:var(--ink)}
-.app-card-btns{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;align-items:center}
-.app-later{background:none;border:0;color:var(--ink-3);font:inherit;font-size:14px;padding:10px 12px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.app-card{transition:none}}
+.app-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--ink-3);font-size:22px;line-height:1;cursor:pointer}
+.app-head{display:flex;align-items:center;gap:14px;padding-right:40px}
+.app-head img{width:58px;height:58px;border-radius:15px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 10px 26px -8px rgba(180,85,255,.8)}
+.app-head div{display:grid;gap:3px;min-width:0}
+.app-head strong{font-size:16px;font-weight:700;line-height:1.25}
+.app-head span{font-size:13px;color:var(--ink-3)}
+.app-title{margin:16px 0 10px;font-family:'Outfit',var(--font);font-size:24px;font-weight:700;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[lang^="zh"] .app-title{font-family:inherit;font-size:23px}
+.app-perks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.app-perks li{display:flex;align-items:center;gap:11px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.app-perks i,.app-steps i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:rgba(157,123,255,.16);color:#C4B1FF}
+.app-perks svg,.app-steps svg{width:17px;height:17px}
+.app-add{width:100%;justify-content:center;min-height:52px;font-size:17px}
+.app-later{display:block;margin:6px auto 0;background:none;border:0;color:var(--ink-3);font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
+.app-steps{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:1fr;gap:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);counter-reset:s}
+.app-steps li{display:flex;align-items:center;gap:11px;font-size:15px;line-height:1.35;color:var(--ink-2);min-width:0}
+.app-steps i{background:rgba(53,196,240,.16);color:#7FE3F7}
+.app-steps b{color:var(--ink)}
+.app-arrow{position:absolute;left:50%;bottom:-26px;width:16px;height:16px;margin-left:-8px;border-right:3px solid #7FE3F7;border-bottom:3px solid #7FE3F7;transform:rotate(45deg);animation:appbob 1.4s var(--ease) infinite;filter:drop-shadow(0 0 6px rgba(53,196,240,.8))}
+@keyframes appbob{0%,100%{translate:0 0}50%{translate:0 6px}}
+.app-card.is-ios{bottom:calc(36px + env(safe-area-inset-bottom))}
+body.app-open .wa-float{opacity:0;pointer-events:none;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.app-card{transition:none}.app-card::before,.app-arrow{animation:none}}
 /* Running as an installed app: leave room for the phone's status bar */
 @media (display-mode:standalone){.nav{padding-top:env(safe-area-inset-top)}}

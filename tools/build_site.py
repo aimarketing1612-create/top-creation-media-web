@@ -1687,7 +1687,7 @@ def pwa_manifest(zh=False):
         'scope': '/',
         'display': 'standalone',
         'orientation': 'portrait',
-        'background_color': '#07051A',
+        'background_color': '#FFFFFF',
         'theme_color': '#07051A',
         'categories': ['business', 'education', 'productivity'],
         'icons': PWA_ICONS,

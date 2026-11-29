@@ -274,36 +274,53 @@
     var iosSafari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|Line/.test(ua);
     var deferred = null;
     var T = zh ? {
-      title: '把 TCM 加到手机主屏幕', sub: '一按就打开，免费课程、AI 工具和文章随时看。',
-      add: '安装', later: '以后再说',
-      ios: '按下方的<b>分享</b>图标，再选<b class="nb">“加入主屏幕”</b>。'
+      name: 'Top Creation Media', meta: '免费 · 不占空间 · 2 秒装好',
+      title: '把 TCM 装进手机', perks: ['免费 AI 课和直播，一按就看', 'AI 营销工具随时打开', '每周新的营销文章'],
+      add: '安装 App', later: '以后再说', close: '关闭',
+      s1: '<b>1.</b> 按下方工具栏的 <b>分享</b>', s2: '<b>2.</b> 选 <b class="nb">“加入主屏幕”</b>'
     } : {
-      title: 'Add TCM to your home screen', sub: 'One tap to free classes, AI tools and new articles.',
-      add: 'Install', later: 'Not now',
-      ios: 'Tap the <b>Share</b> icon below, then <b class="nb">"Add to Home Screen"</b>.'
+      name: 'Top Creation Media', meta: 'Free · tiny · 2-second install',
+      title: 'Put TCM on your phone', perks: ['Free AI classes and livestreams', 'AI marketing tools, one tap away', 'A new marketing article every week'],
+      add: 'Install the app', later: 'Not now', close: 'Close',
+      s1: '<b>1.</b> Tap <b>Share</b> in the bar below', s2: '<b>2.</b> Choose <b>"Add to Home Screen"</b>'
     };
+    var I = {
+      play: '<path d="M8 5.5v13l10-6.5z"/>',
+      spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+      doc: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+      share: '<path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/>',
+      plus: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'
+    };
+    function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
     function track(name) {
       if (window.gtag) gtag('event', name, { event_category: 'pwa' });
     }
     function show() {
       if (document.querySelector('.app-card')) return;
       var el = document.createElement('div');
-      el.className = 'app-card';
+      el.className = 'app-card' + (deferred ? '' : ' is-ios');
       el.setAttribute('role', 'dialog');
       el.setAttribute('aria-label', T.title);
-      el.innerHTML = '<img src="/assets/app/icon-192.png" alt="" width="48" height="48">' +
-        '<div class="app-card-txt"><strong>' + T.title + '</strong><span>' + (deferred ? T.sub : T.ios) + '</span></div>' +
-        '<div class="app-card-btns">' + (deferred ? '<button type="button" class="btn btn-primary btn-sm app-add">' + T.add + '</button>' : '') +
-        '<button type="button" class="app-later" aria-label="' + T.later + '">' + T.later + '</button></div>';
+      var perks = T.perks.map(function (t, i) { return '<li><i>' + svg(['play', 'spark', 'doc'][i]) + '</i>' + t + '</li>'; }).join('');
+      var action = deferred
+        ? '<button type="button" class="btn btn-primary app-add">' + T.add + '</button><button type="button" class="app-later">' + T.later + '</button>'
+        : '<ol class="app-steps"><li><i>' + svg('share') + '</i><span>' + T.s1 + '</span></li><li><i>' + svg('plus') + '</i><span>' + T.s2 + '</span></li></ol>';
+      el.innerHTML = '<button type="button" class="app-x" aria-label="' + T.close + '">&times;</button>' +
+        '<div class="app-head"><img src="/assets/app/icon-192.png" alt="" width="58" height="58"><div><strong>' + T.name + '</strong><span>' + T.meta + '</span></div></div>' +
+        '<p class="app-title">' + T.title + '</p><ul class="app-perks">' + perks + '</ul>' + action +
+        (deferred ? '' : '<span class="app-arrow" aria-hidden="true"></span>');
       document.body.appendChild(el);
-      requestAnimationFrame(function () { el.classList.add('on'); });
+      requestAnimationFrame(function () { el.classList.add('on'); document.body.classList.add('app-open'); });
       track('pwa_prompt_shown');
       function close(days) {
         set('tcm-app-snooze', Date.now() + days * 864e5);
         el.classList.remove('on');
-        setTimeout(function () { el.remove(); }, 400);
+        document.body.classList.remove('app-open');
+        setTimeout(function () { el.remove(); }, 450);
       }
-      el.querySelector('.app-later').addEventListener('click', function () { close(14); track('pwa_prompt_later'); });
+      el.querySelector('.app-x').addEventListener('click', function () { close(14); track('pwa_prompt_later'); });
+      var later = el.querySelector('.app-later');
+      if (later) later.addEventListener('click', function () { close(14); track('pwa_prompt_later'); });
       var add = el.querySelector('.app-add');
       if (add) add.addEventListener('click', function () {
         deferred.prompt();
