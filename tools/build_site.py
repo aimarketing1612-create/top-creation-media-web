@@ -1145,7 +1145,7 @@ SB_FAQ = [
     ('Can Scan Buddy work as a Google review QR code?', 'Yes. One tap takes happy customers straight to your Google review page while they are still in the shop, next to your social and WhatsApp links.'),
     ('Do my customers need an app?', 'No. Any phone camera scans the code and opens your page in the browser.'),
     ('Can I change my links after printing?', 'Yes. Update your links any time and the same printed QR code keeps working.'),
-    ('How much is Scan Buddy?', 'RM150 a month on the trial plan, or RM999 a year (save RM801). It covers Google, Xiaohongshu, Facebook and Dianping reviews. Scan Buddy is also included in the TCM Membership.'),
+    ('How much is Scan Buddy?', 'RM99 a month on the trial plan, or RM888 a year (save RM300). It covers Google, Xiaohongshu, Facebook and Dianping reviews. Scan Buddy is also included in the TCM Membership.'),
 ]
 sb_body = tool_body(
     'scan-buddy', 'Scan Buddy: <span class="accent">one scan, every channel.</span>',
@@ -1293,7 +1293,7 @@ mem_body = f'''    <section class="hero">
 TOOLS_FAQ = [
     ('What AI tools does TCM offer?', 'Scan Buddy is live: a smart QR code that turns offline customers into followers, WhatsApp chats and reviews. AI Video, which turns a product photo into ready-to-post video ads, is coming soon.'),
     ('Do I need technical skills to use them?', 'No. If you can use WhatsApp, you can use both. Add your links or upload a photo, and the tool does the rest.'),
-    ('How much do the AI tools cost?', 'Scan Buddy alone is RM150 a month, or RM999 a year. Scan Buddy and every course are included in the TCM Membership (RM350 a month, or RM250 a month yearly), and members get AI Video when it launches.'),
+    ('How much do the AI tools cost?', 'Scan Buddy alone is RM99 a month, or RM888 a year. Scan Buddy and every course are included in the TCM Membership (RM350 a month, or RM250 a month yearly), and members get AI Video when it launches.'),
     ('Which tool should I start with?', 'Start with Scan Buddy if you have a shop, a booth or packaging. AI Video is coming soon; WhatsApp us to join the waitlist.'),
     ('Will you add more tools?', 'Yes. Members get every new tool we release at no extra cost.'),
 ]
@@ -1562,7 +1562,7 @@ def build_seo_files(pages):
 - Two ways to work with TCM: Done-For-You marketing services, or learn it yourself in the Marketing Academy and AI Academy
 - TCM Membership: RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. After payment, members get an invite code on WhatsApp to log in.
 - TCM Live Class: RM2,500, one payment, for 6 months of offline classes where trainers teach every tool in person and guides help students practise. Includes 6 months of the Membership; after that, continue with the Membership.
-- Scan Buddy alone: RM150 a month (trial), or RM999 a year (save RM801). Covers Google, Xiaohongshu, Facebook and Dianping reviews.
+- Scan Buddy alone: RM99 a month (trial), or RM888 a year (save RM300). Covers Google, Xiaohongshu, Facebook and Dianping reviews.
 - Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Live Class students who attend and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
 - In-house video and livestream studio
 
@@ -1594,7 +1594,7 @@ PAGES = [
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
     ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | Smart QR Code for Social Media | TCM',
-     'Scan Buddy: one smart QR code for Google, Xiaohongshu, Facebook and Dianping reviews, followers and WhatsApp chats. RM150/month or RM999/year.',
+     'Scan Buddy: one smart QR code for Google, Xiaohongshu, Facebook and Dianping reviews, followers and WhatsApp chats. RM99/month or RM888/year.',
      'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, faq_ld(SB_FAQ)]}, sb_body, ()),
     ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
      'TCM AI tools for Malaysian businesses: Scan Buddy smart QR codes, available now, and AI Video, coming soon. Scan Buddy is included in the Membership.',

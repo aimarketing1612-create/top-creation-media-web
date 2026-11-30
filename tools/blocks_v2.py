@@ -6,7 +6,7 @@
 from insights import T as Z
 
 MEM = dict(m=350, y=250, ytotal='3,000', full='4,200', save='1,200')
-SB = dict(m=150, y=999, full='1,800', save=801, pct=44)
+SB = dict(m=99, y=888, full='1,188', save=300, pct=25)
 KONGSIKAN = 'https://kongsikan.cfd/'
 # Stripe Payment Links. While a value is empty, that plan's button opens WhatsApp instead.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
