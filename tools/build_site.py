@@ -1644,19 +1644,62 @@ def not_found_page():
 
 
 TY_MSG = "Hi, I have just paid. Please send me my invite code."
-ty_body = f'''    <section class="hero nf">
-      <div class="wrap nf-wrap">
-        <div class="eyebrow rise">Payment received · 已收到付款</div>
-        <h1 class="h1 rise" style="animation-delay:.05s">Thank you. <span class="accent">One last step.</span></h1>
-        <p class="lede rise" style="animation-delay:.15s">WhatsApp us now and our admin will send your personal invite code. Use it to log in and start.</p>
-        <p class="lede rise nf-zh" lang="zh-Hans" style="animation-delay:.2s"><span class="nb">谢谢你的订阅。</span><span class="nb">请现在 WhatsApp 我们，</span><span class="nb">客服会发给你专属邀请码，</span><span class="nb">用它登入就可以开始。</span></p>
-        <div class="btn-row rise" style="animation-delay:.3s">
-          <a class="btn btn-primary btn-lg" href="{wa(TY_MSG)}" target="_blank" rel="noopener">Get my invite code · 领取邀请码 {ARROW}</a>
+TY_ICON = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+TY_GET = [
+    ('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>', 'Scan Buddy AI tool', 'Scan Buddy AI 工具'),
+    ('<path d="M4 5h16v11H4zM8 20h8M12 16v4M10 8.5v4l3.5-2z"/>', 'Full course library and replays', '完整课程库与回放'),
+    ('<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/>', 'Monthly livestream with Q&amp;A', '每月直播与问答'),
+    ('<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>', 'Templates, checklists and prompts', '模板、清单与提示词'),
+]
+ty_get = ''.join(f'<div class="ty-get" data-rv><i>{TY_ICON(d)}</i><b>{en}</b><span lang="zh-Hans">{zh}</span></div>' for d, en, zh in TY_GET)
+ty_body = f'''    <section class="hero ty">
+      <div class="wrap ty-wrap">
+        <div class="ty-check rise" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <div class="eyebrow rise" style="animation-delay:.05s">Payment received · 已收到付款</div>
+        <h1 class="h1 ty-h1 rise" style="animation-delay:.1s">Thank you. <span class="accent">One last step.</span></h1>
+        <p class="ty-zh rise" lang="zh-Hans" style="animation-delay:.15s">谢谢你的订阅！<span class="nb">只差最后一步。</span></p>
+
+        <ol class="ty-steps rise" style="animation-delay:.2s">
+          <li class="done"><span class="ty-dot">{TY_ICON('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</span><b>Payment received</b><span lang="zh-Hans">已收到付款</span></li>
+          <li class="now"><span class="ty-dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg></span><b>WhatsApp us</b><span lang="zh-Hans">WhatsApp 我们</span></li>
+          <li><span class="ty-dot">3</span><b>Get your invite code</b><span lang="zh-Hans">领取邀请码，开始学习</span></li>
+        </ol>
+
+        <div class="ty-card rise" style="animation-delay:.3s">
+          <p class="ty-lead">Tap the button below. Our admin will send your <b>personal invite code</b> so you can log in and start.</p>
+          <p class="ty-lead ty-lead-zh" lang="zh-Hans">按下面的按钮，客服会发给你<b>专属邀请码</b>，<span class="nb">用它登入就可以开始。</span></p>
+          <a class="ty-wa" id="ty-wa" href="{wa(TY_MSG)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg>
+            <span><b>WhatsApp us now</b><small lang="zh-Hans">立即 WhatsApp 我们</small></span>
+            {ARROW}
+          </a>
+          <p class="ty-ref" id="ty-ref" hidden>Order ref · 订单编号：<code></code></p>
+          <ul class="ty-trust">
+            <li>{TY_ICON('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>We reply within 1 working day · <span lang="zh-Hans" class="nb">一个工作日内回复</span></span></li>
+            <li>{TY_ICON('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}<span>Secure payment by Stripe · <span lang="zh-Hans" class="nb">Stripe 安全付款</span></span></li>
+            <li><a href="/terms">Terms · 条款</a></li>
+          </ul>
         </div>
       </div>
     </section>
-'''
 
+    <section class="tile ty-inside">
+      <div class="wrap">
+        <div class="eyebrow">What you get · 你会得到</div>
+        <div class="ty-gets">{ty_get}</div>
+      </div>
+    </section>
+
+    <script>
+    (function () {{
+      var id = new URLSearchParams(location.search).get('session_id');
+      if (!id || !/^cs_[A-Za-z0-9_]+$/.test(id)) return;
+      var ref = id.slice(-10), a = document.getElementById('ty-wa'), box = document.getElementById('ty-ref');
+      if (a) a.href = a.href + encodeURIComponent(' Order ref: ' + ref);
+      if (box) {{ box.querySelector('code').textContent = ref; box.hidden = false; }}
+    }})();
+    </script>
+'''
 
 def thank_you_page():
     """deploy/thank-you.html: where Stripe sends a customer after payment. Not indexed."""
