@@ -1342,8 +1342,17 @@ import insights as INS
 import datetime as _dt
 
 INS_LBL = INS.LABELS
-_d = _dt.date.fromisoformat(INS.DATE)
-INS_DATE_TXT = INS.T(_d.strftime('%-d %b %Y'), f'{_d.year}年{_d.month}月{_d.day}日')
+def _adate(a):
+    return a.get('date', INS.DATE)
+
+
+def _date_txt(iso):
+    d = _dt.date.fromisoformat(iso)
+    return INS.T(d.strftime('%-d %b %Y'), f'{d.year}年{d.month}月{d.day}日')
+
+
+for _a in INS.ARTICLES:
+    _date_txt(_adate(_a))   # register the Chinese date strings
 
 
 def _plain(a):
@@ -1402,7 +1411,7 @@ def h1_accent(key):
 
 
 def article_body(a):
-    meta = (f'<div class="post-meta rise" style="animation-delay:.3s"><span><span>{esc(INS_LBL["updated"])}</span> <time datetime="{INS.DATE}">{esc(INS_DATE_TXT)}</time></span>'
+    meta = (f'<div class="post-meta rise" style="animation-delay:.3s"><span><span>{esc(INS_LBL["updated"])}</span> <time datetime="{_adate(a)}">{esc(_date_txt(_adate(a)))}</time></span>'
             f'<span>{_mins(a)} <span>{esc(INS_LBL["read"])}</span></span><span>{esc(INS_LBL["by"])}</span></div>')
     href, nh, nl, nb = a['next']
     others = ''.join(_card(o) for o in INS.ARTICLES if o is not a)
@@ -1430,7 +1439,7 @@ def article_ld(a):
     url = SITE + 'insights/' + a['slug']
     return {'@context': 'https://schema.org', '@graph': [
         {'@type': 'BlogPosting', '@id': url + '#article', 'headline': a['h1'], 'description': a['desc'], 'url': url,
-         'mainEntityOfPage': url, 'datePublished': INS.DATE, 'dateModified': INS.DATE, 'inLanguage': 'en',
+         'mainEntityOfPage': url, 'datePublished': _adate(a), 'dateModified': _adate(a), 'inLanguage': 'en',
          'image': SITE + 'assets/tcm-logo.jpg', 'keywords': ', '.join(a['tags']),
          'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}, 'isPartOf': {'@id': SITE + 'insights#blog'}},
         faq_ld(a['faq'])]}
@@ -1444,7 +1453,7 @@ insights_body = f'''{hero([(INS_LBL['home'], '/'), (INS_LBL['insights'], '')], h
 insights_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Blog', '@id': SITE + 'insights#blog', 'name': 'TCM Insights', 'url': SITE + 'insights', 'publisher': {'@id': ORG_ID},
      'description': INS.INDEX['desc'], 'inLanguage': ['en', 'zh-Hans'],
-     'blogPost': [{'@type': 'BlogPosting', 'headline': a['h1'], 'url': SITE + 'insights/' + a['slug'], 'datePublished': INS.DATE} for a in INS.ARTICLES]}]}
+     'blogPost': [{'@type': 'BlogPosting', 'headline': a['h1'], 'url': SITE + 'insights/' + a['slug'], 'datePublished': _adate(a)} for a in INS.ARTICLES]}]}
 
 INSIGHT_PAGES = [('insights.html', 'insights', INS.INDEX['title'], INS.INDEX['desc'], 'insights', insights_ld, insights_body, ())] + [
     (f'insights/{a["slug"]}.html', f'insights/{a["slug"]}', a['title'], a['desc'], 'insights', article_ld(a), article_body(a), ()) for a in INS.ARTICLES]
