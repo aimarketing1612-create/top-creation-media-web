@@ -34,7 +34,10 @@
 - [TCM Membership](https://www.topcreationmedia.com/membership): TCM Membership: our AI tools, the full course library and a monthly livestream. RM350/month, or RM250/month yearly. Cancel anytime, no lock-in.
 - [Free AI Marketing Class for Business Owners](https://www.topcreationmedia.com/webinar): A free online class for business owners in Malaysia: how to use AI to make content, run ads and follow up leads, with live Q&A. Pick a session and save your seat.
 - [Terms & Payment Policy](https://www.topcreationmedia.com/terms): Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, how to cancel anytime, and the Live Class learning promise.
-- [Insights: AI and Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical guides on AI and marketing for business owners in Malaysia and Singapore: ChatGPT vs Gemini vs Claude, AEO and GEO, AI product videos and more.
+- [Insights: AI and Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia and Singapore: Claude AI, Meta Ads Manager, Facebook ads cost, ChatGPT vs Gemini, AEO and GEO.
+- [What is Claude AI? Free vs Pro & How to Use It (2026)](https://www.topcreationmedia.com/insights/what-is-claude-ai): Claude AI explained for business owners in Malaysia and Singapore: what it is, what the free plan can do, when Pro is worth it, and 5 marketing tasks to try today.
+- [Meta Ads Manager Guide: Your First Facebook & Instagram Ad](https://www.topcreationmedia.com/insights/meta-ads-manager-guide): A step-by-step Meta Ads Manager guide for businesses in Malaysia and Singapore: account setup, the right objective, audiences, WhatsApp ads, budget and the mistakes to avoid.
+- [How Much Do Facebook Ads Cost in Malaysia? Budget Guide](https://www.topcreationmedia.com/insights/facebook-ads-cost-malaysia): How much should you spend on Facebook and Instagram ads in Malaysia? What drives the cost, how to set a test budget, and how to work out a cost per enquiry you can afford.
 - [ChatGPT vs Gemini vs Claude for Business (Malaysia Guide)](https://www.topcreationmedia.com/insights/chatgpt-vs-gemini-vs-claude): ChatGPT, Gemini or Claude? A plain comparison for business owners in Malaysia and Singapore: what each does best, how to choose and how to use it safely.
 - [What is AEO & GEO? Get Recommended by ChatGPT and Gemini](https://www.topcreationmedia.com/insights/what-is-aeo-geo): AEO and GEO explained for businesses in Malaysia and Singapore: how ChatGPT, Gemini and Google AI Overviews pick who to recommend, and 7 steps to get there.
 - [Kling AI & Veo 3 Tutorial: Product Video Ads with AI](https://www.topcreationmedia.com/insights/kling-ai-veo-3-product-video): A step-by-step Kling AI and Veo 3 workflow: turn one product photo into short video ads, with a prompt template and what AI video still gets wrong.
@@ -52,6 +55,9 @@
 - [Free AI Marketing Class for Business Owners (中文)](https://www.topcreationmedia.com/zh/webinar)
 - [Terms & Payment Policy (中文)](https://www.topcreationmedia.com/zh/terms)
 - [Insights: AI and Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [What is Claude AI? Free vs Pro & How to Use It (2026) (中文)](https://www.topcreationmedia.com/zh/insights/what-is-claude-ai)
+- [Meta Ads Manager Guide: Your First Facebook & Instagram Ad (中文)](https://www.topcreationmedia.com/zh/insights/meta-ads-manager-guide)
+- [How Much Do Facebook Ads Cost in Malaysia? Budget Guide (中文)](https://www.topcreationmedia.com/zh/insights/facebook-ads-cost-malaysia)
 - [ChatGPT vs Gemini vs Claude for Business (Malaysia Guide) (中文)](https://www.topcreationmedia.com/zh/insights/chatgpt-vs-gemini-vs-claude)
 - [What is AEO & GEO? Get Recommended by ChatGPT and Gemini (中文)](https://www.topcreationmedia.com/zh/insights/what-is-aeo-geo)
 - [Kling AI & Veo 3 Tutorial: Product Video Ads with AI (中文)](https://www.topcreationmedia.com/zh/insights/kling-ai-veo-3-product-video)
