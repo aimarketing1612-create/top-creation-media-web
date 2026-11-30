@@ -125,7 +125,7 @@ def nav(cur, slug=''):
 FOOT = f'''<footer class="foot">
     <div style="display:flex;align-items:center;gap:10px">
       <img src="/assets/tcm-wordmark.webp" alt="" width="960" height="401" style="width:auto;height:30px">
-      <span>© <span id="year">2026</span> Top Creation Media Sdn Bhd · Strategy. Execution. Growth.</span>
+      <span>© <span id="year">2026</span> Top Creation Media (202303107067) · Strategy. Execution. Growth.</span>
     </div>
     <div class="foot-links">
       <a href="/marketing-services">Services</a>
@@ -135,6 +135,7 @@ FOOT = f'''<footer class="foot">
       <a href="/ai-tools">AI Tools</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
+      <a href="/terms">Terms</a>
       <a href="https://facebook.com/topcreationmedia" target="_blank" rel="noopener">Facebook</a>
       <a href="https://instagram.com/topcreationmedia" target="_blank" rel="noopener">Instagram</a>
       <a href="https://tiktok.com/@topcreationmedia" target="_blank" rel="noopener">TikTok</a>
@@ -507,18 +508,19 @@ RES_GG = ('google-dashboard.webp', 'Google Search Console dashboard showing orga
 # =================================================================== HOME
 exec(open(os.path.join(ROOT, 'tools', 'blocks_v2.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_webinar.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_terms.py'), encoding='utf8').read())
 
 HOME_FAQ = [
     ('Do you work with large companies and franchise brands in Malaysia?', 'Yes. We run marketing for multi-outlet and franchise brands and for companies with 50+ staff: one strategy for the whole brand, local ads for each outlet, and training so your in-house team can run the day-to-day work.'),
     ('What does a digital marketing agency in Malaysia and Singapore do for my business?', 'We plan your strategy, produce the content, run ads on Facebook, Instagram, TikTok, Google and Xiaohongshu, work with KOLs and report the leads and sales each ringgit or dollar brings back. One team, every channel, for brands in Malaysia and Singapore.'),
     ('Do you offer SEO services in Malaysia?', 'Yes. Technical SEO, content, Google Business Profile and AI search (AEO and GEO), so you show up on Google and in ChatGPT and Gemini answers. We pair it with Google Ads when you need leads this month.'),
     ('Can you train our staff in AI and digital marketing?', 'Yes. We run corporate AI and marketing training for teams and departments, hands-on with your own accounts, products and data rules. Your staff leave able to make the video, launch the ad and read the report themselves.'),
-    ('Do I need experience or coding to join your AI course in Malaysia?', 'No. Every class starts from zero. If you can use WhatsApp and a browser, you can follow along, and if you follow the class and still cannot do it, we refund you in full (terms apply).'),
+    ('Do I need experience or coding to join your AI course in Malaysia?', 'No. Every class starts from zero. If you can use WhatsApp and a browser, you can follow along. If you attend, practise and still cannot do it, we teach you again for free (terms apply).'),
     ('How much does digital marketing cost in Malaysia?', 'Done-For-You packages are customised to your goals, platforms and content volume, so WhatsApp us for a quote. To learn it yourself with our AI tools and classes, the TCM Membership is RM350 a month, or RM250 a month on the yearly plan.'),
     ('Are you a social media agency for TikTok, Facebook, Instagram and Xiaohongshu?', 'Yes. We run all four in-house: content, ads, TikTok Live and Shop, Xiaohongshu notes and creator seeding, plus Google. You get one plan and one report instead of four agencies.'),
     ('Do you work with KOLs and influencers in Malaysia?', 'Yes. We shortlist KOLs and KOCs by audience fit, engagement quality and real followers, then manage the brief, approvals and results, so every collaboration is measured in reach and sales.'),
     ('Do you do video production and livestreaming in Malaysia?', 'Yes. Our in-house studio shoots short videos, product films and brand films, and runs TikTok and Facebook livestreams with hosts, scripts and live offers.'),
-    ('What is the TCM Membership?', 'Our AI tools (Scan Buddy now, AI Video coming soon), the full video course library and replays, our marketing resources and a monthly online livestream. It is RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200). Want to learn in a real classroom? The Live Class adds a class every month with our trainers in person. Cannot learn it? 100% refund (terms apply).'),
+    ('What is the TCM Membership?', 'Our AI tools (Scan Buddy now, AI Video coming soon), the full video course library and replays, our marketing resources and a monthly online livestream. It is RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200), and you can cancel anytime. Want to learn in a real classroom? The Live Class gives you 6 months of in-person classes with our trainers, and if you still cannot do it, a free retake or one-to-one coaching.'),
 ]
 home_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'ProfessionalService', 'name': 'Top Creation Media', 'url': SITE, 'logo': SITE + 'assets/tcm-logo.jpg',
@@ -712,7 +714,7 @@ home_body = f'''    <section class="hero">
             <div class="way-k">Academy</div>
             <div class="way-t">We teach you to do it.</div>
             <p class="way-d">Learn every setting, hands-on, from account setup to scaling. Save on agency fees and skip the costly trial and error.</p>
-            {ticks(['Every platform, from A to Z', 'Practise on your own business', 'Templates and checklists you keep', "Can't learn it? 100% refund"])}
+            {ticks(['Every platform, from A to Z', 'Practise on your own business', 'Templates and checklists you keep', "Can't learn it? We teach you again"])}
             <a class="btn btn-primary" href="/marketing-classes">See the Academy</a>
           </div>
         </div>
@@ -892,7 +894,7 @@ XHS = [
 ACADEMY_FAQ = [
     ('Is this digital marketing course in Malaysia suitable for beginners?', 'Yes. Every platform starts from account setup and builds to optimising and scaling. If you already run ads, jump straight to the module you need.'),
     ('Can you run the course in-house for our company team?', 'Yes. We train teams and departments on your own accounts and products, so the practice work becomes real campaigns for your business.'),
-    ('What does the 100% refund guarantee cover?', 'Attend every session, complete the practice tasks and still cannot do it yourself? We refund your class fee in full. WhatsApp us for the full terms.'),
+    ('What does the learning promise cover?', 'Attend every session and complete the practice tasks. If you still cannot do it yourself, we arrange a free retake of the next intake or one-to-one coaching with a trainer, until you can. See our Terms for details.'),
     ('Do I need an ad budget to join?', 'You can learn setup and structure without spending. Real learning comes from a small live test, and we help you choose a sensible budget.'),
     ('Are the courses included in the TCM Membership?', 'Yes. The Membership includes the full video course library, a live class every month, our marketing resources and every TCM AI tool. It is RM350 a month, or RM250 a month on the yearly plan.'),
 ]
@@ -954,7 +956,7 @@ AI_FAQ = [
     ('Do I need coding experience to join the AI course?', 'No coding at all. If you can use WhatsApp and a browser, you can follow along. AI does the technical parts and we explain every step in plain language.'),
     ('Which AI tools for marketing do you teach?', 'ChatGPT, Claude and Gemini, plus the AI video, design, website and automation tools around them. We teach the method first, because tools change every month.'),
     ('Can you run AI training for our whole company in Malaysia?', 'Yes. We train teams and departments of any size, with examples built on your industry, products and data rules, so staff use AI on real work from day one.'),
-    ('What does the 100% refund guarantee cover?', 'Attend every session, complete the practice tasks and still cannot do it yourself? We refund your class fee in full. WhatsApp us for the full terms.'),
+    ('What does the learning promise cover?', 'Attend every session and complete the practice tasks. If you still cannot do it yourself, we arrange a free retake of the next intake or one-to-one coaching with a trainer, until you can. See our Terms for details.'),
     ('Are the AI classes included in the TCM Membership?', 'Yes. The Membership includes the AI class videos, a live class every month, the marketing course library, our resources and every TCM AI tool. It is RM350 a month, or RM250 a month on the yearly plan.'),
 ]
 ai_ld = {'@context': 'https://schema.org', '@graph': [
@@ -1190,7 +1192,7 @@ MEM_FAQ = [
     ('Will the trainer disappear after a few lessons?', 'No. We go live every month with the newest tools and tactics, answer your questions and guide you step by step until your marketing runs.'),
     ('What is the difference between the Membership and the Live Class?', 'The Membership is online: AI tools, the course library and replays, and online livestreams. The Live Class adds 6 months of offline classes, where our trainers teach every tool in front of you and guides help you practise.'),
     ('How does the RM2,500 Live Class work?', 'One payment of RM2,500 covers 6 months of offline classes and includes 6 months of the Membership. After 6 months you can continue with the Membership.'),
-    ('What if I cannot learn it?', 'Follow the classes, do the practice tasks, and if you still cannot do it, we refund you 100%. Terms and conditions apply; WhatsApp us for the details.'),
+    ('What if I cannot learn it?', 'On the Live Class, attend the classes and do the practice tasks. If you still cannot do it, we arrange a free retake or one-to-one coaching until you can. The Membership has no lock-in: cancel anytime.'),
 ]
 mem_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Product', 'name': 'TCM Membership', 'description': 'Membership with every TCM AI tool, our marketing resources and the full AI and marketing video course library.',
@@ -1206,7 +1208,7 @@ MEM_INSIDE = [
     ('The full course library', 'Every marketing platform and all 7 AI modules, in short episodes you can finish.', '/ai-classes', 'photo', 'mem-library', 'Member browsing a library of video lessons on a monitor'),
     ('Marketing resources', 'The checklists, calendars and prompts we use for our own clients.', '#plans', 'photo', 'mem-resources', 'Campaign checklist, content calendar and ad copy prompts on a desk'),
 ]
-PLAN_FEATS = ['Scan Buddy and AI Video', 'Full marketing and AI course library', 'New hands-on classes every month', 'Templates, checklists and prompts', "Can't learn it? Full refund"]
+PLAN_FEATS = ['Scan Buddy and AI Video', 'Full marketing and AI course library', 'New hands-on classes every month', 'Templates, checklists and prompts', "Cancel anytime, no lock-in"]
 
 
 def plan(name, price, unit, note, msg, label, best=False):
@@ -1220,7 +1222,7 @@ def plan(name, price, unit, note, msg, label, best=False):
           </div>'''
 
 
-MEM_FEATS = ['Scan Buddy and AI Video', 'Full marketing and AI course library', 'A live class every month', 'A coach who guides and checks your work', 'Templates, checklists and prompts', '100% refund promise']
+MEM_FEATS = ['Scan Buddy and AI Video', 'Full marketing and AI course library', 'A live class every month', 'A coach who guides and checks your work', 'Templates, checklists and prompts', 'Cancel anytime, no lock-in']
 MEM_PROMISES = [
     (Z('Not a screen recording', '不是录屏课'), Z('Every lesson is filmed like a show, with several camera angles, on-screen animation and clear steps. You stay awake, and you finish it.', '每一课都像节目一样拍摄：多个机位、画面动画、步骤清楚。你不会看到睡着，而且看得完。')),
     (Z('A live class every month', '每月一堂直播课'), Z('Every month we go live with the newest tools and tactics, and you ask your questions on the spot. You always learn the latest version.', '每个月我们都会开直播，带来最新的工具和做法，你可以当场提问。你学到的永远是最新版本。')),
@@ -1270,6 +1272,7 @@ mem_body = f'''    <section class="hero">
           {price_plan(Z('Yearly', '年付'), MEM['y'], Z('/month', '/月'), esc(Z('RM' + MEM['ytotal'] + ' billed yearly.', '每年付 RM' + MEM['ytotal'] + '。')) + f' <s>RM{MEM["full"]}</s>', MEM_FEATS2, MEM_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + MEM['save'], '省 RM' + MEM['save']), best=True, pay='mem_y')}
           {price_plan(Z('Live Class · Offline', '线下实战班'), LIVE['price'], Z('/6 months', '/6 个月'), esc(Z('One payment. Includes 6 months of the Membership (worth RM' + LIVE['worth'] + ').', '一次付清，已包含 6 个月会员（价值 RM' + LIVE['worth'] + '）。')), LIVE_FEATS, LIVE_MSG, Z('Join the Live Class', '报名线下实战班'), flag=Z('In person', '线下上课'), pay='live', cls='plan-live')}
         </div>
+        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a></p>
         {compare_table()}
         <p class="cmp-note" data-rv>{esc(Z('After the 6 months of the Live Class, continue learning online with the Membership, from RM250 a month.', '线下实战班的 6 个月结束后，可以续订会员继续线上学习，每月 RM250 起。'))}</p>
         {join_steps('mem')}
@@ -1455,7 +1458,7 @@ SOCIAL = ['https://facebook.com/topcreationmedia', 'https://instagram.com/topcre
 MARKETS = [{'@type': 'Country', 'name': 'Malaysia'}, {'@type': 'Country', 'name': 'Singapore'}]
 ORG = {
     '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID,
-    'name': 'Top Creation Media', 'alternateName': ['TCM', 'Top Creation Media Sdn Bhd'],
+    'name': 'Top Creation Media', 'alternateName': ['TCM'],
     'url': SITE, 'logo': SITE + 'assets/tcm-logo.jpg', 'image': SITE + 'assets/tcm-logo.jpg',
     'slogan': 'Your Marketing, Simplified.',
     'description': 'Top Creation Media (TCM) is a digital marketing agency and AI and marketing training studio serving Malaysia and Singapore: SEO, social media marketing, Google and Meta ads, TikTok, Xiaohongshu, KOL marketing, video and livestream production, plus hands-on AI and digital marketing courses and corporate training.',
@@ -1550,7 +1553,7 @@ def build_seo_files(pages):
 > Digital marketing agency and AI & marketing training studio serving Malaysia and Singapore. TCM runs SEO, social media marketing, Google and Meta ads, TikTok and TikTok Live, Xiaohongshu (RED), KOL/KOC campaigns, video and livestream production for brands, and teaches business owners and staff to do it themselves through hands-on marketing and AI courses, corporate training and the TCM Membership.
 
 ## Key facts
-- Name: Top Creation Media (TCM), Top Creation Media Sdn Bhd
+- Name: Top Creation Media (TCM), registered in Malaysia, SSM 202303107067
 - Markets: Malaysia and Singapore
 - Languages: English, Chinese (中文), Malay
 - Contact: WhatsApp +{PHONE} (https://wa.me/{PHONE})
@@ -1560,7 +1563,7 @@ def build_seo_files(pages):
 - TCM Membership: RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. After payment, members get an invite code on WhatsApp to log in.
 - TCM Live Class: RM2,500, one payment, for 6 months of offline classes where trainers teach every tool in person and guides help students practise. Includes 6 months of the Membership; after that, continue with the Membership.
 - Scan Buddy alone: RM150 a month (trial), or RM999 a year (save RM801). Covers Google, Xiaohongshu, Facebook and Dianping reviews.
-- Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; full refund if you follow the class and still cannot do it (terms apply)
+- Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Live Class students who attend and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
 - In-house video and livestream studio
 
 ## Team
@@ -1582,10 +1585,10 @@ PAGES = [
      'SEO and social media agency in Malaysia and Singapore: Facebook, Instagram, TikTok Live, Google SEO & Ads, Xiaohongshu, video, livestream and KOL, done for you.',
      'services', dfy_ld, dfy_body, ()),
     ('marketing-classes.html', 'marketing-classes', 'Digital Marketing Course Malaysia | Facebook, TikTok, Google & RED',
-     'Learn Facebook, Instagram, TikTok, Google and Xiaohongshu marketing from A to Z, hands-on. Beginner-friendly classes in Malaysia with a 100% refund guarantee.',
+     'Learn Facebook, Instagram, TikTok, Google and Xiaohongshu marketing from A to Z, hands-on. Beginner-friendly classes in Malaysia, with a learn-it guarantee.',
      'academy', academy_ld, academy_body, ()),
     ('ai-classes.html', 'ai-classes', 'AI Course & AI Training Malaysia | No Coding Needed | TCM',
-     'AI course and corporate AI training in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, captions, websites and automation. Full refund guarantee.',
+     'AI course and corporate AI training in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, captions, websites and automation. Learn-it guarantee.',
      'ai', ai_ld, ai_body, ()),
     ('portfolio.html', 'portfolio', 'Portfolio | Video, Ads & KOL Work in Malaysia & Singapore | TCM',
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
@@ -1600,9 +1603,10 @@ PAGES = [
      'Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.',
      'aivideo', {'@context': 'https://schema.org', '@graph': [AV_APP, faq_ld(AV_FAQ)]}, av_body, ()),
     ('membership.html', 'membership', 'TCM Membership | AI Tools & Marketing Courses from RM250/mo',
-     'TCM Membership: every AI tool, the full course library and a live class every month with a coach. RM350/month, or RM250/month yearly. 100% refund promise.',
+     'TCM Membership: our AI tools, the full course library and a monthly livestream. RM350/month, or RM250/month yearly. Cancel anytime, no lock-in.',
      'member', mem_ld, mem_body, ()),
-] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',))] + INSIGHT_PAGES
+] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
+      ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ())] + INSIGHT_PAGES
 
 NOT_FOUND_LINKS = [
     ('/', 'Home', '首页'),

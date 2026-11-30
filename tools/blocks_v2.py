@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------- v2 blocks
-# Pricing, the refund promise, the compact Marketing Academy curriculum, sample work for
+# Pricing, the learning promise, the compact Marketing Academy curriculum, sample work for
 # every AI module, and Scan Buddy plans. Text is written as Z(english, chinese): the pair
 # goes into the Chinese build's dictionary, so no entry is needed in zh.json.
 # This file is exec'd inside build_site.py (it uses its helpers: esc, head, ticks, tabs, wa…).
@@ -23,17 +23,23 @@ for _en, _zh in [(MEM_M, f"你好，我想订阅 TCM 会员月付配套（每月
 
 
 def guarantee(subject=''):
-    steps = [Z('Join every session', '每堂课都参与'), Z('Do the practice tasks', '完成练习任务'), Z('Still cannot do it? 100% refund', '还是学不会？100% 退款')]
+    steps = [Z('Join every session', '每堂课都参与'), Z('Do the practice tasks', '完成练习任务'), Z('Still stuck? Free retake or 1-to-1 coaching', '还是不会？免费重上或一对一辅导')]
     li = ''.join(f'<li><b>{i}</b><span>{esc(t)}</span></li>' for i, t in enumerate(steps, 1))
+    if subject == 'lessons':   # membership page: the promise belongs to the Live Class; membership is cancel-anytime
+        lede = Z('Choose the Live Class and we stay with you until you can do it. Attend the classes and do the practice tasks; if you still cannot do it yourself, we arrange a free retake or one-to-one coaching with a trainer. The Membership has no lock-in: cancel anytime.',
+                 '选择线下实战班，我们陪你到学会为止。出席课程、完成练习，如果还是没办法自己做出来，我们会安排免费重上，或由导师一对一辅导。会员没有绑约，随时可以取消。')
+    else:
+        lede = Z('We are confident in how we teach. Attend the classes and do the practice tasks. If you still cannot do it yourself, we arrange a free retake or one-to-one coaching with a trainer, until you can.',
+                 '我们对自己的教学有信心。出席课程、完成练习，如果你还是没办法自己做出来，我们会安排免费重上，或由导师一对一辅导，直到你学会为止。')
     return f'''    <section class="tile tile-dark" id="guarantee">
       <div class="promise" data-rv>
-        <div class="promise-seal" aria-hidden="true"><b>100%</b><span>{esc(Z('Money back', '全额退款'))}</span></div>
+        <div class="promise-seal" aria-hidden="true"><b>100%</b><span>{esc(Z('Learn it', '保证学会'))}</span></div>
         <div class="promise-body">
           <div class="eyebrow">{esc(Z('Our promise', '我们的承诺'))}</div>
-          <h2 class="h2">{esc(Z('Cannot learn it?', '学不会？'))} <span class="accent">{esc(Z('100% refund.', '100% 退款。'))}</span></h2>
-          <p class="lede">{esc(Z('We are confident in how we teach. Follow the classes and do the practice tasks. If you still cannot do it yourself, we refund your full fee.', '我们对自己的教学有信心。跟着上课、完成练习任务，如果你还是没办法自己做出来，我们全额退还学费。'))}</p>
+          <h2 class="h2">{esc(Z('Cannot learn it?', '学不会？'))} <span class="accent">{esc(Z('We teach you again.', '我们再教到你会。'))}</span></h2>
+          <p class="lede">{esc(lede)}</p>
           <ol class="promise-steps">{li}</ol>
-          <p class="promise-terms">{esc(Z('Terms and conditions apply. WhatsApp us for the full T&C.', '须符合条款与条件。完整条款请 WhatsApp 我们。'))}</p>
+          <p class="promise-terms">{esc(Z('Terms apply.', '须符合条款。'))} <a href="/terms#promise">{esc(Z('See the terms', '查看条款'))}</a></p>
         </div>
       </div>
     </section>'''
@@ -202,6 +208,7 @@ def sb_plans():
           {price_plan(Z('Monthly trial', '月付试用'), SB['m'], Z('/month', '/月'), esc(Z('Try it for a month. Cancel anytime.', '先试一个月，随时可以取消。')), feats, SB_M, Z('Start the trial', '开始试用'), pay='sb_m')}
           {price_plan(Z('Yearly', '年付'), SB['y'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', feats, SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y')}
         </div>
+        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a></p>
         <div class="apply" data-rv>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Scan the QR code, or tap the button, to open Scan Buddy and register your shop.', '扫描二维码或点击按钮，打开 Scan Buddy 登记你的店。'))}</span></div>
@@ -223,7 +230,7 @@ def tool_extra(key):
 
 # ------------------------------------------------ Membership vs Live Class (offline + Zoom)
 MEM_FEATS2 = [Z('Scan Buddy (AI Video coming soon)', 'Scan Buddy（AI Video 即将推出）'), Z('Full course library and replays', '完整课程库与回放'), Z('A monthly online livestream with Q&A', '每月一场线上直播与问答'),
-              Z('Templates, checklists and prompts', '模板、清单和提示词'), Z('100% refund promise', '100% 退款承诺')]
+              Z('Templates, checklists and prompts', '模板、清单和提示词'), Z('Cancel anytime, no lock-in', '随时取消，没有绑约')]
 LIVE_FEATS = [Z('6 months of offline classes', '半年线下课程'), Z('Trainers teach every tool in front of you', '导师现场示范每一个工具'),
               Z('Guides help you practise, step by step', '助教一步步带你练习'), Z('6 months of the Membership included', '包含 6 个月会员')]
 CMP_ROWS = [
