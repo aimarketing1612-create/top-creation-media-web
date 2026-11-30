@@ -1390,7 +1390,8 @@ def _block(b):
     if k == 'table':
         cols, rows = b[1], b[2]
         th = '<th></th>' + ''.join(f'<th scope="col">{esc(c)}</th>' for c in cols)
-        tr = ''.join(f'<tr><th scope="row">{esc(r)}</th>' + ''.join(f'<td>{esc(c)}</td>' for c in cells) + '</tr>' for r, cells in rows)
+        # data-l-c: the column name, shown above each cell when the table stacks into cards on phones
+        tr = ''.join(f'<tr><th scope="row">{esc(r)}</th>' + ''.join(f'<td data-l-c="{esc(cols[i])}">{esc(c)}</td>' for i, c in enumerate(cells)) + '</tr>' for r, cells in rows)
         return f'<div class="post-table"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
     raise ValueError(k)
 
@@ -1416,7 +1417,9 @@ def article_body(a):
     href, nh, nl, nb = a['next']
     others = ''.join(_card(o) for o in INS.ARTICLES if o is not a)
     blocks = '\n          '.join(_block(b) for b in a['blocks'])
-    return f'''{hero([(INS_LBL['home'], '/'), (INS_LBL['insights'], '/insights'), (a['short'], '')], h1_accent(a['slug']), esc(a['lede']), extra=meta)}
+    top = hero([(INS_LBL['home'], '/'), (INS_LBL['insights'], '/insights'), (a['short'], '')], h1_accent(a['slug']), esc(a['lede']), extra=meta)
+    top = top.replace('<section class="page-hero">', '<section class="page-hero post-hero">', 1)
+    return f'''{top}
     <section class="tile post-wrap">
       <article class="post">
           {blocks}
