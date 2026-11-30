@@ -291,6 +291,7 @@ ARTICLES = [
     },
     {
         'slug': 'chatgpt-vs-gemini-vs-claude',
+        'date': '2026-11-25',
         'short': T('ChatGPT vs Gemini vs Claude', 'ChatGPT、Gemini 与 Claude 比较'),
         'h1': T('ChatGPT vs Gemini vs Claude: which AI should your business use?', 'ChatGPT、Gemini 还是 Claude：你的生意该用哪个 AI？'),
         'title': T('ChatGPT vs Gemini vs Claude for Business (Malaysia Guide) | TCM', 'ChatGPT、Gemini 与 Claude 商用比较（马来西亚指南）| TCM'),
@@ -366,6 +367,7 @@ ARTICLES = [
     },
     {
         'slug': 'what-is-aeo-geo',
+        'date': '2026-11-25',
         'short': T('What is AEO and GEO?', '什么是 AEO 和 GEO？'),
         'h1': T('What is AEO and GEO? How to get your business recommended by AI', '什么是 AEO 和 GEO？让 AI 推荐你的生意'),
         'title': T('What is AEO & GEO? Get Recommended by ChatGPT and Gemini | TCM', '什么是 AEO 与 GEO？让 ChatGPT 和 Gemini 推荐你 | TCM'),
@@ -440,6 +442,7 @@ ARTICLES = [
     },
     {
         'slug': 'kling-ai-veo-3-product-video',
+        'date': '2026-11-25',
         'short': T('Kling AI and Veo 3 for product videos', '用 Kling AI 和 Veo 3 做产品视频'),
         'h1': T('Kling AI and Veo 3: how to turn a product photo into a video ad', 'Kling AI 与 Veo 3：把产品照片变成视频广告'),
         'title': T('Kling AI & Veo 3 Tutorial: Product Video Ads with AI | TCM', 'Kling AI 与 Veo 3 教学：用 AI 做产品视频广告 | TCM'),
