@@ -76,6 +76,16 @@
       "source": "/zh/social-media",
       "destination": "/zh/marketing-services",
       "permanent": true
+    },
+    {
+      "source": "/insights/facebook-ads-cost-malaysia",
+      "destination": "/insights/marketing-cost-malaysia",
+      "permanent": true
+    },
+    {
+      "source": "/zh/insights/facebook-ads-cost-malaysia",
+      "destination": "/zh/insights/marketing-cost-malaysia",
+      "permanent": true
     }
   ],
   "headers": [
