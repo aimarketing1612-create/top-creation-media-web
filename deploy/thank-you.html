@@ -22,7 +22,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1157108977284418');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
+<noscript><img height="1" width="1" alt="" style="display:none"
 src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
@@ -41,7 +41,14 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
   <meta property="og:image:width" content="2048">
   <meta property="og:image:height" content="2048">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/assets/tcm-logo.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/app/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/app/favicon-48.png">
+  <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TCM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -103,24 +110,65 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
   </header>
 
   <main id="main">
-    <section class="hero nf">
-      <div class="wrap nf-wrap">
-        <div class="eyebrow rise">Payment received · 已收到付款</div>
-        <h1 class="h1 rise" style="animation-delay:.05s">Thank you. <span class="accent">One last step.</span></h1>
-        <p class="lede rise" style="animation-delay:.15s">WhatsApp us now and our admin will send your personal invite code. Use it to log in and start.</p>
-        <p class="lede rise nf-zh" lang="zh-Hans" style="animation-delay:.2s"><span class="nb">谢谢你的订阅。</span><span class="nb">请现在 WhatsApp 我们，</span><span class="nb">客服会发给你专属邀请码，</span><span class="nb">用它登入就可以开始。</span></p>
-        <div class="btn-row rise" style="animation-delay:.3s">
-          <a class="btn btn-primary btn-lg" href="https://wa.me/60127816121?text=Hi%2C%20I%20have%20just%20paid.%20Please%20send%20me%20my%20invite%20code." target="_blank" rel="noopener">Get my invite code · 领取邀请码 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <section class="hero ty">
+      <div class="wrap ty-wrap">
+        <div class="ty-check rise" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <div class="eyebrow rise" style="animation-delay:.05s">Payment received · 已收到付款</div>
+        <h1 class="h1 ty-h1 rise" style="animation-delay:.1s">Thank you. <span class="accent">One last step.</span></h1>
+        <p class="ty-zh rise" lang="zh-Hans" style="animation-delay:.15s">谢谢你的订阅！<span class="nb">只差最后一步。</span></p>
+
+        <ol class="ty-steps rise" style="animation-delay:.2s">
+          <li class="done"><span class="ty-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Payment received</b><span lang="zh-Hans">已收到付款</span></li>
+          <li class="now"><span class="ty-dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg></span><b>WhatsApp us</b><span lang="zh-Hans">WhatsApp 我们</span></li>
+          <li><span class="ty-dot">3</span><b>Get your invite code</b><span lang="zh-Hans">领取邀请码，开始学习</span></li>
+        </ol>
+
+        <div class="ty-card rise" style="animation-delay:.3s">
+          <p class="ty-lead">Tap the button below. Our admin will send your <b>personal invite code</b> so you can log in and start.</p>
+          <p class="ty-lead ty-lead-zh" lang="zh-Hans">按下面的按钮，客服会发给你<b>专属邀请码</b>，<span class="nb">用它登入就可以开始。</span></p>
+          <a class="ty-wa" id="ty-wa" href="https://wa.me/60127816121?text=Hi%2C%20I%20have%20just%20paid.%20Please%20send%20me%20my%20invite%20code." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg>
+            <span><b>WhatsApp us now</b><small lang="zh-Hans">立即 WhatsApp 我们</small></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="ty-ref" id="ty-ref" hidden>Order ref · 订单编号：<code></code></p>
+          <ul class="ty-trust">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply within 1 working day · <span lang="zh-Hans" class="nb">一个工作日内回复</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Secure payment by Stripe · <span lang="zh-Hans" class="nb">Stripe 安全付款</span></span></li>
+            <li><a href="/terms">Terms · 条款</a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener">Manage subscription · 管理订阅</a></li>
+          </ul>
         </div>
       </div>
     </section>
+
+    <section class="tile ty-inside">
+      <div class="wrap">
+        <div class="eyebrow">What you get · 你会得到</div>
+        <div class="ty-gets"><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></i><b>Scan Buddy AI tool</b><span lang="zh-Hans">Scan Buddy AI 工具</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4M10 8.5v4l3.5-2z"/></svg></i><b>Full course library and replays</b><span lang="zh-Hans">完整课程库与回放</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></i><b>Monthly livestream with Q&amp;A</b><span lang="zh-Hans">每月直播与问答</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><b>Templates, checklists and prompts</b><span lang="zh-Hans">模板、清单与提示词</span></div></div>
+      </div>
+    </section>
+
+    <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('session_id');
+      if (!id || !/^cs_[A-Za-z0-9_]+$/.test(id)) return;
+      var ref = id.slice(-10), a = document.getElementById('ty-wa'), box = document.getElementById('ty-ref');
+      if (a) a.href = a.href + encodeURIComponent(' Order ref: ' + ref);
+      if (box) { box.querySelector('code').textContent = ref; box.hidden = false; }
+      // Count each Stripe payment once for ads (refreshing the page does not count it again).
+      var seen; try { seen = localStorage.getItem('tcm-paid-' + ref); localStorage.setItem('tcm-paid-' + ref, '1'); } catch (e) {}
+      if (seen) return;
+      if (window.gtag) gtag('event', 'purchase', { transaction_id: id, currency: 'MYR' });
+      if (window.fbq) fbq('track', 'Purchase', { currency: 'MYR', value: 0 }, { eventID: id });
+    })();
+    </script>
 
   </main>
 
   <footer class="foot">
     <div style="display:flex;align-items:center;gap:10px">
       <img src="/assets/tcm-wordmark.webp" alt="" width="960" height="401" style="width:auto;height:30px">
-      <span>© <span id="year">2026</span> Top Creation Media Sdn Bhd · Strategy. Execution. Growth.</span>
+      <span>© <span id="year">2026</span> Top Creation Media (202303107067) · Strategy. Execution. Growth.</span>
     </div>
     <div class="foot-links">
       <a href="/marketing-services">Services</a>
@@ -130,6 +178,7 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
       <a href="/ai-tools">AI Tools</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
+      <a href="/terms">Terms</a>
       <a href="https://facebook.com/topcreationmedia" target="_blank" rel="noopener">Facebook</a>
       <a href="https://instagram.com/topcreationmedia" target="_blank" rel="noopener">Instagram</a>
       <a href="https://tiktok.com/@topcreationmedia" target="_blank" rel="noopener">TikTok</a>

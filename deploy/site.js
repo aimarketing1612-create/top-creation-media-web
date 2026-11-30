@@ -254,6 +254,89 @@
     }, { passive: true });
   }
 
+  // ---- Installable app: service worker + a gentle "add to home screen" card (phones only)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  (function () {
+    var zh = document.documentElement.lang.indexOf('zh') === 0;
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    var phone = window.matchMedia && matchMedia('(max-width: 820px) and (pointer: coarse)').matches;
+    if (standalone || !phone) return;
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var snooze = +get('tcm-app-snooze') || 0;
+    if (Date.now() < snooze) return;
+    var views = (+get('tcm-views') || 0) + 1;
+    set('tcm-views', views);
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) && !window.MSStream;
+    var iosSafari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|Line/.test(ua);
+    var deferred = null;
+    var T = zh ? {
+      name: 'Top Creation Media', meta: '免费 · 不占空间 · 2 秒装好',
+      title: '把 TCM 装进手机', perks: ['免费 AI 课和直播，一按就看', 'AI 营销工具随时打开', '每周新的营销文章'],
+      add: '安装 App', later: '以后再说', close: '关闭',
+      s1: '<b>1.</b> 按下方工具栏的 <b>分享</b>', s2: '<b>2.</b> 选 <b class="nb">“加入主屏幕”</b>'
+    } : {
+      name: 'Top Creation Media', meta: 'Free · tiny · 2-second install',
+      title: 'Put TCM on your phone', perks: ['Free AI classes and livestreams', 'AI marketing tools, one tap away', 'A new marketing article every week'],
+      add: 'Install the app', later: 'Not now', close: 'Close',
+      s1: '<b>1.</b> Tap <b>Share</b> in the bar below', s2: '<b>2.</b> Choose <b>"Add to Home Screen"</b>'
+    };
+    var I = {
+      play: '<path d="M8 5.5v13l10-6.5z"/>',
+      spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+      doc: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+      share: '<path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/>',
+      plus: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'
+    };
+    function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
+    function track(name) {
+      if (window.gtag) gtag('event', name, { event_category: 'pwa' });
+    }
+    function show() {
+      if (document.querySelector('.app-card')) return;
+      var el = document.createElement('div');
+      el.className = 'app-card' + (deferred ? '' : ' is-ios');
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-label', T.title);
+      var perks = T.perks.map(function (t, i) { return '<li><i>' + svg(['play', 'spark', 'doc'][i]) + '</i>' + t + '</li>'; }).join('');
+      var action = deferred
+        ? '<button type="button" class="btn btn-primary app-add">' + T.add + '</button><button type="button" class="app-later">' + T.later + '</button>'
+        : '<ol class="app-steps"><li><i>' + svg('share') + '</i><span>' + T.s1 + '</span></li><li><i>' + svg('plus') + '</i><span>' + T.s2 + '</span></li></ol>';
+      el.innerHTML = '<button type="button" class="app-x" aria-label="' + T.close + '">&times;</button>' +
+        '<div class="app-head"><img src="/assets/app/icon-192.png" alt="" width="58" height="58"><div><strong>' + T.name + '</strong><span>' + T.meta + '</span></div></div>' +
+        '<p class="app-title">' + T.title + '</p><ul class="app-perks">' + perks + '</ul>' + action +
+        (deferred ? '' : '<span class="app-arrow" aria-hidden="true"></span>');
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('on'); document.body.classList.add('app-open'); });
+      track('pwa_prompt_shown');
+      function close(days) {
+        set('tcm-app-snooze', Date.now() + days * 864e5);
+        el.classList.remove('on');
+        document.body.classList.remove('app-open');
+        setTimeout(function () { el.remove(); }, 450);
+      }
+      el.querySelector('.app-x').addEventListener('click', function () { close(14); track('pwa_prompt_later'); });
+      var later = el.querySelector('.app-later');
+      if (later) later.addEventListener('click', function () { close(14); track('pwa_prompt_later'); });
+      var add = el.querySelector('.app-add');
+      if (add) add.addEventListener('click', function () {
+        deferred.prompt();
+        deferred.userChoice.then(function (c) { track(c.outcome === 'accepted' ? 'pwa_installed' : 'pwa_prompt_dismissed'); close(c.outcome === 'accepted' ? 3650 : 14); deferred = null; });
+      });
+    }
+    // Ask only from the second page view, after the visitor has had time to read.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      if (views >= 2) setTimeout(show, 8000);
+    });
+    if (iosSafari && views >= 2) setTimeout(show, 12000);
+    window.addEventListener('appinstalled', function () { set('tcm-app-snooze', Date.now() + 3650 * 864e5); track('pwa_installed'); });
+  })();
+
   // ---- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
