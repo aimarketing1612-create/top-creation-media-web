@@ -7,8 +7,8 @@ TERMS_DESC = ('Terms for TCM Membership, Live Class, Scan Buddy and marketing se
 
 TERMS = [
     ('who', Z('Who we are', '关于我们'), [
-        Z('Top Creation Media ("TCM", "we") is a business registered in Malaysia with the Companies Commission of Malaysia (SSM), registration number 202303107067 (JM0983372-V), at 22, Hala Pegoh 8, Taman Sri Pengkalan, 31650 Ipoh, Perak.',
-          'Top Creation Media（“TCM”、“我们”）是在马来西亚公司委员会（SSM）注册的企业，注册号码 202303107067（JM0983372-V），地址：22, Hala Pegoh 8, Taman Sri Pengkalan, 31650 Ipoh, Perak。'),
+        Z('Top Creation Media ("TCM", "we") is a business registered in Malaysia with the Companies Commission of Malaysia (SSM), registration number 202303107067 (JM0983372-V).',
+          'Top Creation Media（“TCM”、“我们”）是在马来西亚公司委员会（SSM）注册的企业，注册号码 202303107067（JM0983372-V）。'),
         Z('By paying for any TCM product you agree to these terms. Questions? WhatsApp us at +60 12-781 6121.',
           '付款购买任何 TCM 产品，即表示你同意本条款。有疑问请 WhatsApp：+60 12-781 6121。'),
     ]),
