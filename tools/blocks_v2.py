@@ -10,7 +10,12 @@ SB = dict(m=99, y=888, full='1,188', save=300, pct=25)
 KONGSIKAN = 'https://kongsikan.cfd/'
 # Stripe Payment Links. While a value is empty, that plan's button opens WhatsApp instead.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
-PAY = {'mem_m': '', 'mem_y': '', 'sb_m': '', 'sb_y': '', 'live': ''}
+PAY = {'mem_m': 'https://buy.stripe.com/5kQaEY06Q1vcgMrcfmabK03',   # TCM Membership RM350 / month
+       'mem_y': 'https://buy.stripe.com/6oU9AUf1Kb5MfIna7eabK04',   # TCM Membership RM3,000 / year
+       'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month
+       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year
+       'live': 'https://buy.stripe.com/5kQaEYcTC7TAbs7gvCabK00'}    # TCM Live Class RM2,500 one-off
+CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
 LIVE = dict(price='2,500', months=6, worth='{:,}'.format(MEM['m'] * 6))
 LIVE_MSG = "Hi, I'd like to join the TCM Live Class (6 months of offline classes, RM2,500)."
 MEM_M = f"Hi, I'd like to subscribe to the TCM Membership, monthly plan (RM{MEM['m']}/month)."
@@ -176,14 +181,15 @@ def module_samples():
 # ------------------------------------------------ plans
 def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls=''):
     href = PAY.get(pay) or wa(msg)
-    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe: card, FPX or GrabPay", "由 Stripe 安全结账：信用卡、FPX 或 GrabPay"))}</p>' if PAY.get(pay) else ''
+    track = CHECKOUT if PAY.get(pay) else CONV   # Stripe checkout is not a WhatsApp lead
+    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe", "由 Stripe 安全结账"))}</p>' if PAY.get(pay) else ''
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
     return f'''<div class="plan{' plan-best' if best else ''}{' ' + cls if cls else ''}" data-rv>
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
             <div class="plan-price"><span class="plan-cur">RM</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
             <p class="plan-note">{note}</p>
             {ticks(feats)}
-            <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{CONV}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
+            <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
           </div>'''
 
 
@@ -268,5 +274,5 @@ def compare_table():
           </div>
           {rows}
           <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>RM250–350</b><span>{esc(Z('a month', '每月'))}</span></div><div class="cx-cell cx-livecell"><b>RM2,500</b><span>{esc(Z('for 6 months', '6 个月'))}</span></div></div>
-          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell"><a class="btn btn-ghost btn-sm" href="{wa(MEM_Y)}" target="_blank" rel="noopener">{esc(Z('Subscribe', '订阅会员'))}</a></div><div class="cx-cell cx-livecell"><a class="btn btn-primary btn-sm cx-livebtn" href="{PAY.get('live') or wa(LIVE_MSG)}" target="_blank" rel="noopener">{esc(Z('Join the Live Class', '报名线下实战班'))}</a></div></div>
+          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell"><a class="btn btn-ghost btn-sm" href="{PAY.get('mem_y') or wa(MEM_Y)}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Subscribe', '订阅会员'))}</a></div><div class="cx-cell cx-livecell"><a class="btn btn-primary btn-sm cx-livebtn" href="{PAY.get('live') or wa(LIVE_MSG)}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Join the Live Class', '报名线下实战班'))}</a></div></div>
         </div>'''

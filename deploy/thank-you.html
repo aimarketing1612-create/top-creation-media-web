@@ -155,6 +155,11 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
       var ref = id.slice(-10), a = document.getElementById('ty-wa'), box = document.getElementById('ty-ref');
       if (a) a.href = a.href + encodeURIComponent(' Order ref: ' + ref);
       if (box) { box.querySelector('code').textContent = ref; box.hidden = false; }
+      // Count each Stripe payment once for ads (refreshing the page does not count it again).
+      var seen; try { seen = localStorage.getItem('tcm-paid-' + ref); localStorage.setItem('tcm-paid-' + ref, '1'); } catch (e) {}
+      if (seen) return;
+      if (window.gtag) gtag('event', 'purchase', { transaction_id: id, currency: 'MYR' });
+      if (window.fbq) fbq('track', 'Purchase', { currency: 'MYR', value: 0 }, { eventID: id });
     })();
     </script>
 
