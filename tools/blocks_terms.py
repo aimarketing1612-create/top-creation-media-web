@@ -31,8 +31,8 @@ TERMS = [
           '会员和 Scan Buddy 属于订阅，每月或每年到期时会自动续订，并从同一个付款方式扣款，直到你取消为止。'),
     ]),
     ('cancel', Z('Cancel anytime', '随时取消'), [
-        Z('You can cancel a subscription at any time. WhatsApp us, or use the customer portal link in your receipt email when it is available.',
-          '你可以随时取消订阅：WhatsApp 我们，或使用收据电邮里的客户管理链接（开放后）。'),
+        Z('You can cancel a subscription at any time. WhatsApp us, or log in to the customer portal (button below) with the email you paid with.',
+          '你可以随时取消订阅：WhatsApp 我们，或用付款时的电邮登入客户管理页面（下方按钮）。'),
         Z('Cancelling stops all future charges. You keep access until the end of the month or year you have already paid for.',
           '取消后不会再扣任何款项，已付款的月份或年份结束前，你仍然可以继续使用。'),
         Z('There is no lock-in and no cancellation fee.', '没有绑约，也没有取消费用。'),
@@ -104,7 +104,7 @@ def terms_body():
         <div class="terms-main">
           <p class="terms-date">{esc(TERMS_UPDATED)}</p>
           {''.join(secs)}
-          <div class="terms-cta"><span>{esc(Z('Still have a question?', '还有疑问？'))}</span><a class="btn btn-primary btn-sm" href="{wa('Hi, I have a question about your terms.')}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a></div>
+          <div class="terms-cta"><span>{esc(Z('Still have a question?', '还有疑问？'))}</span><a class="btn btn-ghost btn-sm" href="{PORTAL}" target="_blank" rel="noopener">{esc(Z('Manage my subscription', '管理我的订阅'))}</a><a class="btn btn-primary btn-sm" href="{wa('Hi, I have a question about your terms.')}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a></div>
         </div>
       </div>
     </section>

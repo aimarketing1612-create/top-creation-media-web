@@ -15,6 +15,7 @@ PAY = {'mem_m': 'https://buy.stripe.com/5kQaEY06Q1vcgMrcfmabK03',   # TCM Member
        'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month
        'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year
        'live': 'https://buy.stripe.com/5kQaEYcTC7TAbs7gvCabK00'}    # TCM Live Class RM2,500 one-off
+PORTAL = 'https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00'   # Stripe customer portal: change card, receipts, switch plan, cancel
 CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
 LIVE = dict(price='2,500', months=6, worth='{:,}'.format(MEM['m'] * 6))
 LIVE_MSG = "Hi, I'd like to join the TCM Live Class (6 months of offline classes, RM2,500)."
@@ -214,7 +215,7 @@ def sb_plans():
           {price_plan(Z('Monthly trial', '月付试用'), SB['m'], Z('/month', '/月'), esc(Z('Try it for a month. Cancel anytime.', '先试一个月，随时可以取消。')), feats, SB_M, Z('Start the trial', '开始试用'), pay='sb_m')}
           {price_plan(Z('Yearly', '年付'), SB['y'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', feats, SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y')}
         </div>
-        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a></p>
+        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a> · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z('Manage my subscription', '管理我的订阅'))}</a></p>
         <div class="apply" data-rv>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Scan the QR code, or tap the button, to open Scan Buddy and register your shop.', '扫描二维码或点击按钮，打开 Scan Buddy 登记你的店。'))}</span></div>
