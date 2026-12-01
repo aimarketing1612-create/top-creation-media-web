@@ -145,7 +145,7 @@ FLY = [Z('Customers review, post and share', '顾客评价、发笔记、分享'
 
 def sb_results():
     cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k)}<h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for k, t, d in RESULTS)
-    fly = ''.join(f'<li><span>{i}</span>{esc(t)}</li>' for i, t in enumerate(FLY, 1))
+    fly = ''.join(f'<li><b class="sbr-n">{i}</b><em>{esc(t)}</em></li>' for i, t in enumerate(FLY, 1))
     per_day = f"{SB['m'] / 30:.1f}"
     per_day_y = f"{SB['y'] / 365:.1f}"
     return f'''    <section class="tile tile-raise" id="why">
