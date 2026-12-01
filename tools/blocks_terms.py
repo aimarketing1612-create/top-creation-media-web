@@ -17,7 +17,7 @@ TERMS = [
           f'TCM 会员：每月 RM{MEM["m"]}，或每年 RM{MEM["ytotal"]}。包含我们的 AI 工具（Scan Buddy；AI Video 推出后加入）、课程库与回放、每月一场线上直播，以及模板资料。'),
         Z(f'Live Class: RM{LIVE["price"]}, one payment, for 6 months of in-person classes. It includes 6 months of the Membership, starting from your first class.',
           f'线下实战班：RM{LIVE["price"]}，一次付清，包含半年线下课程，以及从第一堂课起算的 6 个月会员。'),
-        Z(f'Scan Buddy: RM{SB["m"]} a month, or RM{SB["y"]} a year.', f'Scan Buddy：每月 RM{SB["m"]}，或每年 RM{SB["y"]}。'),
+        Z(f'Scan Buddy: RM{SB["m"]} a month, or RM{SB["yf"]} a year.', f'Scan Buddy：每月 RM{SB["m"]}，或每年 RM{SB["yf"]}。'),
         Z('Marketing services (social media, ads, video and others) follow the quotation or invoice we send you.',
           '营销服务（社交媒体、广告、视频等）以我们发出的报价单或发票为准。'),
         Z('All prices are in Malaysian Ringgit (MYR).', '所有价格以马币（MYR）计算。'),
