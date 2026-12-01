@@ -29,7 +29,53 @@ def _photo(name, alt, w=1600, h=1060, cls=''):
     return f'<img class="sbx-photo {cls}" src="/assets/sb/sb-photo-{name}.webp" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 
 
-PLATFORMS_ROW = [('google', 'Google'), ('xiaohongshu', Z('Xiaohongshu', '小红书')), ('facebook', 'Facebook'), ('dianping', Z('Dianping', '大众点评'))]
+PLATFORMS_ROW = [('google', 'Google'), ('xiaohongshu', Z('Xiaohongshu', '小红书')), ('facebook', 'Facebook'), ('instagram', 'Instagram'),
+                 ('tiktok', 'TikTok'), ('dianping', Z('Dianping', '大众点评'))]
+SB_LOGO = os.path.exists(os.path.join(OUT, 'assets', 'sb', 'brand', 'scan-buddy-logo-dark.svg'))
+ILLU = Z('Illustration', '示意图')
+
+
+def _stars(n=5):
+    return '<span class="sbr-stars" aria-hidden="true">' + '★' * n + '</span>'
+
+
+def _rcard():
+    """Google-style business profile card (illustrative numbers)."""
+    bars = ''.join(f'<i style="height:{h}%"></i>' for h in (12, 18, 26, 35, 47, 60, 74, 88, 100))
+    rev = ''.join(f'<li><b>{esc(n)}</b>{_stars()}<span>{esc(t)}</span></li>' for n, t in (
+        ('Aisyah R.', Z('Smooth latte, not too sweet. Perfect quiet spot to work.', '拿铁顺滑不会太甜，很适合安静工作。')),
+        ('Jason L.', Z('Friendly staff and the croissant was still warm.', '员工很亲切，可颂还是热的。'))))
+    return f'''<div class="sbr-card sbr-g">
+            <div class="sbr-g-top"><span class="sbr-logo-g" aria-hidden="true"></span><div><b>Kopi Luna</b><small>{esc(Z('Café · Kuala Lumpur', '咖啡店 · 吉隆坡'))}</small></div></div>
+            <div class="sbr-g-rate"><strong>4.9</strong>{_stars()}<span class="sbr-count"><s>38</s> → <b>326</b> {esc(Z('reviews', '则评价'))}</span></div>
+            <div class="sbr-bars" aria-hidden="true">{bars}</div>
+            <ul class="sbr-revs">{rev}</ul>
+          </div>'''
+
+
+XHS_NOTES = [(Z('Hidden gem café in KL', '吉隆坡宝藏咖啡店'), '2.1k', 'a'), (Z('Best latte this month', '这个月最爱的拿铁'), '986', 'b'),
+             (Z('Quiet spot to work', '适合办公的安静角落'), '1.4k', 'c'), (Z('Weekend date idea', '周末约会好去处'), '732', 'd')]
+
+
+def _xcard():
+    notes = ''.join(f'<li class="sbr-note sbr-note-{c}"><span class="sbr-note-img" aria-hidden="true"></span><b>{esc(t)}</b><small>♥ {h}</small></li>' for t, h, c in XHS_NOTES)
+    return f'''<div class="sbr-card sbr-x">
+            <div class="sbr-x-top"><span class="sbr-dot sbr-dot-x" aria-hidden="true"></span><b>{esc(Z('Xiaohongshu notes', '小红书笔记'))}</b><span class="sbr-up">+48</span></div>
+            <ul class="sbr-notes">{notes}</ul>
+          </div>'''
+
+
+FOLLOWS = [('facebook', 'Facebook', '1,240', '+386'), ('instagram', 'Instagram', '2,180', '+612'),
+           ('tiktok', 'TikTok', '3,450', '+1.1k'), ('xiaohongshu', Z('Xiaohongshu', '小红书'), '1,020', '+298')]
+
+
+def _fcard():
+    rows = ''.join(f'<li><span class="sbr-dot sbr-dot-{k}" aria-hidden="true"></span><b>{esc(n)}</b><span class="sbr-num">{v}</span><span class="sbr-up">{u}</span></li>' for k, n, v, u in FOLLOWS)
+    return f'''<div class="sbr-card sbr-f">
+            <div class="sbr-f-top"><b>{esc(Z('Followers', '粉丝'))}</b><small>{esc(Z('last 90 days', '近 90 天'))}</small></div>
+            <ul class="sbr-follow">{rows}</ul>
+          </div>'''
+
 
 
 def sb_hero():
@@ -43,53 +89,92 @@ def sb_hero():
         <div class="sbx-hero-copy">
           <div class="crumbs rise"><a href="/">{esc(Z('Home', '首页'))}</a> / <a href="/ai-tools">{esc(Z('AI Tools', 'AI 工具'))}</a> / Scan Buddy</div>
           {tool_switch('scan')}
-          <div class="eyebrow rise">{esc(Z('Scan Buddy · Review QR code', 'Scan Buddy · 评价二维码'))}</div>
-          <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('Turn walk-in customers into', '把进店的顾客，变成'))} <span class="accent">{esc(Z('real online reviews.', '真实的网上好评。'))}</span></h1>
-          <p class="lede rise" style="animation-delay:.15s">{esc(Z('Customers scan one QR code, tap a few answers about their visit, and AI turns their own words into a review they can post on Google, Xiaohongshu, Facebook or Dianping. No app, no typing from scratch.', '顾客扫一个二维码，点选几个关于这次体验的答案，AI 就会用他自己的内容写成评价，让他发到 Google、小红书、Facebook 或大众点评。不用下载 App，也不用从零开始打字。'))}</p>
+          {('<img class="sbx-logo rise" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
+          <div class="eyebrow rise">{esc(Z('Scan Buddy · Reviews & followers on autopilot', 'Scan Buddy · 自动带来好评与粉丝'))}</div>
+          <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('Turn every customer into', '让每位进店的顾客，'))} <span class="accent">{esc(Z('reviews, posts and followers.', '变成好评、笔记和粉丝。'))}</span></h1>
+          <p class="lede rise" style="animation-delay:.15s">{esc(Z('One QR code on your counter. Customers tap a few answers, AI turns their own words into a review they post on Google, Xiaohongshu, Facebook or Dianping, and they can follow your Instagram, TikTok and Facebook in one tap. More real reviews, more people finding you, more visits.', '柜台放一个二维码。顾客点选几个答案，AI 用他自己的内容写成评价，让他发到 Google、小红书、Facebook 或大众点评，还能一键关注你的 Instagram、TikTok 和 Facebook。真实评价越来越多，找到你的人越来越多，上门的客人也越来越多。'))}</p>
           <div class="sbx-plats rise" style="animation-delay:.22s" aria-label="{esc(Z('Supported platforms', '支持的平台'))}">{plats}</div>
           <div class="btn-row rise" style="animation-delay:.3s">
-            <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Start for RM' + str(SB['m']) + '/month', '每月 RM' + str(SB['m']) + ' 开始'))}</a>
+            <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始'))}</a>
             <a class="btn btn-ghost btn-lg" href="#how">{esc(Z('See how it works', '看看怎么运作'))}</a>
           </div>
           <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
         </div>
-        <div class="sbx-hero-visual rise" style="animation-delay:.2s">
-          {_photo('scan', Z('A customer scans a Scan Buddy QR stand on a café counter', '顾客在咖啡店柜台扫描 Scan Buddy 二维码立牌'), cls='sbx-hero-photo')}
-          {_phone(_shot('platform', Z('Scan Buddy page where the customer picks Google, Facebook, Xiaohongshu or Dianping', '顾客在 Scan Buddy 页面选择 Google、Facebook、小红书或大众点评'), eager=True), 'sbx-hero-phone')}
-          <div class="sbx-float" aria-hidden="true"><b>{esc(Z('Review draft ready', '评价草稿完成'))}</b><span>{esc(Z('From the customer’s own answers', '来自顾客自己的回答'))}</span></div>
+        <div class="sbx-hero-visual sbr-stack rise" style="animation-delay:.2s" aria-label="{esc(Z('Illustration of the results: more Google reviews, more Xiaohongshu notes and more followers', '效果示意图：更多 Google 评价、更多小红书笔记和更多粉丝'))}">
+          {_rcard()}
+          {_xcard()}
+          {_fcard()}
+          <span class="sbr-illu">{esc(ILLU)}</span>
         </div>
       </div>
     </section>'''
 
 
-SB_BENEFITS = [
-    ('star', Z('More reviews, every day', '每天都有更多评价'), Z('Happy customers rarely leave a review because writing one takes effort. Scan Buddy makes it a one-minute, tap-and-post job while they are still in your shop.', '满意的顾客很少主动写评价，因为太麻烦。Scan Buddy 让他们在店里就能一分钟点完、发出去。')),
-    ('search', Z('Stronger on Google Maps', '在 Google 地图更有存在感'), Z('Fresh, detailed reviews help people choose you and support your local search presence. (No one can promise a ranking; real reviews are what Google rewards.)', '新鲜、具体的评价能帮顾客选择你，也有助你在本地搜索的表现。（没有人能保证排名，Google 看重的是真实评价。）')),
-    ('users', Z('Reach Chinese-speaking customers', '接触华语顾客'), Z('Send customers to Xiaohongshu and Dianping, the platforms Chinese-speaking diners and tourists actually check before they visit.', '把顾客带到小红书和大众点评，这是华语食客和游客出门前真正会查的平台。')),
-    ('sparkles', Z('In the customer’s own language', '用顾客自己的语言'), Z('The page works in Simplified Chinese, Traditional Chinese, English and Bahasa Melayu, and the review is written in the language they choose.', '页面支持简体中文、繁体中文、英文和马来文，评价也会用顾客选择的语言来写。')),
-    ('zap', Z('Hear problems privately too', '也能私下听到问题'), Z('Customers can also send you a private note, so you hear about a cold dish or a long wait and can fix it. Every customer can still post publicly if they want.', '顾客也可以私下留言给你，像菜凉了、等太久，你都能知道并改进。顾客想公开评价也随时可以。')),
-    ('target', Z('See what works', '数据一目了然'), Z('Your dashboard shows scans, review drafts, private feedback and how many customers went on to the platform.', '后台看得到扫码次数、评价草稿、私下反馈，以及有多少顾客前往平台发布。')),
+RESULTS = [
+    ('google', Z('More 5-star reviews on Google', 'Google 上更多 5 星好评'),
+     Z('A steady flow of genuine, detailed reviews on your Google Business Profile. Review count, rating, recency and the words customers use are among the signals Google uses for local results, so you show up more often in Google Maps and search. (No one can guarantee a ranking.)',
+       '你的 Google 商家资料会持续收到真实、具体的评价。评价数量、评分、新鲜度和顾客用的关键词，都是 Google 决定本地搜索结果的因素之一，所以你会更常出现在 Google 地图和搜索里。（没有人能保证排名。）')),
+    ('xiaohongshu', Z('More people talking about you on Xiaohongshu', '小红书上更多人推荐你'),
+     Z('Real customers share notes about your shop in their own words. Every note is one more way for Chinese-speaking diners and tourists to discover you before they visit.',
+       '真实顾客用自己的话分享你的店。每多一篇笔记，就多一个让华语食客和游客出门前发现你的机会。')),
+    ('facebook', Z('More recommendations on Facebook', 'Facebook 上更多推荐'),
+     Z('Customers recommend your page to their friends, so your shop appears in feeds you could never reach with ads alone.',
+       '顾客在 Facebook 推荐你的专页给朋友，你的店会出现在广告也很难触及的朋友圈里。')),
+    ('follow', Z('Free, organic followers', '免费、自然增长的粉丝'),
+     Z('From the same scan page, customers follow your Facebook page, Instagram, TikTok and Xiaohongshu in one tap. Your followers grow every day, without paying for ads.',
+       '在同一个扫码页面，顾客一键关注你的 Facebook 专页、Instagram、TikTok 和小红书。粉丝每天自然增加，不用花广告费。')),
 ]
 
 
-def _ico(name):
-    return icon(name) if name in ICON_PATHS else icon('sparkles')
+def _mini(kind):
+    if kind == 'google':
+        return f'<div class="sbr-mini sbr-mini-g"><div class="sbr-g-rate"><strong>4.9</strong>{_stars()}</div><span class="sbr-count"><s>38</s> → <b>326</b> {esc(Z("reviews", "则评价"))}</span><div class="sbr-bars" aria-hidden="true">' + ''.join(f'<i style="height:{h}%"></i>' for h in (14, 22, 33, 45, 58, 72, 86, 100)) + '</div></div>'
+    if kind == 'xiaohongshu':
+        return '<div class="sbr-mini"><ul class="sbr-notes">' + ''.join(f'<li class="sbr-note sbr-note-{c}"><span class="sbr-note-img" aria-hidden="true"></span><b>{esc(t)}</b><small>♥ {h}</small></li>' for t, h, c in XHS_NOTES) + '</ul></div>'
+    if kind == 'facebook':
+        recs = ''.join(f'<li><span class="sbr-av sbr-av-{i}" aria-hidden="true"></span><div><b>{esc(n)}</b><span>{esc(t)}</span></div></li>' for i, (n, t) in enumerate((
+            ('Mei Ling', Z('recommends Kopi Luna', '推荐 Kopi Luna')), ('Arif', Z('recommends Kopi Luna', '推荐 Kopi Luna')), ('Priya', Z('recommends Kopi Luna', '推荐 Kopi Luna'))), 1))
+        return f'<div class="sbr-mini sbr-mini-fb"><div class="sbr-fb-top"><span class="sbr-dot sbr-dot-facebook" aria-hidden="true"></span><b>{esc(Z("96% recommend", "96% 推荐"))}</b><small>{esc(Z("142 recommendations", "142 则推荐"))}</small></div><ul class="sbr-recs">{recs}</ul></div>'
+    rows = ''.join(f'<li><span class="sbr-dot sbr-dot-{k}" aria-hidden="true"></span><b>{esc(n)}</b><span class="sbr-num">{v}</span><span class="sbr-up">{u}</span></li>' for k, n, v, u in FOLLOWS)
+    return f'<div class="sbr-mini"><ul class="sbr-follow">{rows}</ul></div>'
 
 
-def sb_benefits():
-    cards = ''.join(f'<div class="card sbx-card" data-rv>{_ico(i)}<div class="card-t">{esc(t)}</div><p class="card-d">{esc(d)}</p></div>' for i, t, d in SB_BENEFITS)
+FLY = [Z('Customers review, post and share', '顾客评价、发笔记、分享'), Z('More people see your shop', '更多人看到你的店'),
+       Z('More people visit', '更多人上门'), Z('More sales', '营业额增加')]
+
+
+def sb_results():
+    cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k)}<h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for k, t, d in RESULTS)
+    fly = ''.join(f'<li><span>{i}</span>{esc(t)}</li>' for i, t in enumerate(FLY, 1))
+    per_day = f"{SB['m'] / 30:.1f}"
+    per_day_y = f"{SB['y'] / 365:.1f}"
     return f'''    <section class="tile tile-raise" id="why">
       <div class="wrap">
-        {head(esc(Z('Why shops use Scan Buddy', '为什么店家都在用 Scan Buddy')), esc(Z('What it does', '它能做什么')), esc(Z('Most happy customers never leave a review. Not because they did not enjoy it, but because writing one takes time. Scan Buddy removes that friction.', '大部分满意的顾客从来不留评价，不是不喜欢，而是写评价太花时间。Scan Buddy 就是把这一步变简单。')))}
-        <div class="grid g3 sbx-benefits">{cards}</div>
+        {head(esc(Z('What Scan Buddy does for your shop', 'Scan Buddy 能为你的店带来什么')), esc(Z('Why shops use it', '为什么要用')), esc(Z('Most happy customers never leave a review or follow you, simply because it takes effort. Scan Buddy turns that moment at the counter into reviews, posts and followers.', '大部分满意的顾客从来不留评价、也不关注你，只因为太麻烦。Scan Buddy 把柜台前的那一刻，变成评价、笔记和粉丝。')))}
+        <div class="sbr-grid">{cards}</div>
+        <p class="sbr-illu-note">{esc(Z('Cards above are illustrations, not real client data.', '以上卡片为示意图，并非真实客户数据。'))}</p>
+        <div class="sbr-bottom">
+          <div class="sbr-fly" data-rv>
+            <h3>{esc(Z('The more people share, the more you sell', '分享的人越多，生意就越好'))}</h3>
+            <ol class="sbr-loop">{fly}</ol>
+            <p>{esc(Z('Every review, note, comment and follow puts your shop in front of new people. Some of them visit, and some of them scan and share too.', '每一则评价、笔记、留言和关注，都让新的人看到你的店。其中一些人会上门，再扫码分享，循环越转越大。'))}</p>
+          </div>
+          <div class="sbr-price" data-rv>
+            <small>{esc(Z('All of this for', '这一切只要'))}</small>
+            <strong>RM{SB['m']}<span>{esc(Z('/month', '/月'))}</span></strong>
+            <p>{esc(Z('About RM' + per_day + ' a day, less than a cup of coffee. Or RM' + str(SB['y']) + ' a year (about RM' + per_day_y + ' a day, save RM' + str(SB['save']) + ').', '大约每天 RM' + per_day + '，比一杯咖啡还便宜。年付 RM' + str(SB['y']) + '（约每天 RM' + per_day_y + '，省 RM' + str(SB['save']) + '）。'))}</p>
+            <p class="sbr-vs">{esc(Z('Costs less than one influencer post, and it keeps working every day.', '比请网红发一篇文还便宜，而且每天都在帮你带客。'))}</p>
+            <a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a>
+          </div>
+        </div>
       </div>
     </section>'''
 
 
 SB_CUSTOMER_STEPS = [
-    ('photo', 'scan', Z('Scan the QR code', '扫描二维码'), Z('Any phone camera opens your shop’s page in the browser. Nothing to download.', '用手机相机一扫就打开你店铺的页面，什么都不用下载。'),
-     Z('A customer scans the QR stand with her phone', '顾客用手机扫描二维码立牌'), ''),
-    ('shot', 'platform', Z('Choose where to share', '选择要发到哪里'), Z('Google, Xiaohongshu, Facebook or Dianping, whichever platforms your shop uses.', 'Google、小红书、Facebook 或大众点评，你店铺有用的平台都可以。'),
+    ('poster', 'scan', Z('Scan the QR code', '扫描二维码'), Z('Any phone camera opens your shop’s page in the browser. Nothing to download.', '用手机相机一扫就打开你店铺的页面，什么都不用下载。'),
+     Z('The Scan Buddy QR poster customers scan', '顾客扫描的 Scan Buddy 二维码海报'), ''),
+    ('shot', 'platform', Z('Choose where to share', '选择要发到哪里'), Z('Google, Xiaohongshu, Facebook or Dianping, and they can follow your Instagram, TikTok and Facebook in one tap.', 'Google、小红书、Facebook 或大众点评都可以，还能一键关注你的 Instagram、TikTok 和 Facebook。'),
      Z('Choosing a platform on the Scan Buddy page', '在 Scan Buddy 页面选择平台'), Z('选择平台的页面', '选择平台的页面')),
     ('shot', 'questions', Z('Tap a few answers', '点选几个答案'), Z('What they ordered, how it tasted, the occasion. Five quick questions, set up for your type of business. About a minute.', '点了什么、味道怎样、什么场合来的。5 道按你行业设计的问题，大约一分钟。'),
      Z('Customers answer by tapping options', '顾客点选答案'), ''),
@@ -101,8 +186,8 @@ SB_CUSTOMER_STEPS = [
 def sb_customer_flow():
     items = []
     for i, (kind, name, t, d, alt, _) in enumerate(SB_CUSTOMER_STEPS, 1):
-        if kind == 'photo':
-            media = f'<div class="sbx-step-media sbx-step-photo">{_photo(name, alt)}</div>'
+        if kind == 'poster':
+            media = ('<div class="sbx-step-media sbx-step-poster">' + ''.join(f'<img class="l-{L}" src="/assets/sb/sb-poster-{L}.webp" alt="{esc(alt)}" width="560" height="792" loading="lazy" decoding="async">' for L in ('en', 'zh')) + '</div>')
         else:
             media = f'<div class="sbx-step-media">{_phone(_shot(name, alt), "sbx-phone-sm")}</div>'
         items.append(f'<li class="sbx-step" data-rv>{media}<div class="sbx-step-n">{i:02d}</div><h3 class="sbx-step-t">{esc(t)}</h3><p class="sbx-step-d">{esc(d)}</p></li>')
@@ -140,8 +225,8 @@ def sb_merchant_flow():
             </div>
           </div>
         </div>
-        <div class="sbx-owner" data-rv>
-          {_photo('owner', Z('A shop owner places a Scan Buddy QR stand on a table', '店主把 Scan Buddy 二维码立牌放在桌上'))}
+        <div class="sbx-owner sbx-owner-np" data-rv>
+          <span class="sbx-owner-ic" aria-hidden="true">{icon('qr')}</span>
           <div><b>{esc(Z('The printed QR code never changes.', '印好的二维码永远不用换。'))}</b><span>{esc(Z('Change your links, questions or languages any time in the dashboard. The same poster keeps working.', '平台链接、问题或语言随时可以在后台修改，同一张海报继续可以用。'))}</span></div>
         </div>
       </div>
@@ -165,9 +250,8 @@ def sb_staff():
     scripts = ''.join(f'<li><span lang="zh-Hans">{esc(_same('“' + z + '”'))}</span><span lang="en">{esc(_same('“' + e + '”'))}</span></li>' for z, e in SB_SCRIPTS)
     return f'''    <section class="tile tile-dark" id="staff">
       <div class="wrap">
-        {head(esc(Z('Train your team in 5 minutes', '5 分钟教会你的团队')), esc(Z('Staff tips', '员工小贴士')), esc(Z('Shops that get the most reviews do one simple thing: a staff member invites the customer at the right moment.', '评价最多的店家都做了一件简单的事：员工在对的时机邀请顾客。')))}
-        <div class="sbx-staff">
-          <figure class="sbx-staff-photo" data-rv>{_photo('staff', Z('A barista points a smiling customer to the QR stand at checkout', '咖啡师在结账时向微笑的顾客介绍二维码立牌'))}</figure>
+        {head(esc(Z('Staff tips: 5 minutes to train your team', '员工小贴士：5 分钟教会团队')), esc(Z('Staff tips', '员工小贴士')), esc(Z('Shops that get the most reviews do one simple thing: a staff member invites the customer at the right moment.', '评价最多的店家都做了一件简单的事：员工在对的时机邀请顾客。')))}
+        <div class="sbx-staff sbx-staff-np">
           <div class="sbx-tips">
             <div class="sbx-tip" data-rv><h3>{esc(Z('Where to place it', '放在哪里'))}</h3><ul class="ticks">{places}</ul></div>
             <div class="sbx-tip" data-rv><h3>{esc(Z('When to ask', '什么时候开口'))}</h3><ul class="ticks">{times}</ul></div>
@@ -182,7 +266,7 @@ def sb_staff():
 SB_FAQ = [
     (Z('What is Scan Buddy?', '什么是 Scan Buddy？'), Z('A review QR code for your shop. Customers scan it, tap a few answers about their visit, and AI drafts a review from their own answers that they can post on Google, Xiaohongshu, Facebook or Dianping.', '一个给店铺用的评价二维码。顾客扫码、点选几个关于体验的答案，AI 就用他自己的回答写成草稿，让他发到 Google、小红书、Facebook 或大众点评。')),
     (Z('Do my customers need an app?', '顾客需要下载 App 吗？'), Z('No. Any phone camera scans the code and opens your page in the browser.', '不需要。用手机相机扫码，就会在浏览器打开你的页面。')),
-    (Z('Which platforms and languages are supported?', '支持哪些平台和语言？'), Z('Google reviews, Xiaohongshu, Facebook and Dianping. The customer page works in Simplified Chinese, Traditional Chinese, English and Bahasa Melayu, and your dashboard in English or 中文.', '支持 Google 评价、小红书、Facebook 和大众点评。顾客页面有简体中文、繁体中文、英文和马来文，商家后台有中文和英文。')),
+    (Z('Which platforms and languages are supported?', '支持哪些平台和语言？'), Z('Reviews and posts on Google, Xiaohongshu, Facebook and Dianping, plus one-tap follow buttons for your Facebook page, Instagram, TikTok and Xiaohongshu. The customer page works in Simplified Chinese, Traditional Chinese, English and Bahasa Melayu, and your dashboard in English or 中文.', '支持 Google 评价、小红书、Facebook 和大众点评，还有一键关注你的 Facebook 专页、Instagram、TikTok 和小红书的按钮。顾客页面有简体中文、繁体中文、英文和马来文，商家后台有中文和英文。')),
     (Z('Does Scan Buddy post reviews automatically?', 'Scan Buddy 会自动发布评价吗？'), Z('No. Customers always post the review themselves, on their own account. The AI only writes from what the customer chose and typed, and never adds details they did not give. Reviews must be genuine, so we never write fake reviews.', '不会。评价一定由顾客用自己的账号发布。AI 只根据顾客选择和填写的内容来写，不会加入顾客没提到的细节。评价必须真实，我们绝不写假评价。')),
     (Z('What if a customer had a bad experience?', '如果顾客体验不好怎么办？'), Z('Every customer can post publicly, whatever they think. They can also choose to send you a private note instead, so you hear about problems quickly and can make things right. Scan Buddy does not filter or hide negative reviews.', '每位顾客不论体验好坏，都可以公开发布评价。他们也可以选择私下留言给你，让你更快知道问题并处理。Scan Buddy 不会过滤或隐藏负评。')),
     (Z('How is AI used?', 'AI 是怎么用的？'), Z('AI writes 5 questions for your industry when you set up, and turns each customer’s answers into a natural review draft in their language. If AI is ever unavailable, Scan Buddy uses a clearly labelled template instead.', '设定时，AI 按你的行业写好 5 道问题；顾客回答后，AI 把他的答案写成自然的评价草稿，用他选择的语言。AI 暂时无法使用时，会改用清楚标示的模板。')),
@@ -194,7 +278,7 @@ SB_FAQ = [
 def sb_page():
     return f'''{sb_hero()}
 
-{sb_benefits()}
+{sb_results()}
 
 {sb_customer_flow()}
 
@@ -208,4 +292,4 @@ def sb_page():
 
 {cta(esc(Z('Start collecting real reviews this week.', '这个星期就开始收集真实评价。')), esc(Z('Questions first? WhatsApp us and we will show you a live demo.', '想先了解？WhatsApp 我们，给你看实际示范。')), Z('Ask us on WhatsApp', 'WhatsApp 我们'), Z("Hi, I'd like to know more about Scan Buddy.", '你好，我想了解 Scan Buddy。'))}'''
 
-SB_APP_DESC = Z('A review QR code for shops: customers tap a few answers and AI drafts a genuine review from them to post on Google, Xiaohongshu, Facebook or Dianping.', '给店铺用的评价二维码：顾客点选几个答案，AI 根据他的回答写成真实评价，发到 Google、小红书、Facebook 或大众点评。')
+SB_APP_DESC = Z('A review and follower QR code for shops: customers tap a few answers, AI drafts a genuine review they post on Google, Xiaohongshu, Facebook or Dianping, and they can follow the shop on Facebook, Instagram, TikTok and Xiaohongshu.', '给店铺用的评价与粉丝二维码：顾客点选几个答案，AI 写成真实评价让他发到 Google、小红书、Facebook 或大众点评，还能关注店家的 Facebook、Instagram、TikTok 和小红书。')
