@@ -46,22 +46,37 @@ def _rcard():
         ('Aisyah R.', Z('Smooth latte, not too sweet. Perfect quiet spot to work.', '拿铁顺滑不会太甜，很适合安静工作。')),
         ('Jason L.', Z('Friendly staff and the croissant was still warm.', '员工很亲切，可颂还是热的。'))))
     return f'''<div class="sbr-card sbr-g">
-            <div class="sbr-g-top"><span class="sbr-logo-g" aria-hidden="true"></span><div><b>Kopi Luna</b><small>{esc(Z('Café · Kuala Lumpur', '咖啡店 · 吉隆坡'))}</small></div></div>
+            <div class="sbr-g-top"><span class="sbr-logo-g" aria-hidden="true"></span><div><b>Luna Cafe</b><small>{esc(Z('Café · Kuala Lumpur', '咖啡店 · 吉隆坡'))}</small></div></div>
             <div class="sbr-g-rate"><strong>4.9</strong>{_stars()}<span class="sbr-count"><s>38</s> → <b>326</b> {esc(Z('reviews', '则评价'))}</span></div>
             <div class="sbr-bars" aria-hidden="true">{bars}</div>
             <ul class="sbr-revs">{rev}</ul>
           </div>'''
 
 
-XHS_NOTES = [(Z('Hidden gem café in KL', '吉隆坡宝藏咖啡店'), '2.1k', 'a'), (Z('Best latte this month', '这个月最爱的拿铁'), '986', 'b'),
-             (Z('Quiet spot to work', '适合办公的安静角落'), '1.4k', 'c'), (Z('Weekend date idea', '周末约会好去处'), '732', 'd')]
+# Xiaohongshu feed illustration: real-looking café photos (supplied by TCM), demo shop "Luna Cafe".
+XHS_NOTES = [
+    ('caramel-latte', Z('My favourite caramel latte this month', '这个月最爱的焦糖拿铁 🧋'), Z('Iced caramel latte held in hand at Luna Cafe', 'Luna Cafe 的冰焦糖拿铁'), 'Yuki', '2.1k', 'a'),
+    ('klcc-latte', Z('Hidden-gem café with a KLCC view', '吉隆坡看双子塔的宝藏咖啡店'), Z('Latte with heart latte art by a window with a view of the Petronas Twin Towers', '窗边的爱心拉花拿铁，窗外是双子塔'), 'Mei Ling', '3.4k', 'b'),
+    ('croissant', Z('Flaky croissant heaven', '可颂酥到掉渣 🥐'), Z('Butter croissant and latte on a wooden table', '木桌上的牛油可颂和拿铁'), 'Aisyah', '1.8k', 'c'),
+    ('storefront', Z('So photogenic at the door', '门口超好出片 📸'), Z('Luna Cafe storefront with warm lights and outdoor seats', 'Luna Cafe 门口，暖色灯光和户外座位'), 'Jason', '986', 'd'),
+    ('work-corner', Z('A quiet corner to work', '适合办公的安静角落 💻'), Z('Laptop, notebook and black coffee on a marble table in a calm café corner', '安静角落的大理石桌上，有电脑、笔记本和黑咖啡'), 'Priya', '1.2k', 'e'),
+    ('sunny-latte', Z('Sunny latte time', '阳光拿铁时光 ☀️'), Z('Smiling customer enjoying a latte in the sunlight', '在阳光下享受拿铁的顾客'), 'Wen', '742', 'f'),
+]
+
+
+def _notes(n):
+    """Xiaohongshu-style note cards: photo, title, avatar + username, likes."""
+    out = []
+    for img, title, alt, user, likes, av in XHS_NOTES[:n]:
+        out.append(f'''<li class="sbr-note"><img class="sbr-note-img" src="/assets/sb/xhs/xhs-{img}.webp" alt="{esc(alt)}" width="600" height="800" loading="lazy" decoding="async">
+              <b>{esc(title)}</b><span class="sbr-note-meta"><span class="sbr-note-user"><i class="sbr-note-av sbr-note-av-{av}" aria-hidden="true">{esc(user[0])}</i>{esc(user)}</span><span class="sbr-note-like"><span aria-hidden="true">♥</span> {likes}</span></span></li>''')
+    return ''.join(out)
 
 
 def _xcard():
-    notes = ''.join(f'<li class="sbr-note sbr-note-{c}"><span class="sbr-note-img" aria-hidden="true"></span><b>{esc(t)}</b><small>♥ {h}</small></li>' for t, h, c in XHS_NOTES)
     return f'''<div class="sbr-card sbr-x">
             <div class="sbr-x-top"><span class="sbr-dot sbr-dot-x" aria-hidden="true"></span><b>{esc(Z('Xiaohongshu notes', '小红书笔记'))}</b><span class="sbr-up">+48</span></div>
-            <ul class="sbr-notes">{notes}</ul>
+            <ul class="sbr-notes">{_notes(4)}</ul>
           </div>'''
 
 
@@ -130,10 +145,10 @@ def _mini(kind):
     if kind == 'google':
         return f'<div class="sbr-mini sbr-mini-g"><div class="sbr-g-rate"><strong>4.9</strong>{_stars()}</div><span class="sbr-count"><s>38</s> → <b>326</b> {esc(Z("reviews", "则评价"))}</span><div class="sbr-bars" aria-hidden="true">' + ''.join(f'<i style="height:{h}%"></i>' for h in (14, 22, 33, 45, 58, 72, 86, 100)) + '</div></div>'
     if kind == 'xiaohongshu':
-        return '<div class="sbr-mini"><ul class="sbr-notes">' + ''.join(f'<li class="sbr-note sbr-note-{c}"><span class="sbr-note-img" aria-hidden="true"></span><b>{esc(t)}</b><small>♥ {h}</small></li>' for t, h, c in XHS_NOTES) + '</ul></div>'
+        return f'<div class="sbr-mini sbr-mini-x"><ul class="sbr-notes">{_notes(6)}</ul></div>'
     if kind == 'facebook':
         recs = ''.join(f'<li><span class="sbr-av sbr-av-{i}" aria-hidden="true"></span><div><b>{esc(n)}</b><span>{esc(t)}</span></div></li>' for i, (n, t) in enumerate((
-            ('Mei Ling', Z('recommends Kopi Luna', '推荐 Kopi Luna')), ('Arif', Z('recommends Kopi Luna', '推荐 Kopi Luna')), ('Priya', Z('recommends Kopi Luna', '推荐 Kopi Luna'))), 1))
+            ('Mei Ling', Z('recommends Luna Cafe', '推荐 Luna Cafe')), ('Arif', Z('recommends Luna Cafe', '推荐 Luna Cafe')), ('Priya', Z('recommends Luna Cafe', '推荐 Luna Cafe'))), 1))
         return f'<div class="sbr-mini sbr-mini-fb"><div class="sbr-fb-top"><span class="sbr-dot sbr-dot-facebook" aria-hidden="true"></span><b>{esc(Z("96% recommend", "96% 推荐"))}</b><small>{esc(Z("142 recommendations", "142 则推荐"))}</small></div><ul class="sbr-recs">{recs}</ul></div>'
     rows = ''.join(f'<li><span class="sbr-dot sbr-dot-{k}" aria-hidden="true"></span><b>{esc(n)}</b><span class="sbr-num">{v}</span><span class="sbr-up">{u}</span></li>' for k, n, v, u in FOLLOWS)
     return f'<div class="sbr-mini"><ul class="sbr-follow">{rows}</ul></div>'
