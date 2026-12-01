@@ -34,6 +34,7 @@
 - [TCM Membership](https://www.topcreationmedia.com/membership): TCM Membership: our AI tools, the full course library and a monthly livestream. RM350/month, or RM250/month yearly. Cancel anytime, no lock-in.
 - [Free AI Marketing Class for Business Owners](https://www.topcreationmedia.com/webinar): A free online class for business owners in Malaysia: how to use AI to make content, run ads and follow up leads, with live Q&A. Pick a session and save your seat.
 - [Terms & Payment Policy](https://www.topcreationmedia.com/terms): Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, how to cancel anytime, and the Live Class learning promise.
+- [Privacy Policy](https://www.topcreationmedia.com/privacy): How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian PDPA: what we collect, who processes it, how long we keep it, and how to ask for access or deletion.
 - [Insights: AI and Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia and Singapore: Claude AI, Meta Ads Manager, marketing cost in Malaysia, ChatGPT vs Gemini, AEO and GEO.
 - [What is Claude AI? Free vs Pro & How to Use It (2026)](https://www.topcreationmedia.com/insights/what-is-claude-ai): Claude AI explained for business owners in Malaysia and Singapore: what it is, what the free plan can do, when Pro is worth it, and 5 marketing tasks to try today.
 - [Meta Ads Manager Guide: Your First Facebook & Instagram Ad](https://www.topcreationmedia.com/insights/meta-ads-manager-guide): A step-by-step Meta Ads Manager guide for businesses in Malaysia and Singapore: account setup, the right objective, audiences, WhatsApp ads, budget and the mistakes to avoid.
@@ -54,6 +55,7 @@
 - [TCM Membership (中文)](https://www.topcreationmedia.com/zh/membership)
 - [Free AI Marketing Class for Business Owners (中文)](https://www.topcreationmedia.com/zh/webinar)
 - [Terms & Payment Policy (中文)](https://www.topcreationmedia.com/zh/terms)
+- [Privacy Policy (中文)](https://www.topcreationmedia.com/zh/privacy)
 - [Insights: AI and Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
 - [What is Claude AI? Free vs Pro & How to Use It (2026) (中文)](https://www.topcreationmedia.com/zh/insights/what-is-claude-ai)
 - [Meta Ads Manager Guide: Your First Facebook & Instagram Ad (中文)](https://www.topcreationmedia.com/zh/insights/meta-ads-manager-guide)
