@@ -206,7 +206,7 @@ def sb_plans():
     # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens SB_REGISTER_URL; regenerate it if the link changes.
     qr = '<img src="/assets/scanbuddy-qr.svg" alt="' + esc(Z('QR code that opens Scan Buddy', '打开 Scan Buddy 的二维码')) + '" width="132" height="132" loading="lazy">'
     feats = [Z('Google reviews', 'Google 评价'), Z('Xiaohongshu posts', '小红书笔记'), Z('Facebook reviews', 'Facebook 评价'), Z('Dianping (大众点评) reviews', '大众点评评价'),
-             Z('Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu', '一键关注：Facebook、Instagram、TikTok、小红书'), Z('Membership stamp card (coming soon)', '会员集章卡（即将推出）'),
+             Z('Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu', '一键关注：Facebook、Instagram、TikTok、小红书'), Z('Membership stamp card and birthday offers', '会员集章卡与生日优惠'),
              Z('AI writes reviews in 4 languages', 'AI 用 4 种语言写评价'), Z('Scan tracking', '扫码数据追踪')]
     per = round(SB['y'] / 12)
     return f'''    <section class="tile tile-dark" id="plans">

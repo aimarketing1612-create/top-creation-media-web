@@ -137,6 +137,7 @@ FOOT = f'''<footer class="foot">
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
       <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
       <a href="https://facebook.com/topcreationmedia" target="_blank" rel="noopener">Facebook</a>
       <a href="https://instagram.com/topcreationmedia" target="_blank" rel="noopener">Instagram</a>
       <a href="https://tiktok.com/@topcreationmedia" target="_blank" rel="noopener">TikTok</a>
@@ -510,6 +511,7 @@ RES_GG = ('google-dashboard.webp', 'Google Search Console dashboard showing orga
 exec(open(os.path.join(ROOT, 'tools', 'blocks_v2.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_webinar.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_terms.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_privacy.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sb.py'), encoding='utf8').read())
 
 HOME_FAQ = [
@@ -1255,7 +1257,7 @@ mem_body = f'''    <section class="hero">
           {price_plan(Z('Yearly', '年付'), MEM['y'], Z('/month', '/月'), esc(Z('RM' + MEM['ytotal'] + ' billed yearly.', '每年付 RM' + MEM['ytotal'] + '。')) + f' <s>RM{MEM["full"]}</s>', MEM_FEATS2, MEM_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + MEM['save'], '省 RM' + MEM['save']), best=True, pay='mem_y')}
           {price_plan(Z('Live Class · Offline', '线下实战班'), LIVE['price'], Z('/6 months', '/6 个月'), esc(Z('One payment. Includes 6 months of the Membership (worth RM' + LIVE['worth'] + ').', '一次付清，已包含 6 个月会员（价值 RM' + LIVE['worth'] + '）。')), LIVE_FEATS, LIVE_MSG, Z('Join the Live Class', '报名线下实战班'), flag=Z('In person', '线下上课'), pay='live', cls='plan-live')}
         </div>
-        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a> · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z('Manage my subscription', '管理我的订阅'))}</a></p>
+        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a> · <a href="/privacy">{esc(Z('Privacy', '隐私'))}</a> · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z('Manage my subscription', '管理我的订阅'))}</a></p>
         {compare_table()}
         <p class="cmp-note" data-rv>{esc(Z('After the 6 months of the Live Class, continue learning online with the Membership, from RM250 a month.', '线下实战班的 6 个月结束后，可以续订会员继续线上学习，每月 RM250 起。'))}</p>
         {join_steps('mem')}
@@ -1601,7 +1603,8 @@ PAGES = [
      'TCM Membership: our AI tools, the full course library and a monthly livestream. RM350/month, or RM250/month yearly. Cancel anytime, no lock-in.',
      'member', mem_ld, mem_body, ()),
 ] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
-      ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ())] + INSIGHT_PAGES
+      ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),
+      ('privacy.html', 'privacy', PRIVACY_TITLE, PRIVACY_DESC, 'terms', {}, privacy_body(), ())] + INSIGHT_PAGES
 
 NOT_FOUND_LINKS = [
     ('/', 'Home', '首页'),
@@ -1672,7 +1675,7 @@ ty_body = f'''    <section class="hero ty">
           <ul class="ty-trust">
             <li>{TY_ICON('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>We reply within 1 working day · <span lang="zh-Hans" class="nb">一个工作日内回复</span></span></li>
             <li>{TY_ICON('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}<span>Secure payment by Stripe · <span lang="zh-Hans" class="nb">Stripe 安全付款</span></span></li>
-            <li><a href="/terms">Terms · 条款</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Manage subscription · 管理订阅</a></li>
+            <li><a href="/terms">Terms · 条款</a> · <a href="/privacy">Privacy · 隐私</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Manage subscription · 管理订阅</a></li>
           </ul>
         </div>
       </div>
