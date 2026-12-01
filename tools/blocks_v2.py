@@ -7,7 +7,7 @@ from insights import T as Z
 
 MEM = dict(m=350, y=250, ytotal='3,000', full='4,200', save='1,200')
 SB = dict(m=99, y=888, full='1,188', save=300, pct=25)
-KONGSIKAN = 'https://kongsikan.cfd/'
+SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan Buddy merchant sign-up
 # Stripe Payment Links. While a value is empty, that plan's button opens WhatsApp instead.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
 PAY = {'mem_m': 'https://buy.stripe.com/5kQaEY06Q1vcgMrcfmabK03',   # TCM Membership RM350 / month
@@ -203,7 +203,7 @@ def join_steps(product):
 
 
 def sb_plans():
-    # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens KONGSIKAN; regenerate it if the link changes.
+    # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens SB_REGISTER_URL; regenerate it if the link changes.
     qr = '<img src="/assets/scanbuddy-qr.svg" alt="' + esc(Z('QR code that opens Scan Buddy', '打开 Scan Buddy 的二维码')) + '" width="132" height="132" loading="lazy">'
     feats = [Z('Google reviews', 'Google 评价'), Z('Xiaohongshu posts', '小红书笔记'), Z('Facebook reviews', 'Facebook 评价'), Z('Dianping (大众点评) reviews', '大众点评评价'),
              Z('One QR code for every platform', '一个二维码通往所有平台'), Z('Scan tracking', '扫码数据追踪')]
@@ -218,10 +218,9 @@ def sb_plans():
         <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a> · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z('Manage my subscription', '管理我的订阅'))}</a></p>
         <div class="apply" data-rv>
           <div class="apply-qr">{qr}</div>
-          <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Scan the QR code, or tap the button, to open Scan Buddy and register your shop.', '扫描二维码或点击按钮，打开 Scan Buddy 登记你的店。'))}</span></div>
-          <a class="btn btn-ghost btn-sm" href="{KONGSIKAN}" target="_blank" rel="noopener">{esc(Z('Open Scan Buddy', '打开 Scan Buddy'))}</a>
+          <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>
+          <a class="btn btn-ghost btn-sm" href="{SB_REGISTER_URL}" target="_blank" rel="noopener">{esc(Z('Register your shop', '登记你的店'))}</a>
         </div>
-        {join_steps('sb')}
         <div class="offer" data-rv>
           <div><b>{esc(Z('Want every tool and every course?', '想要全部工具和全部课程？'))}</b><span>{esc(Z('Scan Buddy is included in the TCM Membership, from RM' + str(MEM['y']) + ' a month.', 'TCM 会员已包含 Scan Buddy，每月 RM' + str(MEM['y']) + ' 起。'))}</span></div>
           <a class="btn btn-ghost btn-sm" href="/membership">{esc(Z('See the Membership', '了解会员'))}</a>

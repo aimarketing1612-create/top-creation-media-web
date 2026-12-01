@@ -44,6 +44,7 @@ ICON_PATHS = {
     'zap': 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
     'coins': 'M12 8c4.97 0 9-1.34 9-3s-4.03-3-9-3-9 1.34-9 3 4.03 3 9 3zM21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5',
     'target': 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    'star': 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
     'qr': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1',
     'sparkles': 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z',
     'facebook': 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
@@ -509,6 +510,7 @@ RES_GG = ('google-dashboard.webp', 'Google Search Console dashboard showing orga
 exec(open(os.path.join(ROOT, 'tools', 'blocks_v2.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_webinar.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_terms.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_sb.py'), encoding='utf8').read())
 
 HOME_FAQ = [
     ('Do you work with large companies and franchise brands in Malaysia?', 'Yes. We run marketing for multi-outlet and franchise brands and for companies with 50+ staff: one strategy for the whole brand, local ads for each outlet, and training so your in-house team can run the day-to-day work.'),
@@ -1140,27 +1142,8 @@ def av_mockup():
 '''
 
 
-SB_FAQ = [
-    ('What is Scan Buddy?', 'A smart QR code for your business. Customers scan once to follow your social media, chat on WhatsApp or leave a Google review, and you see every scan.'),
-    ('Can Scan Buddy work as a Google review QR code?', 'Yes. One tap takes happy customers straight to your Google review page while they are still in the shop, next to your social and WhatsApp links.'),
-    ('Do my customers need an app?', 'No. Any phone camera scans the code and opens your page in the browser.'),
-    ('Can I change my links after printing?', 'Yes. Update your links any time and the same printed QR code keeps working.'),
-    ('How much is Scan Buddy?', 'RM99 a month on the trial plan, or RM888 a year (save RM300). It covers Google, Xiaohongshu, Facebook and Dianping reviews. Scan Buddy is also included in the TCM Membership.'),
-]
-sb_body = tool_body(
-    'scan-buddy', 'Scan Buddy: <span class="accent">one scan, every channel.</span>',
-    'A smart QR code for your shop, packaging and events. Customers scan once to follow you on every platform, chat on WhatsApp or leave a Google review. You see every scan.',
-    "Hi, I'd like to get Scan Buddy!", 'Scan Buddy demo video',
-    [('Pick a plan', 'Start with the monthly trial, or save with the yearly plan.'), ('Add your links', 'Facebook, Instagram, TikTok, Xiaohongshu, WhatsApp and Google reviews.'),
-     ('Print your QR', 'On your counter, packaging, menus, flyers and event booths.'), ('Watch the scans', 'See how many people scanned, and when.')],
-    'Turn offline customers into online fans.',
-    [('Every social in one scan', 'One QR code instead of five. Customers pick the platform they use.'),
-     ('Grow followers offline', 'Turn walk-in customers and event visitors into followers you can reach again.'),
-     ('More Google reviews', 'Send happy customers straight to your review page while they are still in the shop.'),
-     ('WhatsApp in one tap', 'Customers start a chat with you instantly, ready for follow-up and repeat orders.'),
-     ('Scan tracking', 'See scans by day, so you know which location or campaign brings customers.'),
-     ('One QR per KOC & KOL', 'Give each influencer or event its own code and see which one really brings people in.')],
-    sb_mockup(), SB_FAQ, 'Ready to connect offline to online?', 'WhatsApp us and we will set up Scan Buddy for your business.', ['qr', 'users', 'target', 'zap', 'calendar', 'megaphone'])
+# Scan Buddy page: tools/blocks_sb.py (SB_FAQ, sb_page)
+sb_body = sb_page()
 
 AV_FAQ = [
     ('Do I need to film anything?', 'No. Start from a product photo. AI creates the scenes, motion, captions and music. Add your own footage if you have it.'),
@@ -1516,7 +1499,7 @@ def app_ld(name, desc, slug):
     return {'@type': 'SoftwareApplication', 'name': name, 'description': desc, 'url': SITE + slug, 'applicationCategory': 'BusinessApplication',
             'operatingSystem': 'Web', 'publisher': {'@id': ORG_ID},
             'offers': {'@type': 'Offer', 'price': '350', 'priceCurrency': 'MYR', 'description': 'Included in the TCM Membership (RM350 a month)', 'url': SITE + 'membership'}}
-SB_APP = app_ld('Scan Buddy', 'One smart QR code that turns offline customers into followers, WhatsApp chats and Google reviews, with scan tracking.', 'scan-buddy')
+SB_APP = app_ld('Scan Buddy', SB_APP_DESC, 'scan-buddy')
 AV_APP = app_ld('AI Video', 'Coming soon. Turns a product photo into ready-to-post marketing videos: showcases, new backgrounds, model try-ons, UGC-style clips and captions.', 'ai-video')
 tools_ld['@graph'].insert(0, {'@type': 'ItemList', 'name': 'TCM AI tools', 'itemListElement': [
     {'@type': 'ListItem', 'position': 1, 'item': SB_APP}, {'@type': 'ListItem', 'position': 2, 'item': AV_APP}]})
@@ -1574,7 +1557,7 @@ def build_seo_files(pages):
 - Two ways to work with TCM: Done-For-You marketing services, or learn it yourself in the Marketing Academy and AI Academy
 - TCM Membership: RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. After payment, members get an invite code on WhatsApp to log in.
 - TCM Live Class: RM2,500, one payment, for 6 months of offline classes where trainers teach every tool in person and guides help students practise. Includes 6 months of the Membership; after that, continue with the Membership.
-- Scan Buddy alone: RM99 a month (trial), or RM888 a year (save RM300). Covers Google, Xiaohongshu, Facebook and Dianping reviews.
+- Scan Buddy (review QR code, https://www.topcreationmedia.com/scan-buddy): customers scan, tap a few answers and AI drafts a genuine review from their own answers, which they post themselves on Google, Xiaohongshu, Facebook or Dianping; 4 customer languages; RM99 a month or RM888 a year (save RM300); merchant dashboard at https://scan.topcreationmedia.com.
 - Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Live Class students who attend and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
 - In-house video and livestream studio
 
@@ -1605,8 +1588,8 @@ PAGES = [
     ('portfolio.html', 'portfolio', 'Portfolio | Video, Ads & KOL Work in Malaysia & Singapore | TCM',
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
-    ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | Smart QR Code for Social Media | TCM',
-     'Scan Buddy: one smart QR code for Google, Xiaohongshu, Facebook and Dianping reviews, followers and WhatsApp chats. RM99/month or RM888/year.',
+    ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | Get More Google & Xiaohongshu Reviews in Malaysia | TCM',
+     'Scan Buddy review QR code: customers tap a few answers and AI drafts a genuine review for Google, Xiaohongshu, Facebook or Dianping. From RM99/month.',
      'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, faq_ld(SB_FAQ)]}, sb_body, ()),
     ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
      'TCM AI tools for Malaysian businesses: Scan Buddy smart QR codes, available now, and AI Video, coming soon. Scan Buddy is included in the Membership.',
