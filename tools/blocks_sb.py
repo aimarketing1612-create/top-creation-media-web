@@ -177,7 +177,7 @@ def sb_results():
           <div class="sbr-price" data-rv>
             <small>{esc(Z('All of this for', '这一切只要'))}</small>
             <strong>RM{SB['m']}<span>{esc(Z('/month', '/月'))}</span></strong>
-            <p>{esc(Z('About RM' + per_day + ' a day, less than a cup of coffee. Or RM' + str(SB['y']) + ' a year (about RM' + per_day_y + ' a day, save RM' + str(SB['save']) + ').', '大约每天 RM' + per_day + '，比一杯咖啡还便宜。年付 RM' + str(SB['y']) + '（约每天 RM' + per_day_y + '，省 RM' + str(SB['save']) + '）。'))}</p>
+            <p>{esc(Z('About RM' + per_day + ' a day, less than a cup of coffee. Or RM' + SB['yf'] + ' a year (about RM' + per_day_y + ' a day, save RM' + str(SB['save']) + ').', '大约每天 RM' + per_day + '，比一杯咖啡还便宜。年付 RM' + SB['yf'] + '（约每天 RM' + per_day_y + '，省 RM' + str(SB['save']) + '）。'))}</p>
             <p class="sbr-vs">{esc(Z('Costs less than one influencer post, and it keeps working every day.', '比请网红发一篇文还便宜，而且每天都在帮你带客。'))}</p>
             <a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a>
           </div>
@@ -215,7 +215,7 @@ def sb_customer_flow():
 
 
 SB_MERCHANT_STEPS = [
-    (Z('Subscribe', '订阅'), Z('RM' + str(SB['m']) + ' a month, or RM' + str(SB['y']) + ' a year (save RM' + str(SB['save']) + '). Secure payment by Stripe.', '每月 RM' + str(SB['m']) + '，或每年 RM' + str(SB['y']) + '（省 RM' + str(SB['save']) + '），由 Stripe 安全付款。')),
+    (Z('Subscribe', '订阅'), Z('RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + '). Secure payment by Stripe.', '每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '），由 Stripe 安全付款。')),
     (Z('Get your invite code', '领取邀请码'), Z('Tap WhatsApp on the thank-you page. We send your personal sign-up link with the invite code filled in.', '在付款完成页按 WhatsApp，我们会发给你专属注册链接，邀请码已自动填好。')),
     (Z('Register your shop', '登记你的店'), Z('Create your account, add your shop details and upload your business registration. We check and approve it, usually within one working day.', '建立账户，填写店铺资料并上传营业执照，我们审核通过，一般一个工作日内完成。')),
     (Z('Add your links and questions', '填写平台链接与问题'), Z('Paste your Google, Xiaohongshu, Facebook or Dianping links. Pick your industry and AI writes 5 questions for you, in 4 languages. Edit anything you like.', '贴上你的 Google、小红书、Facebook 或大众点评链接，选择行业，AI 帮你写好 5 道问题（4 种语言），你可以随意修改。')),
@@ -286,7 +286,7 @@ SB_FAQ = [
     (Z('What if a customer had a bad experience?', '如果顾客体验不好怎么办？'), Z('Every customer can post publicly, whatever they think. They can also choose to send you a private note instead, so you hear about problems quickly and can make things right. Scan Buddy does not filter or hide negative reviews.', '每位顾客不论体验好坏，都可以公开发布评价。他们也可以选择私下留言给你，让你更快知道问题并处理。Scan Buddy 不会过滤或隐藏负评。')),
     (Z('How is AI used?', 'AI 是怎么用的？'), Z('AI writes 5 questions for your industry when you set up, and turns each customer’s answers into a natural review draft in their language. If AI is ever unavailable, Scan Buddy uses a clearly labelled template instead.', '设定时，AI 按你的行业写好 5 道问题；顾客回答后，AI 把他的答案写成自然的评价草稿，用他选择的语言。AI 暂时无法使用时，会改用清楚标示的模板。')),
     (Z('Can I change my links after printing?', '印好之后可以改链接吗？'), Z('Yes. Update your links and questions any time and the same printed QR code keeps working.', '可以。平台链接和问题随时可以改，印好的同一个二维码继续可以用。')),
-    (Z('How much is it, and can I cancel?', '多少钱？可以取消吗？'), Z('RM' + str(SB['m']) + ' a month, or RM' + str(SB['y']) + ' a year (save RM' + str(SB['save']) + '). Cancel anytime from your subscription page; you keep access until the end of the period you paid for. Scan Buddy is also included in the TCM Membership.', '每月 RM' + str(SB['m']) + '，或每年 RM' + str(SB['y']) + '（省 RM' + str(SB['save']) + '）。随时可以在订阅管理页取消，已付款的期间结束前仍可使用。TCM 会员也已包含 Scan Buddy。')),
+    (Z('How much is it, and can I cancel?', '多少钱？可以取消吗？'), Z('RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + '). Cancel anytime from your subscription page; you keep access until the end of the period you paid for. Scan Buddy is also included in the TCM Membership.', '每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。随时可以在订阅管理页取消，已付款的期间结束前仍可使用。TCM 会员也已包含 Scan Buddy。')),
 ]
 
 
