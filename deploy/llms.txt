@@ -36,6 +36,7 @@
 - [Terms & Payment Policy](https://www.topcreationmedia.com/terms): Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, how to cancel anytime, and the Live Class learning promise.
 - [Privacy Policy](https://www.topcreationmedia.com/privacy): How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian PDPA: what we collect, who processes it, how long we keep it, and how to ask for access or deletion.
 - [Insights: AI and Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia and Singapore: Claude AI, Meta Ads Manager, marketing cost in Malaysia, ChatGPT vs Gemini, AEO and GEO.
+- [What is HeyGen? AI Avatar Videos for Business (Guide)](https://www.topcreationmedia.com/insights/what-is-heygen): HeyGen explained for businesses in Malaysia and Singapore: what it does, your first AI avatar video in 6 steps, a script prompt and where to be careful.
 - [What is Claude AI? Free vs Pro & How to Use It (2026)](https://www.topcreationmedia.com/insights/what-is-claude-ai): Claude AI explained for business owners in Malaysia and Singapore: what it is, what the free plan can do, when Pro is worth it, and 5 marketing tasks to try today.
 - [Meta Ads Manager Guide: Your First Facebook & Instagram Ad](https://www.topcreationmedia.com/insights/meta-ads-manager-guide): A step-by-step Meta Ads Manager guide for businesses in Malaysia and Singapore: account setup, the right objective, audiences, WhatsApp ads, budget and the mistakes to avoid.
 - [How Much Does Marketing Cost in Malaysia? Real Prices 2026](https://www.topcreationmedia.com/insights/marketing-cost-malaysia): Real marketing prices in Malaysia: videos about RM2,000 for 4, social media RM1,500 to RM2,000 a month, WhatsApp auto-chat RM500+, websites RM8,000+, SEO, SEM, GEO and AEO RM5,000+, and what the same work costs with AI.
@@ -57,6 +58,7 @@
 - [Terms & Payment Policy (中文)](https://www.topcreationmedia.com/zh/terms)
 - [Privacy Policy (中文)](https://www.topcreationmedia.com/zh/privacy)
 - [Insights: AI and Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [What is HeyGen? AI Avatar Videos for Business (Guide) (中文)](https://www.topcreationmedia.com/zh/insights/what-is-heygen)
 - [What is Claude AI? Free vs Pro & How to Use It (2026) (中文)](https://www.topcreationmedia.com/zh/insights/what-is-claude-ai)
 - [Meta Ads Manager Guide: Your First Facebook & Instagram Ad (中文)](https://www.topcreationmedia.com/zh/insights/meta-ads-manager-guide)
 - [How Much Does Marketing Cost in Malaysia? Real Prices 2026 (中文)](https://www.topcreationmedia.com/zh/insights/marketing-cost-malaysia)
