@@ -4,7 +4,7 @@
   "2026-12-01"
  ],
  "ai-tools.html": [
-  "623a95622921d6077d7fd07dd5c34fbfb2b05e5b",
+  "831e9fd7ba771b7fc9fa3cd70369a751a3ede3c6",
   "2026-12-02"
  ],
  "ai-video.html": [
@@ -16,35 +16,47 @@
   "2026-12-01"
  ],
  "insights.html": [
-  "de54d9fa9af5826fa7534f924b0aa47a4ae0454e",
+  "5c8faa86544056940f73d93ac479df9c46bb27bc",
   "2026-12-02"
  ],
  "insights/chatgpt-vs-gemini-vs-claude.html": [
-  "97d5aa1a1404dcc36f61a132f83c6e1cc2283755",
+  "5a027602ed9df8bd9c17aed8a9d491c8937f4733",
+  "2026-12-02"
+ ],
+ "insights/digital-stamp-card-malaysia.html": [
+  "7bf91ad172c2e7e022ec514880201a5cec486df0",
+  "2026-12-02"
+ ],
+ "insights/get-more-google-reviews-malaysia.html": [
+  "ce68e5119773eb16a62c08950db9a01027904a19",
+  "2026-12-02"
+ ],
+ "insights/google-review-qr-code.html": [
+  "a715d22fba0f608cb6ea34615862b453b89b53f5",
   "2026-12-02"
  ],
  "insights/kling-ai-veo-3-product-video.html": [
-  "78c1d5476a517f726afb040b7c02308dd4f4b415",
+  "28229f81d96c3582b4e01c5c08cfb25a99ec405a",
   "2026-12-02"
  ],
  "insights/marketing-cost-malaysia.html": [
-  "5a631af2968edfe3c69bba670084bd83453c184b",
+  "ed59de51570e005bd8a9c913481e3fdb67359c75",
   "2026-12-02"
  ],
  "insights/meta-ads-manager-guide.html": [
-  "b0e5b0a14fbdec2ca12ef8314e412af643ac8a0b",
+  "cc5f08809cf10d92dd2d3a9af643b91220173e2e",
   "2026-12-02"
  ],
  "insights/what-is-aeo-geo.html": [
-  "bd5ffdc60ef6455b80a9d3f29838502c5cb624c9",
+  "bf9ab824ad12d6d4ea48bc8134ef22f87b983b3a",
   "2026-12-02"
  ],
  "insights/what-is-claude-ai.html": [
-  "848b174fa7f26142febc10d33bcd116f051eae44",
+  "e3ea8fcef3b9d49a1e972e4185012b4636fd8416",
   "2026-12-02"
  ],
  "insights/what-is-heygen.html": [
-  "0b096af176efd584aa43a7fd8ab8a4d9e7b3bca3",
+  "89ad6d6420ddf9dde2f5f5dbcfa4d3b363a010f5",
   "2026-12-02"
  ],
  "marketing-classes.html": [
@@ -59,6 +71,10 @@
   "a84e7d5b90374b1eab92ff50e95707c2c4e986e5",
   "2026-12-02"
  ],
+ "ms/scan-buddy.html": [
+  "42a9891ae6fdab1b6618ae72ea1bf9b766d5bf66",
+  "2026-12-02"
+ ],
  "portfolio.html": [
   "f5c358f667222e77736ef9a0d77126a2cf96b730",
   "2026-12-01"
@@ -68,7 +84,7 @@
   "2026-12-01"
  ],
  "scan-buddy.html": [
-  "c6ab016dddc73ba7483032b4258b2380ad677951",
+  "f45e7873f5bfefe41c28fb982c20eaf7bb7ff85b",
   "2026-12-02"
  ],
  "terms.html": [
@@ -84,7 +100,7 @@
   "2026-12-01"
  ],
  "zh/ai-tools.html": [
-  "06ad0568df72771144879ba8e068b7323a7bebae",
+  "295d91d648214944aa631358b15c94209f6ccf2e",
   "2026-12-02"
  ],
  "zh/ai-video.html": [
@@ -96,35 +112,47 @@
   "2026-12-01"
  ],
  "zh/insights.html": [
-  "39fce9f4070a79141c821f3a0efef085049e70f7",
+  "908a2a8500e3c6b9758efd69bcea6228fb903bc6",
   "2026-12-02"
  ],
  "zh/insights/chatgpt-vs-gemini-vs-claude.html": [
-  "ef62f80eb1b3e61f6ab1bd7543c88305e08994f9",
+  "822546df0da92fc5aa90bcf00cae22c5f418151a",
+  "2026-12-02"
+ ],
+ "zh/insights/digital-stamp-card-malaysia.html": [
+  "027c301dd107302843071d809e47003f84439f16",
+  "2026-12-02"
+ ],
+ "zh/insights/get-more-google-reviews-malaysia.html": [
+  "55d4d11536c89d65829b603c6d496419888e0ee5",
+  "2026-12-02"
+ ],
+ "zh/insights/google-review-qr-code.html": [
+  "d17585be0455b958a09661409caa7b25af53f2ef",
   "2026-12-02"
  ],
  "zh/insights/kling-ai-veo-3-product-video.html": [
-  "ab2bfacf631a6a1887863aadbe8e782607b47557",
+  "726bebae939238f470d733b4d58cbe42372536d2",
   "2026-12-02"
  ],
  "zh/insights/marketing-cost-malaysia.html": [
-  "3cf51d7dad4d63bc5f1ade6830f98d99f678f261",
+  "e2fa8043a285a63f1ea89eaebf2284c525feac40",
   "2026-12-02"
  ],
  "zh/insights/meta-ads-manager-guide.html": [
-  "9838eb0e4547901413a947490e1ffc085cb92ee9",
+  "fc386fd205d71cb50a7ae8d28c1bd4cd26e677d0",
   "2026-12-02"
  ],
  "zh/insights/what-is-aeo-geo.html": [
-  "f3bdd0b9dea91d6cb022cf32a8ea19ae21941b9c",
+  "f62d15d940456bdf001b436c04eb2fcab902caf1",
   "2026-12-02"
  ],
  "zh/insights/what-is-claude-ai.html": [
-  "58018b6c5505cdda475f0064bb7243e958cca273",
+  "8bf94cad010b908b9d2ecc861374a66a7c024a47",
   "2026-12-02"
  ],
  "zh/insights/what-is-heygen.html": [
-  "12eb0467112315697fc19fa59e50009be61f46ea",
+  "87a3ee3a06d9ffc289903ff4f37e2823a602ec2f",
   "2026-12-02"
  ],
  "zh/marketing-classes.html": [
@@ -148,7 +176,7 @@
   "2026-12-01"
  ],
  "zh/scan-buddy.html": [
-  "71cccd440ee92958e79f26c28e73bab5ee3ea8c8",
+  "c63d57f1a30d150d57a0fd7b3de2baee49875ef3",
   "2026-12-02"
  ],
  "zh/terms.html": [

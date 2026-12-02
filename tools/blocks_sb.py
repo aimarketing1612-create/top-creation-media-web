@@ -107,6 +107,7 @@ def sb_hero():
       <div class="wrap sbx-hero-grid">
         <div class="sbx-hero-copy">
           <div class="crumbs rise"><a href="/">{esc(Z('Home', '首页'))}</a> / <a href="/ai-tools">{esc(Z('AI Tools', 'AI 工具'))}</a> / Scan Buddy</div>
+          {sb_langs()}
           {tool_switch('scan')}
           {('<img class="sbx-logo rise" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
           <div class="eyebrow rise">{esc(Z('Scan Buddy · Reviews & followers on autopilot', 'Scan Buddy · 自动带来好评与粉丝'))}</div>
@@ -221,7 +222,7 @@ def sb_customer_flow():
 
 SB_MERCHANT_STEPS = [
     (Z('Subscribe', '订阅'), Z('RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + '). Secure payment by Stripe.', '每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '），由 Stripe 安全付款。')),
-    (Z('Get your invite code', '领取邀请码'), Z('Tap WhatsApp on the thank-you page. We send your personal sign-up link with the invite code filled in.', '在付款完成页按 WhatsApp，我们会发给你专属注册链接，邀请码已自动填好。')),
+    (Z('Get your invite code', '领取邀请码'), Z('Your invite code appears on screen right after payment, with a button that opens the sign-up page with the code filled in.', '付款后，邀请码马上显示在画面上，按一下按钮就打开注册页面，邀请码已自动填好。')),
     (Z('Register your shop', '登记你的店'), Z('Create your account, add your shop details and upload your business registration. We check and approve it, usually within one working day.', '建立账户，填写店铺资料并上传营业执照，我们审核通过，一般一个工作日内完成。')),
     (Z('Add your links and questions', '填写平台链接与问题'), Z('Paste your Google, Xiaohongshu, Facebook or Dianping links. Pick your industry and AI writes 5 questions for you, in 4 languages. Edit anything you like.', '贴上你的 Google、小红书、Facebook 或大众点评链接，选择行业，AI 帮你写好 5 道问题（4 种语言），你可以随意修改。')),
     (Z('Print your QR poster', '印出二维码海报'), Z('Download the ready-made poster or QR code and place it on the counter, tables, menus or receipts.', '下载现成的海报或二维码，放在柜台、桌上、菜单或收据上。')),
@@ -283,24 +284,204 @@ def sb_staff():
     </section>'''
 
 
-SB_FAQ = [
-    (Z('What is Scan Buddy?', '什么是 Scan Buddy？'), Z('A review QR code for your shop. Customers scan it, tap a few answers about their visit, and AI drafts a review from their own answers that they can post on Google, Xiaohongshu, Facebook or Dianping.', '一个给店铺用的评价二维码。顾客扫码、点选几个关于体验的答案，AI 就用他自己的回答写成草稿，让他发到 Google、小红书、Facebook 或大众点评。')),
-    (Z('Do my customers need an app?', '顾客需要下载 App 吗？'), Z('No. Any phone camera scans the code and opens your page in the browser.', '不需要。用手机相机扫码，就会在浏览器打开你的页面。')),
-    (Z('Which platforms and languages are supported?', '支持哪些平台和语言？'), Z('Reviews and posts on Google, Xiaohongshu, Facebook and Dianping, plus one-tap follow buttons for your Facebook page, Instagram, TikTok and Xiaohongshu. The customer page works in Simplified Chinese, Traditional Chinese, English and Bahasa Melayu, and your dashboard in English or 中文.', '支持 Google 评价、小红书、Facebook 和大众点评，还有一键关注你的 Facebook 专页、Instagram、TikTok 和小红书的按钮。顾客页面有简体中文、繁体中文、英文和马来文，商家后台有中文和英文。')),
-    (Z('Does Scan Buddy post reviews automatically?', 'Scan Buddy 会自动发布评价吗？'), Z('No. Customers always post the review themselves, on their own account. The AI only writes from what the customer chose and typed, and never adds details they did not give. Reviews must be genuine, so we never write fake reviews.', '不会。评价一定由顾客用自己的账号发布。AI 只根据顾客选择和填写的内容来写，不会加入顾客没提到的细节。评价必须真实，我们绝不写假评价。')),
-    (Z('What if a customer had a bad experience?', '如果顾客体验不好怎么办？'), Z('Every customer can post publicly, whatever they think. They can also choose to send you a private note instead, so you hear about problems quickly and can make things right. Scan Buddy does not filter or hide negative reviews.', '每位顾客不论体验好坏，都可以公开发布评价。他们也可以选择私下留言给你，让你更快知道问题并处理。Scan Buddy 不会过滤或隐藏负评。')),
-    (Z('How is AI used?', 'AI 是怎么用的？'), Z('AI writes 5 questions for your industry when you set up, and turns each customer’s answers into a natural review draft in their language. If AI is ever unavailable, Scan Buddy uses a clearly labelled template instead.', '设定时，AI 按你的行业写好 5 道问题；顾客回答后，AI 把他的答案写成自然的评价草稿，用他选择的语言。AI 暂时无法使用时，会改用清楚标示的模板。')),
-    (Z('Can I change my links after printing?', '印好之后可以改链接吗？'), Z('Yes. Update your links and questions any time and the same printed QR code keeps working.', '可以。平台链接和问题随时可以改，印好的同一个二维码继续可以用。')),
-    (Z('How much is it, and can I cancel?', '多少钱？可以取消吗？'), Z('RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + '). Cancel anytime from your subscription page; you keep access until the end of the period you paid for. Scan Buddy is also included in the TCM Membership.', '每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。随时可以在订阅管理页取消，已付款的期间结束前仍可使用。TCM 会员也已包含 Scan Buddy。')),
+
+
+# ------------------------------------------------ language row (EN · 中文 · BM)
+# The EN link carries data-lang-switch, so the Chinese build points it back to /scan-buddy;
+# /zh/... and /ms/... links are left alone. CSS bolds the link that matches <html lang>.
+def sb_langs():
+    return (f'<nav class="sbx-langs rise" aria-label="{esc(Z("Language", "语言"))}">'
+            '<a href="/scan-buddy" hreflang="en" lang="en" data-lang-switch>EN</a><span aria-hidden="true">·</span>'
+            '<a href="/zh/scan-buddy" hreflang="zh-Hans" lang="zh-Hans">中文</a><span aria-hidden="true">·</span>'
+            f'<a href="/ms/scan-buddy" hreflang="ms" lang="ms">{esc(Z("BM", "BM"))}</a></nav>')
+
+
+# ------------------------------------------------ "What is Scan Buddy?" (a quotable definition for search and AI answers)
+SB_DEFINE = Z('Scan Buddy is a review, follower and membership QR code for shops in Malaysia, made by Top Creation Media. Customers scan one QR code at the counter or on the table, tap answers to 5 quick questions, and AI drafts a post in their own words, in English, Chinese or Malay, which they post themselves on Google, Facebook, Dianping or Xiaohongshu. The same page lets them follow your Facebook, Instagram, TikTok and Xiaohongshu and join your digital stamp card, with no app to download.',
+              'Scan Buddy 是 Top Creation Media 为马来西亚店家打造的评价、粉丝与会员二维码。顾客扫描柜台或桌上的二维码，点选 5 道简单问题的答案，AI 就用他自己的内容写成贴文草稿（英文、中文或马来文），由顾客自己发到 Google、Facebook、大众点评或小红书。同一个页面还能关注你的 Facebook、Instagram、TikTok 和小红书，并加入你的电子集章卡，什么 App 都不用下载。')
+SB_FACTS = [
+    (Z('For', '适合'), Z('Cafés, restaurants, salons, clinics, gyms, retail and any shop with walk-in customers', '咖啡店、餐厅、美容院、诊所、健身房、零售店，以及任何有顾客上门的店')),
+    (Z('Platforms', '平台'), Z('Google, Facebook, Dianping, Xiaohongshu and Instagram Story. Lemon8, Threads, TikTok and Shopee coming soon.', 'Google、Facebook、大众点评、小红书和 Instagram 限时动态。Lemon8、Threads、TikTok 和 Shopee 即将推出。')),
+    (Z('Customer app', '顾客 App'), Z('None. It opens in the phone browser.', '不用下载，直接在手机浏览器打开。')),
+    (Z('Price', '价格'), Z('RM' + str(SB['m']) + ' a month or RM' + SB['yf'] + ' a year, launch price locked for the first ' + str(SB['launch']) + ' shops', '每月 RM' + str(SB['m']) + ' 或每年 RM' + SB['yf'] + '，前 ' + str(SB['launch']) + ' 家店锁定开业价')),
+    (Z('Rule we keep', '我们坚守的原则'), Z('Rewards are for visits, never for reviews', '奖励只给到店消费，从不用来换评价')),
 ]
+
+
+def sb_define():
+    facts = ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in SB_FACTS)
+    return f'''    <section class="tile" id="what">
+      <div class="wrap sbx-define">
+        <div data-rv>
+          <div class="eyebrow">{esc(Z('In one paragraph', '一段话说明'))}</div>
+          <h2 class="h2">{esc(Z('What is Scan Buddy?', '什么是 Scan Buddy？'))}</h2>
+          <p class="sbx-define-p">{esc(SB_DEFINE)}</p>
+        </div>
+        <dl class="sbx-facts" data-rv>{facts}</dl>
+      </div>
+    </section>'''
+
+
+# ------------------------------------------------ everything included
+SB_FEATURES = [
+    ('star', Z('Reviews and posts', '评价与贴文'), Z('Google reviews, Facebook reviews, Dianping and Xiaohongshu, where the photos, title and text are handed to the app. Plus an Instagram Story image maker.', 'Google 评价、Facebook 评价、大众点评和小红书（照片、标题和内文直接带进 App），还有 Instagram 限时动态图片制作。')),
+    ('users', Z('Follow buttons', '一键关注'), Z('Customers follow your Facebook, Instagram, TikTok and Xiaohongshu from the same page, in one tap.', '顾客在同一个页面一键关注你的 Facebook、Instagram、TikTok 和小红书。')),
+    ('layers', Z('100 Xiaohongshu photo templates', '100 款小红书照片模板'), Z('Ready-made layouts so customer photos look good enough to post.', '现成版型，让顾客拍的照片一套就能发。')),
+    ('qr', Z('30 designer QR posters', '30 款设计师二维码海报'), Z('Print one for the counter, tables or door. The QR code never changes when you edit your links.', '印出来放柜台、桌上或门口。修改链接后，二维码也不用换。')),
+    ('coins', Z('Membership stamp card, no app', '会员集章卡，免下载'), Z('Up to 3 milestone rewards, a birthday treat and a return-visit voucher. Stamps by staff 4-digit code or automatic mode, with a 3-day streak alert.', '最多 3 个里程碑奖励、生日礼和回访优惠券。盖章可用员工 4 位数盖章码或自动模式，并有连续 3 天提醒。')),
+    ('calendar', Z('Shop campaigns', '店铺活动'), Z('Happy hour, weekday, limited-time and festival campaigns for your members.', '为会员设定欢乐时光、平日、限时和节日活动。')),
+    ('megaphone', Z('Private feedback', '私下反馈'), Z('Unhappy customers can tell you privately, so you can fix it fast. Public reviews are never blocked.', '不满意的顾客可以私下告诉你，让你尽快处理。公开评价从不被阻挡。')),
+    ('target', Z('Staff QR codes and leaderboard', '员工二维码与排行榜'), Z('Each staff member gets a QR code, and a leaderboard shows who invites the most customers.', '每位员工有自己的二维码，排行榜显示谁邀请的顾客最多。')),
+]
+
+
+def sb_features():
+    cards = ''.join(f'<div class="card" data-rv>{icon(ic)}<h3 class="card-t">{esc(t)}</h3><p class="card-d">{esc(d)}</p></div>' for ic, t, d in SB_FEATURES)
+    return f'''    <section class="tile tile-raise" id="features">
+      <div class="wrap">
+        {head(esc(Z('Everything in one QR code', '一个二维码，全部搞定')), esc(Z('What is included', '包含什么')), esc(Z('The merchant dashboard walks you through setup with a step-by-step checklist, in large, simple screens that any owner can use.', '商家后台用一步步的清单带你完成设置，画面大而简单，任何年龄的老板都会用。')))}
+        <div class="grid sbx-feats">{cards}</div>
+        <p class="sbx-note sbx-rule">{esc(Z('Rewards are for visits, never for reviews. Google does not allow incentives for reviews, so Scan Buddy keeps the two completely apart.', '奖励只给到店消费，从不用来换评价。Google 禁止以奖励换评价，所以 Scan Buddy 把两者完全分开。'))}</p>
+      </div>
+    </section>'''
+
+
+# ------------------------------------------------ FAQ (also FAQPage JSON-LD). First sentence answers the question directly.
+SB_PER_DAY = f"{SB['m'] / 30:.1f}"
+SB_PER_DAY_Y = f"{SB['y'] / 365:.1f}"
+SB_PRIVACY_LINK = Z('Read the privacy policy for the details.', '详情请看隐私政策。')
+SB_FAQ = [
+    (Z('What is Scan Buddy?', '什么是 Scan Buddy？'),
+     Z('Scan Buddy is a review and follower QR code for shops in Malaysia. Customers scan it, tap answers to 5 quick questions, and AI drafts a post in their own words that they publish themselves on Google, Facebook, Dianping or Xiaohongshu. The same page has follow buttons and a no-download membership stamp card.',
+       'Scan Buddy 是给马来西亚店家用的评价与粉丝二维码。顾客扫码、点选 5 道简单问题的答案，AI 就用他自己的内容写成贴文草稿，由他自己发到 Google、Facebook、大众点评或小红书。同一个页面还有一键关注按钮和免下载的会员集章卡。')),
+    (Z('How can my shop get more Google reviews in Malaysia?', '我的店在马来西亚怎样获得更多 Google 评价？'),
+     Z('Ask every customer at the right moment, and make it take less than a minute. Most happy customers never leave a review only because it feels like effort. A QR code on the counter, a short invitation from staff and a ready draft in the customer\'s own words remove that effort, which is exactly what Scan Buddy is built for.',
+       '在对的时机邀请每一位顾客，并让整个过程不到一分钟。大部分满意的顾客不留评价，只是因为觉得麻烦。柜台上的二维码、员工一句简短邀请，加上用顾客自己内容写好的草稿，就能消除这份麻烦，这正是 Scan Buddy 的用途。')),
+    (Z('Is it allowed to ask customers for Google reviews?', '可以主动请顾客写 Google 评价吗？'),
+     Z('Yes. Google allows businesses to ask customers for reviews. Ask everyone in the same way, do not offer anything in return, and do not invite only the customers you expect to be happy. Each review must come from a real customer about a real visit.',
+       '可以。Google 允许商家邀请顾客留评价。要用同样方式邀请每一位顾客，不提供任何回报，也不要只挑你觉得会满意的顾客。每则评价都必须来自真实顾客、关于真实的消费体验。')),
+    (Z('Can I give a discount or gift for a Google review?', '可以用折扣或礼物换 Google 评价吗？'),
+     Z('No. Google\'s policy does not allow money, discounts, free items or any other incentive in exchange for reviews, and reviews that break the rule can be removed. That is why Scan Buddy never ties rewards to reviews: stamps, birthday treats and vouchers are for visits, not for posting.',
+       '不可以。Google 的政策禁止用金钱、折扣、免费商品或任何奖励来换评价，违规的评价可能会被删除。所以 Scan Buddy 从不把奖励和评价挂钩：盖章、生日礼和优惠券都是给到店消费的，不是给发评价的。')),
+    (Z('How does a Google review QR code work?', 'Google 评价二维码是怎么运作的？'),
+     Z('The QR code opens a page on the customer\'s phone that leads to your review form. With a plain review link, the customer lands on an empty box and has to think of what to write. With Scan Buddy, they first tap answers to 5 quick questions, AI turns them into a draft in their own words, and they copy it and post it on your Google profile themselves.',
+       '二维码会在顾客手机上打开一个页面，带他去你的评价表格。如果只用普通评价链接，顾客看到的是一个空白框，要自己想写什么。用 Scan Buddy，顾客先点选 5 道简单问题的答案，AI 把答案写成他自己口吻的草稿，他复制后自己发到你的 Google 商家资料。')),
+    (Z('Do my customers need to download an app?', '顾客需要下载 App 吗？'),
+     Z('No. Any phone camera scans the code and the page opens in the browser. The membership stamp card also works in the browser, with nothing to install.',
+       '不需要。用任何手机相机扫码，页面就会在浏览器打开。会员集章卡也是在浏览器里使用，什么都不用安装。')),
+    (Z('Which platforms does Scan Buddy support?', 'Scan Buddy 支持哪些平台？'),
+     Z('Google reviews, Facebook reviews, Dianping and Xiaohongshu, plus an Instagram Story image maker. Follow buttons cover Facebook, Instagram, TikTok and Xiaohongshu. Lemon8, Threads, TikTok and Shopee are coming soon.',
+       '支持 Google 评价、Facebook 评价、大众点评和小红书，还有 Instagram 限时动态图片制作。一键关注按钮支持 Facebook、Instagram、TikTok 和小红书。Lemon8、Threads、TikTok 和 Shopee 即将推出。')),
+    (Z('How does Scan Buddy help with Xiaohongshu?', 'Scan Buddy 怎样帮店家做小红书？'),
+     Z('Scan Buddy hands the photos, a title and the text to the Xiaohongshu app, so the customer only checks the note and posts it. 100 Xiaohongshu photo templates help their photos look ready to share. It suits Malaysian shops that want to be found by Chinese-speaking locals and tourists who search Xiaohongshu before they visit.',
+       'Scan Buddy 会把照片、标题和内文直接带进小红书 App，顾客只要确认笔记就能发布。100 款小红书照片模板让照片一套就好看。很适合想被出门前会先搜小红书的本地华人和游客找到的马来西亚店家。')),
+    (Z('Which languages does Scan Buddy support?', 'Scan Buddy 支持哪些语言？'),
+     Z('The customer page works in English, Simplified Chinese, Traditional Chinese and Bahasa Melayu, and AI writes the draft in the language the customer chooses. The merchant dashboard is in English or Chinese.',
+       '顾客页面有英文、简体中文、繁体中文和马来文，AI 会用顾客选择的语言写草稿。商家后台有英文和中文。')),
+    (Z('Does Scan Buddy write fake reviews or post for customers?', 'Scan Buddy 会写假评价或替顾客发布吗？'),
+     Z('No. Customers always post themselves, on their own account. The AI only writes from what the customer chose and typed, never adds details they did not give, and the customer can edit the draft before posting.',
+       '不会。评价一定由顾客用自己的账号发布。AI 只根据顾客选择和填写的内容来写，不会加入顾客没提到的细节，顾客发布前也可以修改草稿。')),
+    (Z('What if a customer had a bad experience?', '如果顾客体验不好怎么办？'),
+     Z('They can still post publicly, or choose to send you a private note instead. The private feedback path lets you hear about problems quickly and make things right. Scan Buddy does not filter or hide negative reviews.',
+       '他们一样可以公开发布评价，也可以选择私下留言给你。私下反馈让你更快知道问题并及时处理。Scan Buddy 不会过滤或隐藏负评。')),
+    (Z('How does the Scan Buddy stamp card work?', 'Scan Buddy 集章卡怎么运作？'),
+     Z('Customers join your membership from the same QR page and collect a digital stamp on each visit, with no app download. You set up to 3 milestone rewards, and can add a birthday treat, a return-visit voucher and shop campaigns such as happy hour, weekday, limited-time or festival offers.',
+       '顾客在同一个扫码页面加入你的会员，每次到店集一个电子印章，不用下载 App。你可以设定最多 3 个里程碑奖励，也可以加上生日礼、回访优惠券，以及欢乐时光、平日、限时或节日等店铺活动。')),
+    (Z('How do I stop customers from abusing the stamp card?', '怎样防止顾客滥用集章卡？'),
+     Z('Use the staff stamp code. In this mode a stamp is only given when a staff member enters their 4-digit code, so customers cannot stamp themselves. If you prefer speed, switch to automatic mode, and the 3-day streak alert helps you keep an eye on repeat stamps.',
+       '使用员工盖章码。在这个模式下，只有员工输入自己的 4 位数盖章码才会盖章，顾客无法自己盖。如果想要更快，可以改用自动模式，连续 3 天提醒也能帮你留意重复盖章。')),
+    (Z('What happens after I pay, and how long does setup take?', '付款后会怎样？设置要多久？'),
+     Z('Your invite code appears on screen right after payment, and most shops are collecting reviews within a day or two. You register your shop and upload your business registration, which we usually approve within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
+       '付款后邀请码马上显示在画面上，大部分店家一两天内就能开始收集评价。你登记店铺并上传营业执照，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。')),
+    (Z('How much does Scan Buddy cost per day, and can I cancel?', 'Scan Buddy 每天多少钱？可以取消吗？'),
+     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime; access continues until the end of the period you paid for. Scan Buddy is also included in the TCM Membership.',
+       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消，已付款的期间结束前仍可使用。TCM 会员也已包含 Scan Buddy。')),
+    (Z('Is customer data safe, and does Scan Buddy follow the PDPA?', '顾客资料安全吗？Scan Buddy 符合 PDPA 吗？'),
+     Z('Yes. Scan Buddy is run by Top Creation Media under Malaysia\'s Personal Data Protection Act 2010 (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
+       '是的。Scan Buddy 由 Top Creation Media 依据马来西亚《2010 年个人资料保护法》（PDPA）营运。顾客写贴文不需要填名字，每家店只看得到自己的会员和私下意见，我们也不会出售个人资料。'),
+     '/privacy'),
+    (Z('What kinds of businesses is Scan Buddy for?', 'Scan Buddy 适合哪些行业？'),
+     Z('Any business that customers visit in person: cafés, restaurants, bakeries, salons, spas, clinics, gyms, tuition centres, retail shops and hotels. When you set up, you pick your industry and AI writes 5 questions for it, which you can edit.',
+       '任何有顾客上门的生意都适合：咖啡店、餐厅、面包店、美容院、水疗、诊所、健身房、补习中心、零售店和酒店。设置时选好行业，AI 就会为你写好 5 道问题，你可以随意修改。')),
+    (Z('How is Scan Buddy different from an NFC review card or review stand?', 'Scan Buddy 和 NFC 评价卡、评价立牌有什么不同？'),
+     Z('An NFC card or review stand usually opens one review link, and the customer still has to think of what to write. Scan Buddy works with any phone camera, helps the customer write in their own words, covers Google, Facebook, Dianping and Xiaohongshu, and adds follow buttons, a membership stamp card and private feedback. You can also change your links anytime without reprinting.',
+       'NFC 评价卡或评价立牌通常只打开一个评价链接，顾客还是要自己想写什么。Scan Buddy 用任何手机相机都能扫，帮顾客用自己的话写好内容，支持 Google、Facebook、大众点评和小红书，还有一键关注、会员集章卡和私下反馈。链接随时可以改，不用重印。')),
+]
+from insights import PAIRS as _PAIRS
+for _f in SB_FAQ:
+    if len(_f) > 2:   # the FAQPage text includes the link sentence, so register that pair too
+        Z(_f[1] + ' ' + SB_PRIVACY_LINK, _PAIRS[' '.join(_f[1].split())] + _PAIRS[SB_PRIVACY_LINK])
+
+
+def sb_faq_items():
+    """(question, answer) pairs for FAQPage JSON-LD: a linked sentence is appended as plain text."""
+    return [(f[0], f[1] + (' ' + SB_PRIVACY_LINK if len(f) > 2 else '')) for f in SB_FAQ]
+
+
+def sb_faq_section():
+    rows = []
+    for f in SB_FAQ:
+        link = f' <a href="{f[2]}">{esc(SB_PRIVACY_LINK)}</a>' if len(f) > 2 else ''
+        rows.append(f'        <details><summary>{esc(f[0])}</summary><p>{esc(f[1])}{link}</p></details>')
+    return f'''    <section class="tile tile-raise" id="faq">
+      <div style="max-width:900px;margin:0 auto">
+        {head(esc(Z('Questions, answered.', '常见问题')), 'FAQ', style='margin-bottom:48px')}
+        <div class="faq" data-rv>
+{chr(10).join(rows)}
+      </div>
+      </div>
+    </section>'''
+
+
+# ------------------------------------------------ HowTo (customer flow) and offers for JSON-LD
+def sb_howto_ld():
+    return {'@type': 'HowTo', 'name': Z('How a customer leaves a review with Scan Buddy', '顾客怎样用 Scan Buddy 留评价'),
+            'description': Z('Four steps, about one minute, on the customer\'s own phone. No app download.', '4 个步骤，大约一分钟，在顾客自己的手机上完成，不用下载 App。'),
+            'totalTime': 'PT1M', 'tool': [{'@type': 'HowToTool', 'name': Z('A phone camera', '手机相机')}],
+            'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': SITE + 'scan-buddy#how'}
+                     for i, (_, _, t, d, _, _) in enumerate(SB_CUSTOMER_STEPS, 1)]}
+
+
+def sb_offers_ld():
+    def offer(name, price, unit, dur, pay):
+        return {'@type': 'Offer', 'name': name, 'price': str(price), 'priceCurrency': 'MYR', 'url': PAY[pay],
+                'availability': 'https://schema.org/InStock', 'category': 'subscription',
+                'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(price), 'priceCurrency': 'MYR',
+                                       'unitCode': unit, 'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': unit}}}
+    return [offer(Z('Scan Buddy monthly (launch price)', 'Scan Buddy 月付（开业价）'), SB['m'], 'MON', 'P1M', 'sb_m'),
+            offer(Z('Scan Buddy yearly (launch price)', 'Scan Buddy 年付（开业价）'), SB['y'], 'ANN', 'P1Y', 'sb_y')]
+
+
+# ------------------------------------------------ guides row (Insights articles about reviews and loyalty)
+SB_GUIDES = ['get-more-google-reviews-malaysia', 'google-review-qr-code', 'digital-stamp-card-malaysia']
+
+
+def sb_guides():
+    import insights as _INS
+    arts = {a['slug']: a for a in _INS.ARTICLES}
+    cards = ''.join(f'''<a class="post-card" href="/insights/{s}" data-rv>
+          <h3 class="h3">{esc(arts[s]['short'])}</h3>
+          <p>{esc(arts[s]['card'])}</p>
+          <span class="post-more">{esc(_INS.LABELS['readmore'])} {ARROW}</span>
+        </a>''' for s in SB_GUIDES if s in arts)
+    return f'''    <section class="tile" id="guides">
+      <div class="wrap">
+        {head(esc(Z('Guides for more reviews and regulars', '更多评价与回头客的指南')), esc(Z('Guides', '指南')))}
+        <div class="post-grid">{cards}</div>
+      </div>
+    </section>'''
 
 
 def sb_page():
     return f'''{sb_hero()}
 
+{sb_define()}
+
 {sb_results()}
 
 {sb_customer_flow()}
+
+{sb_features()}
 
 {sb_merchant_flow()}
 
@@ -308,8 +489,10 @@ def sb_page():
 
 {sb_plans()}
 
-{faq_section(SB_FAQ, 'tile-raise', esc(Z('Questions, answered.', '常见问题')))}
+{sb_faq_section()}
+
+{sb_guides()}
 
 {cta(esc(Z('Start collecting real reviews this week.', '这个星期就开始收集真实评价。')), esc(Z('Questions first? WhatsApp us and we will show you a live demo.', '想先了解？WhatsApp 我们，给你看实际示范。')), Z('Ask us on WhatsApp', 'WhatsApp 我们'), Z("Hi, I'd like to know more about Scan Buddy.", '你好，我想了解 Scan Buddy。'))}'''
 
-SB_APP_DESC = Z('A review and follower QR code for shops: customers tap a few answers, AI drafts a genuine review they post on Google, Xiaohongshu, Facebook or Dianping, and they can follow the shop on Facebook, Instagram, TikTok and Xiaohongshu.', '给店铺用的评价与粉丝二维码：顾客点选几个答案，AI 写成真实评价让他发到 Google、小红书、Facebook 或大众点评，还能关注店家的 Facebook、Instagram、TikTok 和小红书。')
+SB_APP_DESC = Z('A review, follower and membership QR code for shops in Malaysia: customers tap answers to 5 quick questions, AI drafts a genuine post in their own words that they post on Google, Facebook, Dianping or Xiaohongshu, and they can follow the shop and join its digital stamp card with no app download.', '给马来西亚店家用的评价、粉丝与会员二维码：顾客点选 5 道简单问题的答案，AI 用他自己的内容写成真实贴文，让他发到 Google、Facebook、大众点评或小红书，还能关注店家并加入电子集章卡，不用下载 App。')

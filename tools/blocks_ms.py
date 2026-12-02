@@ -1,0 +1,228 @@
+# Scan Buddy in Bahasa Melayu (/ms/scan-buddy). exec'd inside build_site.py after blocks_sb.py.
+# The site has no full /ms mirror: this one page is written directly in Malay here (no Z(), so
+# nothing goes into the Chinese dictionary) and written to deploy/ms/scan-buddy.html by
+# ms_scan_buddy_page(). build_zh only reads deploy/*.html and deploy/insights/*.html, so it never
+# touches deploy/ms/. Prices and payment links come from SB and PAY (blocks_v2.py).
+
+MS_SLUG = 'ms/scan-buddy'
+MS_TITLE = 'Scan Buddy | Dapatkan Lebih Banyak Ulasan Google di Malaysia | TCM'
+MS_DESC = ('Scan Buddy: satu kod QR untuk ulasan Google, Facebook dan Xiaohongshu yang tulen, serta pengikut '
+           'Instagram dan TikTok. AI bantu pelanggan menulis. RM99 sebulan.')
+MS_WA = 'Hai, saya nak tahu lebih lanjut tentang Scan Buddy.'
+MS_PER_DAY = f"{SB['m'] / 30:.2f}"
+MS_PER_MONTH_Y = round(SB['y'] / 12)
+
+
+def _ms_shot(name, alt, eager=False):
+    """English screenshot only (the customer page itself also runs in Bahasa Melayu)."""
+    return (f'<img src="/assets/sb/sb-ui-{name}-en.webp?v={SHOT_V}" alt="{esc(alt)}" width="780" height="1560" '
+            f'loading="{"eager" if eager else "lazy"}" decoding="async">')
+
+
+MS_DEFINE = ('Scan Buddy ialah kod QR untuk ulasan, pengikut dan keahlian bagi kedai di Malaysia, dibangunkan oleh '
+             'Top Creation Media. Pelanggan imbas satu kod QR di kaunter atau di meja, tekan jawapan kepada 5 soalan '
+             'ringkas, dan AI sediakan draf hantaran dalam kata-kata mereka sendiri, sama ada dalam Bahasa Melayu, '
+             'English atau Cina. Pelanggan sendiri yang siarkan di Google, Facebook, Dianping atau Xiaohongshu. Di '
+             'halaman yang sama, mereka boleh follow Facebook, Instagram, TikTok dan Xiaohongshu anda serta sertai '
+             'kad cop digital anda, tanpa perlu muat turun sebarang app.')
+
+MS_STEPS = [
+    ('platform', 'Imbas kod QR', 'Kamera telefon apa pun boleh buka halaman kedai anda terus di pelayar. Tak perlu muat turun apa-apa.',
+     'Halaman Scan Buddy tempat pelanggan memilih platform'),
+    ('questions', 'Tekan beberapa jawapan', 'Apa yang dipesan, macam mana rasanya, datang sempena apa. 5 soalan ringkas ikut jenis perniagaan anda. Lebih kurang seminit.',
+     'Pelanggan menjawab dengan menekan pilihan'),
+    ('draft', 'Semak draf, kemudian siarkan', 'AI tulis ulasan yang bunyi semula jadi berdasarkan jawapan pelanggan sahaja. Mereka boleh ubah, salin dengan satu tekan dan siarkan sendiri.',
+     'Draf ulasan yang ditulis AI dengan butang salin'),
+    ('dash', 'Anda pantau hasilnya', 'Papan pemuka menunjukkan imbasan, hantaran, ahli dan cop minggu ini, dengan maklum balas peribadi dalam peti masuk tersendiri.',
+     'Halaman utama papan pemuka peniaga Scan Buddy'),
+]
+
+MS_FEATURES = [
+    ('star', 'Ulasan dan hantaran', 'Ulasan Google, ulasan Facebook, Dianping dan Xiaohongshu (gambar, tajuk dan teks terus dihantar ke app). Juga pembuat imej Instagram Story.'),
+    ('users', 'Butang follow', 'Pelanggan follow Facebook, Instagram, TikTok dan Xiaohongshu anda dari halaman yang sama, dengan satu tekan.'),
+    ('layers', '100 templat foto Xiaohongshu', 'Susun atur siap pakai supaya gambar pelanggan nampak cantik dan sedia untuk disiarkan.'),
+    ('qr', '30 poster QR rekaan pereka', 'Cetak satu untuk kaunter, meja atau pintu. Kod QR tak berubah walaupun anda tukar pautan.'),
+    ('coins', 'Kad cop keahlian, tanpa app', 'Sehingga 3 ganjaran pencapaian, hadiah hari jadi dan baucar kunjungan semula. Cop melalui kod 4 digit staf atau mod automatik, dengan amaran berturut-turut 3 hari.'),
+    ('calendar', 'Kempen kedai', 'Kempen happy hour, hari biasa, masa terhad dan perayaan untuk ahli anda.'),
+    ('megaphone', 'Maklum balas peribadi', 'Pelanggan yang kurang puas hati boleh beritahu anda secara peribadi, supaya anda cepat betulkan. Ulasan awam tidak pernah disekat.'),
+    ('target', 'Kod QR staf dan papan pendahulu', 'Setiap staf ada kod QR sendiri, dan papan pendahulu tunjuk siapa yang paling banyak ajak pelanggan.'),
+]
+
+MS_PLAN_FEATS = ['Ulasan Google', 'Hantaran Xiaohongshu', 'Ulasan Facebook', 'Ulasan Dianping (大众点评)',
+                 'Butang follow: Facebook, Instagram, TikTok, Xiaohongshu', 'Kad cop keahlian dan tawaran hari jadi',
+                 'AI tulis ulasan dalam 4 bahasa', 'Jejak imbasan']
+
+MS_FAQ = [
+    ('Apa itu Scan Buddy?',
+     'Scan Buddy ialah kod QR ulasan dan pengikut untuk kedai di Malaysia. Pelanggan imbas, tekan jawapan kepada 5 soalan ringkas, dan AI sediakan draf dalam kata-kata mereka sendiri untuk mereka siarkan di Google, Facebook, Dianping atau Xiaohongshu. Halaman yang sama ada butang follow dan kad cop keahlian tanpa app.'),
+    ('Macam mana nak dapat lebih banyak ulasan Google untuk kedai saya?',
+     'Ajak setiap pelanggan pada masa yang sesuai, dan pastikan prosesnya kurang dari seminit. Ramai pelanggan yang puas hati tak tinggalkan ulasan cuma sebab rasa leceh. Kod QR di kaunter, ajakan ringkas daripada staf dan draf siap dalam kata-kata pelanggan sendiri menghapuskan rasa leceh itu.'),
+    ('Boleh ke saya minta pelanggan tulis ulasan Google?',
+     'Boleh. Google membenarkan perniagaan meminta ulasan daripada pelanggan. Ajak semua pelanggan dengan cara yang sama, jangan beri apa-apa sebagai balasan, dan jangan pilih hanya pelanggan yang anda jangka akan puas hati.'),
+    ('Boleh saya beri diskaun atau hadiah untuk ulasan Google?',
+     'Tidak boleh. Polisi Google tidak membenarkan wang, diskaun, barang percuma atau sebarang insentif sebagai balasan untuk ulasan, dan ulasan yang melanggar peraturan boleh dipadam. Sebab itu Scan Buddy tidak pernah kaitkan ganjaran dengan ulasan: cop, hadiah hari jadi dan baucar adalah untuk kunjungan, bukan untuk menyiarkan ulasan.'),
+    ('Pelanggan perlu muat turun app ke?',
+     'Tidak. Kamera telefon apa pun boleh imbas kod itu dan halaman terus dibuka di pelayar. Kad cop keahlian juga berfungsi di pelayar, tanpa perlu pasang apa-apa.'),
+    ('Platform apa yang disokong?',
+     'Ulasan Google, ulasan Facebook, Dianping dan Xiaohongshu, serta pembuat imej Instagram Story. Butang follow untuk Facebook, Instagram, TikTok dan Xiaohongshu. Lemon8, Threads, TikTok dan Shopee akan datang tidak lama lagi.'),
+    ('Bahasa apa yang disokong?',
+     'Halaman pelanggan ada dalam Bahasa Melayu, English, Cina Ringkas dan Cina Tradisional, dan AI tulis draf dalam bahasa yang pelanggan pilih. Papan pemuka peniaga dalam English atau Cina.'),
+    ('Adakah Scan Buddy tulis ulasan palsu atau siarkan bagi pihak pelanggan?',
+     'Tidak. Pelanggan sentiasa siarkan sendiri, menggunakan akaun mereka sendiri. AI hanya menulis berdasarkan apa yang pelanggan pilih dan taip, tidak menambah butiran yang mereka tidak beri, dan pelanggan boleh ubah draf sebelum siarkan.'),
+    ('Macam mana kad cop berfungsi, dan macam mana nak elak salah guna?',
+     'Pelanggan sertai keahlian anda dari halaman QR yang sama dan kumpul satu cop digital setiap kali datang. Anda tetapkan sehingga 3 ganjaran pencapaian. Untuk elak salah guna, guna kod cop staf: cop hanya diberi apabila staf masukkan kod 4 digit mereka, jadi pelanggan tak boleh cop sendiri.'),
+    ('Apa jadi selepas saya bayar, dan berapa lama nak set up?',
+     'Kod jemputan muncul di skrin sejurus selepas pembayaran, dan kebanyakan kedai sudah boleh kumpul ulasan dalam sehari dua. Anda daftar kedai dan muat naik pendaftaran perniagaan, yang biasanya kami luluskan dalam satu hari bekerja. Senarai semak langkah demi langkah di papan pemuka akan bimbing anda seterusnya.'),
+    ('Berapa harga Scan Buddy, dan boleh batal ke?',
+     f'RM{SB["m"]} sebulan, atau RM{SB["yf"]} setahun (jimat RM{SB["save"]}). Itu lebih kurang RM{MS_PER_DAY} sehari. {SB["launch"]} kedai pertama kekal dengan harga pelancaran ini selagi langganan aktif. Bayaran melalui kad dengan Stripe, dan anda boleh batal bila-bila masa; akses kekal sehingga hujung tempoh yang sudah dibayar.'),
+    ('Adakah data pelanggan selamat dan mematuhi PDPA?',
+     'Ya. Scan Buddy dikendalikan oleh Top Creation Media di bawah Akta Perlindungan Data Peribadi 2010 (PDPA). Pelanggan tidak perlu beri nama untuk menulis hantaran, setiap kedai hanya nampak ahli dan nota peribadi kedai sendiri, dan kami tidak menjual data peribadi.'),
+    ('Scan Buddy sesuai untuk perniagaan apa?',
+     'Apa-apa perniagaan yang pelanggan datang sendiri: kafe, restoran, kedai roti, salun, spa, klinik, gim, pusat tuisyen, kedai runcit dan hotel. Semasa set up, anda pilih industri dan AI tulis 5 soalan yang sesuai, yang boleh anda ubah.'),
+    ('Apa beza Scan Buddy dengan kad NFC ulasan atau stand ulasan?',
+     'Kad NFC atau stand ulasan biasanya hanya buka satu pautan ulasan, dan pelanggan masih perlu fikir sendiri nak tulis apa. Scan Buddy berfungsi dengan kamera telefon apa pun, bantu pelanggan menulis dalam kata-kata sendiri, sokong Google, Facebook, Dianping dan Xiaohongshu, serta ada butang follow, kad cop keahlian dan maklum balas peribadi.'),
+]
+
+
+def _ms_plan(name, price, unit, note, label, pay, flag='', best=False):
+    fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
+    return f'''<div class="plan{' plan-best' if best else ''}" data-rv>
+            <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
+            <div class="plan-price"><span class="plan-cur">RM</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <p class="plan-note">{note}</p>
+            {ticks(MS_PLAN_FEATS)}
+            <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{PAY[pay]}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
+          </div>'''
+
+
+def ms_body():
+    plats = ''.join(f'<span class="sbx-plat sbx-plat-{k}">{esc(n)}</span>' for k, n in PLATFORMS_ROW)
+    chips = ''.join(f'<li>{esc(t)}</li>' for t in ('Tiada app perlu dimuat turun', 'BM, English & 中文', 'Lebih kurang 1 minit untuk pelanggan', 'Batal bila-bila masa'))
+    langs = ('<nav class="sbx-langs rise" aria-label="Bahasa"><a href="/scan-buddy" hreflang="en" lang="en">EN</a><span aria-hidden="true">·</span>'
+             '<a href="/zh/scan-buddy" hreflang="zh-Hans" lang="zh-Hans">中文</a><span aria-hidden="true">·</span>'
+             '<a href="/ms/scan-buddy" hreflang="ms" lang="ms" aria-current="page">BM</a></nav>')
+    steps = ''.join(f'<li class="sbx-step" data-rv><div class="sbx-step-media">{_phone(_ms_shot(n, alt), "sbx-phone-sm")}</div><div class="sbx-step-n">{i:02d}</div>'
+                    f'<h3 class="sbx-step-t">{esc(t)}</h3><p class="sbx-step-d">{esc(d)}</p></li>' for i, (n, t, d, alt) in enumerate(MS_STEPS, 1))
+    feats = ''.join(f'<div class="card" data-rv>{icon(ic)}<h3 class="card-t">{esc(t)}</h3><p class="card-d">{esc(d)}</p></div>' for ic, t, d in MS_FEATURES)
+    facts = ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in (
+        ('Untuk', 'Kafe, restoran, salun, klinik, gim, kedai runcit dan mana-mana kedai yang pelanggan datang sendiri'),
+        ('Platform', 'Google, Facebook, Dianping, Xiaohongshu dan Instagram Story. Lemon8, Threads, TikTok dan Shopee akan datang.'),
+        ('App pelanggan', 'Tiada. Terus dibuka di pelayar telefon.'),
+        ('Harga', f'RM{SB["m"]} sebulan atau RM{SB["yf"]} setahun, harga pelancaran dikunci untuk {SB["launch"]} kedai pertama'),
+        ('Prinsip kami', 'Ganjaran untuk kunjungan, bukan untuk ulasan')))
+    faq = '\n'.join(f'        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in MS_FAQ)
+    return f'''    <section class="sbx-hero">
+      {arches('arches-side')}
+      <div class="wrap sbx-hero-grid">
+        <div class="sbx-hero-copy">
+          <div class="crumbs rise"><a href="/">Utama</a> / <a href="/ai-tools">Alat AI</a> / Scan Buddy</div>
+          {langs}
+          {('<img class="sbx-logo rise" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
+          <div class="eyebrow rise">Scan Buddy · Ulasan &amp; pengikut secara automatik</div>
+          <h1 class="h1 rise" style="animation-delay:.05s">Jadikan setiap pelanggan <span class="accent">ulasan, hantaran dan pengikut.</span></h1>
+          <p class="lede rise" style="animation-delay:.15s">Satu kod QR di kaunter. Pelanggan tekan beberapa jawapan, AI tukar kata-kata mereka sendiri menjadi ulasan yang mereka siarkan sendiri di Google, Facebook, Dianping atau Xiaohongshu. Mereka juga boleh follow Instagram, TikTok dan Facebook anda dengan satu tekan.</p>
+          <div class="sbx-plats rise" style="animation-delay:.22s" aria-label="Platform yang disokong">{plats}</div>
+          <div class="btn-row rise" style="animation-delay:.3s">
+            <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">Mula dengan RM{SB['m']} sebulan</a>
+            <a class="btn btn-ghost btn-lg" href="#cara">Lihat cara ia berfungsi</a>
+          </div>
+          <p class="sbx-launch rise" style="animation-delay:.34s"><b>Harga pelancaran</b>{SB['launch']} kedai pertama kunci RM{SB['m']} sebulan</p>
+          <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
+        </div>
+        <div class="sbx-hero-visual rise" style="animation-delay:.2s">
+          {_photo('scan', 'Pelanggan mengimbas stand QR Scan Buddy di kaunter kafe', cls='sbx-hero-photo')}
+          {_phone(_ms_shot('draft', 'Draf ulasan yang ditulis AI daripada jawapan pelanggan', eager=True), 'sbx-hero-phone')}
+          <div class="sbx-float" aria-hidden="true"><b>Draf ulasan siap</b><span>Daripada jawapan pelanggan sendiri</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile" id="apa">
+      <div class="wrap sbx-define">
+        <div data-rv>
+          <div class="eyebrow">Dalam satu perenggan</div>
+          <h2 class="h2">Apa itu Scan Buddy?</h2>
+          <p class="sbx-define-p">{esc(MS_DEFINE)}</p>
+        </div>
+        <dl class="sbx-facts" data-rv>{facts}</dl>
+      </div>
+    </section>
+
+    <section class="tile tile-dark" id="cara">
+      <div class="wrap">
+        {head('Cara ia berfungsi', '4 langkah, lebih kurang 1 minit', 'Pelanggan sentiasa siarkan ulasan sendiri, dalam kata-kata mereka sendiri. Scan Buddy tidak pernah siarkan bagi pihak mereka dan tidak mereka-reka butiran yang mereka tidak beri.')}
+        <ol class="sbx-steps">{steps}</ol>
+      </div>
+    </section>
+
+    <section class="tile tile-raise" id="ciri">
+      <div class="wrap">
+        {head('Semuanya dalam satu kod QR', 'Apa yang termasuk', 'Papan pemuka peniaga bimbing anda dengan senarai semak langkah demi langkah, dengan skrin yang besar dan mudah, sesuai untuk pemilik kedai semua peringkat umur.')}
+        <div class="grid sbx-feats">{feats}</div>
+        <p class="sbx-note sbx-rule">Ganjaran untuk kunjungan, bukan untuk ulasan. Google tidak membenarkan insentif untuk ulasan, jadi Scan Buddy asingkan kedua-duanya sepenuhnya.</p>
+      </div>
+    </section>
+
+    <section class="tile tile-dark" id="plans">
+      <div class="wrap">
+        {head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')}
+        <div class="plans">
+          {_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')}
+          {_ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True)}
+        </div>
+        <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
+        <div class="offer" data-rv>
+          <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, RM{MEM['m']} sebulan atau RM{MEM['ytotal']} setahun.</span></div>
+          <a class="btn btn-ghost btn-sm" href="/membership">Lihat Keahlian</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile tile-raise" id="soalan">
+      <div style="max-width:900px;margin:0 auto">
+        {head('Soalan lazim', 'FAQ', style='margin-bottom:48px')}
+        <div class="faq" data-rv>
+{faq}
+      </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      {arches('arches-centre')}
+      <h2 class="h2" data-rv>Mula kumpul ulasan sebenar minggu ini.</h2>
+      <p class="lede" data-rv>Ada soalan dulu? WhatsApp kami dan kami tunjukkan demo secara langsung.</p>
+      <div class="btn-row" data-rv><a class="btn btn-primary btn-lg" href="{wa(MS_WA)}" onclick="{CONV}" target="_blank" rel="noopener">WhatsApp kami</a></div>
+      <div class="cta-meta" data-rv><span>Malaysia · Singapura</span><span>BM · English · 中文</span></div>
+    </section>'''
+
+
+def ms_ld():
+    url = SITE + MS_SLUG
+
+    def offer(name, price, unit, dur, pay):
+        return {'@type': 'Offer', 'name': name, 'price': str(price), 'priceCurrency': 'MYR', 'url': PAY[pay],
+                'availability': 'https://schema.org/InStock', 'category': 'subscription',
+                'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(price), 'priceCurrency': 'MYR', 'unitCode': unit,
+                                       'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': unit}}}
+    return {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': MS_TITLE.split(' | ')[0], 'description': MS_DESC, 'inLanguage': 'ms',
+         'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': SITE + 'scan-buddy#app'}},
+        {'@type': 'SoftwareApplication', '@id': SITE + 'scan-buddy#app', 'name': 'Scan Buddy', 'description': MS_DEFINE, 'url': url,
+         'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'inLanguage': ['ms', 'en', 'zh-Hans'], 'publisher': {'@id': ORG_ID},
+         'offers': [offer('Scan Buddy bulanan (harga pelancaran)', SB['m'], 'MON', 'P1M', 'sb_m'),
+                    offer('Scan Buddy tahunan (harga pelancaran)', SB['y'], 'ANN', 'P1Y', 'sb_y')]},
+        {'@type': 'HowTo', 'name': 'Cara pelanggan tinggalkan ulasan dengan Scan Buddy', 'inLanguage': 'ms', 'totalTime': 'PT1M',
+         'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': url + '#cara'} for i, (_, t, d, _) in enumerate(MS_STEPS[:3], 1)]},
+        {'@type': 'FAQPage', 'inLanguage': 'ms', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in MS_FAQ]}]}
+
+
+def ms_scan_buddy_page():
+    import re as _re
+    h = page(MS_SLUG, MS_TITLE, MS_DESC, 'scan', ms_ld(), ms_body())
+    h = h.replace('<html lang="en">', '<html lang="ms">', 1)
+    h = _re.sub(r'  <link rel="alternate"[^>]*>\n', '', h)
+    h = h.replace(f'<link rel="canonical" href="{SITE}{MS_SLUG}">', f'<link rel="canonical" href="{SITE}{MS_SLUG}">\n' + sb_alternates(), 1)
+    h = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n  <meta property="og:locale" content="ms_MY">', 1)
+    h = h.replace(f'href="/zh/{MS_SLUG}"', 'href="/zh/scan-buddy"')   # nav language button
+    return h

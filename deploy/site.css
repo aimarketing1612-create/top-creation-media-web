@@ -1731,3 +1731,23 @@ html[lang^="zh"] .sbx-hero .h1{max-width:12.5em}
 @media (max-width:420px){.sbr-mini-x{height:360px}}
 .sbr-mini-x{height:auto}.sbr-mini-x::after{display:none}
 .sbr-mini-x .sbr-note-user{font-size:0;gap:0}.sbr-mini-x .sbr-note-user .sbr-note-av{font-size:8px}
+
+/* ---------- Scan Buddy: language row, definition, features, guides ---------- */
+.sbx-langs{display:flex;align-items:center;gap:10px;margin:-10px 0 22px;font-size:14px;font-weight:700;color:var(--ink-3)}
+.sbx-langs a{padding:4px 2px;color:var(--ink-3);text-decoration:none;border-bottom:2px solid transparent}
+.sbx-langs a:hover{color:var(--ink)}
+html[lang="en"] .sbx-langs a[hreflang="en"],html[lang^="zh"] .sbx-langs a[hreflang="zh-Hans"],html[lang="ms"] .sbx-langs a[hreflang="ms"]{color:var(--ink);border-bottom-color:var(--purple)}
+.sbx-define{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.sbx-define .h2{margin-top:6px}
+.sbx-define-p{margin-top:22px;font-size:clamp(17px,1.45vw,20px);line-height:1.7;color:var(--ink-2);max-width:62ch}
+.sbx-facts{display:grid;gap:12px;margin:0}
+.sbx-facts>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:16px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.sbx-facts dt{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-d)}
+.sbx-facts dd{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.sbx-feats .card-d{font-size:15px}
+.sbx-rule{max-width:760px;margin:28px auto 0;text-align:center}
+.post-see a{color:var(--purple-d);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.post-see a svg{width:15px;height:15px;vertical-align:-2px}
+#guides .post-grid{max-width:1200px}
+@media (max-width:900px){.sbx-define{grid-template-columns:1fr;gap:28px}}
+@media (max-width:560px){.sbx-facts>div{grid-template-columns:1fr;gap:4px}}
