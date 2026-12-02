@@ -113,6 +113,7 @@ def sb_hero():
             <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始'))}</a>
             <a class="btn btn-ghost btn-lg" href="#how">{esc(Z('See how it works', '看看怎么运作'))}</a>
           </div>
+          <p class="sbx-launch rise" style="animation-delay:.34s"><b>{esc(Z('Launch price', '开业价'))}</b>{esc(Z('First ' + str(SB['launch']) + ' shops lock in RM' + str(SB['m']) + '/month', '前 ' + str(SB['launch']) + ' 家店锁定每月 RM' + str(SB['m'])))}</p>
           <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
         </div>
         <div class="sbx-hero-visual sbr-stack rise" style="animation-delay:.2s" aria-label="{esc(Z('Illustration of the results: more Google reviews, more Xiaohongshu notes and more followers', '效果示意图：更多 Google 评价、更多小红书笔记和更多粉丝'))}">
@@ -175,7 +176,7 @@ def sb_results():
             <p>{esc(Z('Every review, note, comment and follow puts your shop in front of new people. Some of them visit, and some of them scan and share too.', '每一则评价、笔记、留言和关注，都让新的人看到你的店。其中一些人会上门，再扫码分享，循环越转越大。'))}</p>
           </div>
           <div class="sbr-price" data-rv>
-            <small>{esc(Z('All of this for', '这一切只要'))}</small>
+            <small>{esc(Z('Launch price · first ' + str(SB['launch']) + ' shops', '开业价 · 前 ' + str(SB['launch']) + ' 家店'))}</small>
             <strong>RM{SB['m']}<span>{esc(Z('/month', '/月'))}</span></strong>
             <p>{esc(Z('About RM' + per_day + ' a day, less than a cup of coffee. Or RM' + SB['yf'] + ' a year (about RM' + per_day_y + ' a day, save RM' + str(SB['save']) + ').', '大约每天 RM' + per_day + '，比一杯咖啡还便宜。年付 RM' + SB['yf'] + '（约每天 RM' + per_day_y + '，省 RM' + str(SB['save']) + '）。'))}</p>
             <p class="sbr-vs">{esc(Z('Costs less than one influencer post, and it keeps working every day.', '比请网红发一篇文还便宜，而且每天都在帮你带客。'))}</p>
