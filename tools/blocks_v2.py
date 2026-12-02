@@ -6,14 +6,14 @@
 from insights import T as Z
 
 MEM = dict(m=350, y=250, ytotal='3,000', full='4,200', save='1,200')
-SB = dict(m=150, y=1388, yf='1,388', full='1,800', save=412, pct=23)
+SB = dict(m=99, y=888, yf='888', full='1,188', save=300, pct=25)
 SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan Buddy merchant sign-up
 # Stripe Payment Links. While a value is empty, that plan's button opens WhatsApp instead.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
 PAY = {'mem_m': 'https://buy.stripe.com/5kQaEY06Q1vcgMrcfmabK03',   # TCM Membership RM350 / month
        'mem_y': 'https://buy.stripe.com/6oU9AUf1Kb5MfIna7eabK04',   # TCM Membership RM3,000 / year
-       'sb_m': 'https://buy.stripe.com/4gM14o7zic9QdAfgvCabK06',    # Scan Buddy RM150 / month
-       'sb_y': 'https://buy.stripe.com/9B67sM7ziehY3ZFdjqabK05',    # Scan Buddy RM1,388 / year
+       'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month (launch price)
+       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year (launch price)
        'live': 'https://buy.stripe.com/5kQaEYcTC7TAbs7gvCabK00'}    # TCM Live Class RM2,500 one-off
 PORTAL = 'https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00'   # Stripe customer portal: change card, receipts, switch plan, cancel
 CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
