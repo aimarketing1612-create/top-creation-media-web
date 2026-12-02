@@ -91,7 +91,9 @@ class Tr(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         new = []
-        meta_text = tag == 'meta' and (a.get('name') == 'description' or a.get('property') in ('og:title', 'og:description'))
+        meta_text = tag == 'meta' and (a.get('name') in ('description', 'twitter:title', 'twitter:description')
+                                       or a.get('property') in ('og:title', 'og:description', 'og:image:alt'))
+        share_img = tag == 'meta' and (a.get('property') == 'og:image' or a.get('name') == 'twitter:image')
         switch = 'data-lang-switch' in a
         for k, v in attrs:
             if v is None:
@@ -103,6 +105,12 @@ class Tr(HTMLParser):
                 v = tr(v)
             elif k == 'content' and meta_text:
                 v = tr(v)
+            elif k == 'content' and share_img:      # share-preview image with Chinese text
+                v = v.replace('.jpg', '-zh.jpg')
+            elif k == 'content' and a.get('property') == 'og:locale':
+                v = 'zh_CN'
+            elif k == 'content' and a.get('property') == 'og:locale:alternate':
+                v = 'en_US'
             elif k == 'content' and a.get('property') == 'og:url':
                 v = zh_href_abs(v)
             elif k == 'href' and switch:

@@ -4,7 +4,7 @@
 PRIVACY_UPDATED = Z('Last updated: 1 December 2026', '最后更新：2026 年 12 月 1 日')
 PRIVACY_TITLE = 'Privacy Policy | Top Creation Media & Scan Buddy'
 PRIVACY_DESC = ('How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian '
-                'PDPA: what we collect, who processes it, how long we keep it, and how to ask for access or deletion.')
+                'PDPA, and how to ask for access or deletion.')
 
 PRIVACY = [
     ('who', Z('Who we are', '关于我们'), [

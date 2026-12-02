@@ -728,7 +728,7 @@ html[lang^="zh"] .mvp .split .lede{font-size:clamp(18px,1.4vw,23px)}
 .brand{position:relative}
 .brand img{animation:logo-wipe .9s var(--ease-out) both}
 @keyframes logo-wipe{from{clip-path:inset(0 100% 0 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
-.brand::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/250% 100% no-repeat;-webkit-mask:url(/assets/tcm-wordmark.webp) left center/contain no-repeat;mask:url(/assets/tcm-wordmark.webp) left center/contain no-repeat;animation:logo-shine 1.1s var(--ease-in-out) .9s both}
+.brand::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/250% 100% no-repeat;-webkit-mask:url(/assets/tcm-wordmark-400.webp) left center/contain no-repeat;mask:url(/assets/tcm-wordmark-400.webp) left center/contain no-repeat;animation:logo-shine 1.1s var(--ease-in-out) .9s both}
 @keyframes logo-shine{from{background-position:130% 0}to{background-position:-30% 0}}
 .nav.is-scrolled .brand::after{opacity:0}
 @media (hover:hover) and (pointer:fine){.brand:hover::after{animation:logo-shine-2 .9s var(--ease-in-out)}}
@@ -1751,3 +1751,29 @@ html[lang="en"] .sbx-langs a[hreflang="en"],html[lang^="zh"] .sbx-langs a[hrefla
 #guides .post-grid{max-width:1200px}
 @media (max-width:900px){.sbx-define{grid-template-columns:1fr;gap:28px}}
 @media (max-width:560px){.sbx-facts>div{grid-template-columns:1fr;gap:4px}}
+
+/* ---------------------------------------------------------------- Quality pass (Dec 2026)
+   The logo keeps its shape on narrow phones; language and footer links are comfortable to tap;
+   the WhatsApp button never covers the last footer links; mock-up text passes contrast checks. */
+.brand{min-width:0}
+.brand img{object-fit:contain;object-position:0 50%;min-width:64px}
+@media (max-width:480px){
+  .nav-links{gap:8px}
+  .nav-links .btn-sm{padding:0 12px;font-size:13.5px;gap:6px;letter-spacing:0}
+  html[lang^="zh"] .nav-links .btn-sm{font-size:13px}
+}
+@media (max-width:900px) and (min-width:769px),(max-width:350px){
+  .nav-links .btn-sm,html[lang^="zh"] .nav-links .btn-sm{font-size:0;gap:0;padding:0 12px;min-width:44px;justify-content:center}   /* icon-only WhatsApp button where the row is tight */
+}
+.nav-links a.lang{position:relative}
+.nav-links a.lang::before{content:"";position:absolute;inset:-7px -4px}
+.foot-links a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:768px){
+  .foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .foot-links{gap:0 20px}
+  .foot-links a{min-height:44px}
+}
+.sbr-count s{color:#6F6A8A}
+.sbr-up{color:#08703C}
+.sbr-note-like{color:#D6142F}
+.sbr-count b{color:#0B7A43}

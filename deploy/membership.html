@@ -1,31 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18334047674"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-18334047674');
-  </script>
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1157108977284418');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" alt="" style="display:none"
-src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TCM Membership | AI Tools &amp; Marketing Courses from RM250/mo</title>
@@ -40,10 +15,17 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
   <meta property="og:title" content="TCM Membership | AI Tools &amp; Marketing Courses from RM250/mo">
   <meta property="og:description" content="TCM Membership: our AI tools, the full course library and a monthly livestream. RM350/month, or RM250/month yearly. Cancel anytime, no lock-in.">
   <meta property="og:url" content="https://www.topcreationmedia.com/membership">
-  <meta property="og:image" content="https://www.topcreationmedia.com/assets/tcm-logo.jpg">
-  <meta property="og:image:width" content="2048">
-  <meta property="og:image:height" content="2048">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://www.topcreationmedia.com/assets/og/membership.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TCM Membership | AI Tools &amp; Marketing Courses from RM250/mo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TCM Membership | AI Tools &amp; Marketing Courses from RM250/mo">
+  <meta name="twitter:description" content="TCM Membership: our AI tools, the full course library and a monthly livestream. RM350/month, or RM250/month yearly. Cancel anytime, no lock-in.">
+  <meta name="twitter:image" content="https://www.topcreationmedia.com/assets/og/membership.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/app/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/app/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
@@ -54,25 +36,54 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap"></noscript>
   <link rel="stylesheet" href="/site.css">
   <script>document.documentElement.className='js'</script>
+  <!-- Google tag (gtag.js) and Meta Pixel. Events are queued straight away; the two libraries
+       load after the page has rendered (or on the first tap, scroll or key press), so they
+       never slow down the first paint. Nothing is lost: the queues are sent as soon as they load. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18334047674');
+    !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1157108977284418');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, ev = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+      function load(){
+        if (done) return; done = true;
+        ['https://www.googletagmanager.com/gtag/js?id=AW-18334047674', 'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(u){
+          var s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s);
+        });
+      }
+      function soon(){ setTimeout(load, 1200); }
+      if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
+      ev.forEach(function(e){ window.addEventListener(e, load, { once: true, passive: true }); });
+    })();
+  </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "TCM Membership", "description": "Membership with every TCM AI tool, our marketing resources and the full AI and marketing video course library.", "brand": {"@id": "https://www.topcreationmedia.com/#org"}, "offers": [{"@type": "Offer", "name": "Monthly", "price": "350", "priceCurrency": "MYR", "url": "https://www.topcreationmedia.com/membership"}, {"@type": "Offer", "name": "Yearly", "price": "3000", "priceCurrency": "MYR", "url": "https://www.topcreationmedia.com/membership"}, {"@type": "Offer", "name": "Live Class, 6 months of offline classes", "price": "2500", "priceCurrency": "MYR", "url": "https://www.topcreationmedia.com/membership#plans"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is included in the TCM Membership?", "acceptedAnswer": {"@type": "Answer", "text": "Scan Buddy (AI Video is coming soon), the full video course library and replays, our marketing resources (templates, checklists and prompts) and a monthly online livestream with Q&A."}}, {"@type": "Question", "name": "How much is the TCM Membership?", "acceptedAnswer": {"@type": "Answer", "text": "RM350 a month, or RM250 a month when you sign up for a year (RM3,000 billed yearly). The yearly plan saves you RM1,200."}}, {"@type": "Question", "name": "How do I log in after I pay?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp us after payment. Our admin sends your personal invite code, and you use it to log in and start."}}, {"@type": "Question", "name": "Will the trainer disappear after a few lessons?", "acceptedAnswer": {"@type": "Answer", "text": "No. We go live every month with the newest tools and tactics, answer your questions and guide you step by step until your marketing runs."}}, {"@type": "Question", "name": "What is the difference between the Membership and the Live Class?", "acceptedAnswer": {"@type": "Answer", "text": "The Membership is online: AI tools, the course library and replays, and online livestreams. The Live Class adds 6 months of offline classes, where our trainers teach every tool in front of you and guides help you practise."}}, {"@type": "Question", "name": "How does the RM2,500 Live Class work?", "acceptedAnswer": {"@type": "Answer", "text": "One payment of RM2,500 covers 6 months of offline classes and includes 6 months of the Membership. After 6 months you can continue with the Membership."}}, {"@type": "Question", "name": "What if I cannot learn it?", "acceptedAnswer": {"@type": "Answer", "text": "On the Live Class, attend the classes and do the practice tasks. If you still cannot do it, we arrange a free retake or one-to-one coaching until you can. The Membership has no lock-in: cancel anytime."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.topcreationmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Academy", "item": "https://www.topcreationmedia.com/marketing-classes"}, {"@type": "ListItem", "position": 3, "name": "Membership", "item": "https://www.topcreationmedia.com/membership"}]}]}</script>
 </head>
 <body>
+  <noscript><img height="1" width="1" alt="" style="display:none" src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <div class="progress" aria-hidden="true"><i></i></div>
     <div class="nav-in">
-      <a class="brand" href="/" aria-label="Top Creation Media, home"><img src="/assets/tcm-wordmark.webp" alt="TCM Top Creation Media" width="960" height="401"></a>
+      <a class="brand" href="/" aria-label="Top Creation Media, home"><img src="/assets/tcm-wordmark-400.webp" alt="TCM Top Creation Media" width="400" height="167" fetchpriority="high"></a>
       <nav class="nav-links" aria-label="Main">
         <div class="dd">
           <a href="/marketing-services">Services</a>
           <div class="dd-menu">
-            <a class="dd-row" href="/marketing-services#facebook"><img src="/assets/brands/meta.svg" alt="" width="18" height="18">Facebook &amp; Instagram</a>
-            <a class="dd-row" href="/marketing-services#tiktok"><img src="/assets/brands/tiktok.svg" alt="" width="18" height="18">TikTok</a>
-            <a class="dd-row" href="/marketing-services#xiaohongshu"><img src="/assets/brands/xiaohongshu.svg" alt="" width="18" height="18">Xiaohongshu</a>
-            <a class="dd-row" href="/marketing-services#google"><img src="/assets/brands/google.svg" alt="" width="18" height="18">Google SEO &amp; Ads</a>
+            <a class="dd-row" href="/marketing-services#facebook"><img src="/assets/brands/meta.svg" alt="" width="18" height="18" decoding="async">Facebook &amp; Instagram</a>
+            <a class="dd-row" href="/marketing-services#tiktok"><img src="/assets/brands/tiktok.svg" alt="" width="18" height="18" decoding="async">TikTok</a>
+            <a class="dd-row" href="/marketing-services#xiaohongshu"><img src="/assets/brands/xiaohongshu.svg" alt="" width="18" height="18" decoding="async">Xiaohongshu</a>
+            <a class="dd-row" href="/marketing-services#google"><img src="/assets/brands/google.svg" alt="" width="18" height="18" decoding="async">Google SEO &amp; Ads</a>
             <hr>
             <a href="/marketing-services#more">AI video production</a>
             <a href="/marketing-services#more">Websites &amp; landing pages</a>
@@ -126,7 +137,7 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
             <a class="btn btn-ghost" href="#inside">What is inside</a>
           </div>
         </div>
-        <div class="rise" style="animation-delay:.2s"><figure class="banner"><img src="/assets/img/mem-class.webp" alt="Marketing trainer teaching a full class of students how to use AI" width="1500" height="842" loading="lazy"></figure></div>
+        <div class="rise" style="animation-delay:.2s"><figure class="banner"><img src="/assets/img/mem-class.webp" alt="Marketing trainer teaching a full class of students how to use AI" width="1500" height="842" loading="lazy" decoding="async" srcset="/assets/img/mem-class-640.webp 640w, /assets/img/mem-class.webp 1500w" sizes="auto, (max-width:760px) 92vw, 50vw"></figure></div>
       </div>
       <div style="height:88px"></div>
     </section>
@@ -134,9 +145,9 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
     <section class="tile tile-raise mem" id="inside">
       <div class="wrap">
         <div class="sec-head"><div data-rv><div class="eyebrow">Inside the membership</div><h2 class="h2">What you get</h2></div></div>
-        <div class="svc-grid g3 mem-cards"><a class="svc" href="/ai-tools" data-rv><div class="svc-media"><img src="/assets/img/mem-tools.webp" alt="Customer scanning a review QR code at a counter beside a laptop running an AI video tool" width="1184" height="880" loading="lazy"></div><div class="svc-body"><div class="card-t">Every AI tool</div><p class="card-d">Scan Buddy for reviews and followers now, AI Video for product ads coming soon, and every new tool we release.</p></div></a>
-          <a class="svc" href="/ai-classes" data-rv><div class="svc-media"><img src="/assets/img/mem-library.webp" alt="Member browsing a library of video lessons on a monitor" width="1184" height="880" loading="lazy"></div><div class="svc-body"><div class="card-t">The full course library</div><p class="card-d">Every marketing platform and all 7 AI modules, in short episodes you can finish.</p></div></a>
-          <a class="svc" href="#plans" data-rv><div class="svc-media"><img src="/assets/img/mem-resources.webp" alt="Campaign checklist, content calendar and ad copy prompts on a desk" width="1184" height="880" loading="lazy"></div><div class="svc-body"><div class="card-t">Marketing resources</div><p class="card-d">The checklists, calendars and prompts we use for our own clients.</p></div></a></div>
+        <div class="svc-grid g3 mem-cards"><a class="svc" href="/ai-tools" data-rv><div class="svc-media"><img src="/assets/img/mem-tools.webp" alt="Customer scanning a review QR code at a counter beside a laptop running an AI video tool" width="1184" height="880" loading="lazy" decoding="async" srcset="/assets/img/mem-tools-640.webp 640w, /assets/img/mem-tools.webp 1184w" sizes="auto, (max-width:760px) 92vw, 50vw"></div><div class="svc-body"><div class="card-t">Every AI tool</div><p class="card-d">Scan Buddy for reviews and followers now, AI Video for product ads coming soon, and every new tool we release.</p></div></a>
+          <a class="svc" href="/ai-classes" data-rv><div class="svc-media"><img src="/assets/img/mem-library.webp" alt="Member browsing a library of video lessons on a monitor" width="1184" height="880" loading="lazy" decoding="async" srcset="/assets/img/mem-library-640.webp 640w, /assets/img/mem-library.webp 1184w" sizes="auto, (max-width:760px) 92vw, 50vw"></div><div class="svc-body"><div class="card-t">The full course library</div><p class="card-d">Every marketing platform and all 7 AI modules, in short episodes you can finish.</p></div></a>
+          <a class="svc" href="#plans" data-rv><div class="svc-media"><img src="/assets/img/mem-resources.webp" alt="Campaign checklist, content calendar and ad copy prompts on a desk" width="1184" height="880" loading="lazy" decoding="async" srcset="/assets/img/mem-resources-640.webp 640w, /assets/img/mem-resources.webp 1184w" sizes="auto, (max-width:760px) 92vw, 50vw"></div><div class="svc-body"><div class="card-t">Marketing resources</div><p class="card-d">The checklists, calendars and prompts we use for our own clients.</p></div></a></div>
       </div>
     </section>
 
@@ -144,7 +155,7 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
       <div class="wrap">
         <div class="sec-head"><div data-rv><div class="eyebrow">Why members stay</div><h2 class="h2">We do not teach and <span class="accent">disappear.</span></h2></div><p class="lede" data-rv style="margin-top:18px">You get the newest lessons, a live class every month and someone checking that you actually get it done.</p></div>
         <div class="why-split">
-          <figure class="banner" data-rv><img src="/assets/img/mem-live.webp" alt="Instructor running a live online class with students on screen" width="1360" height="768" loading="lazy"></figure>
+          <figure class="banner" data-rv><img src="/assets/img/mem-live.webp" alt="Instructor running a live online class with students on screen" width="1360" height="768" loading="lazy" decoding="async" srcset="/assets/img/mem-live-640.webp 640w, /assets/img/mem-live.webp 1360w" sizes="auto, (max-width:760px) 92vw, 50vw"></figure>
           <ol class="promises"><li data-rv><b>01</b><div><h3>Not a screen recording</h3><p>Every lesson is filmed like a show, with several camera angles, on-screen animation and clear steps. You stay awake, and you finish it.</p></div></li><li data-rv><b>02</b><div><h3>A live class every month</h3><p>Every month we go live with the newest tools and tactics, and you ask your questions on the spot. You always learn the latest version.</p></div></li><li data-rv><b>03</b><div><h3>Help when you get stuck</h3><p>Ask your questions in the monthly livestream, or choose the Live Class to learn in person with guides beside you. No paying for a few lessons and watching the trainer disappear.</p></div></li><li data-rv><b>04</b><div><h3>Marketing on autopilot</h3><p>Our goal is your marketing running with AI: content, replies and follow-ups set up and working for you.</p></div></li></ol>
         </div>
       </div>
@@ -235,7 +246,7 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
 
   <footer class="foot">
     <div style="display:flex;align-items:center;gap:10px">
-      <img src="/assets/tcm-wordmark.webp" alt="" width="960" height="401" style="width:auto;height:30px">
+      <img src="/assets/tcm-wordmark-400.webp" alt="" width="400" height="167" loading="lazy" decoding="async" style="width:auto;height:30px">
       <span>© <span id="year">2026</span> Top Creation Media (202303107067) · Strategy. Execution. Growth.</span>
     </div>
     <div class="foot-links">
@@ -248,9 +259,10 @@ src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
       <a href="/insights">Insights</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://facebook.com/topcreationmedia" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://instagram.com/topcreationmedia" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://tiktok.com/@topcreationmedia" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/topcreationmedia" target="_blank" rel="noopener" aria-label="Facebook: Top Creation Media (opens in a new tab)">Facebook</a>
+      <a href="https://www.instagram.com/topcreationmedia/" target="_blank" rel="noopener" aria-label="Instagram: Top Creation Media (opens in a new tab)">Instagram</a>
+      <a href="https://www.tiktok.com/@topcreationmedia" target="_blank" rel="noopener" aria-label="TikTok: Top Creation Media (opens in a new tab)">TikTok</a>
+      <a href="https://wa.me/60127816121" target="_blank" rel="noopener" aria-label="WhatsApp: Top Creation Media (opens in a new tab)">WhatsApp</a>
     </div>
   </footer>
   <a class="wa-float" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20know%20more%21" onclick="if (window.gtag) gtag('event', 'conversion', {'send_to':'AW-18334047674/RhA_CIXz2OIcELq7raZE'});" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg></a>
