@@ -1,6 +1,6 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
 # dicts (MEM, LIVE, SB) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 30 November 2026', '最后更新：2026 年 11 月 30 日')
+TERMS_UPDATED = Z('Last updated: 2 December 2026', '最后更新：2026 年 12 月 2 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
 TERMS_DESC = ('Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, '
               'how to cancel anytime, and the Live Class learning promise.')
