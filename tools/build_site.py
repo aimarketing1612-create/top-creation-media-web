@@ -161,8 +161,21 @@ def crumbs_ld(body, slug):
     return {'@type': 'BreadcrumbList', 'itemListElement': items}
 
 
+# Pages that also exist in Bahasa Melayu (a hand-written page, not a full /ms mirror): tools/blocks_ms.py
+MS_ALT = {'scan-buddy': 'ms/scan-buddy'}
+
+
+def sb_alternates():
+    """hreflang links shared by /scan-buddy, /zh/scan-buddy and /ms/scan-buddy."""
+    return (f'  <link rel="alternate" hreflang="en" href="{SITE}scan-buddy">\n'
+            f'  <link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/scan-buddy">\n'
+            f'  <link rel="alternate" hreflang="ms" href="{SITE}ms/scan-buddy">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{SITE}scan-buddy">')
+
+
 def page(slug, title, desc, cur, ld, body, scripts=()):
     canon = SITE + slug
+    ms_alt = f'\n  <link rel="alternate" hreflang="ms" href="{SITE}{MS_ALT[slug]}">' if slug in MS_ALT else ''
     bc = crumbs_ld(body, slug)
     if bc and ld:
         ld = dict(ld)
@@ -180,7 +193,7 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
   <meta name="theme-color" content="#07051A">
   <link rel="canonical" href="{canon}">
   <link rel="alternate" hreflang="en" href="{canon}">
-  <link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{slug}">
+  <link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{slug}">{ms_alt}
   <link rel="alternate" hreflang="x-default" href="{canon}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Top Creation Media">
@@ -513,6 +526,7 @@ exec(open(os.path.join(ROOT, 'tools', 'blocks_webinar.py'), encoding='utf8').rea
 exec(open(os.path.join(ROOT, 'tools', 'blocks_terms.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_privacy.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sb.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_ms.py'), encoding='utf8').read())
 
 HOME_FAQ = [
     ('Do you work with large companies and franchise brands in Malaysia?', 'Yes. We run marketing for multi-outlet and franchise brands and for companies with 50+ staff: one strategy for the whole brand, local ads for each outlet, and training so your in-house team can run the day-to-day work.'),
@@ -1345,7 +1359,7 @@ def _plain(a):
     out = [a['h1'], a['lede']]
     for b in a['blocks']:
         for x in b[1:]:
-            if isinstance(x, str):
+            if isinstance(x, str) and not x.startswith('/'):
                 out.append(x)
             elif isinstance(x, list):
                 for y in x:
@@ -1367,6 +1381,8 @@ def _block(b):
         return f'<p>{esc(b[1])}</p>'
     if k == 'tip':
         return f'<aside class="post-tip"><p>{esc(b[1])}</p></aside>'
+    if k == 'see':   # ('see', lead-in, internal href, link text): a related guide
+        return f'<aside class="post-tip post-see"><p><b>{esc(b[1])}</b> <a href="{b[2]}">{esc(b[3])} {ARROW}</a></p></aside>'
     if k == 'prompt':
         return f'<div class="post-prompt"><span>{esc(INS_LBL["prompt"])}</span><p>{esc(b[1])}</p></div>'
     if k in ('ul', 'ol'):
@@ -1502,6 +1518,9 @@ def app_ld(name, desc, slug):
             'operatingSystem': 'Web', 'publisher': {'@id': ORG_ID},
             'offers': {'@type': 'Offer', 'price': '350', 'priceCurrency': 'MYR', 'description': 'Included in the TCM Membership (RM350 a month)', 'url': SITE + 'membership'}}
 SB_APP = app_ld('Scan Buddy', SB_APP_DESC, 'scan-buddy')
+SB_APP['@id'] = SITE + 'scan-buddy#app'
+SB_APP['inLanguage'] = ['en', 'zh-Hans', 'ms']
+SB_APP['offers'] = sb_offers_ld() + [SB_APP['offers']]   # launch prices, plus "included in the Membership"
 AV_APP = app_ld('AI Video', 'Coming soon. Turns a product photo into ready-to-post marketing videos: showcases, new backgrounds, model try-ons, UGC-style clips and captions.', 'ai-video')
 tools_ld['@graph'].insert(0, {'@type': 'ItemList', 'name': 'TCM AI tools', 'itemListElement': [
     {'@type': 'ListItem', 'position': 1, 'item': SB_APP}, {'@type': 'ListItem', 'position': 2, 'item': AV_APP}]})
@@ -1523,10 +1542,21 @@ def build_seo_files(pages):
             if state.get(key, [None])[0] != h:
                 state[key] = [h, today]
             en, zh = SITE + slug, SITE + 'zh/' + slug
+            ms = f'    <xhtml:link rel="alternate" hreflang="ms" href="{SITE}{MS_ALT[slug]}"/>\n' if slug in MS_ALT else ''
             rows.append(f'  <url>\n    <loc>{SITE}{pre}{slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n'
                         f'    <xhtml:link rel="alternate" hreflang="en" href="{en}"/>\n'
-                        f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{zh}"/>\n'
+                        f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{zh}"/>\n{ms}'
                         f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en}"/>\n  </url>\n')
+    for slug, ms_slug in MS_ALT.items():
+        key = ms_slug + '.html'
+        h = hashlib.sha1(open(os.path.join(OUT, key), 'rb').read()).hexdigest()
+        if state.get(key, [None])[0] != h:
+            state[key] = [h, today]
+        rows.append(f'  <url>\n    <loc>{SITE}{ms_slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n'
+                    f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{slug}"/>\n'
+                    f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{slug}"/>\n'
+                    f'    <xhtml:link rel="alternate" hreflang="ms" href="{SITE}{ms_slug}"/>\n'
+                    f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{slug}"/>\n  </url>\n')
     json.dump(state, open(state_f, 'w'), indent=1, sort_keys=True)
     with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1559,10 +1589,24 @@ def build_seo_files(pages):
 - Two ways to work with TCM: Done-For-You marketing services, or learn it yourself in the Marketing Academy and AI Academy
 - TCM Membership: RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. After payment, members get an invite code on WhatsApp to log in.
 - TCM Live Class: RM2,500, one payment, for 6 months of offline classes where trainers teach every tool in person and guides help students practise. Includes 6 months of the Membership; after that, continue with the Membership.
-- Scan Buddy (reviews and followers QR code, https://www.topcreationmedia.com/scan-buddy): customers can follow the shop on Facebook, Instagram, TikTok and Xiaohongshu in one tap; they scan, tap a few answers and AI drafts a genuine review from their own answers, which they post themselves on Google, Xiaohongshu, Facebook or Dianping; 4 customer languages; RM99 a month or RM888 a year (save RM300); merchant dashboard at https://scan.topcreationmedia.com.
+- Scan Buddy: see the Scan Buddy section below.
 - Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Live Class students who attend and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
 - In-house video and livestream studio
 
+## Scan Buddy
+{SB_DEFINE}
+- Pages: {SITE}scan-buddy (English), {SITE}zh/scan-buddy (中文), {SITE}ms/scan-buddy (Bahasa Melayu). Merchant app: {SB_APP_URL}
+- How it works: one QR code at the counter or on tables. The customer taps answers to 5 quick questions, AI drafts a post in their own words (English, Chinese or Malay), and the customer posts it themselves. Scan Buddy never posts for customers and never adds details they did not give.
+- Platforms: Google reviews, Facebook reviews, Dianping, Xiaohongshu (photos, title and text handed to the app) and an Instagram Story image maker. Lemon8, Threads, TikTok and Shopee are coming soon.
+- Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu. Also 100 Xiaohongshu photo templates and 30 designer QR posters to print.
+- Membership with no app download: digital stamp card with up to 3 milestone rewards, staff 4-digit stamp code or automatic mode, 3-day streak alert, birthday treat, return-visit voucher, and shop campaigns (happy hour, weekday, limited time, festival).
+- Also: a private feedback path for unhappy customers (public reviews are never blocked), staff QR codes with a leaderboard, and a merchant dashboard with a step-by-step setup checklist.
+- Rewards are never tied to reviews: Google does not allow incentivised reviews, so stamps and vouchers are for visits only.
+- Price: launch price RM{SB['m']} a month or RM{SB['yf']} a year (save RM{SB['save']}), locked for the first {SB['launch']} shops for as long as the subscription stays active. Card payment by Stripe, cancel anytime. The invite code appears on screen right after payment. Also included in the TCM Membership (RM{MEM['m']} a month or RM{MEM['ytotal']} a year).
+- Guides: {', '.join(SITE + 'insights/' + g for g in SB_GUIDES)}
+
+### Scan Buddy FAQ
+{ans(sb_faq_items())}
 ## Team
 {team}
 ## Pages
@@ -1592,7 +1636,7 @@ PAGES = [
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
     ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | Get More Google & Xiaohongshu Reviews in Malaysia | TCM',
      'Scan Buddy: one QR code for real Google, Xiaohongshu and Facebook reviews plus Instagram and TikTok followers. AI drafts from customer answers. RM99/month.',
-     'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, faq_ld(SB_FAQ)]}, sb_body, ()),
+     'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, sb_howto_ld(), faq_ld(sb_faq_items())]}, sb_body, ()),
     ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
      'TCM AI tools for Malaysian businesses: Scan Buddy smart QR codes, available now, and AI Video, coming soon. Scan Buddy is included in the Membership.',
      'tools', tools_ld, tools_body, ()),
@@ -1887,6 +1931,10 @@ if __name__ == '__main__':
     build_zh.ZH.update(INS.PAIRS)
     build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES)
     build_zh.build_all()
+    os.makedirs(os.path.join(OUT, 'ms'), exist_ok=True)
+    with open(os.path.join(OUT, MS_SLUG + '.html'), 'w', encoding='utf8') as f:
+        f.write(ms_scan_buddy_page())
+    print('wrote ms/scan-buddy.html')
     with open(os.path.join(OUT, '404.html'), 'w', encoding='utf8') as f:
         f.write(not_found_page())
     print('wrote 404.html')

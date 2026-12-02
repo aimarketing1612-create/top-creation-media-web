@@ -7,9 +7,9 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium, devices } = require('playwright');
 
 const root = path.join(__dirname, '..', 'deploy');
-const PORT = 8790, BASE = 'http://127.0.0.1:' + PORT;
-const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy'];
-const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)));
+const PORT = +process.env.TEST_PORT || 8790, BASE = 'http://127.0.0.1:' + PORT;
+const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy'];
+const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)), ['/ms/scan-buddy']);   // Scan Buddy also has a Bahasa Melayu page
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 function serve() {
@@ -90,6 +90,20 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check((await page.locator('h1').innerText()).includes('变简单'), 'Chinese home h1 is not translated');
   await page.locator('a.lang').click();
   check(new URL(page.url()).pathname === '/', 'language switch on /zh/ does not lead to /');
+
+  // Scan Buddy in three languages: lang attribute, hreflang alternates and the visible EN · 中文 · BM row
+  for (const [p, lang] of [['/scan-buddy', 'en'], ['/zh/scan-buddy', 'zh-Hans'], ['/ms/scan-buddy', 'ms']]) {
+    await page.goto(BASE + p);
+    check(await page.getAttribute('html', 'lang') === lang, `${p} is not lang=${lang}`);
+    const alts = await page.$$eval('link[rel=alternate]', ls => ls.map(l => l.hreflang).sort().join(','));
+    check(alts === 'en,ms,x-default,zh-Hans', `${p} hreflang alternates are "${alts}"`);
+    check(await page.locator('.sbx-langs a').count() === 3, `${p} has no EN · 中文 · BM links`);
+    for (const t of await page.$$eval('script[type="application/ld+json"]', s => s.map(x => x.textContent))) {
+      let ok = true; try { JSON.parse(t); } catch (e) { ok = false; }
+      check(ok, `${p} JSON-LD does not parse`);
+    }
+  }
+  check(await page.locator('a[href*="wa.me/60127816121"][href*="Scan%20Buddy"]').count() > 0, '/ms/scan-buddy has no WhatsApp link');
 
   await page.goto(BASE + '/');
   const wa = await page.locator('a[href*="wa.me/60127816121"]').count();
