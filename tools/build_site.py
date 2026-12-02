@@ -1597,7 +1597,7 @@ def build_seo_files(pages):
 {SB_DEFINE}
 - Pages: {SITE}scan-buddy (English), {SITE}zh/scan-buddy (中文), {SITE}ms/scan-buddy (Bahasa Melayu). Merchant app: {SB_APP_URL}
 - How it works: one QR code at the counter or on tables. The customer taps answers to 5 quick questions, AI drafts a post in their own words (English, Chinese or Malay), and the customer posts it themselves. Scan Buddy never posts for customers and never adds details they did not give.
-- Platforms: Google reviews, Facebook reviews, Dianping, Xiaohongshu (photos, title and text handed to the app) and an Instagram Story image maker. Lemon8, Threads, TikTok and Shopee are coming soon.
+- Platforms: Google reviews, Facebook reviews, Dianping, Xiaohongshu (photos, title and text handed to the app) and an Instagram Story image maker; also Lemon8, Threads (text pre-filled), TikTok and Shopee reviews (for customers who bought from the shop's Shopee store).
 - Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu. Also 100 Xiaohongshu photo templates and 30 designer QR posters to print.
 - Membership with no app download: digital stamp card with up to 3 milestone rewards, staff 4-digit stamp code or automatic mode, 3-day streak alert, birthday treat, return-visit voucher, and shop campaigns (happy hour, weekday, limited time, festival).
 - Also: a private feedback path for unhappy customers (public reviews are never blocked), staff QR codes with a leaderboard, and a merchant dashboard with a step-by-step setup checklist.
