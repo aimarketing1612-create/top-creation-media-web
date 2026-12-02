@@ -42,7 +42,7 @@ MS_FEATURES = [
     ('users', 'Butang follow', 'Pelanggan follow Facebook, Instagram, TikTok dan Xiaohongshu anda dari halaman yang sama, dengan satu tekan.'),
     ('layers', '100 templat foto Xiaohongshu', 'Susun atur siap pakai supaya gambar pelanggan nampak cantik dan sedia untuk disiarkan.'),
     ('qr', '30 poster QR rekaan pereka', 'Cetak satu untuk kaunter, meja atau pintu. Kod QR tak berubah walaupun anda tukar pautan.'),
-    ('coins', 'Kad cop keahlian, tanpa app', 'Sehingga 3 ganjaran pencapaian, hadiah hari jadi dan baucar kunjungan semula. Cop melalui kod 4 digit staf atau mod automatik, dengan amaran berturut-turut 3 hari.'),
+    ('coins', 'Kad cop keahlian, tanpa app', 'Sehingga 3 ganjaran pencapaian, hadiah hari jadi dan baucar kunjungan semula. Cop melalui kod kedai 4 digit yang staf beritahu pelanggan, atau mod automatik, serta amaran jika ahli kumpul cop 3 hari berturut-turut.'),
     ('calendar', 'Kempen kedai', 'Kempen happy hour, hari biasa, masa terhad dan perayaan untuk ahli anda.'),
     ('megaphone', 'Maklum balas peribadi', 'Pelanggan yang kurang puas hati boleh beritahu anda secara peribadi, supaya anda cepat betulkan. Ulasan awam tidak pernah disekat.'),
     ('target', 'Kod QR staf dan papan pendahulu', 'Setiap staf ada kod QR sendiri, dan papan pendahulu tunjuk siapa yang paling banyak ajak pelanggan.'),
@@ -64,13 +64,13 @@ MS_FAQ = [
     ('Pelanggan perlu muat turun app ke?',
      'Tidak. Kamera telefon apa pun boleh imbas kod itu dan halaman terus dibuka di pelayar. Kad cop keahlian juga berfungsi di pelayar, tanpa perlu pasang apa-apa.'),
     ('Platform apa yang disokong?',
-     'Ulasan Google, ulasan Facebook, Dianping dan Xiaohongshu, serta pembuat imej Instagram Story. Butang follow untuk Facebook, Instagram, TikTok dan Xiaohongshu. Lemon8, Threads, TikTok dan Shopee akan datang tidak lama lagi.'),
+     'Ulasan Google, ulasan Facebook, Dianping dan Xiaohongshu, Shopee (untuk pelanggan yang membeli di kedai Shopee anda), Lemon8, Threads, TikTok serta pembuat imej Instagram Story. Xiaohongshu, Lemon8, Threads dan Instagram Story boleh disiarkan dengan satu ketikan; untuk Google, Facebook, Dianping, Shopee dan TikTok, teks disalin dan app dibuka kerana platform itu tidak benarkan teks diisi awal. Butang follow untuk Facebook, Instagram, Xiaohongshu, TikTok, Threads dan Lemon8.'),
     ('Bahasa apa yang disokong?',
      'Halaman pelanggan ada dalam Bahasa Melayu, English, Cina Ringkas dan Cina Tradisional, dan AI tulis draf dalam bahasa yang pelanggan pilih. Papan pemuka peniaga dalam English atau Cina.'),
     ('Adakah Scan Buddy tulis ulasan palsu atau siarkan bagi pihak pelanggan?',
      'Tidak. Pelanggan sentiasa siarkan sendiri, menggunakan akaun mereka sendiri. AI hanya menulis berdasarkan apa yang pelanggan pilih dan taip, tidak menambah butiran yang mereka tidak beri, dan pelanggan boleh ubah draf sebelum siarkan.'),
     ('Macam mana kad cop berfungsi, dan macam mana nak elak salah guna?',
-     'Pelanggan sertai keahlian anda dari halaman QR yang sama dan kumpul satu cop digital setiap kali datang. Anda tetapkan sehingga 3 ganjaran pencapaian. Untuk elak salah guna, guna kod cop staf: cop hanya diberi apabila staf masukkan kod 4 digit mereka, jadi pelanggan tak boleh cop sendiri.'),
+     'Pelanggan sertai keahlian anda dari halaman QR yang sama dan kumpul satu cop digital setiap kali datang. Anda tetapkan sehingga 3 ganjaran pencapaian. Untuk elak salah guna, guna kod cop: staf beritahu pelanggan kod kedai 4 digit di kaunter, dan cop hanya diberi apabila pelanggan masukkan kod itu, jadi cop tak boleh dikumpul dari rumah. Satu cop sehari untuk setiap ahli, dan anda akan dimaklumkan jika ahli kumpul cop 3 hari berturut-turut.'),
     ('Apa jadi selepas saya bayar, dan berapa lama nak set up?',
      'Kod jemputan muncul di skrin sejurus selepas pembayaran, dan kebanyakan kedai sudah boleh kumpul ulasan dalam sehari dua. Anda daftar kedai dan muat naik pendaftaran perniagaan, yang biasanya kami luluskan dalam satu hari bekerja. Senarai semak langkah demi langkah di papan pemuka akan bimbing anda seterusnya.'),
     ('Berapa harga Scan Buddy, dan boleh batal ke?',
@@ -106,7 +106,7 @@ def ms_body():
     feats = ''.join(f'<div class="card" data-rv>{icon(ic)}<h3 class="card-t">{esc(t)}</h3><p class="card-d">{esc(d)}</p></div>' for ic, t, d in MS_FEATURES)
     facts = ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in (
         ('Untuk', 'Kafe, restoran, salun, klinik, gim, kedai runcit dan mana-mana kedai yang pelanggan datang sendiri'),
-        ('Platform', 'Google, Facebook, Dianping, Xiaohongshu dan Instagram Story. Lemon8, Threads, TikTok dan Shopee akan datang.'),
+        ('Platform', 'Google, Facebook, Dianping, Shopee, Xiaohongshu, Lemon8, Threads, TikTok dan Instagram Story.'),
         ('App pelanggan', 'Tiada. Terus dibuka di pelayar telefon.'),
         ('Harga', f'RM{SB["m"]} sebulan atau RM{SB["yf"]} setahun, harga pelancaran dikunci untuk {SB["launch"]} kedai pertama'),
         ('Prinsip kami', 'Ganjaran untuk kunjungan, bukan untuk ulasan')))
