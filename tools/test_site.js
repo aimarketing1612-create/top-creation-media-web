@@ -52,6 +52,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       // A heading can be clipped by a parent with hidden overflow, which the scroll check cannot see.
       const h1 = await page.evaluate(() => { const h = document.querySelector('h1'); return h ? [h.scrollWidth - h.clientWidth, Math.round(h.getBoundingClientRect().right) - innerWidth] : [0, 0]; });
       check(h1[0] <= 2 && h1[1] <= 0, `${p} [${label}] h1 is cut off (${h1})`);
+      if (label === 'desktop') {   // share preview: a 1200 x 630 image that exists, and no image without a size
+        const og = await page.evaluate(() => [document.querySelector('meta[property="og:image"]'), document.querySelector('meta[name="twitter:image"]'), document.querySelector('meta[name="twitter:card"]')].map(m => m && m.content));
+        const file = og[0] && path.join(root, new URL(og[0]).pathname);
+        check(file && fs.existsSync(file) && og[1] === og[0] && og[2] === 'summary_large_image', `${p} share image is missing or not a large card (${og[0]})`);
+        const noSize = await page.locator('img[src^="/assets/"]:not([width]), img[src^="/assets/"]:not([height])').count();
+        check(noSize === 0, `${p} ${noSize} images without width and height`);
+      }
       const noAlt = await page.locator('img:not([alt])').count();
       check(noAlt === 0, `${p} [${label}] ${noAlt} images without alt`);
       (await page.$$eval('a[href^="/"]', as => as.map(a => a.getAttribute('href')))).forEach(h => links.add(h.split('#')[0] || '/'));

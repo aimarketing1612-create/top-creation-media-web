@@ -20,7 +20,7 @@ WEBINAR = dict(
 )
 
 WB_TITLE = Z('Free AI Marketing Class for Business Owners | Top Creation Media', '免费 AI 营销分享会：写给老板 | Top Creation Media')
-WB_DESC = Z('A free online class for business owners in Malaysia: how to use AI to make content, run ads and follow up leads, with live Q&A. Pick a session and save your seat.',
+WB_DESC = Z('A free online class for business owners in Malaysia: use AI to make content, run ads and follow up leads, with live Q&A. Pick a session and save your seat.',
             '写给马来西亚老板的免费线上分享会：怎样用 AI 做内容、投广告、跟进顾客，最后有真人问答。选一个场次，立即预留位子。')
 WB_LEARN_IMG = {'sparkles': ('/assets/samples/poster-boba.webp', Z('AI-made poster for a bubble tea promotion', 'AI 制作的奶茶促销海报')),
                 'target': ('/assets/meta-dashboard.webp', Z('Meta Ads Manager showing campaign results', 'Meta 广告管理工具里的活动成效')),

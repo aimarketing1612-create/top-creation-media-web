@@ -110,7 +110,7 @@ def nav(cur, slug=''):
   <header class="nav">
     <div class="progress" aria-hidden="true"><i></i></div>
     <div class="nav-in">
-      <a class="brand" href="/" aria-label="Top Creation Media, home"><img src="/assets/tcm-wordmark.webp" alt="TCM Top Creation Media" width="960" height="401"></a>
+      <a class="brand" href="/" aria-label="Top Creation Media, home"><img src="/assets/tcm-wordmark-400.webp" alt="TCM Top Creation Media" width="400" height="167" fetchpriority="high"></a>
       <nav class="nav-links" aria-label="Main">
         {main}
         <a class="lang" href="/zh/{slug}" hreflang="zh-Hans" lang="zh-Hans" data-lang-switch aria-label="中文 / English">中文</a>
@@ -125,7 +125,7 @@ def nav(cur, slug=''):
 
 FOOT = f'''<footer class="foot">
     <div style="display:flex;align-items:center;gap:10px">
-      <img src="/assets/tcm-wordmark.webp" alt="" width="960" height="401" style="width:auto;height:30px">
+      <img src="/assets/tcm-wordmark-400.webp" alt="" width="400" height="167" loading="lazy" decoding="async" style="width:auto;height:30px">
       <span>© <span id="year">2026</span> Top Creation Media (202303107067) · Strategy. Execution. Growth.</span>
     </div>
     <div class="foot-links">
@@ -138,9 +138,10 @@ FOOT = f'''<footer class="foot">
       <a href="/insights">Insights</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://facebook.com/topcreationmedia" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://instagram.com/topcreationmedia" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://tiktok.com/@topcreationmedia" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/topcreationmedia" target="_blank" rel="noopener" aria-label="Facebook: Top Creation Media (opens in a new tab)">Facebook</a>
+      <a href="https://www.instagram.com/topcreationmedia/" target="_blank" rel="noopener" aria-label="Instagram: Top Creation Media (opens in a new tab)">Instagram</a>
+      <a href="https://www.tiktok.com/@topcreationmedia" target="_blank" rel="noopener" aria-label="TikTok: Top Creation Media (opens in a new tab)">TikTok</a>
+      <a href="https://wa.me/{PHONE}" target="_blank" rel="noopener" aria-label="WhatsApp: Top Creation Media (opens in a new tab)">WhatsApp</a>
     </div>
   </footer>
   <a class="wa-float" href="{wa("Hi, I'd like to know more!")}" onclick="{CONV}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="{WA_PATH}"/></svg></a>'''
@@ -165,6 +166,25 @@ def crumbs_ld(body, slug):
 MS_ALT = {'scan-buddy': 'ms/scan-buddy'}
 
 
+# Web fonts load without blocking the first paint (display=swap shows text in a system font meanwhile).
+FONTS = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap'
+TRACK_NOSCRIPT = ('<noscript><img height="1" width="1" alt="" style="display:none" '
+                  'src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>')
+
+
+def og_key(slug):
+    """Share-preview image (1200 x 630, made by tools/og_images.js) for a page."""
+    if slug.endswith('scan-buddy'):
+        return 'scan-buddy'
+    if slug == 'membership':
+        return 'membership'
+    if slug in ('marketing-classes', 'ai-classes', 'webinar'):
+        return 'academy'
+    if slug.startswith('insights'):
+        return 'insights'
+    return 'default'
+
+
 def sb_alternates():
     """hreflang links shared by /scan-buddy, /zh/scan-buddy and /ms/scan-buddy."""
     return (f'  <link rel="alternate" hreflang="en" href="{SITE}scan-buddy">\n'
@@ -175,6 +195,7 @@ def sb_alternates():
 
 def page(slug, title, desc, cur, ld, body, scripts=()):
     canon = SITE + slug
+    og = SITE + 'assets/og/' + og_key(slug) + '.jpg'
     ms_alt = f'\n  <link rel="alternate" hreflang="ms" href="{SITE}{MS_ALT[slug]}">' if slug in MS_ALT else ''
     bc = crumbs_ld(body, slug)
     if bc and ld:
@@ -185,7 +206,6 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
-  {TRACK}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
@@ -200,10 +220,17 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{canon}">
-  <meta property="og:image" content="{SITE}assets/tcm-logo.jpg">
-  <meta property="og:image:width" content="2048">
-  <meta property="og:image:height" content="2048">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="{og}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(title)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(desc)}">
+  <meta name="twitter:image" content="{og}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/app/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/app/favicon-48.png">
   <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
@@ -214,12 +241,16 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="{FONTS}">
+  <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
   <link rel="stylesheet" href="/site.css">
   <script>document.documentElement.className='js'</script>
+  {TRACK}
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
+  {TRACK_NOSCRIPT}
   {nav(cur, slug)}
 
   <main id="main">
@@ -544,7 +575,7 @@ home_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'ProfessionalService', 'name': 'Top Creation Media', 'url': SITE, 'logo': SITE + 'assets/tcm-logo.jpg',
      'image': SITE + 'assets/tcm-logo.jpg', 'telephone': '+' + PHONE, 'areaServed': ['MY', 'SG'],
      'description': 'Digital marketing agency and AI & marketing training studio in Malaysia.',
-     'sameAs': ['https://facebook.com/topcreationmedia', 'https://instagram.com/topcreationmedia', 'https://tiktok.com/@topcreationmedia']},
+     'sameAs': ['https://www.facebook.com/topcreationmedia', 'https://www.instagram.com/topcreationmedia/', 'https://www.tiktok.com/@topcreationmedia']},
     faq_ld(HOME_FAQ)]}
 
 INDEX = [
@@ -814,7 +845,7 @@ DFY_XHS = [
     ('Leads & conversion', 'DMs, lead forms and store links that turn attention into enquiries.'),
 ]
 TOOLKIT = [
-    ('AI video production', 'UGC ads, AI short films and product videos.', '/ai-classes#ai-video-types', 'photo', 'ai-video', 'Three AI-made videos: an outfit and background swap, product footage and salon B-roll'),
+    ('AI video production', 'UGC ads, AI short films and product videos.', '/ai-video#ai-video-types', 'photo', 'ai-video', 'Three AI-made videos: an outfit and background swap, product footage and salon B-roll'),
     ('Websites & landing pages', 'Fast pages built to turn visitors into enquiries.', '#google', 'photo', 'website', 'Web designer working on a landing page design'),
     ('Video production', 'Short videos, product and brand films.', '#more', 'photo', 'production', 'Crew filming a product on a turntable in a studio'),
     ('Livestream studio', 'Hosts, scripts and crew for selling lives.', '#more', 'photo', 'livestream', 'Livestream host presenting products to a phone camera'),
@@ -1467,7 +1498,7 @@ INSIGHT_PAGES = [('insights.html', 'insights', INS.INDEX['title'], INS.INDEX['de
 # One Organization entity (@id ORG_ID) that every page points to, so Google and AI
 # answer engines see a single, consistent "Top Creation Media" with its people,
 # services, languages and markets (Malaysia and Singapore).
-SOCIAL = ['https://facebook.com/topcreationmedia', 'https://instagram.com/topcreationmedia', 'https://tiktok.com/@topcreationmedia']
+SOCIAL = ['https://www.facebook.com/topcreationmedia', 'https://www.instagram.com/topcreationmedia/', 'https://www.tiktok.com/@topcreationmedia']
 MARKETS = [{'@type': 'Country', 'name': 'Malaysia'}, {'@type': 'Country', 'name': 'Singapore'}]
 ORG = {
     '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID,
@@ -1629,12 +1660,12 @@ PAGES = [
      'Learn Facebook, Instagram, TikTok, Google and Xiaohongshu marketing from A to Z, hands-on. Beginner-friendly classes in Malaysia, with a learn-it guarantee.',
      'academy', academy_ld, academy_body, ()),
     ('ai-classes.html', 'ai-classes', 'AI Course & AI Training Malaysia | No Coding Needed | TCM',
-     'AI course and corporate AI training in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, captions, websites and automation. Learn-it guarantee.',
+     'AI course and corporate AI training in Malaysia, no coding: ChatGPT, Claude, Gemini, AI video, graphics, captions, websites and automation. Learn-it guarantee.',
      'ai', ai_ld, ai_body, ()),
     ('portfolio.html', 'portfolio', 'Portfolio | Video, Ads & KOL Work in Malaysia & Singapore | TCM',
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
-    ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | Get More Google & Xiaohongshu Reviews in Malaysia | TCM',
+    ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | More Google & Xiaohongshu Reviews in Malaysia | TCM',
      'Scan Buddy: one QR code for real Google, Xiaohongshu and Facebook reviews plus Instagram and TikTok followers. AI drafts from customer answers. RM99/month.',
      'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, sb_howto_ld(), faq_ld(sb_faq_items())]}, sb_body, ()),
     ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
@@ -1919,6 +1950,76 @@ def build_pwa():
         f.write(h.replace('<script type="application/ld+json">{}</script>\n', ''))
 
 
+# ---------------------------------------------------------------- last pass over every page
+SMALL_W = 640   # phones get a 640px copy of any photo that is 1000px or wider
+
+
+def polish_pages():
+    """Every <img> gets its real width and height (no layout shift), async decoding, and, for big
+    lazy-loaded photos, a 640px copy that phones download instead of the full-size file."""
+    import glob
+    import re as _re
+    from PIL import Image
+    size, made = {}, 0
+
+    def real(src):
+        f = os.path.join(OUT, src.split('?')[0].lstrip('/'))
+        if f not in size:
+            try:
+                with Image.open(f) as im:
+                    size[f] = im.size
+            except Exception:
+                size[f] = None
+        return f, size[f]
+
+    def small(f, wh):
+        nonlocal made
+        base, ext = os.path.splitext(f)
+        if wh[0] < 1000 or ext not in ('.webp', '.jpg', '.jpeg') or base.endswith(f'-{SMALL_W}'):
+            return None
+        out = f'{base}-{SMALL_W}{ext}'
+        if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(f):
+            with Image.open(f) as im:
+                im = im.resize((SMALL_W, round(wh[1] * SMALL_W / wh[0])), Image.LANCZOS)
+                im.save(out, quality=80, **({'method': 6} if ext == '.webp' else {'optimize': True, 'progressive': True}))
+            made += 1
+        return os.path.basename(out)
+
+    def img(m):
+        tag = m.group(0)
+        src = _re.search(r'\ssrc="([^"]+)"', tag)
+        if not src or not src.group(1).startswith('/assets/'):
+            return tag
+        src = src.group(1)
+        if 'decoding=' not in tag and 'fetchpriority="high"' not in tag:
+            tag = tag[:-1] + ' decoding="async">'
+        if src.split('?')[0].endswith('.svg'):
+            return tag
+        f, wh = real(src)
+        if not wh:
+            return tag
+        for k, v in (('width', wh[0]), ('height', wh[1])):
+            if _re.search(rf'\s{k}="\d+"', tag):
+                tag = _re.sub(rf'(\s{k}=")\d+"', rf'\g<1>{v}"', tag, count=1)
+            else:
+                tag = tag[:-1] + f' {k}="{v}">'
+        if 'loading="lazy"' in tag and 'srcset=' not in tag:
+            name = small(f, wh)
+            if name:
+                q = src[len(src.split('?')[0]):]
+                url = src.split('?')[0].rsplit('/', 1)[0] + '/' + name + q
+                tag = tag[:-1] + f' srcset="{url} {SMALL_W}w, {src} {wh[0]}w" sizes="auto, (max-width:760px) 92vw, 50vw">'
+        return tag
+
+    files = glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True)
+    for f in files:
+        h = open(f, encoding='utf8').read()
+        new = _re.sub(r'<img\b[^>]*>', img, h)
+        if new != h:
+            open(f, 'w', encoding='utf8').write(new)
+    print(f'polished images on {len(files)} pages ({made} small copies made)')
+
+
 if __name__ == '__main__':
     for fname, slug, title, desc, cur, ld, body, scripts in PAGES:
         os.makedirs(os.path.dirname(os.path.join(OUT, fname)), exist_ok=True)
@@ -1944,3 +2045,4 @@ if __name__ == '__main__':
     print('wrote sitemap.xml, robots.txt, llms.txt')
     build_pwa()
     print('wrote manifest.webmanifest, manifest-zh.webmanifest, offline.html')
+    polish_pages()

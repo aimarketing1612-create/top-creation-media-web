@@ -7,7 +7,7 @@
  *
  * Bump VERSION to clear every visitor's cache.
  */
-var VERSION = 'tcm-v1';
+var VERSION = 'tcm-v2';
 var PRECACHE = ['/', '/zh/', '/offline', '/site.css', '/site.js', '/site-media.js',
                 '/assets/app/icon-192.png', '/assets/tcm-logo.jpg'];
 

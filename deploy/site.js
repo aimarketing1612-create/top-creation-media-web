@@ -64,8 +64,8 @@
 
   var media = window.TCM_MEDIA || { videos: {}, testimonials: [] };
   var ZH = (document.documentElement.lang || '').indexOf('zh') === 0;
-  var T = ZH ? { on: '点击开声音', off: '声音已开', aon: '开启声音', aoff: '关闭声音', play: '播放视频' }
-             : { on: 'Tap for sound', off: 'Sound on', aon: 'Turn sound on', aoff: 'Turn sound off', play: 'Play video' };
+  var T = ZH ? { on: '点击开声音', off: '声音已开', aon: '点击开声音', aoff: '声音已开，点击关闭', play: '播放视频' }
+             : { on: 'Tap for sound', off: 'Sound on', aon: 'Tap for sound', aoff: 'Sound on, tap to mute', play: 'Play video' };
   var players = [];   // every autoplaying <video>, so only one has sound at a time
 
   // ---- Video slots: <div class="video" data-video="home"> (configured in site-media.js)
@@ -240,7 +240,7 @@
     if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 24);
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
+  requestAnimationFrame(onScroll);   // first measure waits for the next frame, so it never forces an early layout
 
   // ---- Motion: a soft light follows the pointer across cards (mouse only, never on touch)
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {

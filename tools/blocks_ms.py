@@ -5,7 +5,7 @@
 # touches deploy/ms/. Prices and payment links come from SB and PAY (blocks_v2.py).
 
 MS_SLUG = 'ms/scan-buddy'
-MS_TITLE = 'Scan Buddy | Dapatkan Lebih Banyak Ulasan Google di Malaysia | TCM'
+MS_TITLE = 'Scan Buddy | Lebih Banyak Ulasan Google di Malaysia | TCM'
 MS_DESC = ('Scan Buddy: satu kod QR untuk ulasan Google, Facebook dan Xiaohongshu yang tulen, serta pengikut '
            'Instagram dan TikTok. AI bantu pelanggan menulis. RM99 sebulan.')
 MS_WA = 'Hai, saya nak tahu lebih lanjut tentang Scan Buddy.'
@@ -223,6 +223,12 @@ def ms_scan_buddy_page():
     h = h.replace('<html lang="en">', '<html lang="ms">', 1)
     h = _re.sub(r'  <link rel="alternate"[^>]*>\n', '', h)
     h = h.replace(f'<link rel="canonical" href="{SITE}{MS_SLUG}">', f'<link rel="canonical" href="{SITE}{MS_SLUG}">\n' + sb_alternates(), 1)
-    h = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="website">\n  <meta property="og:locale" content="ms_MY">', 1)
+    h = h.replace('<meta property="og:locale" content="en_US">\n  <meta property="og:locale:alternate" content="zh_CN">',
+                  '<meta property="og:locale" content="ms_MY">\n  <meta property="og:locale:alternate" content="en_US">\n  <meta property="og:locale:alternate" content="zh_CN">', 1)
+    h = h.replace('assets/og/scan-buddy.jpg', 'assets/og/scan-buddy-ms.jpg')
     h = h.replace(f'href="/zh/{MS_SLUG}"', 'href="/zh/scan-buddy"')   # nav language button
+    # The shared header and floating WhatsApp buttons open with a Malay message on this page
+    for en, ms in (("Hi, I'd like a customized package!", 'Hai, saya berminat dengan pakej yang disesuaikan!'),
+                   ("Hi, I'd like to know more!", 'Hai, saya nak tahu lebih lanjut!')):
+        h = h.replace(wa(en), wa(ms))
     return h

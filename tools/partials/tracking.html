@@ -1,25 +1,26 @@
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18334047674"></script>
+  <!-- Google tag (gtag.js) and Meta Pixel. Events are queued straight away; the two libraries
+       load after the page has rendered (or on the first tap, scroll or key press), so they
+       never slow down the first paint. Nothing is lost: the queues are sent as soon as they load. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-18334047674');
+    !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1157108977284418');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, ev = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+      function load(){
+        if (done) return; done = true;
+        ['https://www.googletagmanager.com/gtag/js?id=AW-18334047674', 'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(u){
+          var s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s);
+        });
+      }
+      function soon(){ setTimeout(load, 1200); }
+      if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
+      ev.forEach(function(e){ window.addEventListener(e, load, { once: true, passive: true }); });
+    })();
   </script>
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1157108977284418');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" alt="" style="display:none"
-src="https://www.facebook.com/tr?id=1157108977284418&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
