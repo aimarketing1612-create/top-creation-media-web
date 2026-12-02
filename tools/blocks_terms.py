@@ -18,6 +18,8 @@ TERMS = [
         Z(f'Live Class: RM{LIVE["price"]}, one payment, for 6 months of in-person classes. It includes 6 months of the Membership, starting from your first class.',
           f'线下实战班：RM{LIVE["price"]}，一次付清，包含半年线下课程，以及从第一堂课起算的 6 个月会员。'),
         Z(f'Scan Buddy: RM{SB["m"]} a month, or RM{SB["yf"]} a year.', f'Scan Buddy：每月 RM{SB["m"]}，或每年 RM{SB["yf"]}。'),
+        Z(f'Scan Buddy launch price: the first {SB["launch"]} shops that subscribe keep RM{SB["m"]} a month (or RM{SB["yf"]} a year) for as long as their subscription stays active. If a subscription is cancelled, the price at the time of re-subscribing applies.',
+          f'Scan Buddy 开业价：前 {SB["launch"]} 家订阅的店，只要订阅不中断，就一直保持每月 RM{SB["m"]}（或每年 RM{SB["yf"]}）。如果取消订阅后再重新订阅，以当时的价格为准。'),
         Z('Marketing services (social media, ads, video and others) follow the quotation or invoice we send you.',
           '营销服务（社交媒体、广告、视频等）以我们发出的报价单或发票为准。'),
         Z('All prices are in Malaysian Ringgit (MYR).', '所有价格以马币（MYR）计算。'),
