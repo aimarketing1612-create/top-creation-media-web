@@ -13,11 +13,15 @@ def _same(s):
     return Z(s, s)
 
 
+# Bump when the sb-ui-* screenshots are re-captured: images are cached for a week (and cache-first in sw.js).
+SHOT_V = '2'
+
+
 def _shot(name, alt, cls='', eager=False):
     """A real product screenshot in the page's language (both are in the HTML; CSS shows one)."""
     load = 'eager' if eager else 'lazy'
     return ''.join(
-        f'<img class="l-{L} {cls}" src="/assets/sb/sb-ui-{name}-{L}.webp" alt="{esc(alt)}" width="780" height="1560" loading="{load}" decoding="async">'
+        f'<img class="l-{L} {cls}" src="/assets/sb/sb-ui-{name}-{L}.webp?v={SHOT_V}" alt="{esc(alt)}" width="780" height="1560" loading="{load}" decoding="async">'
         for L in ('en', 'zh'))
 
 
@@ -194,8 +198,8 @@ SB_CUSTOMER_STEPS = [
      Z('Choosing a platform on the Scan Buddy page', '在 Scan Buddy 页面选择平台'), Z('选择平台的页面', '选择平台的页面')),
     ('shot', 'questions', Z('Tap a few answers', '点选几个答案'), Z('What they ordered, how it tasted, the occasion. Five quick questions, set up for your type of business. About a minute.', '点了什么、味道怎样、什么场合来的。5 道按你行业设计的问题，大约一分钟。'),
      Z('Customers answer by tapping options', '顾客点选答案'), ''),
-    ('shot', 'draft', Z('Check the draft, then post', '确认草稿，然后发布'), Z('AI writes a vivid review from their answers only. They edit it if they like, tap “Copy & open”, and post it themselves.', 'AI 只根据顾客的回答写成生动的评价，顾客可以修改，再按“复制并前往”，自己发布。'),
-     Z('The review draft and the Copy & open button', '评价草稿和“复制并前往”按钮'), ''),
+    ('shot', 'draft', Z('Check the draft, then post', '确认草稿，然后发布'), Z('AI writes a natural review from their answers only. They edit it if they like, copy it in one tap and post it themselves.', 'AI 只根据顾客的回答写成自然的评价，顾客可以修改，一键复制后自己发布。'),
+     Z('An AI-written review draft with the one-tap copy button', 'AI 写好的评价草稿和一键复制按钮'), ''),
 ]
 
 
@@ -222,7 +226,7 @@ SB_MERCHANT_STEPS = [
     (Z('Add your links and questions', '填写平台链接与问题'), Z('Paste your Google, Xiaohongshu, Facebook or Dianping links. Pick your industry and AI writes 5 questions for you, in 4 languages. Edit anything you like.', '贴上你的 Google、小红书、Facebook 或大众点评链接，选择行业，AI 帮你写好 5 道问题（4 种语言），你可以随意修改。')),
     (Z('Print your QR poster', '印出二维码海报'), Z('Download the ready-made poster or QR code and place it on the counter, tables, menus or receipts.', '下载现成的海报或二维码，放在柜台、桌上、菜单或收据上。')),
     (Z('Train your staff', '教会你的员工'), Z('A short invitation at the right moment makes the biggest difference. Use the scripts below.', '在对的时机说一句邀请，效果最明显，可以用下面的话术。')),
-    (Z('Watch the reviews come in', '看评价一则则进来'), Z('Follow scans, drafts and private feedback in your dashboard, in English or 中文.', '在后台查看扫码、草稿和私下反馈，支持中文或英文。')),
+    (Z('Watch the reviews come in', '看评价一则则进来'), Z('Your Home screen shows this week’s scans, posts, members and stamps, with private feedback in its own inbox. In English or 中文.', '后台首页显示本周扫码、发帖、会员和盖章数据，私下反馈另有收件箱，支持中文或英文。')),
 ]
 
 
@@ -234,7 +238,7 @@ def sb_merchant_flow():
         <div class="sbx-start">
           <ol class="sbx-timeline">{li}</ol>
           <div class="sbx-start-visual" data-rv>
-            {_phone(_shot('dash', Z('The Scan Buddy merchant dashboard with status, expiry and review counts', 'Scan Buddy 商家后台，显示状态、使用期限和评价数量')), 'sbx-phone-dash')}
+            {_phone(_shot('dash', Z('The Scan Buddy merchant Home: this week’s numbers and the setup checklist', 'Scan Buddy 商家首页：本周数据和设置清单')), 'sbx-phone-dash')}
             <div class="sbx-poster">
               <img class="l-en" src="/assets/sb/sb-poster-en.webp" alt="{esc(Z('Ready-made Scan Buddy QR poster', '现成的 Scan Buddy 二维码海报'))}" width="560" height="792" loading="lazy" decoding="async">
               <img class="l-zh" src="/assets/sb/sb-poster-zh.webp" alt="{esc(Z('Ready-made Scan Buddy QR poster', '现成的 Scan Buddy 二维码海报'))}" width="560" height="792" loading="lazy" decoding="async">
