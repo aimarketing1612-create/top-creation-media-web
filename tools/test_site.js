@@ -95,8 +95,47 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const wa = await page.locator('a[href*="wa.me/60127816121"]').count();
   check(wa > 0, 'no WhatsApp link on the home page');
 
+  // Thank-you page: the Scan Buddy invitation code from scan.topcreationmedia.com/stripe/claim (mocked here).
+  const CLAIM = 'https://scan.topcreationmedia.com/stripe/claim**';
+  const SID = '/thank-you?session_id=cs_test_a1B2c3D4e5F6g7';
+  const phone = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 375, height: 812 } });
+  const ty = await phone.newPage();
+  let calls = 0;
+  await ty.route(CLAIM, r => r.fulfill({ json: ++calls < 2 ? { status: 'waiting' } : { status: 'ready', code: 'AB12CD', plan: 'sb_monthly', plan_label: 'Scan Buddy 月付', register_url: 'https://scan.topcreationmedia.com/merchant/register?code=AB12CD' } }));
+  await ty.goto(BASE + SID);
+  check(await ty.locator('.ty-wait').isVisible(), 'thank-you: no spinner while Scan Buddy is waiting');
+  await ty.locator('#ty-code').waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+  check((await ty.locator('#ty-code').innerText()) === 'AB12CD', 'thank-you: invite code not shown');
+  check((await ty.locator('#ty-go').getAttribute('href')) === 'https://scan.topcreationmedia.com/merchant/register?code=AB12CD', 'thank-you: set-up button does not go to the register page');
+  check(decodeURIComponent(await ty.locator('#ty-wa2').getAttribute('href')).includes('My Scan Buddy code is AB12CD'), 'thank-you: WhatsApp message has no code');
+  check(!(await ty.locator('#ty-wa').isVisible()), 'thank-you: manual WhatsApp step still shown next to the code');
+  check(await ty.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'thank-you: sideways scroll with the code');
+  if (fs.existsSync(path.join(__dirname, '..', 'preview'))) {
+    fs.mkdirSync(path.join(__dirname, '..', 'preview', 'tplint'), { recursive: true });
+    await ty.setViewportSize({ width: 375, height: 1180 });
+    await ty.waitForTimeout(1200);
+    await ty.screenshot({ path: path.join(__dirname, '..', 'preview', 'tplint', 'thankyou-code.png') });
+    await ty.setViewportSize({ width: 375, height: 812 });
+  }
+  await ty.unroute(CLAIM);
+  await ty.route(CLAIM, r => r.fulfill({ json: { status: 'extended', login_url: 'https://scan.topcreationmedia.com/merchant/login' } }));
+  await ty.goto(BASE + SID);
+  await ty.locator('#ty-login').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  check((await ty.locator('#ty-login').getAttribute('href')) === 'https://scan.topcreationmedia.com/merchant/login', 'thank-you: no login button for an active shop');
+  await ty.unroute(CLAIM);
+  await ty.route(CLAIM, r => r.fulfill({ status: 404, json: { status: 'error', error: 'not_found' } }));
+  await ty.goto(BASE + SID);
+  await ty.locator('#ty-later').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  check(await ty.locator('#ty-wa').isVisible() && await ty.locator('#ty-later').isVisible(), 'thank-you: no WhatsApp fallback when the code cannot be read');
+  await phone.close();
+  const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+  const ty2 = await nojs.newPage();
+  await ty2.goto(BASE + SID);
+  check(await ty2.locator('#ty-wa').isVisible() && !(await ty2.locator('#ty-claim').isVisible()), 'thank-you: without JS the WhatsApp step is not shown');
+  await nojs.close();
+
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav, tabs, deep link, WhatsApp`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav, tabs, deep link, WhatsApp, thank-you code`);
 })();
