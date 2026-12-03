@@ -1715,7 +1715,7 @@ def build_seo_files(pages):
 {ans(sb_faq_items())}
 ## Singapore edition (prices in Singapore dollars, SGD)
 Visitors in Singapore use the pages under {SITE}sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
-- TCM Live Class (Singapore): S${SGL['price']}, one payment, for 6 months of in-person classes across 7 AI modules. Includes 6 months of the TCM Membership. Class dates and the venue are shared on WhatsApp and confirmed with the student before payment.
+- TCM Live Class (Singapore): S${SGL['price']}, one payment, for 6 months across 7 AI modules: in-person classes for the first 3 months, then online classes for the next 3. Includes 6 months of the TCM Membership. The in-person venue and the dates are shared on WhatsApp and confirmed with the student before payment; no venue or timetable is published.
 - TCM Membership (Singapore): S${SGM['m']} a month, or S${SGM['ytotal']} a year (saves S${SGM['save']} against 12 monthly payments). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. Cancel anytime, no lock-in.
 - Scan Buddy (Singapore): S${SGS['m']} a month, or S${SGS['yf']} a year (about S${SGS['per']} a month). Also included in the TCM Membership. Cancel anytime.
 - Payment is in Singapore dollars. Contact for Singapore: WhatsApp +{PHONE}.

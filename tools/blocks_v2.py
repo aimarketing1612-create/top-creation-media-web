@@ -365,12 +365,19 @@ def compare_table(rg=None):
         return f'<svg viewBox="0 0 24 24" aria-hidden="true">{CMP_IC[k]}</svg>'
     yes = '<span class="cx-y" role="img" aria-label="Included"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
     no = '<span class="cx-n" role="img" aria-label="Not included"></span>'
-    rows = ''.join(f'''<div class="cx-row{' cx-only' if not a else ''}"><div class="cx-label"><i>{ic(k)}</i>{esc(t)}</div><div class="cx-cell">{yes if a else no}</div><div class="cx-cell cx-livecell">{yes if b else no}</div></div>''' for k, t, a, b in CMP_ROWS)
+    cmp_rows = CMP_ROWS
+    intro = Z('Both include every lesson online. The Live Class puts a trainer in the room with you.', '两者都包含所有线上课程。线下实战班让导师和你在同一个教室。')
+    live_b, live_s = Z('Offline classes', '线下课程'), Z('A trainer teaches you in person', '导师现场教你')
+    if rg is SG:   # Singapore Live Class: 3 months in person, then 3 months online
+        cmp_rows = CMP_ROWS[:3] + [('class', Z('3 months of in-person classes', '3 个月线下课程'), False, True), ('zoom', Z('Then 3 months of online classes', '接着 3 个月线上课程'), False, True)] + CMP_ROWS[4:]
+        intro = Z('Both include every lesson online. The Live Class adds 3 months in a classroom with a trainer, then 3 months of online classes.', '两者都包含所有线上课程。线下实战班多了 3 个月和导师在教室上课，接着 3 个月线上课程。')
+        live_b, live_s = Z('In person, then online', '先线下，后线上'), Z('3 months in a classroom, then 3 months online', '3 个月课堂，接着 3 个月线上')
+    rows = ''.join(f'''<div class="cx-row{' cx-only' if not a else ''}"><div class="cx-label"><i>{ic(k)}</i>{esc(t)}</div><div class="cx-cell">{yes if a else no}</div><div class="cx-cell cx-livecell">{yes if b else no}</div></div>''' for k, t, a, b in cmp_rows)
     return f'''<div class="cx" data-rv>
           <div class="cx-head">
-            <div class="cx-intro"><b>{esc(Z('What is the difference?', '有什么不同？'))}</b><span>{esc(Z('Both include every lesson online. The Live Class puts a trainer in the room with you.', '两者都包含所有线上课程。线下实战班让导师和你在同一个教室。'))}</span></div>
+            <div class="cx-intro"><b>{esc(Z('What is the difference?', '有什么不同？'))}</b><span>{esc(intro)}</span></div>
             <div class="cx-col"><small>{esc(Z('Membership', '会员'))}</small><b>{esc(Z('Online only', '纯线上'))}</b><span>{esc(Z('Videos, replays and a monthly livestream', '视频、回放与每月直播'))}</span></div>
-            <div class="cx-col cx-livehead"><em>{esc(Z('Real classroom', '真实课堂'))}</em><small>{esc(Z('Live Class', '线下实战班'))}</small><b>{esc(Z('Offline classes', '线下课程'))}</b><span>{esc(Z('A trainer teaches you in person', '导师现场教你'))}</span></div>
+            <div class="cx-col cx-livehead"><em>{esc(Z('Real classroom', '真实课堂'))}</em><small>{esc(Z('Live Class', '线下实战班'))}</small><b>{esc(live_b)}</b><span>{esc(live_s)}</span></div>
           </div>
           {rows}
           <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>{mem_price}</b><span>{esc(Z('a month', '每月'))}</span></div><div class="cx-cell cx-livecell"><b>{rg.cur}{rg.live['price']}</b><span>{esc(Z('for 6 months', '6 个月'))}</span></div></div>

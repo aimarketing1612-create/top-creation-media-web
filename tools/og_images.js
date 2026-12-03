@@ -27,8 +27,8 @@ const CARDS = {
   'sg-zh':             ['新加坡版 · 新币价格', 'AI 营销，|为新加坡企业而设', 'AI 线下实战班 S$800 · 会员每月 S$150 · Scan Buddy 每月 S$50。', 'assets/img/training.webp'],
   'sg-membership':     ['TCM Membership · Singapore', 'Every AI tool and|every course.', 'Scan Buddy, the full course library and a monthly livestream. S$150/month or S$1,500/year.', 'assets/img/membership.webp'],
   'sg-membership-zh':  ['TCM 会员 · 新加坡', '所有 AI 工具，|所有课程', 'Scan Buddy、完整课程库，每月一场直播。每月 S$150，或每年 S$1,500。', 'assets/img/membership.webp'],
-  'sg-academy':        ['TCM Live Class · Singapore', 'A practical AI course,|no coding needed.', 'Seven hands-on AI modules. S$800 for 6 months, Membership included.', 'assets/img/mem-class.webp'],
-  'sg-academy-zh':     ['TCM 线下实战班 · 新加坡', '动手学会 AI，|不需要写程序', '7 个 AI 实战单元。6 个月 S$800，已包含会员。', 'assets/img/mem-class.webp'],
+  'sg-academy':        ['TCM Live Class · Singapore', 'A practical AI course,|no coding needed.', 'Seven hands-on AI modules. S$800 for 6 months: 3 months in person, 3 months online.', 'assets/img/mem-class.webp'],
+  'sg-academy-zh':     ['TCM 线下实战班 · 新加坡', '动手学会 AI，|不需要写程序', '7 个 AI 实战单元。6 个月 S$800：3 个月线下，3 个月线上。', 'assets/img/mem-class.webp'],
   'sg-scan-buddy':     ['Scan Buddy · Singapore', 'One QR code.|More real reviews.', 'Google, Xiaohongshu and Facebook reviews, plus followers and a stamp card. S$50/month.', 'assets/sb/sb-photo-scan.webp'],
   'sg-scan-buddy-zh':  ['Scan Buddy · 新加坡', '一个二维码，|更多真实好评', 'Google、小红书、Facebook 好评，加上粉丝和集点卡。每月 S$50。', 'assets/sb/sb-photo-scan.webp'],
 };
