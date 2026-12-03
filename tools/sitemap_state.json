@@ -1,190 +1,230 @@
 {
  "ai-classes.html": [
-  "2553b41a4eb61c2cfdb6af32da281d256209e95f",
-  "2026-12-02"
+  "34fe564ac665b58e3dfad89ea8eef05dd9270e89",
+  "2026-12-03"
  ],
  "ai-tools.html": [
-  "785109d50be5308793f9cc23987fa72d62afc6eb",
-  "2026-12-02"
+  "474cea84a813a108552e9aa7e2fafd8925c175bc",
+  "2026-12-03"
  ],
  "ai-video.html": [
-  "ee8d2bed016be312aa993f1e7e5d59a78954c2e9",
-  "2026-12-02"
+  "bbbe2c1c8319ad9ffb7a69bbe7af6a71fe3deba1",
+  "2026-12-03"
  ],
  "index.html": [
-  "8a8d06846744283459fbb63d26309ca889db4c20",
-  "2026-12-02"
+  "5fc514a5c5dc537e9909a8c5b1022fbf0f159674",
+  "2026-12-03"
  ],
  "insights.html": [
-  "c1f86b4916f1f9e68c737c0257b33ccfcebec412",
-  "2026-12-02"
+  "57595e2d51c07ccf333c01aaca207512c06edbf3",
+  "2026-12-03"
+ ],
+ "insights/ai-course-singapore.html": [
+  "d0745464abc0acb3c50df34cd6ddb6a0e101e6e1",
+  "2026-12-03"
  ],
  "insights/chatgpt-vs-gemini-vs-claude.html": [
-  "96e3d8d2062c8e8dde4f5cbbf5deb728979f12c7",
-  "2026-12-02"
+  "768bc2b162d3beb03a508dfcc5dc4b407d20aebe",
+  "2026-12-03"
  ],
  "insights/digital-stamp-card-malaysia.html": [
-  "a3d11c44264e3c07d3e9566b0cb39abdaccfc7d6",
-  "2026-12-02"
+  "20067af2e20bd57e39a88fbf34f87b7030cf778e",
+  "2026-12-03"
  ],
  "insights/get-more-google-reviews-malaysia.html": [
-  "c92a31be5486cf21dc2d51fbcccd6260be836686",
-  "2026-12-02"
+  "ad7919d34c4c61d015a8eca61be8c9eae6d07010",
+  "2026-12-03"
  ],
  "insights/google-review-qr-code.html": [
-  "3310d708cb3cca205d642df76410c5b30ac2051f",
-  "2026-12-02"
+  "43fd3c1d4ef425998952594c0c076e87b34979f9",
+  "2026-12-03"
  ],
  "insights/kling-ai-veo-3-product-video.html": [
-  "d5466a08b815d33e3fd47558530b25a4790e58c3",
-  "2026-12-02"
+  "dc8fda14f0d9a7cae517f54dce9d34f8e4dcd3b4",
+  "2026-12-03"
  ],
  "insights/marketing-cost-malaysia.html": [
-  "b1747ed5757c42614dfb72eb92aa0fdd44ca302d",
-  "2026-12-02"
+  "13c9a768509262621e38011931a734eb7a00dd04",
+  "2026-12-03"
  ],
  "insights/meta-ads-manager-guide.html": [
-  "648d7d74a4b5af9be0cbe0e448e457887b260144",
-  "2026-12-02"
+  "b1e956de8dfcd8bdfd4aa1f50bb098d3137039a6",
+  "2026-12-03"
  ],
  "insights/what-is-aeo-geo.html": [
-  "e080ee46f573d0b8e884fc197620f29dffa37273",
-  "2026-12-02"
+  "c24f27a3b7056c62c55e02caa9711922b56a2fcf",
+  "2026-12-03"
  ],
  "insights/what-is-claude-ai.html": [
-  "b547439c049e5d620eba99de1a8f0f755db155ec",
-  "2026-12-02"
+  "193fa8b4d13fb6a387bd90aba71540de8ed73e6d",
+  "2026-12-03"
  ],
  "insights/what-is-heygen.html": [
-  "2ede225cfe9d3313febd387121905c93984995e6",
-  "2026-12-02"
+  "2c3eafa9f731e5c286b8a1b2486e4e84687315a5",
+  "2026-12-03"
  ],
  "marketing-classes.html": [
-  "c4da2ad159279c3f61dd1db52f69ed7b07939f85",
-  "2026-12-02"
+  "17961aff0fcfb0c6ac75f21e3fc6710bf0a73683",
+  "2026-12-03"
  ],
  "marketing-services.html": [
-  "5d860fca54c3de3e92ad739907950e218f667392",
-  "2026-12-02"
+  "092e6d92128230fe30a9600135cb93f887b21514",
+  "2026-12-03"
  ],
  "membership.html": [
-  "f21f77936b3fafd24eccc132812afa753b9c241d",
-  "2026-12-02"
+  "a9bdb2f8918eaa0559a64716c69e9a735891aa3b",
+  "2026-12-03"
  ],
  "ms/scan-buddy.html": [
-  "6501243c321a82963c981672906182fd3abc5faa",
-  "2026-12-02"
+  "580111fc277fc7656087ce3e191d601f2a1f02e8",
+  "2026-12-03"
  ],
  "portfolio.html": [
-  "7384e6e35750a197f903a344ebc9511d9cd2e87e",
-  "2026-12-02"
+  "a96dda582bb0de35cd574bf08f6cc5bf87a67343",
+  "2026-12-03"
  ],
  "privacy.html": [
-  "f4e21896e7720fddde1f5d5470a7e6a9dc79d184",
-  "2026-12-02"
+  "0ad89bcfe51f31f408cc1f7861071a2466d40b5a",
+  "2026-12-03"
  ],
  "scan-buddy.html": [
-  "54248521788ac47c8d7377c2bc94552e25a206e1",
-  "2026-12-02"
+  "bee3629b0f9a5aede7ab6fa1df123f5c783007fa",
+  "2026-12-03"
+ ],
+ "sg.html": [
+  "c0f6451f48e443b49c70d13ce4da28956e7abdea",
+  "2026-12-03"
+ ],
+ "sg/ai-classes.html": [
+  "135470080c5f6040096b03c4d0920a4a0c54d540",
+  "2026-12-03"
+ ],
+ "sg/membership.html": [
+  "b24492cde35c9208cbcfd6e672deeaac94bef9d7",
+  "2026-12-03"
+ ],
+ "sg/scan-buddy.html": [
+  "46896ea84e86fe42502c519f892e319886368378",
+  "2026-12-03"
  ],
  "terms.html": [
-  "020cd3d326a52224e5592269830bbcd35e846e78",
-  "2026-12-02"
+  "d99858f44498378d492c1ffd61bf025da28abe49",
+  "2026-12-03"
  ],
  "webinar.html": [
-  "f41ec0a7d48fb57cc48ffbb3c669cfca729f1f7d",
-  "2026-12-02"
+  "50bc8956b88e87c77ee96ea42f96f3c131819da7",
+  "2026-12-03"
  ],
  "zh/ai-classes.html": [
-  "b0551b6c309ae8d033646d34e89285faa3e909fc",
-  "2026-12-02"
+  "5d14e69c54d45400098b9b6a3c3e2674b10f9f95",
+  "2026-12-03"
  ],
  "zh/ai-tools.html": [
-  "eedf434f67bdadd8930874f3085157bb23736ce3",
-  "2026-12-02"
+  "64df055f8f3765eee0bf3488e30c68e6f396629b",
+  "2026-12-03"
  ],
  "zh/ai-video.html": [
-  "468de040db169db3aa2a0373db2708e5841a810c",
-  "2026-12-02"
+  "70e51352ca09ba7f856050d351ca04a50974296a",
+  "2026-12-03"
  ],
  "zh/index.html": [
-  "ce6198148449354247d543d4f67ef95f7ab60fb1",
-  "2026-12-02"
+  "c545e4d509c60bede3c0eda204bcc5cf042839a0",
+  "2026-12-03"
  ],
  "zh/insights.html": [
-  "050ddce8841b47a43766dc201bef8d844a179c4c",
-  "2026-12-02"
+  "35f599c2d9776e8e12c314a3fe9e94903a8035e8",
+  "2026-12-03"
+ ],
+ "zh/insights/ai-course-singapore.html": [
+  "c1d4f9ebccf7799326235d62bd7bdac5ad4f800d",
+  "2026-12-03"
  ],
  "zh/insights/chatgpt-vs-gemini-vs-claude.html": [
-  "c111ca6a3c99b83e3af9aee7530c8e27c0db7778",
-  "2026-12-02"
+  "960f556d959efcb92ee78b18e4980f2284f623fe",
+  "2026-12-03"
  ],
  "zh/insights/digital-stamp-card-malaysia.html": [
-  "0d672550e4b0437339860e9fb9362726ede819c8",
-  "2026-12-02"
+  "7b0fd7b0c1064ae2bec3da3d8ad1aac2d218b621",
+  "2026-12-03"
  ],
  "zh/insights/get-more-google-reviews-malaysia.html": [
-  "ea7fe06bafba5013d4d913e8902034c48cc8b1f5",
-  "2026-12-02"
+  "e36b0e270e5818802d11c8792cfa45921f6bc8ee",
+  "2026-12-03"
  ],
  "zh/insights/google-review-qr-code.html": [
-  "cb4775b3faab452d01882eb9c0835f01286b3da8",
-  "2026-12-02"
+  "0aeaa62c3d1e482f37e3e9448a299f224c31fc6d",
+  "2026-12-03"
  ],
  "zh/insights/kling-ai-veo-3-product-video.html": [
-  "63e0e2e6f79597d412e434029014eba9e6d5fa7b",
-  "2026-12-02"
+  "12fec60dcbc48c98885109459069b1a2985e4068",
+  "2026-12-03"
  ],
  "zh/insights/marketing-cost-malaysia.html": [
-  "7e2c3a3ecf27e3585994005f9ddde3e5f7d46e15",
-  "2026-12-02"
+  "41197bba6e596700bd9aee133cb0ad6aac36b65b",
+  "2026-12-03"
  ],
  "zh/insights/meta-ads-manager-guide.html": [
-  "90c2b89ba45d8e40d59ee279b3c5c2f5e23977fd",
-  "2026-12-02"
+  "f124531f97d8ea49ce4716a219e38b75d0dd6d89",
+  "2026-12-03"
  ],
  "zh/insights/what-is-aeo-geo.html": [
-  "7c8007e995de102f3948c349ddf600c91d8b8782",
-  "2026-12-02"
+  "33e9728707df0b0232807128b2fd629319ceaf2c",
+  "2026-12-03"
  ],
  "zh/insights/what-is-claude-ai.html": [
-  "3df8e3050359633729fc55efd97fe68be0e47aa9",
-  "2026-12-02"
+  "ea343791d2946639f487e35a05dd29f525ee8eab",
+  "2026-12-03"
  ],
  "zh/insights/what-is-heygen.html": [
-  "e625e7f27e9e83e1c1ba23217a0fda3be4be3a0c",
-  "2026-12-02"
+  "5321f32f1f00e29c4b9b28851ae07e1319163c0b",
+  "2026-12-03"
  ],
  "zh/marketing-classes.html": [
-  "81bfa04c98fce3fae76cb4751abd03bc499597a2",
-  "2026-12-02"
+  "a9b64bf1067287431225c5f723f2728a6e8c4095",
+  "2026-12-03"
  ],
  "zh/marketing-services.html": [
-  "ad214a2853a27651235e33041915e0e3f5756624",
-  "2026-12-02"
+  "9ec7008647251d3d1da772de64634ae41ce82b8f",
+  "2026-12-03"
  ],
  "zh/membership.html": [
-  "5da06a5f55d7568fc4e15c71783c506c86db1e1e",
-  "2026-12-02"
+  "af016f67b7719e59e0c1430392c6d2d9c059facd",
+  "2026-12-03"
  ],
  "zh/portfolio.html": [
-  "94d30438cdf610ad79a65fc3335073ef84b217fc",
-  "2026-12-02"
+  "dc07613e9eb09c79c300e7b93974837be5e57e9e",
+  "2026-12-03"
  ],
  "zh/privacy.html": [
-  "d6ae41dfadc92385e3085d316758ade59ab2edf7",
-  "2026-12-02"
+  "c3a8da3951d5d38b3ade107de62746963bcf8146",
+  "2026-12-03"
  ],
  "zh/scan-buddy.html": [
-  "e4483f1efa03d66823b017632107ba129f1b2768",
-  "2026-12-02"
+  "2e29093933c23f9413ecc30459433f1374d7c276",
+  "2026-12-03"
+ ],
+ "zh/sg.html": [
+  "fe08124b986a720eee408b7b747477aa4bcad284",
+  "2026-12-03"
+ ],
+ "zh/sg/ai-classes.html": [
+  "3ec41e9566b40d61cdb5cadeac80515427114c79",
+  "2026-12-03"
+ ],
+ "zh/sg/membership.html": [
+  "0e5552a9a3add168659c02d3909bbab0fe247c1c",
+  "2026-12-03"
+ ],
+ "zh/sg/scan-buddy.html": [
+  "0969a84cf940f1472730d4a8ea66dcae311b8f1c",
+  "2026-12-03"
  ],
  "zh/terms.html": [
-  "9299d518b11906e241554c67d03a5da991c906c4",
-  "2026-12-02"
+  "ba58ca0cf77f48515e4fcbe2ffd67fe3b2b01348",
+  "2026-12-03"
  ],
  "zh/webinar.html": [
-  "14f7109a945c04ab0dc24330138ead6b971426c3",
-  "2026-12-02"
+  "530cfbbf5962f08920edf24365da9a8f5ebcfca6",
+  "2026-12-03"
  ]
 }

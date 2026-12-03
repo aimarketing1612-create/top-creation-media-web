@@ -63,7 +63,10 @@ ACADEMY_KEYS = ('academy', 'ai', 'member')
 TOOL_KEYS = ('tools', 'scan', 'aivideo')
 
 
-def nav(cur, slug=''):
+def nav(cur, slug='', rg=None):
+    if rg is not None and rg.key == 'sg':
+        return nav_sg(cur, slug)
+
     def on(hit):
         return ' aria-current="page"' if hit else ''
 
@@ -123,6 +126,45 @@ def nav(cur, slug=''):
   </header>'''
 
 
+# ---------------------------------------------------------------- editions (Malaysia RM / Singapore S$)
+# A Singapore page and its Malaysian twin point at each other (region switch, hreflang, geo banner).
+# Pages without a twin lead to the other edition's front page.
+SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy'}
+MY_TWIN = {v: k for k, v in SG_TWIN.items()}
+FLAGS = {
+    'sg': '<svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>',
+    'my': '<svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><clipPath id="fl-my"><rect width="24" height="16" rx="2.5"/></clipPath><g clip-path="url(#fl-my)"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.2h24v2.3H0zM0 13.8h24V16H0z" fill="#CC0001"/><rect width="12" height="9.2" fill="#010066"/><circle cx="4.6" cy="4.6" r="2.7" fill="#FFCC00"/><circle cx="5.5" cy="4.6" r="2.3" fill="#010066"/><path d="M8.6 2.6l.5 1.4 1.5-.4-.9 1.2.9 1.2-1.5-.4-.5 1.4-.5-1.4-1.5.4.9-1.2-.9-1.2 1.5.4z" fill="#FFCC00"/></g></svg>',
+}
+
+
+def is_sg(slug):
+    return slug == 'sg' or slug.startswith('sg/')
+
+
+def other_edition(slug):
+    """Path of the same page in the other edition ('/sg/membership' for 'membership', '/' for 'sg')."""
+    if is_sg(slug):
+        return '/' + MY_TWIN.get(slug, '')
+    return '/' + SG_TWIN.get(slug.split('/')[-1] if slug.startswith('ms/') else slug, 'sg')
+
+
+def region_switch(slug):
+    """Singapore · Malaysia switch in the footer of every page. The data-l-* texts feed the geo banner (site.js)."""
+    sg = is_sg(slug)
+    here, there = '/' + slug, other_edition(slug)
+    row = [('sg', here if sg else there, 'Singapore'), ('my', there if sg else here, 'Malaysia')]
+    links = ''.join(f'<a href="{h}" data-edition="{k}"{" aria-current=\"true\"" if (k == "sg") == sg else ""}>{FLAGS[k]}{n}</a>' for k, h, n in row)
+    hint = ("You are in Malaysia. This is the Singapore edition.", 'See the Malaysia edition') if sg else ("You are in Singapore. Prices here are in Malaysian ringgit.", 'See S$ prices')
+    return (f'<nav class="region" aria-label="Country edition" data-edition="{"sg" if sg else "my"}" data-geo-to="{there}" '
+            f'data-l-geo="{esc(hint[0])}" data-l-geo-go="{esc(hint[1])}" data-l-geo-x="Dismiss"><span class="region-k">Edition</span>{links}</nav>')
+
+
+def foot(slug='', rg=None):
+    sg = rg is not None and rg.key == 'sg'
+    f = FOOT_SG if sg else FOOT
+    return f.replace('<!--region-->', region_switch(slug), 1)
+
+
 FOOT = f'''<footer class="foot">
     <div style="display:flex;align-items:center;gap:10px">
       <img src="/assets/tcm-wordmark-400.webp" alt="" width="400" height="167" loading="lazy" decoding="async" style="width:auto;height:30px">
@@ -143,6 +185,7 @@ FOOT = f'''<footer class="foot">
       <a href="https://www.tiktok.com/@topcreationmedia" target="_blank" rel="noopener" aria-label="TikTok: Top Creation Media (opens in a new tab)">TikTok</a>
       <a href="https://wa.me/{PHONE}" target="_blank" rel="noopener" aria-label="WhatsApp: Top Creation Media (opens in a new tab)">WhatsApp</a>
     </div>
+    <!--region-->
   </footer>
   <a class="wa-float" href="{wa("Hi, I'd like to know more!")}" onclick="{CONV}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="{WA_PATH}"/></svg></a>'''
 
@@ -174,6 +217,8 @@ TRACK_NOSCRIPT = ('<noscript><img height="1" width="1" alt="" style="display:non
 
 def og_key(slug):
     """Share-preview image (1200 x 630, made by tools/og_images.js) for a page."""
+    if is_sg(slug):   # Singapore cards carry S$ prices
+        return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy'}[slug]
     if slug.endswith('scan-buddy'):
         return 'scan-buddy'
     if slug == 'membership':
@@ -185,18 +230,30 @@ def og_key(slug):
     return 'default'
 
 
+def alternates(slug):
+    """hreflang cluster of a page as (hreflang, url) pairs. A page and its other-edition twin share one cluster,
+    so every member lists every other member (reciprocal). x-default is the Malaysian English page."""
+    if slug == 'sg':   # the Singapore front page has no Malaysian twin
+        return [('en-SG', SITE + 'sg'), ('zh-SG', SITE + 'zh/sg'), ('x-default', SITE + 'sg')]
+    my = MY_TWIN.get(slug, slug)
+    out = [('en', SITE + my), ('zh-Hans', SITE + 'zh/' + my)]
+    if my in MS_ALT:
+        out.append(('ms', SITE + MS_ALT[my]))
+    if my in SG_TWIN:
+        out += [('en-SG', SITE + SG_TWIN[my]), ('zh-SG', SITE + 'zh/' + SG_TWIN[my])]
+    return out + [('x-default', SITE + my)]
+
+
 def sb_alternates():
-    """hreflang links shared by /scan-buddy, /zh/scan-buddy and /ms/scan-buddy."""
-    return (f'  <link rel="alternate" hreflang="en" href="{SITE}scan-buddy">\n'
-            f'  <link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/scan-buddy">\n'
-            f'  <link rel="alternate" hreflang="ms" href="{SITE}ms/scan-buddy">\n'
-            f'  <link rel="alternate" hreflang="x-default" href="{SITE}scan-buddy">')
+    """hreflang links shared by every Scan Buddy page (/scan-buddy, /zh/, /ms/, /sg/ and /zh/sg/)."""
+    return '\n'.join(f'  <link rel="alternate" hreflang="{l}" href="{u}">' for l, u in alternates('scan-buddy'))
 
 
 def page(slug, title, desc, cur, ld, body, scripts=()):
+    rg = SG if is_sg(slug) else MY
     canon = SITE + slug
     og = SITE + 'assets/og/' + og_key(slug) + '.jpg'
-    ms_alt = f'\n  <link rel="alternate" hreflang="ms" href="{SITE}{MS_ALT[slug]}">' if slug in MS_ALT else ''
+    alts = '\n  '.join(f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in alternates(slug))
     bc = crumbs_ld(body, slug)
     if bc and ld:
         ld = dict(ld)
@@ -204,7 +261,7 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
         ld['@context'] = 'https://schema.org'
     tags = '\n  '.join(f'<script src="{s}"></script>' for s in ('/site-media.js', *scripts, '/site.js'))
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{rg.lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -212,15 +269,13 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
   <meta name="description" content="{esc(desc)}">
   <meta name="theme-color" content="#07051A">
   <link rel="canonical" href="{canon}">
-  <link rel="alternate" hreflang="en" href="{canon}">
-  <link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{slug}">{ms_alt}
-  <link rel="alternate" hreflang="x-default" href="{canon}">
+  {alts}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Top Creation Media">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{canon}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{'en_SG' if rg is SG else 'en_US'}">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:image" content="{og}">
   <meta property="og:image:type" content="image/jpeg">
@@ -251,13 +306,13 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
 </head>
 <body>
   {TRACK_NOSCRIPT}
-  {nav(cur, slug)}
+  {nav(cur, slug, rg)}
 
   <main id="main">
 {body}
   </main>
 
-  {FOOT}
+  {foot(slug, rg)}
 
   {tags}
 </body>
@@ -1014,32 +1069,33 @@ ai_ld = {'@context': 'https://schema.org', '@graph': [
      'provider': PROVIDER, 'url': SITE + 'ai-classes'},
     faq_ld(AI_FAQ)]}
 
-ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Academy", "")], 'Let AI do the work. <span class="accent">You run the show.</span>',
-       'AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
-       btns(('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')),
-       switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow='AI Academy · No coding needed')}
-
-    <section class="tile tile-raise">
+# Sections shared by the Malaysian AI Academy page and the Singapore Live Class page (tools/blocks_sg.py)
+def ai_who(photo=None):
+    photo = photo or banner('training', 'Team learning AI and marketing tools in a hands-on workshop')
+    return f'''    <section class="tile tile-raise">
       <div class="wrap">
         {head('Save costs, or earn from it', 'Who it is for')}
-        {banner('training', 'Team learning AI and marketing tools in a hands-on workshop')}
+        {photo}
         <div class="cols">
           <div class="col" data-rv><div class="col-t">Business owners</div><p class="col-d">Stop paying thousands to outsource what AI can do in a few clicks. One person can now run a whole marketing operation.</p></div>
           <div class="col" data-rv><div class="col-t">Teams &amp; companies</div><p class="col-d">Replace repetitive manual work with AI flows, so your people spend time on what grows the business.</p></div>
           <div class="col" data-rv><div class="col-t">Freelancers &amp; beginners</div><p class="col-d">Build skills businesses pay for: AI video, graphics, captions and automation. A new income stream starts here.</p></div>
         </div>
       </div>
-    </section>
+    </section>'''
 
-    <section class="tile tile-dark" id="curriculum">
+
+def ai_curriculum():
+    return f'''    <section class="tile tile-dark" id="curriculum">
       <div class="wrap">
         {head('Seven modules. Take one, or all', 'Curriculum', 'Every module ends with something you made, for your own business.')}
 {modules(AI_MODS)}
       </div>
-    </section>
+    </section>'''
 
-{module_samples()}
-    <section class="tile tile-raise">
+
+def ai_how():
+    return f'''    <section class="tile tile-raise">
       <div class="wrap">
         {head('How a class works', 'How it works')}
         <div class="cols">
@@ -1048,7 +1104,20 @@ ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Acad
           <div class="col" data-rv><div class="col-n">3</div><div class="col-t">Leave with results</div><p class="col-d">A finished video, page or working flow, plus the prompts and templates to do it again.</p></div>
         </div>
       </div>
-    </section>
+    </section>'''
+
+
+ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Academy", "")], 'Let AI do the work. <span class="accent">You run the show.</span>',
+       'AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
+       btns(('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')),
+       switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow='AI Academy · No coding needed')}
+
+{ai_who()}
+
+{ai_curriculum()}
+
+{module_samples()}
+{ai_how()}
 
 {guarantee('AI classes')}
 
@@ -1260,6 +1329,28 @@ MEM_PROMISES = [
     (Z('Marketing on autopilot', '营销自动化'), Z('Our goal is your marketing running with AI: content, replies and follow-ups set up and working for you.', '我们的目标是让你的营销用 AI 跑起来：内容、回复和跟进都设置好，替你工作。')),
 ]
 mem_promises = ''.join(f'<li data-rv><b>{i:02d}</b><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(MEM_PROMISES, 1))
+# Sections shared by the Malaysian Membership page and the Singapore one (tools/blocks_sg.py)
+def mem_inside(rows=None):
+    return f'''    <section class="tile tile-raise mem" id="inside">
+      <div class="wrap">
+        {head('What you get', 'Inside the membership')}
+        {svc_cards(rows or MEM_INSIDE, 'svc-grid g3 mem-cards')}
+      </div>
+    </section>'''
+
+
+def mem_why():
+    return f'''    <section class="tile tile-dark mem" id="why">
+      <div class="wrap">
+        {head(esc(Z('We do not teach and', '我们不会教完就')) + ' <span class="accent">' + esc(Z('disappear.', '消失。')) + '</span>', esc(Z('Why members stay', '会员为什么留下来')), esc(Z('You get the newest lessons, a live class every month and someone checking that you actually get it done.', '你会得到最新的课程、每月一堂直播课，还有人盯着你真的把事情做出来。')))}
+        <div class="why-split">
+          <figure class="banner" data-rv><img src="/assets/img/mem-live.webp" alt="{esc(Z('Instructor running a live online class with students on screen', '导师正在进行线上直播课，屏幕上是学员'))}" width="1360" height="768" loading="lazy"></figure>
+          <ol class="promises">{mem_promises}</ol>
+        </div>
+      </div>
+    </section>'''
+
+
 mem_body = f'''    <section class="hero">
       <div class="hero-grid">
         <div>
@@ -1277,22 +1368,9 @@ mem_body = f'''    <section class="hero">
       <div style="height:88px"></div>
     </section>
 
-    <section class="tile tile-raise mem" id="inside">
-      <div class="wrap">
-        {head('What you get', 'Inside the membership')}
-        {svc_cards(MEM_INSIDE, 'svc-grid g3 mem-cards')}
-      </div>
-    </section>
+{mem_inside()}
 
-    <section class="tile tile-dark mem" id="why">
-      <div class="wrap">
-        {head(esc(Z('We do not teach and', '我们不会教完就')) + ' <span class="accent">' + esc(Z('disappear.', '消失。')) + '</span>', esc(Z('Why members stay', '会员为什么留下来')), esc(Z('You get the newest lessons, a live class every month and someone checking that you actually get it done.', '你会得到最新的课程、每月一堂直播课，还有人盯着你真的把事情做出来。')))}
-        <div class="why-split">
-          <figure class="banner" data-rv><img src="/assets/img/mem-live.webp" alt="{esc(Z('Instructor running a live online class with students on screen', '导师正在进行线上直播课，屏幕上是学员'))}" width="1360" height="768" loading="lazy"></figure>
-          <ol class="promises">{mem_promises}</ol>
-        </div>
-      </div>
-    </section>
+{mem_why()}
 
     <section class="tile tile-raise mem" id="plans">
       <div class="wrap">
@@ -1365,6 +1443,9 @@ tools_body = f'''{hero([("Home", "/"), ("AI Tools", "")], 'AI tools that <span c
 {cta('Put AI to work in your business.', 'WhatsApp us and we will set up your tools.', 'Join on WhatsApp', "Hi, I'd like to use the TCM AI tools!")}'''
 
 tool_ld = lambda faq: {'@context': 'https://schema.org', '@graph': [faq_ld(faq)]}
+
+# =================================================================== SINGAPORE EDITION
+exec(open(os.path.join(ROOT, 'tools', 'blocks_sg.py'), encoding='utf8').read())
 
 # =================================================================== WRITE
 # ---------------------------------------------------------------- Insights (articles)
@@ -1572,22 +1653,15 @@ def build_seo_files(pages):
             key = pre + fname
             if state.get(key, [None])[0] != h:
                 state[key] = [h, today]
-            en, zh = SITE + slug, SITE + 'zh/' + slug
-            ms = f'    <xhtml:link rel="alternate" hreflang="ms" href="{SITE}{MS_ALT[slug]}"/>\n' if slug in MS_ALT else ''
-            rows.append(f'  <url>\n    <loc>{SITE}{pre}{slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n'
-                        f'    <xhtml:link rel="alternate" hreflang="en" href="{en}"/>\n'
-                        f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{zh}"/>\n{ms}'
-                        f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en}"/>\n  </url>\n')
+            links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n' for l, u in alternates(slug))
+            rows.append(f'  <url>\n    <loc>{SITE}{pre}{slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n{links}  </url>\n')
     for slug, ms_slug in MS_ALT.items():
         key = ms_slug + '.html'
         h = hashlib.sha1(open(os.path.join(OUT, key), 'rb').read()).hexdigest()
         if state.get(key, [None])[0] != h:
             state[key] = [h, today]
-        rows.append(f'  <url>\n    <loc>{SITE}{ms_slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n'
-                    f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{slug}"/>\n'
-                    f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{slug}"/>\n'
-                    f'    <xhtml:link rel="alternate" hreflang="ms" href="{SITE}{ms_slug}"/>\n'
-                    f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{slug}"/>\n  </url>\n')
+        links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n' for l, u in alternates(slug))
+        rows.append(f'  <url>\n    <loc>{SITE}{ms_slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n{links}  </url>\n')
     json.dump(state, open(state_f, 'w'), indent=1, sort_keys=True)
     with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1603,8 +1677,9 @@ def build_seo_files(pages):
     # llms.txt: a plain summary for AI assistants (llmstxt.org format)
     def ans(faq):
         return ''.join(f'- **{q}** {a}\n' for q, a in faq)
-    page_lines = ''.join(f'- [{t.split(" | ")[0]}]({SITE}{slug}): {d}\n' for _, slug, t, d, *_ in pages)
-    zh_lines = ''.join(f'- [{t.split(" | ")[0]} (中文)]({SITE}zh/{slug})\n' for _, slug, t, d, *_ in pages)
+    page_lines = ''.join(f'- [{t.split(" | ")[0]}]({SITE}{slug}): {d}\n' for _, slug, t, d, *_ in pages if not is_sg(slug))
+    zh_lines = ''.join(f'- [{t.split(" | ")[0]} (中文)]({SITE}zh/{slug})\n' for _, slug, t, d, *_ in pages if not is_sg(slug))
+    sg_lines = ''.join(f'- [{t.split(" | ")[0]}]({SITE}{slug}) (中文: {SITE}zh/{slug}): {d}\n' for _, slug, t, d, *_ in pages if is_sg(slug))
     team = ''.join(f'- {n}: {r}\n' for _, n, r in TEAM)
     llms = f'''# Top Creation Media (TCM)
 
@@ -1638,6 +1713,18 @@ def build_seo_files(pages):
 
 ### Scan Buddy FAQ
 {ans(sb_faq_items())}
+## Singapore edition (prices in Singapore dollars, SGD)
+Visitors in Singapore use the pages under {SITE}sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
+- TCM Live Class (Singapore): S${SGL['price']}, one payment, for 6 months of in-person classes across 7 AI modules. Includes 6 months of the TCM Membership. Class dates and the venue are shared on WhatsApp and confirmed with the student before payment.
+- TCM Membership (Singapore): S${SGM['m']} a month, or S${SGM['ytotal']} a year (saves S${SGM['save']} against 12 monthly payments). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. Cancel anytime, no lock-in.
+- Scan Buddy (Singapore): S${SGS['m']} a month, or S${SGS['yf']} a year (about S${SGS['per']} a month). Also included in the TCM Membership. Cancel anytime.
+- Payment is in Singapore dollars. Contact for Singapore: WhatsApp +{PHONE}.
+- Top Creation Media is registered in Malaysia and works with brands in Malaysia and Singapore; its crew regularly shoots in Singapore. For customers in Singapore, personal data is also handled in line with Singapore's Personal Data Protection Act (PDPA).
+
+### Singapore pages
+{sg_lines}
+### Singapore FAQ
+{ans(SG_FAQ)}{ans(SG_AI_FAQ[1:3])}
 ## Team
 {team}
 ## Pages
@@ -1679,7 +1766,7 @@ PAGES = [
      'member', mem_ld, mem_body, ()),
 ] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
       ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),
-      ('privacy.html', 'privacy', PRIVACY_TITLE, PRIVACY_DESC, 'terms', {}, privacy_body(), ())] + INSIGHT_PAGES
+      ('privacy.html', 'privacy', PRIVACY_TITLE, PRIVACY_DESC, 'terms', {}, privacy_body(), ())] + SG_PAGES + INSIGHT_PAGES
 
 NOT_FOUND_LINKS = [
     ('/', 'Home', '首页'),
@@ -2030,7 +2117,7 @@ if __name__ == '__main__':
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
     build_zh.ZH.update(INS.PAIRS)
-    build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES)
+    build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES)
     build_zh.build_all()
     os.makedirs(os.path.join(OUT, 'ms'), exist_ok=True)
     with open(os.path.join(OUT, MS_SLUG + '.html'), 'w', encoding='utf8') as f:

@@ -1,5 +1,5 @@
 // Share-preview images (Open Graph / Twitter / WhatsApp), 1200 x 630.
-// Run from the repo root when a headline changes:  node tools/og_images.js
+// Run from the repo root when a headline changes:  node tools/og_images.js   (OG_ONLY=sg redraws only the Singapore cards)
 // Writes deploy/assets/og/<key>.jpg, <key>-zh.jpg and scan-buddy-ms.jpg; tools/build_site.py picks the key per page.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -22,6 +22,15 @@ const CARDS = {
   'academy-zh':     ['TCM 学院', '动手学会|营销和 AI', 'Facebook、TikTok、Google、小红书，加上 7 个 AI 单元。不需要写程序。', 'assets/img/training.webp'],
   'insights':       ['TCM Insights', 'AI &amp; marketing guides|for business owners.', 'Plain-language guides from the Top Creation Media team in Malaysia.', 'assets/img/resources.webp'],
   'insights-zh':    ['TCM 文章', '给老板看的|AI 与营销指南', '来自马来西亚 Top Creation Media 团队的实用指南。', 'assets/img/resources.webp'],
+  // Singapore edition (/sg and /zh/sg): prices in S$ only. Keep these in step with MEM_SG, SB_SG and LIVE_SG in tools/blocks_v2.py.
+  'sg':                ['Singapore edition · Prices in S$', 'AI marketing for|Singapore businesses.', 'AI Live Class S$800 · Membership S$150/month · Scan Buddy S$50/month.', 'assets/img/training.webp'],
+  'sg-zh':             ['新加坡版 · 新币价格', 'AI 营销，|为新加坡企业而设', 'AI 线下实战班 S$800 · 会员每月 S$150 · Scan Buddy 每月 S$50。', 'assets/img/training.webp'],
+  'sg-membership':     ['TCM Membership · Singapore', 'Every AI tool and|every course.', 'Scan Buddy, the full course library and a monthly livestream. S$150/month or S$1,500/year.', 'assets/img/membership.webp'],
+  'sg-membership-zh':  ['TCM 会员 · 新加坡', '所有 AI 工具，|所有课程', 'Scan Buddy、完整课程库，每月一场直播。每月 S$150，或每年 S$1,500。', 'assets/img/membership.webp'],
+  'sg-academy':        ['TCM Live Class · Singapore', 'A practical AI course,|no coding needed.', 'Seven hands-on AI modules. S$800 for 6 months, Membership included.', 'assets/img/mem-class.webp'],
+  'sg-academy-zh':     ['TCM 线下实战班 · 新加坡', '动手学会 AI，|不需要写程序', '7 个 AI 实战单元。6 个月 S$800，已包含会员。', 'assets/img/mem-class.webp'],
+  'sg-scan-buddy':     ['Scan Buddy · Singapore', 'One QR code.|More real reviews.', 'Google, Xiaohongshu and Facebook reviews, plus followers and a stamp card. S$50/month.', 'assets/sb/sb-photo-scan.webp'],
+  'sg-scan-buddy-zh':  ['Scan Buddy · 新加坡', '一个二维码，|更多真实好评', 'Google、小红书、Facebook 好评，加上粉丝和集点卡。每月 S$50。', 'assets/sb/sb-photo-scan.webp'],
 };
 
 const html = ([eyebrow, h, sub, photo], zh) => {
@@ -49,6 +58,7 @@ p{margin-top:18px;font-size:25px;line-height:1.4;font-weight:500;color:#ECE9FB}
   const browser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const [key, card] of Object.entries(CARDS)) {
+    if (process.env.OG_ONLY && !key.startsWith(process.env.OG_ONLY)) continue;   // OG_ONLY=sg node tools/og_images.js redraws one family
     await page.setContent(html(card, /-zh$/.test(key)), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(out, key + '.jpg'), type: 'jpeg', quality: 84 });

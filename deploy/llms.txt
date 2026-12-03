@@ -48,6 +48,31 @@ Scan Buddy is a review, follower and membership QR code for shops in Malaysia, m
 - **What kinds of businesses is Scan Buddy for?** Any business that customers visit in person: cafés, restaurants, bakeries, salons, spas, clinics, gyms, tuition centres, retail shops and hotels. When you set up, you pick your industry and AI writes 5 questions for it, which you can edit.
 - **How is Scan Buddy different from an NFC review card or review stand?** An NFC card or review stand usually opens one review link, and the customer still has to think of what to write. Scan Buddy works with any phone camera, helps the customer write in their own words, covers Google, Facebook, Dianping and Xiaohongshu, and adds follow buttons, a membership stamp card and private feedback. You can also change your links anytime without reprinting.
 
+## Singapore edition (prices in Singapore dollars, SGD)
+Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
+- TCM Live Class (Singapore): S$800, one payment, for 6 months of in-person classes across 7 AI modules. Includes 6 months of the TCM Membership. Class dates and the venue are shared on WhatsApp and confirmed with the student before payment.
+- TCM Membership (Singapore): S$150 a month, or S$1,500 a year (saves S$300 against 12 monthly payments). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. Cancel anytime, no lock-in.
+- Scan Buddy (Singapore): S$50 a month, or S$449 a year (about S$37 a month). Also included in the TCM Membership. Cancel anytime.
+- Payment is in Singapore dollars. Contact for Singapore: WhatsApp +60127816121.
+- Top Creation Media is registered in Malaysia and works with brands in Malaysia and Singapore; its crew regularly shoots in Singapore. For customers in Singapore, personal data is also handled in line with Singapore's Personal Data Protection Act (PDPA).
+
+### Singapore pages
+- [AI Classes, Membership & Scan Buddy in Singapore](https://www.topcreationmedia.com/sg) (中文: https://www.topcreationmedia.com/zh/sg): Top Creation Media, Singapore edition, priced in S$: AI Live Class S$800, Membership S$150/month, Scan Buddy S$50/month. Dates confirmed on WhatsApp.
+- [AI Course Singapore](https://www.topcreationmedia.com/sg/ai-classes) (中文: https://www.topcreationmedia.com/zh/sg/ai-classes): AI course for Singapore business owners and teams: 7 hands-on modules, no coding. TCM Live Class S$800 for 6 months, Membership included. Dates on WhatsApp.
+- [TCM Membership Singapore](https://www.topcreationmedia.com/sg/membership) (中文: https://www.topcreationmedia.com/zh/sg/membership): TCM Membership in Singapore dollars: Scan Buddy, the full AI and marketing course library and a monthly livestream. S$150/month or S$1,500/year. Cancel anytime.
+- [Scan Buddy Singapore](https://www.topcreationmedia.com/sg/scan-buddy) (中文: https://www.topcreationmedia.com/zh/sg/scan-buddy): Scan Buddy for shops in Singapore: one QR code for real Google, Xiaohongshu and Facebook reviews, followers and a stamp card. S$50/month or S$449/year.
+
+### Singapore FAQ
+- **Can I pay in Singapore dollars?** Yes. Every price on this page is in Singapore dollars. Tap a plan to message us on WhatsApp, and our team arranges payment in S$ with you.
+- **How much do TCM classes and tools cost in Singapore?** The TCM Live Class is S$800, one payment, for 6 months and includes 6 months of the Membership. The TCM Membership is S$150 a month or S$1,500 a year, which saves S$300. Scan Buddy is S$50 a month or S$449 a year, about S$37 a month.
+- **Can I attend the Live Class from Singapore?** The Live Class is taught in person, so the dates and venue matter. We share both on WhatsApp and confirm them with you before you pay. If in-person classes do not suit you, the Membership is fully online.
+- **What is included in the TCM Membership?** Scan Buddy (AI Video is coming soon), the full video course library and replays, our marketing resources (templates, checklists and prompts) and a monthly online livestream with Q&A.
+- **Can I cancel anytime?** Yes, for subscriptions. The Membership and Scan Buddy have no lock-in and no cancellation fee, and you keep access until the end of the period you paid for. The Live Class is a single payment, not a subscription.
+- **Is Top Creation Media a Singapore company?** No. Top Creation Media is registered in Malaysia (SSM 202303107067) and works with brands in Malaysia and Singapore. Our crew regularly shoots in Singapore, and the Singapore pages are priced in Singapore dollars.
+- **Do you run marketing for Singapore brands, done for you?** Yes. Ads, content, video, livestream and KOL campaigns are quoted for each project. WhatsApp us with your goal and we send a quotation.
+- **How much is the AI course for students in Singapore?** S$800, one payment, for the 6-month TCM Live Class. It includes 6 months of the TCM Membership, which is S$150 a month on its own.
+- **Can I attend the classes from Singapore?** The Live Class is taught in person. Class dates and the venue are shared on WhatsApp and confirmed with you before you pay, so you know exactly where and when you would attend. If in-person classes do not suit you, the Membership is fully online.
+
 ## Team
 - Emma: AI & Marketing Director
 - Jess: HR & Media Advertising Manager
@@ -68,6 +93,7 @@ Scan Buddy is a review, follower and membership QR code for shops in Malaysia, m
 - [Terms & Payment Policy](https://www.topcreationmedia.com/terms): Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, how to cancel anytime, and the Live Class learning promise.
 - [Privacy Policy](https://www.topcreationmedia.com/privacy): How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian PDPA, and how to ask for access or deletion.
 - [Insights: AI & Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia: Google reviews, Claude AI, Meta Ads, marketing costs, ChatGPT vs Gemini, AEO and GEO.
+- [AI Course Singapore: How to Choose One (2026 Guide)](https://www.topcreationmedia.com/insights/ai-course-singapore): Choosing an AI course in Singapore? A plain checklist: who it is for, hands-on practice, tools taught, class format, support after class, price and funding checks.
 - [How to Get More Google Reviews in Malaysia (2026 Guide)](https://www.topcreationmedia.com/insights/get-more-google-reviews-malaysia): How Malaysian shops get more Google reviews: what Google allows and bans, 7 practical steps, a staff script, and why you must never reward reviews.
 - [Google Review QR Code for Shops: How to Set It Up](https://www.topcreationmedia.com/insights/google-review-qr-code): How a Google review QR code works, how to make one in 4 steps, QR vs NFC cards vs review tools, where to place it, and the mistakes that get reviews removed.
 - [Digital Stamp Card for Cafés & Shops in Malaysia](https://www.topcreationmedia.com/insights/digital-stamp-card-malaysia): Paper vs digital stamp cards for Malaysian cafés and shops: 5 steps to set one up, how to stop stamp abuse, PDPA basics and why rewards must not buy reviews.
@@ -93,6 +119,7 @@ Scan Buddy is a review, follower and membership QR code for shops in Malaysia, m
 - [Terms & Payment Policy (中文)](https://www.topcreationmedia.com/zh/terms)
 - [Privacy Policy (中文)](https://www.topcreationmedia.com/zh/privacy)
 - [Insights: AI & Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [AI Course Singapore: How to Choose One (2026 Guide) (中文)](https://www.topcreationmedia.com/zh/insights/ai-course-singapore)
 - [How to Get More Google Reviews in Malaysia (2026 Guide) (中文)](https://www.topcreationmedia.com/zh/insights/get-more-google-reviews-malaysia)
 - [Google Review QR Code for Shops: How to Set It Up (中文)](https://www.topcreationmedia.com/zh/insights/google-review-qr-code)
 - [Digital Stamp Card for Cafés & Shops in Malaysia (中文)](https://www.topcreationmedia.com/zh/insights/digital-stamp-card-malaysia)
