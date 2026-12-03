@@ -30,6 +30,8 @@ def tr(s):
     key = ' '.join(s.split())
     if not key or not any(c.isalpha() and c.isascii() for c in key):
         return s
+    if re.fullmatch(r'S\$[\d,.]*', key):   # a Singapore-dollar amount reads the same in Chinese
+        return s
     if key in ZH:
         z = ZH[key]
         # Chinese needs no space beside CJK text or punctuation; a space there shows as a gap.
@@ -108,7 +110,7 @@ class Tr(HTMLParser):
             elif k == 'content' and share_img:      # share-preview image with Chinese text
                 v = v.replace('.jpg', '-zh.jpg')
             elif k == 'content' and a.get('property') == 'og:locale':
-                v = 'zh_CN'
+                v = 'zh_SG' if v == 'en_SG' else 'zh_CN'
             elif k == 'content' and a.get('property') == 'og:locale:alternate':
                 v = 'en_US'
             elif k == 'content' and a.get('property') == 'og:url':
@@ -116,7 +118,7 @@ class Tr(HTMLParser):
             elif k == 'href' and switch:
                 v = self.en_path
             elif k == 'hreflang' and switch:
-                v = 'en'
+                v = 'en-SG' if v.endswith('-SG') else 'en'
             elif k == 'lang' and switch:
                 v = 'en'
             elif k == 'href' and tag == 'link' and a.get('rel') == 'canonical':
@@ -214,7 +216,7 @@ def phrase_wrap(t, stack):
 def build_all():
     os.makedirs(os.path.join(OUT, 'zh'), exist_ok=True)
     missing.clear()
-    files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')))
+    files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')) + glob.glob(os.path.join(OUT, 'sg', '*.html')))
     for f in files:
         name = os.path.relpath(f, OUT)
         if name in ('404.html', 'thank-you.html', 'offline.html'):   # one bilingual 404 page, served by Vercel for any unknown path

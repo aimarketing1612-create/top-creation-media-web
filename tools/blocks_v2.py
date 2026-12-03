@@ -28,6 +28,56 @@ for _en, _zh in [(MEM_M, f"你好，我想订阅 TCM 会员月付配套（每月
     Z(_en, _zh)
 
 
+# ---------------------------------------------------------------- regions
+# Malaysia (RM) is the default edition. Singapore (S$) lives under /sg and /zh/sg: tools/blocks_sg.py.
+# Every price block, plan card, FAQ, JSON-LD offer and meta text takes its numbers from one of these.
+#
+# >>> SINGAPORE PAYMENT LINKS <<<
+# Paste each Stripe Payment Link (charged in SGD) between the quotes. While a value is empty, that
+# plan's button opens WhatsApp with a ready message instead. Never put the Malaysian (MYR) links here.
+# In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
+PAY_SG = {'mem_m': '',    # TCM Membership S$150 / month
+          'mem_y': '',    # TCM Membership S$1,500 / year
+          'live': '',     # TCM Live Class S$800 one-off
+          'sb_m': '',     # Scan Buddy S$50 / month
+          'sb_y': ''}     # Scan Buddy S$449 / year
+
+_SG_MEM_M, _SG_MEM_Y, _SG_SB_M, _SG_SB_Y, _SG_LIVE = 150, 1500, 50, 449, 800   # owner-confirmed Singapore prices (SGD)
+MEM_SG = dict(m=_SG_MEM_M, y=round(_SG_MEM_Y / 12), ytotal=f'{_SG_MEM_Y:,}', full=f'{_SG_MEM_M * 12:,}', save=f'{_SG_MEM_M * 12 - _SG_MEM_Y:,}')
+SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}', save=_SG_SB_M * 12 - _SG_SB_Y, per=round(_SG_SB_Y / 12))
+LIVE_SG = dict(price=f'{_SG_LIVE:,}', months=6)
+
+
+class Region:
+    """One edition of the site: currency, prices, payment links and where its pages live."""
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+    def link(self, pay, msg):
+        """Checkout link for a plan, or the WhatsApp message while that plan has no payment link."""
+        return self.pay.get(pay) or wa(msg)
+
+    def track(self, pay):
+        return self.checkout if self.pay.get(pay) else CONV   # Stripe checkout is not a WhatsApp lead
+
+    @property
+    def paid(self):
+        """True once every plan in this region has a payment link (the copy then describes card checkout)."""
+        return all(self.pay.values())
+
+
+MY = Region(key='my', cur='RM', iso='MYR', pre='', lang='en', mem=MEM, sb=SB, live=LIVE, pay=PAY, checkout=CHECKOUT,
+            msg=dict(mem_m=MEM_M, mem_y=MEM_Y, live=LIVE_MSG, sb_m=SB_M, sb_y=SB_Y))
+SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', mem=MEM_SG, sb=SB_SG, live=LIVE_SG, pay=PAY_SG,
+            checkout=CHECKOUT.replace("'MYR'", "'SGD'"),
+            msg=dict(
+                mem_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to the TCM Membership, monthly plan (S${MEM_SG['m']}/month).", f"你好，我在新加坡，想订阅 TCM 会员月付配套（每月 S${MEM_SG['m']}）。"),
+                mem_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to the TCM Membership, yearly plan (S${MEM_SG['ytotal']}/year).", f"你好，我在新加坡，想订阅 TCM 会员年付配套（每年 S${MEM_SG['ytotal']}）。"),
+                live=Z(f"Hi, I'm in Singapore. I'd like to join the TCM Live Class (6 months, S${LIVE_SG['price']}). Please share the dates and venue.", f"你好，我在新加坡，想报名 TCM 线下实战班（6 个月，S${LIVE_SG['price']}）。请告诉我上课日期和地点。"),
+                sb_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, monthly plan (S${SB_SG['m']}/month).", f"你好，我在新加坡，想订阅 Scan Buddy 月付配套（每月 S${SB_SG['m']}）。"),
+                sb_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, yearly plan (S${SB_SG['yf']}/year).", f"你好，我在新加坡，想订阅 Scan Buddy 年付配套（每年 S${SB_SG['yf']}）。")))
+
+
 def guarantee(subject=''):
     steps = [Z('Join every session', '每堂课都参与'), Z('Do the practice tasks', '完成练习任务'), Z('Still stuck? Free retake or 1-to-1 coaching', '还是不会？免费重上或一对一辅导')]
     li = ''.join(f'<li><b>{i}</b><span>{esc(t)}</span></li>' for i, t in enumerate(steps, 1))
@@ -155,18 +205,36 @@ def _imgs(rows, cls):
         f'<figure class="smp-img" data-rv><a href="/assets/samples/{f}.webp" target="_blank" rel="noopener"><img src="/assets/samples/{f}.webp" alt="{esc(alt)}" loading="lazy"></a><figcaption>{esc(t)}</figcaption></figure>' for f, t, alt in rows) + '</div>'
 
 
-def module_samples():
+# Sample work and Scan Buddy copy are the same in every edition; only the money, places and hashtags change.
+SG_COPY = [('Penang', 'Singapore', '槟城', '新加坡'), ('Klang Valley', 'Singapore', '巴生谷', '新加坡'),
+           ('RM50 a day', 'S$20 a day', '每天 RM50', '每天 S$20'), ('#rm1', '#firstmonth', '#rm1', '#firstmonth'), ('RM1', 'S$1', 'RM1', 'S$1'),
+           ('malaysia ', 'sg ', 'malaysia ', 'sg '),
+           ('shops in Malaysia', 'shops in Singapore', '马来西亚店家', '新加坡店家'), ('Malaysian shops', 'Singapore shops', '马来西亚店家', '新加坡店家'),
+           ('reviews in Malaysia?', 'reviews in Singapore?', '在马来西亚怎样', '在新加坡怎样'), ('Kuala Lumpur', 'Singapore', '吉隆坡', '新加坡')]
+
+
+def sg_copy(s):
+    """Singapore copy of a text already registered with Z(): the same swaps are applied to its Chinese."""
+    from insights import PAIRS
+    en, zh = s, PAIRS.get(' '.join(s.split()), s)
+    for a, b, c, d in SG_COPY:
+        en, zh = en.replace(a, b), zh.replace(c, d)
+    return s if en == s else Z(en, zh)
+
+
+def module_samples(rg=None):
+    L = (lambda x: x) if (rg or MY) is MY else sg_copy   # sample prices, places and hashtags follow the edition
     lbl = {k: esc(v) for k, v in dict(prompt=Z('Prompt', '指令'), hook=Z('Hook', '开头'), body=Z('Body', '内容'), cta=Z('CTA', '行动呼吁'), tags=Z('Hashtags', '话题标签')).items()}
     chat = '<div class="smp-grid g3">' + ''.join(
         f'''<div class="smp-card" data-rv><div class="smp-k">{tool}</div><h3 class="smp-t">{esc(t)}</h3>
-          <div class="chat-q"><span>{lbl["prompt"]}</span><p>{esc(q)}</p></div><div class="chat-a">{"".join(f"<p>{esc(x)}</p>" for x in a)}</div></div>''' for tool, t, q, a in CHAT_SAMPLES) + '</div>'
+          <div class="chat-q"><span>{lbl["prompt"]}</span><p>{esc(L(q))}</p></div><div class="chat-a">{"".join(f"<p>{esc(L(x))}</p>" for x in a)}</div></div>''' for tool, t, q, a in CHAT_SAMPLES) + '</div>'
     caps = '<div class="smp-grid g3">' + ''.join(
         f'''<div class="smp-card" data-rv><div class="smp-k">{esc(prod)}</div>
-          <dl class="cap"><dt>{lbl["hook"]}</dt><dd class="cap-hook">{esc(h)}</dd><dt>{lbl["body"]}</dt><dd>{esc(b)}</dd><dt>{lbl["cta"]}</dt><dd>{esc(c)}</dd><dt>{lbl["tags"]}</dt><dd class="cap-tags">{Z(tags, tags)}</dd></dl></div>''' for prod, h, b, c, tags in CAPTION_SAMPLES) + '</div>'
+          <dl class="cap"><dt>{lbl["hook"]}</dt><dd class="cap-hook">{esc(L(h))}</dd><dt>{lbl["body"]}</dt><dd>{esc(L(b))}</dd><dt>{lbl["cta"]}</dt><dd>{esc(L(c))}</dd><dt>{lbl["tags"]}</dt><dd class="cap-tags">{L(Z(tags, tags))}</dd></dl></div>''' for prod, h, b, c, tags in CAPTION_SAMPLES) + '</div>'
     flows = '<div class="smp-grid g3">' + ''.join(
         f'''<div class="smp-card" data-rv><h3 class="smp-t">{esc(t)}</h3><ol class="flow">{"".join(f"<li>{esc(x)}</li>" for x in st)}</ol></div>''' for t, st in FLOW_SAMPLES) + '</div>'
     plans = '<div class="smp-grid g3">' + ''.join(
-        f'''<div class="smp-card" data-rv><h3 class="smp-t">{esc(t)}</h3><dl class="kv">{"".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows)}</dl></div>''' for t, rows in PLAN_SAMPLES) + '</div>'
+        f'''<div class="smp-card" data-rv><h3 class="smp-t">{esc(t)}</h3><dl class="kv">{"".join(f"<dt>{esc(k)}</dt><dd>{esc(L(v))}</dd>" for k, v in rows)}</dl></div>''' for t, rows in PLAN_SAMPLES) + '</div>'
     panels = [('s-tools', Z('AI tools', 'AI 工具'), chat), ('s-video', Z('AI video', 'AI 视频'), f'<div class="samples">{av_figs()}</div>'),
               ('s-graphics', Z('AI graphics', 'AI 设计'), _imgs(POSTERS, 'g3 posters')), ('s-web', Z('AI website', 'AI 网站'), _imgs(SITES, 'g3 sites')),
               ('s-captions', Z('AI captions', 'AI 文案'), caps), ('s-flow', Z('AI system flow', 'AI 自动化'), _imgs(FLOWS, 'g3 flowimgs')), ('s-marketing', Z('AI marketing', 'AI 营销'), plans)]
@@ -180,51 +248,80 @@ def module_samples():
 
 
 # ------------------------------------------------ plans
-def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls=''):
-    href = PAY.get(pay) or wa(msg)
-    track = CHECKOUT if PAY.get(pay) else CONV   # Stripe checkout is not a WhatsApp lead
-    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe", "由 Stripe 安全结账"))}</p>' if PAY.get(pay) else ''
+def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None):
+    rg = rg or MY
+    href = rg.link(pay, msg)
+    track = rg.track(pay)
+    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe", "由 Stripe 安全结账"))}</p>' if rg.pay.get(pay) else ''
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
     return f'''<div class="plan{' plan-best' if best else ''}{' ' + cls if cls else ''}" data-rv>
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
-            <div class="plan-price"><span class="plan-cur">RM</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
             <p class="plan-note">{note}</p>
             {ticks(feats)}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
           </div>'''
 
 
-def join_steps(product):
+def join_steps(product, rg=None):
+    rg = rg or MY
     rows = [(Z('Choose your plan', '选择配套'), Z('Monthly or yearly. Tap the button on the plan you want.', '月付或年付，点击你要的配套按钮。')),
             (Z('Pay by card', '刷卡付款'), Z('Credit or debit card, processed securely by Stripe.', '信用卡或扣账卡，由 Stripe 安全处理。')),
             (Z('Get your invite code', '领取邀请码'), Z('Your Scan Buddy invite code appears on screen right after payment. We also WhatsApp you within one working day to get you started.', '付款后，Scan Buddy 邀请码马上显示在画面上。我们也会在一个工作日内 WhatsApp 你，帮你开始。'))]
+    if rg is SG and rg.paid:
+        rows[1] = (Z('Pay by card, in S$', '用新币刷卡付款'), Z('Credit or debit card, charged in Singapore dollars and processed securely by Stripe.', '信用卡或扣账卡，以新加坡元扣款，由 Stripe 安全处理。'))
+    elif rg is SG:
+        rows = [(rows[0][0], Z('Tap the button on the plan you want. It opens WhatsApp with your plan already written.', '点击你要的配套按钮，会打开 WhatsApp，配套内容已经帮你写好。')),
+                (Z('Pay in Singapore dollars', '用新加坡元付款'), Z('Our team confirms your plan and arranges payment in S$ with you.', '我们的团队和你确认配套，并安排以新币付款。')),
+                (Z('Get your invite code', '领取邀请码'), Z('After payment we send your invite code on WhatsApp and help you get started.', '付款后，我们通过 WhatsApp 发出你的邀请码，并协助你开始使用。'))]
     li = ''.join(f'<li data-rv><b>{i}</b><div><strong>{esc(t)}</strong><span>{esc(d)}</span></div></li>' for i, (t, d) in enumerate(rows, 1))
     return f'<ol class="join">{li}</ol>'
 
 
-def sb_plans():
+def plans_terms(rg, privacy=False):
+    """The small line under the plan cards: how payment works, Terms, and the customer portal once Stripe is live."""
+    pv = f' · <a href="/privacy">{esc(Z("Privacy", "隐私"))}</a>' if privacy else ''
+    if rg is MY or rg.paid:
+        lead = Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·') if rg is MY else Z('Secure payment by Stripe, in Singapore dollars · Cancel subscriptions anytime ·', '由 Stripe 安全付款，以新加坡元计算 · 订阅随时可取消 ·')
+        return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv} · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z("Manage my subscription", "管理我的订阅"))}</a></p>'
+    lead = Z('Prices in Singapore dollars · The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·')
+    return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}</p>'
+
+
+def sb_plans(rg=None):
+    rg = rg or MY
+    SB, MEM = rg.sb, rg.mem
     # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens SB_REGISTER_URL; regenerate it if the link changes.
     qr = '<img src="/assets/scanbuddy-qr.svg" alt="' + esc(Z('QR code that opens Scan Buddy', '打开 Scan Buddy 的二维码')) + '" width="132" height="132" loading="lazy">'
     feats = [Z('Google reviews', 'Google 评价'), Z('Xiaohongshu posts', '小红书笔记'), Z('Facebook reviews', 'Facebook 评价'), Z('Dianping (大众点评) reviews', '大众点评评价'),
              Z('Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu', '一键关注：Facebook、Instagram、TikTok、小红书'), Z('Membership stamp card and birthday offers', '会员集章卡与生日优惠'),
              Z('AI writes reviews in 4 languages', 'AI 用 4 种语言写评价'), Z('Scan tracking', '扫码数据追踪')]
     per = round(SB['y'] / 12)
+    if rg is MY:
+        sec_head = head(esc(Z('Launch price.', '开业价。')) + ' <span class="accent">' + esc(Z('Locked for the first ' + str(SB['launch']) + ' shops.', '前 ' + str(SB['launch']) + ' 家店锁定。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('The first ' + str(SB['launch']) + ' shops that subscribe keep this price for as long as their subscription stays active.', '前 ' + str(SB['launch']) + ' 家订阅的店，只要订阅不中断，就一直保持这个价格。')))
+        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), flag=Z('Launch price', '开业价'), pay='sb_m')
+                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', feats, SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y'))
+    else:
+        sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay monthly, or pay yearly for less.', '两个配套都包含全部功能。可以月付，年付更省。')))
+        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', rg=rg)
+                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), feats, rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', rg=rg))
+    inc = (Z('Scan Buddy is included in the TCM Membership, from RM' + str(MEM['y']) + ' a month.', 'TCM 会员已包含 Scan Buddy，每月 RM' + str(MEM['y']) + ' 起。') if rg is MY else
+           Z('Scan Buddy is included in the TCM Membership: S$' + str(MEM['m']) + ' a month, or S$' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 S$' + str(MEM['m']) + '，或每年 S$' + MEM['ytotal'] + '。'))
     return f'''    <section class="tile tile-dark" id="plans">
       <div class="wrap">
-        {head(esc(Z('Launch price.', '开业价。')) + ' <span class="accent">' + esc(Z('Locked for the first ' + str(SB['launch']) + ' shops.', '前 ' + str(SB['launch']) + ' 家店锁定。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('The first ' + str(SB['launch']) + ' shops that subscribe keep this price for as long as their subscription stays active.', '前 ' + str(SB['launch']) + ' 家订阅的店，只要订阅不中断，就一直保持这个价格。')))}
+        {sec_head}
         <div class="plans">
-          {price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), flag=Z('Launch price', '开业价'), pay='sb_m')}
-          {price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', feats, SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y')}
+          {cards}
         </div>
-        <p class="plans-terms" data-rv>{esc(Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·'))} <a href="/terms">{esc(Z('Terms', '条款'))}</a> · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z('Manage my subscription', '管理我的订阅'))}</a></p>
+        {plans_terms(rg)}
         <div class="apply" data-rv>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>
           <a class="btn btn-ghost btn-sm" href="{SB_REGISTER_URL}" target="_blank" rel="noopener">{esc(Z('Register your shop', '登记你的店'))}</a>
         </div>
         <div class="offer" data-rv>
-          <div><b>{esc(Z('Want every tool and every course?', '想要全部工具和全部课程？'))}</b><span>{esc(Z('Scan Buddy is included in the TCM Membership, from RM' + str(MEM['y']) + ' a month.', 'TCM 会员已包含 Scan Buddy，每月 RM' + str(MEM['y']) + ' 起。'))}</span></div>
-          <a class="btn btn-ghost btn-sm" href="/membership">{esc(Z('See the Membership', '了解会员'))}</a>
+          <div><b>{esc(Z('Want every tool and every course?', '想要全部工具和全部课程？'))}</b><span>{esc(inc)}</span></div>
+          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">{esc(Z('See the Membership', '了解会员'))}</a>
         </div>
       </div>
     </section>
@@ -261,7 +358,9 @@ CMP_IC = {
 }
 
 
-def compare_table():
+def compare_table(rg=None):
+    rg = rg or MY
+    mem_price = 'RM250–350' if rg is MY else f'S${rg.mem["m"]}'
     def ic(k):
         return f'<svg viewBox="0 0 24 24" aria-hidden="true">{CMP_IC[k]}</svg>'
     yes = '<span class="cx-y" role="img" aria-label="Included"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
@@ -274,6 +373,6 @@ def compare_table():
             <div class="cx-col cx-livehead"><em>{esc(Z('Real classroom', '真实课堂'))}</em><small>{esc(Z('Live Class', '线下实战班'))}</small><b>{esc(Z('Offline classes', '线下课程'))}</b><span>{esc(Z('A trainer teaches you in person', '导师现场教你'))}</span></div>
           </div>
           {rows}
-          <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>RM250–350</b><span>{esc(Z('a month', '每月'))}</span></div><div class="cx-cell cx-livecell"><b>RM2,500</b><span>{esc(Z('for 6 months', '6 个月'))}</span></div></div>
-          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell"><a class="btn btn-ghost btn-sm" href="{PAY.get('mem_y') or wa(MEM_Y)}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Subscribe', '订阅会员'))}</a></div><div class="cx-cell cx-livecell"><a class="btn btn-primary btn-sm cx-livebtn" href="{PAY.get('live') or wa(LIVE_MSG)}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Join the Live Class', '报名线下实战班'))}</a></div></div>
+          <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>{mem_price}</b><span>{esc(Z('a month', '每月'))}</span></div><div class="cx-cell cx-livecell"><b>{rg.cur}{rg.live['price']}</b><span>{esc(Z('for 6 months', '6 个月'))}</span></div></div>
+          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell"><a class="btn btn-ghost btn-sm" href="{rg.link('mem_y', rg.msg['mem_y'])}" onclick="{rg.track('mem_y') if rg is SG else CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Subscribe', '订阅会员'))}</a></div><div class="cx-cell cx-livecell"><a class="btn btn-primary btn-sm cx-livebtn" href="{rg.link('live', rg.msg['live'])}" onclick="{rg.track('live') if rg is SG else CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Join the Live Class', '报名线下实战班'))}</a></div></div>
         </div>'''

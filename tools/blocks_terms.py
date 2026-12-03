@@ -1,6 +1,6 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
-# dicts (MEM, LIVE, SB) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 2 December 2026', '最后更新：2026 年 12 月 2 日')
+# dicts (MEM, LIVE, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
+TERMS_UPDATED = Z('Last updated: 3 December 2026', '最后更新：2026 年 12 月 3 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
 TERMS_DESC = ('Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, '
               'how to cancel anytime, and the Live Class learning promise.')
@@ -22,7 +22,17 @@ TERMS = [
           f'Scan Buddy 开业价：前 {SB["launch"]} 家订阅的店，只要订阅不中断，就一直保持每月 RM{SB["m"]}（或每年 RM{SB["yf"]}）。如果取消订阅后再重新订阅，以当时的价格为准。'),
         Z('Marketing services (social media, ads, video and others) follow the quotation or invoice we send you.',
           '营销服务（社交媒体、广告、视频等）以我们发出的报价单或发票为准。'),
-        Z('All prices are in Malaysian Ringgit (MYR).', '所有价格以马币（MYR）计算。'),
+        Z('The prices above are in Malaysian Ringgit (MYR). Customers in Singapore pay the Singapore prices below, in Singapore dollars.', '以上价格以马币（MYR）计算。新加坡的客户按以下新加坡价格，以新加坡元付款。'),
+    ]),
+    ('singapore', Z('Singapore pricing (paid in SGD)', '新加坡价格（以新币付款）'), [
+        Z(f'These prices are for customers in Singapore, are shown on our Singapore pages (topcreationmedia.com/sg) and are paid in Singapore dollars (SGD).',
+          f'以下价格适用于新加坡的客户，显示在我们的新加坡版页面（topcreationmedia.com/sg），并以新加坡元（SGD）付款。'),
+        Z(f'TCM Membership: S${SG.mem["m"]} a month, or S${SG.mem["ytotal"]} a year. It includes the same tools, course library, replays, monthly livestream and templates as above.',
+          f'TCM 会员：每月 S${SG.mem["m"]}，或每年 S${SG.mem["ytotal"]}。包含与上述相同的工具、课程库、回放、每月直播和模板资料。'),
+        Z(f'Live Class: S${SG.live["price"]}, one payment, for 6 months of in-person classes. It includes 6 months of the Membership, starting from your first class. Class dates and the venue are confirmed with you on WhatsApp before you pay.',
+          f'线下实战班：S${SG.live["price"]}，一次付清，包含半年线下课程，以及从第一堂课起算的 6 个月会员。上课日期和地点会在你付款前通过 WhatsApp 和你确认。'),
+        Z(f'Scan Buddy: S${SG.sb["m"]} a month, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，或每年 S${SG.sb["yf"]}。'),
+        Z('Everything else in these terms applies in the same way to customers in Singapore.', '本条款的其他内容，同样适用于新加坡的客户。'),
     ]),
     ('payment', Z('Payment and access', '付款与开通'), [
         Z('Online payments are processed securely by Stripe. We never see or store your full card number.',

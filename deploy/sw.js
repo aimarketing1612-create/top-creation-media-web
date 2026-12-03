@@ -35,6 +35,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   var fonts = url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com';
   if (url.origin !== self.location.origin && !fonts) return;
+  if (url.pathname.indexOf('/api/') === 0) return;   // live answers (visitor country), never cached
   if (req.headers.has('range') || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;   // videos stream straight from the network
 
   var media = fonts || url.pathname.indexOf('/assets/') === 0;

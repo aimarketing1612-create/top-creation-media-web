@@ -254,6 +254,45 @@
     }, { passive: true });
   }
 
+  // ---- Editions: a visitor in Singapore on a Malaysian page (or the reverse) gets one small, dismissible
+  // banner that points to their own prices. Nobody is redirected, crawlers see the page as it is, and a
+  // dismissal is remembered. The country comes from /api/geo (Vercel's x-vercel-ip-country header).
+  (function () {
+    var sw = document.querySelector('.region[data-edition]');
+    if (!sw || !window.fetch) return;
+    var here = sw.getAttribute('data-edition'), KEY = 'tcm-geo-x-' + here;
+    function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
+    function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
+    if (get(localStorage, KEY)) return;
+    function show(country) {
+      var want = country === 'SG' ? 'sg' : country === 'MY' ? 'my' : '';
+      if (!want || want === here || document.querySelector('.geo')) return;
+      var el = document.createElement('div');
+      el.className = 'geo';
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', sw.getAttribute('aria-label') || 'Edition');
+      var p = document.createElement('p'), a = document.createElement('a'), x = document.createElement('button');
+      p.textContent = sw.getAttribute('data-l-geo');
+      a.className = 'btn btn-primary btn-sm';
+      a.href = sw.querySelector('a[data-edition="' + want + '"]').getAttribute('href');
+      a.textContent = sw.getAttribute('data-l-geo-go');
+      x.className = 'geo-x'; x.type = 'button';
+      x.setAttribute('aria-label', sw.getAttribute('data-l-geo-x') || 'Dismiss');
+      x.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
+      x.addEventListener('click', function () { set(localStorage, KEY, '1'); el.remove(); });
+      a.addEventListener('click', function () { set(localStorage, KEY, '1'); });
+      el.appendChild(p); el.appendChild(a); el.appendChild(x);
+      document.body.appendChild(el);
+    }
+    var known = get(sessionStorage, 'tcm-geo');
+    if (known !== null) { show(known); return; }
+    fetch('/api/geo', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var c = d && typeof d.country === 'string' ? d.country.toUpperCase() : '';
+      set(sessionStorage, 'tcm-geo', c);
+      show(c);
+    }).catch(function () {});
+  })();
+
   // ---- Installable app: service worker + a gentle "add to home screen" card (phones only)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });

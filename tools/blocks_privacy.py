@@ -1,7 +1,7 @@
 # Privacy policy page (/privacy). exec'd inside build_site.py after blocks_terms.py, so Z(), esc(), wa()
 # and PORTAL are available. Written for Malaysia's Personal Data Protection Act 2010 (PDPA).
 # Keep it true to what the site and Scan Buddy actually collect; update it when that changes.
-PRIVACY_UPDATED = Z('Last updated: 1 December 2026', '最后更新：2026 年 12 月 1 日')
+PRIVACY_UPDATED = Z('Last updated: 3 December 2026', '最后更新：2026 年 12 月 3 日')
 PRIVACY_TITLE = 'Privacy Policy | Top Creation Media & Scan Buddy'
 PRIVACY_DESC = ('How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian '
                 'PDPA, and how to ask for access or deletion.')
@@ -12,6 +12,8 @@ PRIVACY = [
           'Top Creation Media（“TCM”、“我们”）在马来西亚 SSM 注册，注册号码 202303107067（JM0983372-V）。我们经营本网站、课程与会员，以及 Scan Buddy（scan.topcreationmedia.com）。'),
         Z('This policy explains what personal data we collect, why, and the choices you have, under the Personal Data Protection Act 2010 (PDPA). Questions? WhatsApp us at +60 12-781 6121.',
           '本政策依据《2010 年个人资料保护法》（PDPA），说明我们收集哪些个人资料、用途，以及你的选择。有疑问请 WhatsApp：+60 12-781 6121。'),
+        Z('Customers in Singapore: we also handle your personal data in line with Singapore\'s Personal Data Protection Act (PDPA). The choices and rights described on this page apply to you in the same way, and you reach us the same way, on WhatsApp at +60 12-781 6121.',
+          '新加坡的客户：我们也会按照新加坡《个人资料保护法》（PDPA）处理你的个人资料。本页说明的选择和权利同样适用于你，联络方式也一样：WhatsApp +60 12-781 6121。'),
     ]),
     ('collect', Z('What we collect', '我们收集什么'), [
         Z('Website visitors: pages you view, your device and browser, and rough location, through Google Analytics and the Meta Pixel. If you WhatsApp us, we see your name, number and messages.',

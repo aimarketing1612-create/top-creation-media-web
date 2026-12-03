@@ -1777,3 +1777,149 @@ html[lang="en"] .sbx-langs a[hreflang="en"],html[lang^="zh"] .sbx-langs a[hrefla
 .sbr-up{color:#08703C}
 .sbr-note-like{color:#D6142F}
 .sbr-count b{color:#0B7A43}
+
+/* ================= Editions: Malaysia (RM) and Singapore (S$) =================
+   Region switch in every footer, the edition line on Singapore pages, the geo banner (site.js),
+   and the Singapore front page (/sg). Markup: tools/build_site.py and tools/blocks_sg.py. */
+.flag{flex:none;display:block;width:21px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.region{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.region-k{margin-right:4px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.region a{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:700;color:var(--ink-2);transition:border-color .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.region a:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.region a[aria-current]{border-color:rgba(157,123,255,.7);background:rgba(157,123,255,.16);color:#fff}
+
+.edbar{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-bottom:22px;padding:8px 10px 8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:13.5px;line-height:1.2;color:var(--ink-2)}
+.edbar b{color:#fff;font-weight:700}
+.edbar > span{padding-left:12px;border-left:1px solid rgba(255,255,255,.2)}
+.edbar a{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:700;color:var(--ink)}
+.edbar a:hover{background:#fff;color:#0B0820}
+.hero .edbar,.sbx-hero .edbar{margin-bottom:18px}
+.page-hero .crumbs:has(+ .edbar),.sgx-hero .crumbs{margin-bottom:16px}
+.sbx-hero .edbar{display:flex;width:fit-content;margin:14px 0 26px}
+html[lang="en-SG"] .sbx-langs a[hreflang="en-SG"],html[lang^="zh"] .sbx-langs a[hreflang="zh-SG"]{color:var(--ink);border-bottom-color:var(--purple)}
+.sgx-when{max-width:44ch;margin:22px auto 0;font-size:14.5px;line-height:1.5;color:var(--ink-3);text-wrap:balance}
+
+.geo{position:fixed;left:20px;bottom:20px;z-index:61;display:flex;align-items:center;gap:14px;max-width:min(460px,calc(100vw - 110px));padding:14px 14px 14px 18px;border-radius:18px;background:#1B123F;border:1px solid rgba(157,123,255,.45);box-shadow:var(--shadow-lg);font-size:14.5px;line-height:1.4;color:var(--ink-2);animation:rise .7s var(--ease) both}
+.geo p{flex:1;min-width:0}
+.geo .btn{flex:none}
+.geo-x{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--ink-3)}
+.geo-x:hover{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:640px){.geo{left:12px;right:12px;bottom:90px;max-width:none;flex-wrap:wrap;gap:10px 12px;padding:14px 16px}.geo p{flex:1 1 calc(100% - 50px)}.geo-x{order:-1;margin-left:auto;position:absolute;right:8px;top:8px}.geo p{padding-right:34px}}
+
+/* ---------- /sg hero: the skyline is the horizon, the three prices sit on the water ---------- */
+.sgx-hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:84px 24px 76px;background:radial-gradient(60% 60% at 12% 0%,rgba(168,85,247,.32),transparent 70%),radial-gradient(50% 55% at 92% 8%,rgba(236,72,153,.2),transparent 70%)}
+.sgx-hero::after{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:min(1400px,160vw);height:520px;transform:translateX(-50%);background:radial-gradient(50% 62% at 50% 78%,rgba(79,125,240,.34),rgba(53,196,240,.1) 46%,transparent 72%);pointer-events:none}
+.sgx-hero-in{position:relative;z-index:1;max-width:980px;margin:0 auto}
+.sgx-hero .h1{max-width:16ch;margin:0 auto}
+.sgx-hero .lede{max-width:56ch;margin:24px auto 0}
+.sgx-horizon{position:relative;max-width:1080px;height:clamp(170px,27vw,340px);margin:-6px auto 0;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.sgx-sky{position:absolute;left:50%;bottom:0;width:100%;height:auto;transform:translateX(-50%);overflow:visible}
+.sgx-sky path{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sgx-sky-lines{opacity:.9;filter:drop-shadow(0 0 7px rgba(92,141,255,.55))}
+.sgx-sky-lines path{stroke-dasharray:1;stroke-dashoffset:0}
+.sgx-sky-sea{opacity:.55}
+.sgx-sky-water path{stroke-width:2;opacity:.32}
+.sgx-sky-stars{filter:drop-shadow(0 0 8px rgba(255,216,77,.7))}
+@keyframes sgx-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sgx-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .js .sgx-sky-lines path{animation:sgx-draw 2.1s cubic-bezier(.22,1,.36,1) calc(.3s + var(--d) * 1ms) both}
+  .js .sgx-sky-sea,.js .sgx-sky-water,.js .sgx-sky-stars{animation:sgx-fade 1.6s ease-out 1.5s both}
+}
+.sgx-rail{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:-30px auto 0;border-radius:24px;border:1.5px solid transparent;background:linear-gradient(#1A113D,#160E36) padding-box,var(--neon) border-box;box-shadow:var(--shadow-lg),0 0 44px -14px rgba(92,141,255,.6);text-align:left;overflow:hidden}
+.sgx-rail a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:22px 28px;transition:background .3s var(--ease)}
+.sgx-rail a + a{border-left:1px solid rgba(255,255,255,.1)}
+.sgx-rail a:hover{background:rgba(255,255,255,.05);color:inherit}
+.sgx-rail span{flex-basis:100%;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-d)}
+.sgx-rail b{font-family:'Outfit',var(--font);font-size:clamp(30px,3.2vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.sgx-rail small{font-size:14.5px;font-weight:600;color:var(--ink-3);text-align:right}
+
+/* ---------- /sg offers: one lead offer and two beside it ---------- */
+.sgx-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1120px;margin:0 auto}
+.sgx-offer{position:relative;display:flex;flex-direction:column;min-width:0;padding:32px 34px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:var(--ink);transition:transform .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease)}
+a.sgx-offer:hover{color:var(--ink);transform:translateY(-4px);border-color:rgba(157,123,255,.6);box-shadow:0 26px 60px -30px rgba(92,141,255,.8)}
+.sgx-offer-big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(28px,4vw,56px);padding:clamp(30px,3.6vw,48px);border:1.5px solid transparent;background:radial-gradient(70% 80% at 100% 0%,rgba(53,196,240,.16),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#FF7AF0,#8A6BFF 50%,#35C4F0) border-box;box-shadow:var(--glow)}
+a.sgx-offer-big:hover{border-color:transparent;box-shadow:var(--glow-hot)}
+.sgx-offer-pay{display:flex;flex-direction:column;align-items:flex-start;padding-left:clamp(28px,4vw,56px);border-left:1px solid rgba(255,255,255,.12)}
+.sgx-offer-pay .sgx-price{margin-top:0}
+.sgx-offer-main .sgx-desc{max-width:56ch}
+.sgx-kick{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-d)}
+.sgx-name{margin-top:10px;font-family:'Outfit',var(--font);font-size:clamp(25px,2.4vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.sgx-price{display:flex;align-items:baseline;gap:6px;margin-top:16px;color:#fff}
+.sgx-cur{font-size:20px;font-weight:700;color:var(--ink-2)}
+.sgx-price b{font-family:'Outfit',var(--font);font-size:54px;font-weight:800;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.sgx-offer-big .sgx-price b{font-size:72px}
+.sgx-unit{white-space:nowrap;margin-left:4px;font-size:15.5px;font-weight:600;color:var(--ink-3)}
+.sgx-sub{margin-top:8px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.sgx-desc{margin-top:16px;font-size:16px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.sgx-offer .ticks{margin-top:20px}
+.sgx-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;padding-top:22px;font-size:16px;font-weight:700;color:#fff}
+.sgx-go svg{transition:transform .35s var(--ease)}
+.sgx-offer:hover .sgx-go svg{transform:translateX(5px)}
+.sgx-offer-big .sgx-go{margin-top:26px;padding-top:0;min-height:52px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,#8A6BFF,#35C4F0);box-shadow:0 10px 24px -10px rgba(92,141,255,.8)}
+html[lang^="zh"] .sgx-name{font-family:var(--zh-serif);letter-spacing:.04em}
+
+/* ---------- /sg why TCM: a list with hairlines, not cards ---------- */
+.sgx-why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.sgx-why-head .h2{text-wrap:balance}
+.sgx-why-head .lede{margin-top:20px;max-width:46ch}
+.sgx-why-terms{margin-top:22px;font-size:15px;font-weight:700}
+.sgx-why-terms a{color:var(--purple-d);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(196,177,255,.5)}
+.sgx-why-terms a:hover{color:#fff}
+.sgx-why-row{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.sgx-why-row:last-child{border-bottom:1px solid var(--line)}
+.sgx-why-row .ico{flex:none;width:46px;height:46px;border-radius:14px}
+.sgx-why-row .ico svg{width:23px;height:23px}
+.sgx-why-row dt{font-family:'Outfit',var(--font);font-size:clamp(19px,1.6vw,22px);font-weight:700;line-height:1.25;color:var(--ink)}
+.sgx-why-row dd{margin-top:6px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:58ch}
+html[lang^="zh"] .sgx-why-row dt{font-family:var(--zh-serif)}
+
+/* ---------- /sg/ai-classes: the Live Class and its price ---------- */
+.sgx-live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);max-width:1120px;margin:0 auto;border-radius:28px;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#FF7AF0,#8A6BFF 50%,#35C4F0) border-box;box-shadow:var(--glow);overflow:hidden}
+.sgx-live-body{padding:clamp(28px,4vw,52px)}
+.sgx-live-body .h2{font-size:clamp(28px,3.4vw,44px)}
+.sgx-live-body .lede{margin-top:18px;max-width:50ch}
+.sgx-live-when{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.sgx-live-when .ico{flex:none;width:42px;height:42px;border-radius:12px}
+.sgx-live-when .ico svg{width:21px;height:21px}
+.sgx-live-pay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(28px,4vw,48px);text-align:center;background:radial-gradient(90% 60% at 50% 0%,rgba(53,196,240,.18),transparent 70%),rgba(255,255,255,.035);border-left:1px solid rgba(255,255,255,.1)}
+.sgx-live-pay .plan-flag{background:linear-gradient(90deg,#8A6BFF,#35C4F0)}
+.sgx-price-xl{margin-top:20px}
+.sgx-price-xl .sgx-cur{font-size:24px}
+.sgx-price-xl b{font-size:clamp(72px,8vw,96px)}
+.sgx-live-unit{margin-top:8px;font-size:16px;font-weight:600;color:var(--ink-2)}
+.sgx-live-pay .btn{margin-top:26px;background:linear-gradient(90deg,#8A6BFF,#35C4F0)}
+.sgx-live-alt{margin-top:20px;font-size:14.5px;color:var(--ink-3)}
+.sgx-live-alt a{display:block;margin-top:4px;font-weight:700;color:var(--purple-d);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(196,177,255,.5)}
+.sgx-live-alt a:hover{color:#fff}
+
+@media (max-width:900px){
+  .sgx-offers,.sgx-offer-big,.sgx-why,.sgx-live{grid-template-columns:minmax(0,1fr)}
+  .sgx-offer-pay{padding-left:0;padding-top:26px;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .sgx-live-pay{border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+}
+@media (max-width:768px){
+  .sgx-hero{padding:56px 20px 56px}
+  .sgx-horizon{margin:18px -20px 0;height:44vw;-webkit-mask:none;mask:none}
+  .sgx-sky{width:128%}
+  .sgx-rail{grid-template-columns:minmax(0,1fr);margin-top:-18px}
+  .sgx-rail a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 10px;padding:16px 20px}
+  .sgx-rail a + a{border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+  .sgx-rail span{flex-basis:auto;letter-spacing:.1em}
+  .sgx-rail b{font-size:26px}
+  .sgx-rail small{font-size:13px}
+  .region{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .sgx-offer,.sgx-offer-big{padding:26px 22px}
+  .sgx-offer-pay{align-items:stretch}
+  .sgx-offer-big .sgx-price b{font-size:60px}
+  .sgx-offer-big .sgx-go{width:100%;justify-content:center}
+  .edbar{flex-wrap:nowrap;gap:8px;padding:6px 6px 6px 12px;font-size:12.5px;white-space:nowrap}
+  .edbar > span{display:none}
+  .edbar a{padding:0 10px}
+  .region-k{flex-basis:100%}
+  .sgx-why-row{gap:14px}
+}
+@media (max-width:380px){.sgx-rail span{font-size:11.5px}.sgx-rail a{padding:15px 16px}}
+@media (prefers-reduced-motion:reduce){.sgx-offer,.sgx-offer:hover,.geo{transition:none;transform:none;animation:none}}
