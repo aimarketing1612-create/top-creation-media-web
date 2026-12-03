@@ -369,7 +369,8 @@ def compare_table(rg=None):
     intro = Z('Both include every lesson online. The Live Class puts a trainer in the room with you.', '两者都包含所有线上课程。线下实战班让导师和你在同一个教室。')
     live_b, live_s = Z('Offline classes', '线下课程'), Z('A trainer teaches you in person', '导师现场教你')
     if rg is SG:   # Singapore Live Class: 3 months in person, then 3 months online
-        cmp_rows = CMP_ROWS[:3] + [('class', Z('3 months of in-person classes', '3 个月线下课程'), False, True), ('zoom', Z('Then 3 months of online classes', '接着 3 个月线上课程'), False, True)] + CMP_ROWS[4:]
+        cmp_rows = CMP_ROWS[:3] + [('class', Z('3 months of in-person classes', '3 个月线下课程'), False, True), ('zoom', Z('Then 3 months of online classes', '接着 3 个月线上课程'), False, True),
+                                   ('trainer', Z('Trainers teach live, in the classroom and online', '课堂和线上都由导师实时授课'), False, True)] + CMP_ROWS[5:]
         intro = Z('Both include every lesson online. The Live Class adds 3 months in a classroom with a trainer, then 3 months of online classes.', '两者都包含所有线上课程。线下实战班多了 3 个月和导师在教室上课，接着 3 个月线上课程。')
         live_b, live_s = Z('In person, then online', '先线下，后线上'), Z('3 months in a classroom, then 3 months online', '3 个月课堂，接着 3 个月线上')
     rows = ''.join(f'''<div class="cx-row{' cx-only' if not a else ''}"><div class="cx-label"><i>{ic(k)}</i>{esc(t)}</div><div class="cx-cell">{yes if a else no}</div><div class="cx-cell cx-livecell">{yes if b else no}</div></div>''' for k, t, a, b in cmp_rows)

@@ -266,7 +266,8 @@ def sb_merchant_steps(rg):
     else:
         first = [(SB_MERCHANT_STEPS[0][0], Z(price + 'Tap a plan and we arrange payment in Singapore dollars with you on WhatsApp.', price_zh + '点击配套，我们通过 WhatsApp 和你安排以新加坡元付款。')),
                  (SB_MERCHANT_STEPS[1][0], Z('After payment we send your invite code on WhatsApp, with the link to the sign-up page.', '付款后，我们通过 WhatsApp 发出邀请码和注册页面的链接。'))]
-    return first + SB_MERCHANT_STEPS[2:]
+    register = (SB_MERCHANT_STEPS[2][0], Z('Create your account and add your shop details. Just your business name is needed. We check and approve it, usually within one working day.', '建立账户，填写店铺资料。只需要你的店名就可以。我们审核通过，一般一个工作日内完成。'))
+    return first + [register] + SB_MERCHANT_STEPS[3:]
 
 
 def sb_merchant_flow(rg=None):
@@ -479,9 +480,11 @@ def sb_faq(rg=None):
     out = []
     for f in SB_FAQ:
         q = f[0]
-        if q.startswith('What happens after I pay') and not rg.paid:
-            f = (q, Z('We send your invite code on WhatsApp after payment, and most shops are collecting reviews within a day or two. You register your shop and upload your business registration, which we usually approve within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
-                      '付款后，我们通过 WhatsApp 发出邀请码，大部分店家一两天内就能开始收集评价。你登记店铺并上传营业执照，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。'))
+        if q.startswith('What happens after I pay'):   # Singapore shops register with just their business name
+            code_en = 'Your invite code appears on screen right after payment' if rg.paid else 'We send your invite code on WhatsApp after payment'
+            code_zh = '付款后邀请码马上显示在画面上' if rg.paid else '付款后，我们通过 WhatsApp 发出邀请码'
+            f = (q, Z(code_en + ', and most shops are collecting reviews within a day or two. You register your shop with just your business name, and we usually approve it within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
+                      code_zh + '，大部分店家一两天内就能开始收集评价。你只需要用店名登记店铺，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。'))
         elif q.startswith('How much does Scan Buddy cost'):
             pay_en = 'Payment is by card through Stripe, in Singapore dollars' if rg.paid else 'You pay in Singapore dollars, and we arrange payment with you on WhatsApp'
             pay_zh = '通过 Stripe 刷卡付款，以新加坡元计算' if rg.paid else '以新加坡元付款，我们通过 WhatsApp 和你安排'
