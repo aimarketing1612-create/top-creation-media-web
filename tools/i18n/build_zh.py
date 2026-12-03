@@ -22,6 +22,10 @@ TEXT_ATTRS = {'alt', 'aria-label', 'title', 'data-alt'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 PAGES = {'', 'ai-tools', 'marketing-services', 'marketing-classes', 'ai-classes', 'portfolio', 'scan-buddy', 'ai-video', 'membership', 'webinar', 'insights', 'terms', 'privacy'}
 missing = set()
+# On the Singapore pages (/zh/sg...) the Live Class is 3 months in person + 3 months online, so its Chinese name
+# is 线下＋线上实战班. Malaysian pages keep 线下实战班. build_all() switches this on per file.
+SG_NAMES = [('线下实战班', '线下＋线上实战班')]
+sg_page = False
 # Drop the licensed 字由点字玄真宋 web font here to use it on every Chinese page:
 FONT_FILE = 'tcm-xuanzhen-song.woff2'
 
@@ -34,6 +38,9 @@ def tr(s):
         return s
     if key in ZH:
         z = ZH[key]
+        if sg_page:
+            for a, b in SG_NAMES:
+                z = z.replace(b, '\0').replace(a, b).replace('\0', b)
         # Chinese needs no space beside CJK text or punctuation; a space there shows as a gap.
         lead = '' if not z[:1].isascii() else s[:len(s) - len(s.lstrip())]
         trail = '' if not z[-1:].isascii() else s[len(s.rstrip()):]
@@ -214,6 +221,7 @@ def phrase_wrap(t, stack):
 
 
 def build_all():
+    global sg_page
     os.makedirs(os.path.join(OUT, 'zh'), exist_ok=True)
     missing.clear()
     files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')) + glob.glob(os.path.join(OUT, 'sg', '*.html')))
@@ -222,6 +230,7 @@ def build_all():
         if name in ('404.html', 'thank-you.html', 'offline.html'):   # one bilingual 404 page, served by Vercel for any unknown path
             continue
         slug = '' if name == 'index.html' else name[:-5]
+        sg_page = slug == 'sg' or slug.startswith('sg/')
         p = Tr('/' + slug)
         p.feed(open(f, encoding='utf8').read())
         p.close()

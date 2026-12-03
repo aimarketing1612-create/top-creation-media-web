@@ -1696,7 +1696,7 @@ def build_seo_files(pages):
 - TCM Membership: RM350 a month, or RM250 a month on the yearly plan (RM3,000 a year, save RM1,200). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. After payment, members get an invite code on WhatsApp to log in.
 - TCM Live Class: RM2,500, one payment, for 6 months of offline classes where trainers teach every tool in person and guides help students practise. Includes 6 months of the Membership; after that, continue with the Membership.
 - Scan Buddy: see the Scan Buddy section below.
-- Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Live Class students who attend and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
+- Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Malaysian Live Class students who attend and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms; not part of the Singapore Live Class)
 - In-house video and livestream studio
 
 ## Scan Buddy
@@ -1719,6 +1719,8 @@ Visitors in Singapore use the pages under {SITE}sg, where every price is in Sing
 - TCM Membership (Singapore): S${SGM['m']} a month, or S${SGM['ytotal']} a year (saves S${SGM['save']} against 12 monthly payments). Online: Scan Buddy (AI Video coming soon), the full course library and replays, and a monthly livestream with Q&A. Cancel anytime, no lock-in.
 - Scan Buddy (Singapore): S${SGS['m']} a month, or S${SGS['yf']} a year (about S${SGS['per']} a month). Also included in the TCM Membership. Cancel anytime.
 - Payment is in Singapore dollars. Contact for Singapore: WhatsApp +{PHONE}.
+- The learning promise (free retake or one-to-one coaching) belongs to the Malaysian Live Class only. It is not part of the Singapore Live Class.
+- Scan Buddy sign-up for shops in Singapore needs only the business name; no registration number or document is asked for.
 - Top Creation Media is registered in Malaysia and works with brands in Malaysia and Singapore; its crew regularly shoots in Singapore. For customers in Singapore, personal data is also handled in line with Singapore's Personal Data Protection Act (PDPA).
 
 ### Singapore pages

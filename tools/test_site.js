@@ -138,6 +138,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const hit = seen.match(new RegExp('.{0,40}(' + RM.source + ').{0,20}'));
     check(!hit, `${p} shows a Malaysian price or offer: "${hit && hit[0].replace(/\s+/g, ' ')}"`);
     check(seen.includes('S$'), `${p} shows no S$ price`);
+    // the learning promise (free retake / one-to-one coaching) is for the Malaysian Live Class only
+    const promise = seen.match(/.{0,40}(retake|one-to-one|1-to-1|learning promise|learn it,? guaranteed|免费重上|一对一|学会保证|保证学会).{0,20}/i);
+    check(!promise, `${p} mentions the learning promise: "${promise && promise[0].replace(/\s+/g, ' ')}"`);
+    // Singapore shops join Scan Buddy with just their business name
+    const reg = seen.match(/.{0,40}(business registration|registration (number|document)|\bUEN\b|licen[cs]e|营业执照|注册号|商业注册).{0,20}/i);
+    check(!reg, `${p} asks for a business registration: "${reg && reg[0].replace(/\s+/g, ' ')}"`);
+    if (pre) check(!/(^|[^＋线上])线下实战班/.test(seen.replace(/线下＋线上实战班/g, '')), `${p} still calls the Singapore class 线下实战班`);
     check(await page.getAttribute('html', 'lang') === (pre ? 'zh-Hans' : 'en-SG'), `${p} has the wrong lang`);
     const canon = await page.getAttribute('link[rel=canonical]', 'href');
     check(canon === SITE + p, `${p} canonical is ${canon}`);

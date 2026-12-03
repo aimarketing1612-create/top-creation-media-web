@@ -30,8 +30,9 @@ TERMS = [
         Z(f'TCM Membership: S${SG.mem["m"]} a month, or S${SG.mem["ytotal"]} a year. It includes the same tools, course library, replays, monthly livestream and templates as above.',
           f'TCM 会员：每月 S${SG.mem["m"]}，或每年 S${SG.mem["ytotal"]}。包含与上述相同的工具、课程库、回放、每月直播和模板资料。'),
         Z(f'Live Class: S${SG.live["price"]}, one payment, for 6 months of classes: in-person classes for the first 3 months, then online classes for the next 3. It includes 6 months of the Membership, starting from your first class. The in-person venue and the class dates are confirmed with you on WhatsApp before you pay.',
-          f'线下实战班：S${SG.live["price"]}，一次付清，包含 6 个月课程：前 3 个月线下上课，接下来 3 个月线上上课，以及从第一堂课起算的 6 个月会员。线下上课的地点和上课日期会在你付款前通过 WhatsApp 和你确认。'),
+          f'线下＋线上实战班：S${SG.live["price"]}，一次付清，包含 6 个月课程：前 3 个月线下上课，接下来 3 个月线上上课，以及从第一堂课起算的 6 个月会员。线下上课的地点和上课日期会在你付款前通过 WhatsApp 和你确认。'),
         Z(f'Scan Buddy: S${SG.sb["m"]} a month, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，或每年 S${SG.sb["yf"]}。'),
+        Z('The Singapore Live Class does not include the Live Class learning promise described further down this page. That promise is for the Malaysian Live Class only.', '新加坡的线下＋线上实战班不包含本页下方说明的线下实战班学会保证。该保证只适用于马来西亚的线下实战班。'),
         Z('Everything else in these terms applies in the same way to customers in Singapore.', '本条款的其他内容，同样适用于新加坡的客户。'),
     ]),
     ('payment', Z('Payment and access', '付款与开通'), [
@@ -58,6 +59,7 @@ TERMS = [
           '本条款不影响你在马来西亚消费者法律下享有的任何权利。'),
     ]),
     ('promise', Z('Live Class learning promise', '线下实战班学会保证'), [
+        Z('This learning promise applies to the Malaysian Live Class. It is not part of the Singapore Live Class.', '本学会保证适用于马来西亚的线下实战班，不属于新加坡线下＋线上实战班的内容。'),
         Z('We want you to be able to do the work yourself. If you attend every class, complete every practice task on time, and still cannot do what the classes teach, we keep teaching you at no extra cost.',
           '我们要你真正学会、自己做得出来。如果你出席每一堂课、按时完成所有练习，仍然学不会课程教的内容，我们会继续免费教你。'),
         Z('Ask within 14 days after your last class. We will arrange, at our choice, a free retake of the next Live Class intake, or dedicated one-to-one coaching with a trainer on the parts you are stuck on, until you can do them.',
@@ -105,7 +107,7 @@ def terms_body():
         <div class="terms-key rise" style="animation-delay:.25s">
           <div><b>{esc(Z('Cancel anytime', '随时取消'))}</b><span>{esc(Z('No lock-in, no fee', '没有绑约，没有取消费'))}</span></div>
           <div><b>{esc(Z('Secure payment', '安全付款'))}</b><span>{esc(Z('Processed by Stripe', '由 Stripe 处理'))}</span></div>
-          <div><b>{esc(Z('Learn it, guaranteed', '保证学会'))}</b><span>{esc(Z('Live Class: free retake or 1-to-1', '线下班：免费重上或一对一'))}</span></div>
+          <div><b>{esc(Z('Learn it, guaranteed', '保证学会'))}</b><span>{esc(Z('Malaysian Live Class: free retake or 1-to-1', '马来西亚线下班：免费重上或一对一'))}</span></div>
         </div>
       </div>
     </section>
