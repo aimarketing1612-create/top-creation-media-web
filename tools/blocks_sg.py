@@ -454,11 +454,11 @@ def sg_ai_body():
 
 
 # =================================================================== /sg/scan-buddy
-SG_SB_TITLE = 'Scan Buddy Singapore | More Google & Xiaohongshu Reviews | TCM'
-SG_SB_DESC = (f'Scan Buddy for shops in Singapore: one QR code for real Google, Xiaohongshu and Facebook reviews, followers and a stamp card. '
+SG_SB_TITLE = 'Scan Buddy Singapore | Reviews, Followers & Membership QR | TCM'
+SG_SB_DESC = (f'Scan Buddy for shops in Singapore: one QR code for more real Google, Xiaohongshu and Facebook reviews, followers and a stamp-card membership. '
               f'S${SGS["m"]}/month or S${SGS["yf"]}/year.')
-Z(SG_SB_TITLE, 'Scan Buddy 新加坡版 | 更多 Google 与小红书好评 | TCM')
-Z(SG_SB_DESC, f'给新加坡店家的 Scan Buddy：一个二维码带来真实的 Google、小红书和 Facebook 好评、粉丝和集章卡。每月 S${SGS["m"]}，或每年 S${SGS["yf"]}。')
+Z(SG_SB_TITLE, 'Scan Buddy 新加坡版 | 好评、粉丝与会员二维码 | TCM')
+Z(SG_SB_DESC, f'给新加坡店家的 Scan Buddy：一个二维码带来更多真实的 Google、小红书和 Facebook 好评、粉丝，还有会员集章卡。每月 S${SGS["m"]}，或每年 S${SGS["yf"]}。')
 SG_SB_APP = {'@type': 'SoftwareApplication', '@id': SITE + 'sg/scan-buddy#app', 'name': 'Scan Buddy', 'description': sg_copy(SB_APP_DESC), 'url': SITE + 'sg/scan-buddy',
              'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'publisher': {'@id': ORG_ID}, 'inLanguage': ['en', 'zh-Hans'],
              'offers': sb_offers_ld(SG) + [dict(sg_offer_ld(Z('Included in the TCM Membership', '已包含在 TCM 会员内'), SGM['m'], 'sg/membership'),

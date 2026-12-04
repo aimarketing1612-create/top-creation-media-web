@@ -5,9 +5,9 @@
 # touches deploy/ms/. Prices and payment links come from SB and PAY (blocks_v2.py).
 
 MS_SLUG = 'ms/scan-buddy'
-MS_TITLE = 'Scan Buddy | Lebih Banyak Ulasan Google di Malaysia | TCM'
-MS_DESC = ('Scan Buddy: satu kod QR untuk ulasan Google, Facebook dan Xiaohongshu yang tulen, serta pengikut '
-           'Instagram dan TikTok. AI bantu pelanggan menulis. RM99 sebulan.')
+MS_TITLE = 'Scan Buddy | Kod QR Ulasan Google, Pengikut & Keahlian | TCM'
+MS_DESC = ('Scan Buddy: satu kod QR untuk kedai di Malaysia. Lebih banyak ulasan Google, Facebook dan Xiaohongshu yang tulen, '
+           'lebih ramai pengikut dan keahlian kad cop. RM99 sebulan.')
 MS_WA = 'Hai, saya nak tahu lebih lanjut tentang Scan Buddy.'
 MS_PER_DAY = f"{SB['m'] / 30:.2f}"
 MS_PER_MONTH_Y = round(SB['y'] / 12)
@@ -54,7 +54,7 @@ MS_PLAN_FEATS = ['Ulasan Google', 'Hantaran Xiaohongshu', 'Ulasan Facebook', 'Ul
 
 MS_FAQ = [
     ('Apa itu Scan Buddy?',
-     'Scan Buddy ialah kod QR ulasan dan pengikut untuk kedai di Malaysia. Pelanggan imbas, tekan jawapan kepada 5 soalan ringkas, dan AI sediakan draf dalam kata-kata mereka sendiri untuk mereka siarkan di Google, Facebook, Dianping atau Xiaohongshu. Halaman yang sama ada butang follow dan kad cop keahlian tanpa app.'),
+     'Scan Buddy ialah kod QR ulasan, pengikut dan keahlian untuk kedai di Malaysia. Pelanggan imbas, tekan jawapan kepada 5 soalan ringkas, dan AI sediakan draf dalam kata-kata mereka sendiri untuk mereka siarkan di Google, Facebook, Dianping atau Xiaohongshu. Halaman yang sama ada butang follow dan kad cop keahlian tanpa app.'),
     ('Macam mana nak dapat lebih banyak ulasan Google untuk kedai saya?',
      'Ajak setiap pelanggan pada masa yang sesuai, dan pastikan prosesnya kurang dari seminit. Ramai pelanggan yang puas hati tak tinggalkan ulasan cuma sebab rasa leceh. Kod QR di kaunter, ajakan ringkas daripada staf dan draf siap dalam kata-kata pelanggan sendiri menghapuskan rasa leceh itu.'),
     ('Boleh ke saya minta pelanggan tulis ulasan Google?',
@@ -84,6 +84,29 @@ MS_FAQ = [
 ]
 
 
+MS_WINS = [
+    ('star', 'Lebih banyak ulasan tulen', 'Google, Xiaohongshu, Facebook dan lain-lain'),
+    ('users', 'Lebih ramai pengikut', 'Instagram, TikTok, Facebook dan Xiaohongshu, dengan satu tekan'),
+    ('gift', 'Lebih ramai pelanggan setia', 'Keahlian kad cop: hadiah hari jadi, baucar kunjungan semula, kempen kedai'),
+]
+MS_MCARD = dict(shop='Luna Cafe', label='Kad ahli', r5='Kopi percuma', r10='Set kek percuma',
+                alt='Ilustrasi kad ahli Scan Buddy: 6 daripada 10 cop sudah dikumpul, dengan ganjaran pada 5 cop dan 10 cop')
+MS_MEMBER = dict(
+    id='keahlian', card=MS_MCARD, illu='Ilustrasi', perks_label='Faedah ahli',
+    perks=[('bday', 'cake', 'Hadiah hari jadi', 'Sepotong kek percuma'),
+           ('back', 'ticket', 'Baucar kunjungan semula', 'Diskaun 10% kunjungan seterusnya'),
+           ('camp', 'calendar', 'Happy hour', 'Hari biasa, 3 hingga 5 petang')],
+    eyebrow='Keahlian · Tanpa muat turun app',
+    h_a='Buat pelanggan datang lagi dengan', h_b='kad ahli kedai anda sendiri.',
+    lede='Pelanggan sertai dari halaman QR yang sama dalam beberapa saat dan kumpul satu cop digital setiap kali datang. Semuanya berjalan di pelayar telefon, jadi tiada apa yang perlu dipasang.',
+    rows=[('coins', 'Kad cop digital', 'Satu cop setiap kunjungan. Kad baharu bermula dengan satu item percuma pada 5 cop dan ganjaran yang lebih baik pada 10 cop. Anda boleh ubah, atau tetapkan sehingga 3 ganjaran pencapaian sendiri.'),
+          ('cake', 'Hadiah hari jadi', 'Tambah hadiah hari jadi untuk ahli anda.'),
+          ('ticket', 'Baucar kunjungan semula', 'Baucar yang beri pelanggan sebab untuk datang semula.'),
+          ('calendar', 'Kempen kedai', 'Kempen happy hour, hari biasa, masa terhad dan perayaan untuk ahli anda.')],
+    rule='Ganjaran untuk kunjungan, bukan untuk ulasan. Google tidak membenarkan ganjaran untuk ulasan, jadi Scan Buddy asingkan kedua-duanya.',
+    cta='Lihat pelan')
+
+
 def _ms_plan(name, price, unit, note, label, pay, flag='', best=False):
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
     return f'''<div class="plan{' plan-best' if best else ''}" data-rv>
@@ -92,6 +115,41 @@ def _ms_plan(name, price, unit, note, label, pay, flag='', best=False):
             <p class="plan-note">{note}</p>
             {ticks(MS_PLAN_FEATS)}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{PAY[pay]}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
+          </div>'''
+
+
+def _ms_rcard():
+    """The hero's Google card with Malay labels (illustrative numbers, same demo shop as the English page)."""
+    bars = ''.join(f'<i style="height:{h}%"></i>' for h in (12, 18, 26, 35, 47, 60, 74, 88, 100))
+    rev = ''.join(f'<li><b>{esc(n)}</b>{_stars()}<span>{esc(t)}</span></li>' for n, t in (
+        ('Aisyah R.', 'Latte lembut, tak terlalu manis. Tempat yang tenang untuk buat kerja.'), ('Jason L.', 'Staf mesra dan croissant masih panas.')))
+    return f'''<div class="sbr-card sbr-g">
+            <div class="sbr-g-top"><span class="sbr-logo-g" aria-hidden="true"></span><div><b>Luna Cafe</b><small>Kafe · Kuala Lumpur</small></div></div>
+            <div class="sbr-g-rate"><strong>4.9</strong>{_stars()}<span class="sbr-count"><s>38</s> → <b>326</b> ulasan</span></div>
+            <div class="sbr-bars" aria-hidden="true">{bars}</div>
+            <ul class="sbr-revs">{rev}</ul>
+          </div>'''
+
+
+MS_NOTES = [('caramel-latte', 'Latte karamel kegemaran bulan ini', 'Latte karamel ais di Luna Cafe', 'Yuki', '2.1k', 'a'),
+            ('klcc-latte', 'Kafe tersembunyi dengan pemandangan KLCC', 'Latte di tepi tingkap dengan pemandangan Menara Berkembar Petronas', 'Mei Ling', '3.4k', 'b')]
+
+
+def _ms_xcard():
+    notes = ''.join(f'''<li class="sbr-note"><img class="sbr-note-img" src="/assets/sb/xhs/xhs-{img}.webp" alt="{esc(alt)}" width="600" height="800" loading="lazy" decoding="async">
+              <b>{esc(title)}</b><span class="sbr-note-meta"><span class="sbr-note-user"><i class="sbr-note-av sbr-note-av-{av}" aria-hidden="true">{esc(user[0])}</i>{esc(user)}</span><span class="sbr-note-like"><span aria-hidden="true">♥</span> {likes}</span></span></li>'''
+                    for img, title, alt, user, likes, av in MS_NOTES)
+    return f'''<div class="sbr-card sbr-x">
+            <div class="sbr-x-top"><span class="sbr-dot sbr-dot-x" aria-hidden="true"></span><b>Nota Xiaohongshu</b><span class="sbr-up">+48</span></div>
+            <ul class="sbr-notes">{notes}</ul>
+          </div>'''
+
+
+def _ms_fcard():
+    rows = ''.join(f'<li><span class="sbr-dot sbr-dot-{k}" aria-hidden="true"></span><b>{esc(n if isinstance(n, str) and k != "xiaohongshu" else "Xiaohongshu")}</b><span class="sbr-num">{v}</span><span class="sbr-up">{u}</span></li>' for k, n, v, u in FOLLOWS)
+    return f'''<div class="sbr-card sbr-f">
+            <div class="sbr-f-top"><b>Pengikut</b><small>90 hari lepas</small></div>
+            <ul class="sbr-follow">{rows}</ul>
           </div>'''
 
 
@@ -111,33 +169,38 @@ def ms_body():
         ('Harga', f'RM{SB["m"]} sebulan atau RM{SB["yf"]} setahun, harga pelancaran dikunci untuk {SB["launch"]} kedai pertama'),
         ('Prinsip kami', 'Ganjaran untuk kunjungan, bukan untuk ulasan')))
     faq = '\n'.join(f'        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in MS_FAQ)
-    return f'''    <section class="sbx-hero">
+    return f'''    <section class="sbx-hero sbx-hero2">
       {arches('arches-side')}
       <div class="wrap sbx-hero-grid">
         <div class="sbx-hero-copy">
-          <div class="crumbs rise"><a href="/">Utama</a> / <a href="/ai-tools">Alat AI</a> / Scan Buddy</div>
-          {langs}
-          {('<img class="sbx-logo rise" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
-          <div class="eyebrow rise">Scan Buddy · Ulasan &amp; pengikut secara automatik</div>
-          <h1 class="h1 rise" style="animation-delay:.05s">Jadikan setiap pelanggan <span class="accent">ulasan, hantaran dan pengikut.</span></h1>
-          <p class="lede rise" style="animation-delay:.15s">Satu kod QR di kaunter. Pelanggan tekan beberapa jawapan, AI tukar kata-kata mereka sendiri menjadi ulasan yang mereka siarkan sendiri di Google, Facebook, Dianping atau Xiaohongshu. Mereka juga boleh follow Instagram, TikTok dan Facebook anda dengan satu tekan.</p>
-          <div class="sbx-plats rise" style="animation-delay:.22s" aria-label="Platform yang disokong">{plats}</div>
-          <div class="btn-row rise" style="animation-delay:.3s">
+          <div class="sbx-top"><div class="crumbs rise"><a href="/">Utama</a> / <a href="/ai-tools">Alat AI</a> / Scan Buddy</div>
+          {langs}</div>
+          <div class="sbx-brand rise">{('<img class="sbx-logo" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
+          <div class="eyebrow">Ulasan · Pengikut · Keahlian</div></div>
+          <h1 class="h1 rise" style="animation-delay:.05s"><span class="sbx-h1a">Satu kod QR.</span> <span class="sbx-h1b">Lebih banyak ulasan, pengikut dan</span> <span class="accent">pelanggan setia.</span></h1>
+          <p class="lede rise" style="animation-delay:.12s">Pelanggan imbas, tekan beberapa jawapan, dan AI sediakan draf ulasan dalam kata-kata mereka sendiri untuk mereka siarkan. Dalam beberapa saat itu juga, mereka sertai keahlian kedai anda. Tak perlu muat turun app.</p>
+          {sb_wins_html(MS_WINS)}
+          <div class="btn-row rise" style="animation-delay:.28s">
             <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">Mula dengan RM{SB['m']} sebulan</a>
             <a class="btn btn-ghost btn-lg" href="#cara">Lihat cara ia berfungsi</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.34s"><b>Harga pelancaran</b>{SB['launch']} kedai pertama kunci RM{SB['m']} sebulan</p>
-          <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
+          <p class="sbx-launch rise" style="animation-delay:.32s"><b>Harga pelancaran</b>{SB['launch']} kedai pertama kunci RM{SB['m']} sebulan</p>
+          <ul class="sbx-chips rise" style="animation-delay:.36s">{chips}</ul>
+          <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="Platform yang disokong">{plats}</div>
         </div>
-        <div class="sbx-hero-visual rise" style="animation-delay:.2s">
-          {_photo('scan', 'Pelanggan mengimbas stand QR Scan Buddy di kaunter kafe', cls='sbx-hero-photo')}
-          {_phone(_ms_shot('draft', 'Draf ulasan yang ditulis AI daripada jawapan pelanggan', eager=True), 'sbx-hero-phone')}
-          <div class="sbx-float" aria-hidden="true"><b>Draf ulasan siap</b><span>Daripada jawapan pelanggan sendiri</span></div>
+        <div class="sbx-hero-visual sbr-stack sbr-stack4 rise" style="animation-delay:.2s" aria-label="Ilustrasi hasil: lebih banyak ulasan Google, lebih banyak nota Xiaohongshu, lebih ramai pengikut dan kad cop ahli">
+          {_ms_rcard()}
+          {_ms_xcard()}
+          {_ms_fcard()}
+          {sb_mcard_html(MS_MCARD)}
+          <span class="sbr-illu">Ilustrasi</span>
         </div>
       </div>
     </section>
 
-    <section class="tile" id="apa">
+{sb_member_html(MS_MEMBER)}
+
+    <section class="tile tile-raise" id="apa">
       <div class="wrap sbx-define">
         <div data-rv>
           <div class="eyebrow">Dalam satu perenggan</div>
