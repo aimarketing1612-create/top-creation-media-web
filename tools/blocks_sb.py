@@ -657,6 +657,50 @@ def sb_guides():
     </section>'''
 
 
+# ------------------------------------------------ closing statement: we grow with the shops that use us
+# Only features that really shipped go in the "recently added" list. Never promise a future feature or a date here.
+SB_GROW = dict(
+    eyebrow=Z('Built with shop owners', '和老板们一起做'),
+    h1=Z('The more shops use Scan Buddy,', '用的商家越多，'),
+    h2=Z('the better it gets.', 'Scan Buddy 就越好用。'),
+    p=Z('We keep adding features, and every update comes from what shop owners tell us. Missing something for your shop? WhatsApp us your idea. We read every message, and we want to grow together with you.',
+        '我们一直在加新功能，每一次更新都来自老板们告诉我们的需要。你的店还缺什么？WhatsApp 告诉我们你的想法。每一条我们都会看，我们想和你一起成长。'),
+    btn=Z('Tell us what you need', '告诉我们你想要的功能'),
+    ask=Z("Hi, I use (or want to use) Scan Buddy. Here's a feature idea for my shop: ", '你好，我在用（或想用）Scan Buddy。我想要这个功能：'),
+    new_t=Z('Recently added', '最近新增'),
+    new=[Z('Lemon8, Threads, TikTok and Shopee sharing', 'Lemon8、Threads、TikTok、Shopee 分享'), Z('IG Story maker', 'IG Story 制作'), Z('Photo templates', '照片模板'),
+         Z('Membership with a birthday treat', '会员与生日礼'), Z('Return-visit voucher', '回头客优惠券'), Z('Shop campaigns', '店铺活动'),
+         Z('Join as a member with Gmail or phone, no code to type', '用 Gmail 或电话加入会员，不用验证码'), Z('Merchant dashboard in Bahasa Melayu', '马来文商家后台'), Z('Singapore edition', '新加坡版')],
+    ref_t=Z('Refer a shop, get 1 month free', '推荐一位商家开店，你多 1 个月免费'),
+    ref_d=Z('Give your referral code to another shop owner. When their shop opens on Scan Buddy, you get 1 more month free, added for you automatically.',
+            '把你的推荐码给其他老板。对方在 Scan Buddy 开店后，你自动多 1 个月免费。'),
+    ref_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
+    ref_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get 1 month free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，多 1 个月免费）。'),
+)
+_GIFT_ICON = _SVG.format(w='2', d=ICON_PATHS['gift'])
+_SPARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>'
+
+
+def sb_grow_html(t, conv=''):
+    """Big closing statement near the end of the Scan Buddy page (EN, 中文, BM, SG): feedback, recent updates, referral."""
+    oc = f' onclick="{conv}"' if conv else ''
+    items = ''.join(f'<li>{_SPARK}<span>{esc(x)}</span></li>' for x in t['new'])
+    return f'''    <section class="tile sbg" id="grow">
+      <div class="sbg-glow" aria-hidden="true"></div>
+      <div class="wrap sbg-wrap">
+        <div class="eyebrow" data-rv>{esc(t['eyebrow'])}</div>
+        <h2 class="sbg-h" data-rv><span>{esc(t['h1'])}</span> <span class="accent">{esc(t['h2'])}</span></h2>
+        <p class="sbg-p" data-rv>{esc(t['p'])}</p>
+        <div class="btn-row sbg-cta" data-rv><a class="btn btn-primary btn-lg" href="{wa(t['ask'])}"{oc} target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg>{esc(t['btn'])}</a></div>
+        <div class="sbg-grid">
+          <div class="sbg-new" data-rv><h3 class="sbg-t">{esc(t['new_t'])}</h3><ul>{items}</ul></div>
+          <div class="sbg-ref" data-rv><span class="sbg-ref-i">{_GIFT_ICON}</span><h3 class="sbg-t">{esc(t['ref_t'])}</h3><p>{esc(t['ref_d'])}</p>
+            <a class="btn btn-ghost" href="{wa(t['ref_ask'])}"{oc} target="_blank" rel="noopener">{esc(t['ref_btn'])} {ARROW}</a></div>
+        </div>
+      </div>
+    </section>'''
+
+
 def sb_page(rg=None):
     rg = rg or MY
     ask = Z("Hi, I'd like to know more about Scan Buddy.", '你好，我想了解 Scan Buddy。') if rg is MY else Z("Hi, I'm in Singapore and I'd like to know more about Scan Buddy.", '你好，我在新加坡，想了解 Scan Buddy。')
@@ -678,6 +722,8 @@ def sb_page(rg=None):
 {sb_staff()}
 
 {sb_plans(rg)}
+
+{sb_grow_html(SB_GROW, CONV)}
 
 {sb_faq_section(rg)}{guides}
 
