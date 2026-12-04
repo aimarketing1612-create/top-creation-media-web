@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17p
 a{color:inherit;text-decoration:none}
 a:not(.btn):hover{color:var(--purple-d)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 ::selection{background:var(--purple);color:#fff}
 :focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--purple);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600}
@@ -1031,7 +1031,7 @@ html[lang^="zh"] .mvp-head .lede{max-width:none}
 .stepc details p{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--ink-3)}
 .cshots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cshot{margin:0;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.1)}
-.cshot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cshot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .cshot figcaption{padding:18px 20px 20px}
 .cshot b{display:block;font-family:'Outfit',var(--font);font-size:clamp(19px,1.6vw,23px);color:var(--ink)}
 .cshot span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
@@ -1079,7 +1079,7 @@ html[lang^="zh"] .mvp-head .lede{max-width:none}
 @media (max-width:960px) and (min-width:769px){.nav-in{padding-left:16px;padding-right:16px}.nav-links{gap:10px;font-size:13px;letter-spacing:.04em}.nav-links .btn-sm{padding:0 12px;font-size:13px}.nav-links .dd>a::after{margin-left:2px}.brand img{height:38px}.nav-links .lang{padding:0 9px}}
 /* Phone: the three-way section switch stays on one line; class photo keeps the trainer in frame */
 @media (max-width:480px){.switch{flex-wrap:nowrap;max-width:100%}.switch a{padding:9px 11px;font-size:12.5px;white-space:nowrap}}
-.cshot img[src$="mission.jpg"]{object-position:72% 50%}
+.cshot img[src$="mission.jpg"]{object-position:60% 30%}
 /* Membership: Chinese title fits its column without splitting 课程; the three cards stack on phones */
 html[lang^="zh"] .hero .h1.mem-h1{font-size:clamp(28px,3.1vw,46px);text-wrap:wrap}
 @media (max-width:560px){.svc-grid.mem-cards{grid-template-columns:minmax(0,1fr)}.mem-cards .svc-media{aspect-ratio:16/10}}
@@ -1251,7 +1251,7 @@ html[lang^="zh"] :is(.wb-form-head b,.wb-card h3,.wb-done h2){font-family:var(--
 .wb-agenda span{font-size:15.5px;font-weight:600;color:var(--ink)}
 .wb-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .wb-tr{margin:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.1)}
-.wb-tr img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.wb-tr img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .wb-tr figcaption{padding:14px 16px 16px}
 .wb-tr b{display:block;font-family:'Outfit',var(--font);font-size:20px;color:#fff}
 .wb-tr span{display:block;margin-top:2px;font-size:13.5px;color:var(--ink-3)}
@@ -2326,4 +2326,35 @@ html[lang="ms"] .sbg-h{font-size:clamp(40px,6.8vw,92px)}
   .sbg-cta .btn{width:100%;justify-content:center;white-space:normal;text-align:center}
   .sbg-new li{font-size:15px;padding:10px 12px}
   .sbg-ref .btn{width:100%;justify-content:center}
+}
+
+/* ---------- Phone recheck (Dec 2026): photos, gaps, tabs and CJK line breaks ---------- */
+/* Video boxes show their cover image before the video loads (and for reduced motion); site.js sets --poster */
+.video[style*="--poster"]{background:var(--poster) center/cover no-repeat padding-box,var(--neon) border-box !important}
+.video[style*="--poster"] .video-cap{display:none}
+/* The phone tab strip fades wider at the edges, so a half-cut tab reads as "scroll for more" */
+.subnav[data-more~="l"]{--fade-l:56px}
+.subnav[data-more~="r"]{--fade-r:56px}
+/* Webinar: the "you leave with" checklist stays left-aligned beside its tick when the card centres on phones */
+.wb-turn .wb-after li{text-align:left}
+@media (max-width:768px){
+  /* Long paragraphs wrap naturally instead of balancing into a narrow, ragged column */
+  .mvp-text .lede,.split .lede{text-wrap:pretty}
+  html[lang^="zh"] :is(p,.lede,.ticks li,.card-d,.way-d,.cshot span){text-wrap:pretty}
+  /* Chinese card titles and list lines break at punctuation or spaces, not in the middle of a word (广/告, 线/下) */
+  html[lang^="zh"] :is(.card-t,.way-t,.col-t,.stepc-t,.cshot b,.ticks li,.mod-t){word-break:keep-all;overflow-wrap:anywhere}
+  /* Section rhythm: less dead space between the Mission / Vision / Performance rows */
+  .mvp .split{padding:28px 0;gap:28px}
+  .result{padding:28px 0;gap:28px}
+}
+@media (max-width:560px){
+  .tile{padding-top:60px;padding-bottom:60px}
+  /* In-page tabs (platforms, AI modules, portfolio filter): labels centred in their cells; an odd last tab spans the row */
+  .seg button{justify-content:center;text-align:center}
+  .seg button:last-child:nth-child(odd){grid-column:1/-1}
+  /* Academy switch fits inside the 20px gutters at 360px */
+  .switch{width:100%}
+  .switch a{flex:1 1 auto;text-align:center;padding:9px 6px;font-size:12px}
+  /* Class photos: a calm 4:3 frame, never taller than most of the screen */
+  .cshot img,.wb-tr img{max-height:62vh}
 }
