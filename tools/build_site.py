@@ -95,19 +95,15 @@ def nav(cur, slug='', rg=None):
             <a class="dd-hl" href="/membership">Membership<small>Every class and AI tool, RM350/mo</small></a>
           </div>
         </div>
-        <div class="dd">
-          <a href="/ai-tools"{on(cur in TOOL_KEYS)}>AI Tools</a>
-          <div class="dd-menu">
-            <a href="/scan-buddy">Scan Buddy<small>Reviews and followers from one QR code</small></a>
-            <a href="/ai-video">AI Video<small>Coming soon: product photo to video ads</small></a>
-          </div>
-        </div>
+        <a href="/scan-buddy"{on(cur == 'scan')}>Scan Buddy</a>
+        <a href="/ai-video"{on(cur == 'aivideo')}>AI Video</a>
         <a href="/insights"{on(cur == 'insights')}>Insights</a>
         <a href="/portfolio"{on(cur == 'portfolio')}>Portfolio</a>'''
-    sub = [(cur == 'home', '/', 'Home'), (cur == 'services', '/marketing-services', 'Services'),
-           (cur == 'academy', '/marketing-classes', 'Marketing Academy'), (cur == 'ai', '/ai-classes', 'AI Academy'),
-           (cur == 'member', '/membership', 'Membership'), (cur == 'insights', '/insights', 'Insights'), (cur in TOOL_KEYS, '/ai-tools', 'AI Tools'),
-           (cur == 'portfolio', '/portfolio', 'Portfolio')]
+    # Phone tab strip: the two AI tools are their own tabs, straight after Home (the /ai-tools hub stays in the footer).
+    sub = [(cur == 'home', '/', 'Home'), (cur == 'scan', '/scan-buddy', 'Scan Buddy'), (cur == 'aivideo', '/ai-video', 'AI Video'),
+           (cur == 'services', '/marketing-services', 'Services'), (cur == 'academy', '/marketing-classes', 'Marketing Academy'),
+           (cur == 'ai', '/ai-classes', 'AI Academy'), (cur == 'member', '/membership', 'Membership'),
+           (cur == 'insights', '/insights', 'Insights'), (cur == 'portfolio', '/portfolio', 'Portfolio')]
     subs = '\n        '.join(f'<a href="{h}"{on(hit)}>{l}</a>' for hit, h, l in sub)
     return f'''<a class="skip" href="#main">Skip to content</a>
   <header class="nav">
@@ -175,6 +171,8 @@ FOOT = f'''<footer class="foot">
       <a href="/marketing-classes">Marketing Academy</a>
       <a href="/ai-classes">AI Academy</a>
       <a href="/membership">Membership</a>
+      <a href="/scan-buddy">Scan Buddy</a>
+      <a href="/ai-video">AI Video</a>
       <a href="/ai-tools">AI Tools</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
@@ -555,23 +553,30 @@ CLIENTS = [('3cat.jpeg', '3cat'), ('hairology.png', 'Hairology 丝域养发'), (
            ('nomi.png', 'NOMI'), ('tp-link.png', 'TP-Link'), ('polo-club.jpeg', 'Royal County of Berkshire Polo Club'),
            ('golden-tropics.jpeg', 'Golden Tropics'), ('joy-paradise.jpg', 'Joy Paradise'), ('lau-homecook.png', 'Lau Homecook'),
            ('sofei.png', 'SOFEI'), ('haroma.jpg', 'Haroma Signature')]
-def _logo_box(f):
-    w, h = Image.open(os.path.join(OUT, 'assets', 'logos-web', f)).size
-    ar = w / h
-    hh = max(28, min(60, (5400 / ar) ** .5))
-    return round(hh * ar), round(hh)
+# Logos whose artwork sits in the middle of a solid colour block: these fill the tile edge to edge ("cover").
+LOGO_COVER = {'hairology.png', 'tcl.png', 'nescafe.png', 'haroma.png'}
+
+
+def _logo_tile(f, n):
+    """One client logo on a compact tile. Every tile is the same size, so wide wordmarks and square marks carry
+    the same visual weight: a logo with its own solid background keeps that colour for the whole tile, a logo on
+    transparency sits on white with padding. The image size comes from CSS (.logo-tile), not from its file size."""
+    im = Image.open(os.path.join(OUT, 'assets', 'logos-web', f)).convert('RGBA')
+    w, h = im.size
+    edge = [im.getpixel(xy) for xy in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2), (w // 2, 1), (w // 2, h - 2))]
+    solid = all(px[3] > 250 for px in edge) and max(abs(px[i] - edge[0][i]) for px in edge for i in range(3)) < 12
+    cls = 'logo-tile' + ((' logo-cover' if f in LOGO_COVER else ' logo-fill') if solid else '')
+    bg = ' style="--tile:#%02x%02x%02x"' % edge[0][:3] if solid else ''
+    return (f'<span class="{cls}"{bg}><img src="/assets/logos-web/{f}" alt="{esc(n)}" title="{esc(n)}" '
+            f'width="{w}" height="{h}" loading="lazy"></span>')
 
 
 def marquee():
-    imgs = []
-    for f, n in CLIENTS:
-        png = f.rsplit('.', 1)[0] + '.png'
-        w, h = _logo_box(png)
-        imgs.append(f'<img src="/assets/logos-web/{png}" alt="{esc(n)}" title="{esc(n)}" width="{w}" height="{h}" loading="lazy">')
-    group = ''.join(imgs)
-    dup = group.replace(' alt="', ' alt="" data-alt="')
+    group = ''.join(_logo_tile(f.rsplit('.', 1)[0] + '.png', n) for f, n in CLIENTS)
+    dup = f'<div class="marquee-group" aria-hidden="true">{group.replace(" alt=\"", " alt=\"\" data-alt=\"")}</div>'
+    # Six copies (three per half of the loop): the strip stays seamless on screens far wider than one set of logos.
     return (f'<div class="marquee" data-rv><div class="marquee-track">'
-            f'<div class="marquee-group">{group}</div><div class="marquee-group" aria-hidden="true">{dup}</div>'
+            f'<div class="marquee-group">{group}</div>{dup * 5}'
             f'</div></div>')
 
 
@@ -1402,30 +1407,72 @@ TOOLS_FAQ = [
     ('Will you add more tools?', 'Yes. Members get every new tool we release at no extra cost.'),
 ]
 tools_ld = {'@context': 'https://schema.org', '@graph': [faq_ld(TOOLS_FAQ)]}
-tools_body = f'''{hero([("Home", "/"), ("AI Tools", "")], 'AI tools that <span class="accent">sell for you.</span>',
-       'Built by TCM for real shops and brands. No coding, no setup headaches.',
-       btns(('Join the Membership', '/membership'), ('See the tools', '#tools')), eyebrow='AI Tools')}
+def tools_hub_body():
+    """/ai-tools: the two tools, in the same visual language as the Scan Buddy page (sbx-* hero, cards and mock-ups)."""
+    chips = ''.join(f'<li>{esc(t)}</li>' for t in (
+        Z('No coding', '不用写程序'), Z('No app to download', '不用下载 App'),
+        Z('Scan Buddy is live', 'Scan Buddy 已上线'), Z('AI Video is coming soon', 'AI Video 即将推出')))
+    sb_ticks = ticks(['Reviews on Google, Xiaohongshu, Facebook, Dianping', 'Followers on Instagram, TikTok, Facebook, Xiaohongshu', 'AI drafts the review from their answers', 'See every scan'])
+    av_ticks = ticks(['No filming, no editing', 'Showcase, lifestyle and UGC styles', 'Captions in English, 中文 and Bahasa', 'Every format: 9:16, 1:1, 16:9'])
+    poster = ''.join(f'<img class="l-{L}" src="/assets/sb/sb-poster-{L}.webp" alt="{esc(Z("The Scan Buddy QR poster customers scan", "顾客扫描的 Scan Buddy 二维码海报"))}" width="560" height="792" loading="lazy" decoding="async">' for L in ('en', 'zh'))
+    cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k)}<h3>{esc(t)}</h3></article>' for k, t, _ in RESULTS)
+    return f"""    <section class="sbx-hero aix-hero">
+      {arches('arches-side')}
+      <div class="wrap sbx-hero-grid">
+        <div class="sbx-hero-copy">
+          <div class="crumbs rise"><a href="/">Home</a> / AI Tools</div>
+          <div class="eyebrow rise">AI Tools</div>
+          <h1 class="h1 rise" style="animation-delay:.05s">AI tools that <span class="accent">sell for you.</span></h1>
+          <p class="lede rise" style="animation-delay:.15s">Built by TCM for real shops and brands. No coding, no setup headaches.</p>
+          <div class="btn-row rise" style="animation-delay:.3s">
+            <a class="btn btn-primary btn-lg" href="/scan-buddy">Explore Scan Buddy</a>
+            <a class="btn btn-ghost btn-lg" href="#tools">See the tools</a>
+          </div>
+          <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
+        </div>
+        <div class="sbx-hero-visual rise" style="animation-delay:.2s">
+          {_photo('scan', Z('A customer scans the Scan Buddy QR stand at a café counter', '顾客在咖啡店柜台扫描 Scan Buddy 二维码立牌'), cls='sbx-hero-photo')}
+          {_phone(_shot('draft', Z('An AI-written review draft with the one-tap copy button', 'AI 写好的评价草稿和一键复制按钮'), eager=True), 'sbx-hero-phone')}
+          <div class="sbx-float" aria-hidden="true"><b>{esc(Z('Review draft ready', '评价草稿已写好'))}</b><span>{esc(Z('From the customer’s own answers', '来自顾客自己的回答'))}</span></div>
+        </div>
+      </div>
+    </section>
 
     <section class="tile tile-raise" id="tools">
       <div class="wrap">
         {head('Two tools, one membership', 'The tools')}
-        <div class="ways">
-          <div class="way tool" data-rv>
-            <div class="tool-art"><div class="qr-card">{qr_svg()}<b>Scan to follow us</b></div></div>
-            <div class="way-k">Offline to online</div>
-            <div class="way-t">Scan Buddy</div>
-            <p class="way-d">One QR code that turns walk-in customers into reviews and followers.</p>
-            {ticks(['Reviews on Google, Xiaohongshu, Facebook, Dianping', 'Followers on Instagram, TikTok, Facebook, Xiaohongshu', 'AI drafts the review from their answers', 'See every scan'])}
-            <a class="btn btn-primary" href="/scan-buddy">Explore Scan Buddy</a>
-          </div>
-          <div class="way tool" data-rv>
-            <div class="tool-art">{av_clips()}</div>
-            <div class="way-k">Photo to video</div>
-            <div class="way-t">AI Video <span class="soon">Coming soon</span></div>
-            <p class="way-d">Upload a product photo. Get ready-to-post video ads.</p>
-            {ticks(['No filming, no editing', 'Showcase, lifestyle and UGC styles', 'Captions in English, 中文 and Bahasa', 'Every format: 9:16, 1:1, 16:9'])}
-            <a class="btn btn-ghost" href="/ai-video">Preview AI Video</a>
-          </div>
+        <div class="aix-tools">
+          <article class="aix-tool aix-tool-live" data-rv>
+            <div class="aix-art aix-art-sb">
+              <div class="aix-poster">{poster}</div>
+              {_phone(_shot('platform', Z('Choosing a platform on the Scan Buddy page', '在 Scan Buddy 页面选择平台')), 'sbx-phone-sm')}
+            </div>
+            <div class="aix-body">
+              <div class="aix-top"><span class="way-k">Offline to online</span><span class="aix-status aix-status-live">{esc(Z('Live now', '已上线'))}</span></div>
+              <h3 class="way-t aix-t">Scan Buddy</h3>
+              <p class="way-d aix-d">One QR code that turns walk-in customers into reviews and followers.</p>
+              {sb_ticks}
+              <p class="aix-price"><strong>RM{SB['m']}<span>{esc(Z('/month', '/月'))}</span></strong><span>{esc(Z('or RM' + SB['yf'] + ' a year', '或每年 RM' + SB['yf']))}</span></p>
+              <div class="aix-cta">
+                <a class="btn btn-primary" href="/scan-buddy">Explore Scan Buddy</a>
+                <a class="aix-link" href="/scan-buddy#plans">See plans {ARROW}</a>
+              </div>
+            </div>
+          </article>
+          <article class="aix-tool" data-rv>
+            <div class="aix-art aix-art-av">{av_clips()}</div>
+            <div class="aix-body">
+              <div class="aix-top"><span class="way-k">Photo to video</span><span class="aix-status">Coming soon</span></div>
+              <h3 class="way-t aix-t">AI Video</h3>
+              <p class="way-d aix-d">Upload a product photo. Get ready-to-post video ads.</p>
+              {av_ticks}
+              <p class="aix-price aix-price-note"><span>{esc(Z('Members get AI Video when it launches.', 'AI Video 推出后会员可以直接使用。'))}</span></p>
+              <div class="aix-cta">
+                <a class="btn btn-ghost" href="{wa("Hi, I'd like to join the AI Video waitlist.")}" target="_blank" rel="noopener">Join the waitlist</a>
+                <a class="aix-link" href="/ai-video">Preview AI Video {ARROW}</a>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="offer" data-rv style="max-width:none;margin-top:20px">
           <div><b>Scan Buddy is included in the Membership.</b><span>{esc(Z('RM350 a month, or RM3,000 a year. Members get AI Video when it launches.', '每月 RM350，或每年 RM3,000。AI Video 推出后会员可以直接使用。'))}</span></div>
@@ -1434,9 +1481,21 @@ tools_body = f'''{hero([("Home", "/"), ("AI Tools", "")], 'AI tools that <span c
       </div>
     </section>
 
-{faq_section(TOOLS_FAQ)}
+    <section class="tile tile-dark" id="results">
+      <div class="wrap">
+        {head(esc(Z('What Scan Buddy does for your shop', 'Scan Buddy 能为你的店带来什么')), esc(Z('Why shops use it', '为什么要用')))}
+        <div class="sbr-grid aix-results">{cards}</div>
+        <p class="sbr-illu-note">{esc(Z('Cards above are illustrations, not real client data.', '以上卡片为示意图，并非真实客户数据。'))}</p>
+        <div class="btn-row" data-rv style="margin-top:32px"><a class="btn btn-primary" href="/scan-buddy">Explore Scan Buddy</a></div>
+      </div>
+    </section>
 
-{cta('Put AI to work in your business.', 'WhatsApp us and we will set up your tools.', 'Join on WhatsApp', "Hi, I'd like to use the TCM AI tools!")}'''
+{faq_section(TOOLS_FAQ, 'tile-raise')}
+
+{cta('Put AI to work in your business.', 'WhatsApp us and we will set up your tools.', 'Join on WhatsApp', "Hi, I'd like to use the TCM AI tools!")}"""
+
+
+tools_body = tools_hub_body()
 
 tool_ld = lambda faq: {'@context': 'https://schema.org', '@graph': [faq_ld(faq)]}
 

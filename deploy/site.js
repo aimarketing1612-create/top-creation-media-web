@@ -24,6 +24,52 @@
     }, 1200);
   }
 
+  // ---- Phone tab strip: bring the current tab into view, and fade the edge where more tabs wait
+  var strip = document.querySelector('.subnav');
+  if (strip) {
+    var moreTabs = function () {
+      var max = strip.scrollWidth - strip.clientWidth, x = strip.scrollLeft, m = [];
+      if (x > 4) m.push('l');
+      if (x < max - 4) m.push('r');
+      strip.setAttribute('data-more', m.join(' '));
+    };
+    var showCurrent = function () {
+      var cur = strip.querySelector('[aria-current="page"]');
+      if (cur && strip.clientWidth) {
+        var a = cur.getBoundingClientRect(), b = strip.getBoundingClientRect();
+        strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2;   // centred; the browser clamps at both ends
+      }
+      moreTabs();
+    };
+    showCurrent();
+    strip.addEventListener('scroll', moreTabs, { passive: true });
+    window.addEventListener('resize', showCurrent);
+    window.addEventListener('load', showCurrent);   // tab widths change when the web font arrives
+  }
+
+  // ---- Floating WhatsApp button: steps aside while it would sit on a plan card, a chart or a form
+  var waf = document.querySelector('.wa-float');
+  if (waf) {
+    var blockSel = '.plan,.cx,.sbr-card,.sbr-mini,.sbr-price,.sbx-launch,.price,.compare-scroll,.post-table,form,main .btn,.cta .btn,.aix-price,.ty-card';
+    var blocks = [], waTick = 0;
+    var waCheck = function () {
+      waTick = 0;
+      var w = window.innerWidth, h = window.innerHeight;
+      var box = { l: w - 14 - 58, t: h - 14 - 58, r: w, b: h }, away = false;
+      for (var i = 0; i < blocks.length && !away; i++) {
+        var r = blocks[i].getBoundingClientRect();
+        away = r.width > 0 && r.right > box.l && r.left < box.r && r.bottom > box.t + 6 && r.top < box.b - 6;
+      }
+      waf.classList.toggle('is-away', away);
+    };
+    var waQueue = function () { if (!waTick) waTick = requestAnimationFrame(waCheck); };
+    var waInit = function () { blocks = Array.prototype.slice.call(document.querySelectorAll(blockSel)); waCheck(); };
+    waInit();
+    window.addEventListener('load', waInit);
+    window.addEventListener('scroll', waQueue, { passive: true });
+    window.addEventListener('resize', waQueue);
+  }
+
   // ---- Tabs: <div role="tablist"> buttons[role=tab][aria-controls] + [role=tabpanel]
   function initTabs(list) {
     var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));

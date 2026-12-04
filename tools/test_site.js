@@ -3,10 +3,13 @@
 // It serves deploy/ locally (Vercel-style clean URLs) and checks every page at
 // desktop and phone width: no JS errors, no sideways scroll, every internal link
 // answers 200, nav dropdowns open, platform tabs switch and deep links work.
+// Navigation: Scan Buddy and AI Video are direct links (desktop row, phone tab strip, footer); the current phone tab
+// is scrolled into view. Text overflow: tools/overflow_scan.js runs on every page at 360, 390 and 430 px.
 // The Singapore edition (/sg, /zh/sg) is also checked for: no RM price anywhere, SGD in JSON-LD, reciprocal
 // hreflang, the region switch, plan buttons (payment link or WhatsApp fallback) and the geo banner.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium, devices } = require('playwright');
+const overflowScan = require('./overflow_scan.js');
 
 const root = path.join(__dirname, '..', 'deploy');
 const PORT = +process.env.TEST_PORT || 8790, BASE = 'http://127.0.0.1:' + PORT;
@@ -84,6 +87,40 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await page.goto(BASE + '/');
   await page.locator('.dd').first().hover();
   check(await page.locator('.dd-menu').first().isVisible(), 'nav dropdown does not open on hover');
+  // Keyboard: a dropdown opens while focus is inside it and closes when focus leaves
+  await page.mouse.move(0, 500);
+  await page.locator('.dd > a').first().focus();
+  check(await page.locator('.dd-menu').first().isVisible(), 'nav dropdown does not open on keyboard focus');
+  await page.keyboard.press('Tab');
+  check(await page.evaluate(() => !!document.activeElement.closest('.dd-menu')), 'Tab from a dropdown link does not move into its menu');
+  await page.locator('.nav-links > a[href="/scan-buddy"]').focus();
+  check(!(await page.locator('.dd-menu').first().isVisible()), 'nav dropdown stays open after focus leaves it');
+
+  // Scan Buddy and AI Video are direct links in every header (no "AI Tools" stop in between); the hub stays in the footer
+  for (const [w, h] of [[1440, 900], [1280, 800], [1024, 768], [820, 1180], [769, 900], [390, 844]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const p of ['/', '/zh/', '/ms/scan-buddy', '/ai-video', '/zh/scan-buddy', '/sg', '/zh/sg/scan-buddy']) {
+      await page.goto(BASE + p);
+      await page.evaluate(() => document.fonts.ready);
+      const sg = p.includes('/sg'), zh = p.startsWith('/zh'), pre = zh ? '/zh' : '';
+      const bar = w > 768 ? '.nav-links' : '.subnav';
+      const hrefs = await page.$$eval(bar + ' a:visible', as => as.map(a => a.getAttribute('href')));
+      const want = sg ? [pre + '/sg/scan-buddy'] : [pre + '/scan-buddy', pre + '/ai-video'];
+      for (const h2 of want) check(hrefs.includes(h2), `${p} [${w}] ${bar} has no direct link to ${h2}`);
+      check(!hrefs.some(x => /\/ai-tools$/.test(x)), `${p} [${w}] ${bar} still has an AI Tools stop`);
+      if (!sg) check(await page.locator(`.foot a[href="${pre}/ai-tools"]`).count() === 1, `${p} footer does not link to the AI Tools hub`);
+      if (w > 768) {   // the row fits: the logo and the links do not touch, nothing leaves the header
+        const fit = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const b = r('.brand'), l = r('.nav-links'), n = r('.nav-in'); return [Math.round(l.left - b.right), Math.round(n.right - l.right), Math.round(b.left - n.left)]; });
+        check(fit[0] >= 8 && fit[1] >= 0 && fit[2] >= 0, `${p} [${w}] header row does not fit (gap ${fit[0]}, right ${fit[1]}, left ${fit[2]})`);
+      } else {         // phone: the current tab is fully inside the strip, and the strip (not the page) scrolls
+        const tab = await page.evaluate(() => { const s = document.querySelector('.subnav'), c = s.querySelector('[aria-current="page"]'); if (!c) return null; const a = c.getBoundingClientRect(), b = s.getBoundingClientRect(); return [Math.round(a.left - b.left), Math.round(b.right - a.right), s.scrollWidth > s.clientWidth, getComputedStyle(s).overflowX]; });
+        check(tab && tab[0] >= 0 && tab[1] >= 0, `${p} [${w}] the current tab is not fully visible in the tab strip (${tab})`);
+        check(tab && tab[2] && /auto|scroll/.test(tab[3]), `${p} [${w}] the tab strip does not scroll`);
+        check(await page.locator('.subnav [aria-current="page"]').count() === 1, `${p} [${w}] tab strip needs exactly one current tab`);
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
 
   await page.goto(BASE + '/marketing-classes');
   const tabs = page.getByRole('tab');
@@ -363,8 +400,40 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check(await ty2.locator('#ty-wa').isVisible() && !(await ty2.locator('#ty-claim').isVisible()), 'thank-you: without JS the WhatsApp step is not shown');
   await nojs.close();
 
+  // Text overflow on phones: no text may spill out of, or be cut off by, its box on any page (tools/overflow_scan.js)
+  for (const w of [360, 390, 430]) {
+    const octx = await browser.newContext({ viewport: { width: w, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    for (const p of PAGES.concat(['/thank-you', '/404'])) {
+      const op = await octx.newPage();
+      await op.goto(BASE + p, { waitUntil: 'load' });
+      await op.evaluate(() => document.fonts.ready);
+      for (const x of await op.evaluate(overflowScan)) check(false, `${p} [${w}px] text overflow (${x.kind}, ${x.px}px): ${x.el} "${x.text}"`);
+      await op.close();
+    }
+    await octx.close();
+  }
+
+  // Client logo strip: compact tiles (never the image's file size), and the loop covers very wide screens
+  for (const [w, lo, hi] of [[390, 32, 48], [1440, 40, 62], [1920, 40, 68], [2560, 40, 68]]) {
+    const lctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+    const lp = await lctx.newPage();
+    await lp.goto(BASE + '/');
+    const m = await lp.evaluate(() => { const t = [...document.querySelectorAll('.marquee .logo-tile')].map(e => e.getBoundingClientRect()); const i = [...document.querySelectorAll('.marquee .logo-tile:not(.logo-cover):not(.logo-fill) img')].map(e => e.getBoundingClientRect()); const g = document.querySelector('.marquee-group').getBoundingClientRect().width, tr = document.querySelector('.marquee-track').getBoundingClientRect().width; return { h: [Math.min(...t.map(r => r.height)), Math.max(...t.map(r => r.height))], iw: Math.max(...i.map(r => r.width)), tw: Math.max(...t.map(r => r.width)), half: tr / 2, n: t.length, g, band: document.querySelector('.marquee').getBoundingClientRect().height, sx: document.documentElement.scrollWidth - innerWidth }; });
+    check(m.n >= 26 && m.h[0] >= lo && m.h[1] <= hi, `home [${w}] logo tiles are ${m.h[0]}-${m.h[1]}px tall, expected ${lo}-${hi}px`);
+    check(m.iw <= m.tw && m.band <= hi + 24, `home [${w}] logo strip is too big (logo ${Math.round(m.iw)}px in a ${Math.round(m.tw)}px tile, band ${Math.round(m.band)}px)`);
+    check(m.half >= w, `home [${w}] logo loop is shorter than the screen (${Math.round(m.half)}px): it would show a gap`);
+    check(m.sx <= 0, `home [${w}] logo strip makes the page scroll sideways`);
+    await lctx.close();
+  }
+  const rctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const rp = await rctx.newPage();
+  await rp.goto(BASE + '/');
+  const still = await rp.evaluate(() => { const t = [...document.querySelectorAll('.marquee .logo-tile')].filter(e => e.getBoundingClientRect().width > 0).map(e => e.getBoundingClientRect()); return [getComputedStyle(document.querySelector('.marquee-track')).animationName, t.length, Math.max(...t.map(r => r.right)) <= innerWidth, Math.min(...t.map(r => r.left)) >= 0]; });
+  check(still[0] === 'none' && still[1] === 13 && still[2] && still[3], `home: with reduced motion the logo strip must be a still, wrapped set of 13 logos (${still})`);
+  await rctx.close();
+
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav, tabs, deep link, WhatsApp, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
 })();
