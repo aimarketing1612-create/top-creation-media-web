@@ -9,6 +9,21 @@ MS_TITLE = 'Scan Buddy | Kod QR Ulasan Google, Pengikut & Keahlian | TCM'
 MS_DESC = ('Scan Buddy: satu kod QR untuk kedai di Malaysia. Lebih banyak ulasan Google, Facebook dan Xiaohongshu yang tulen, '
            'lebih ramai pengikut dan keahlian kad cop. RM99 sebulan.')
 MS_WA = 'Hai, saya nak tahu lebih lanjut tentang Scan Buddy.'
+MS_GROW = dict(
+    eyebrow='Dibina bersama pemilik kedai',
+    h1='Lebih ramai kedai guna Scan Buddy,',
+    h2='lebih bagus ia jadi.',
+    p='Kami terus tambah ciri baharu, dan setiap kemas kini datang daripada apa yang pemilik kedai beritahu kami. Ada yang kedai anda perlukan? WhatsApp idea anda kepada kami. Kami baca setiap mesej, dan kami mahu berkembang bersama anda.',
+    btn='Beritahu apa yang anda perlukan',
+    ask='Hai, saya guna (atau nak guna) Scan Buddy. Ini idea ciri untuk kedai saya: ',
+    new_t='Baru ditambah',
+    new=['Kongsi ke Lemon8, Threads, TikTok dan Shopee', 'Pembuat IG Story', 'Templat foto', 'Keahlian dengan hadiah hari jadi', 'Baucar kunjungan semula', 'Kempen kedai',
+         'Sertai keahlian dengan Gmail atau telefon, tanpa kod', 'Papan pemuka peniaga dalam Bahasa Melayu', 'Edisi Singapura'],
+    ref_t='Rujuk sebuah kedai, dapat 1 bulan percuma',
+    ref_d='Beri kod rujukan anda kepada pemilik kedai lain. Bila kedai mereka dibuka di Scan Buddy, anda dapat 1 bulan percuma lagi, ditambah secara automatik.',
+    ref_btn='Tanya kami di WhatsApp',
+    ref_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat 1 bulan percuma).',
+)
 MS_PER_DAY = f"{SB['m'] / 30:.2f}"
 MS_PER_MONTH_Y = round(SB['y'] / 12)
 
@@ -240,6 +255,8 @@ def ms_body():
         </div>
       </div>
     </section>
+
+{sb_grow_html(MS_GROW, CONV)}
 
     <section class="tile tile-raise" id="soalan">
       <div style="max-width:900px;margin:0 auto">
