@@ -223,7 +223,7 @@
     var auto = v.autoplay !== false && !reduce && !v.driveId;
     btn.classList.remove('video-soon');
     btn.querySelector('.video-cap').textContent = T.play;
-    if (v.poster) box.style.background = 'center/cover no-repeat url("' + v.poster.replace(/"/g, '%22') + '")';
+    if (v.poster) box.style.setProperty('--poster', 'url("' + v.poster.replace(/"/g, '%22') + '")');   // painted by .video[style*="--poster"] in site.css
 
     function start(autoMode) {
       if (v.mp4) mountMp4(box, v, autoMode);
