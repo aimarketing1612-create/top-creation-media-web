@@ -1,9 +1,10 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
 # dicts (MEM, LIVE, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 3 December 2026', '最后更新：2026 年 12 月 3 日')
+TERMS_UPDATED = Z('Last updated: 4 December 2026', '最后更新：2026 年 12 月 4 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
-TERMS_DESC = ('Terms for TCM Membership, Live Class, Scan Buddy and marketing services: prices, subscriptions, '
-              'how to cancel anytime, and the Live Class learning promise.')
+TERMS_DESC = Z('Terms for TCM Membership, Course + Live, Live Class, Scan Buddy and marketing services: prices, subscriptions, '
+               'how to cancel anytime, and the Live Class learning promise.',
+               'TCM 会员、课程＋直播、线下实战班、Scan Buddy 与营销服务的条款：价格、订阅、如何随时取消，以及线下实战班的学会保证。')
 
 TERMS = [
     ('who', Z('Who we are', '关于我们'), [
@@ -15,6 +16,8 @@ TERMS = [
     ('prices', Z('Products and prices', '产品与价格'), [
         Z(f'TCM Membership: RM{MEM["m"]} a month, or RM{MEM["ytotal"]} a year. Includes our AI tools (Scan Buddy; AI Video when it launches), the course library and replays, a monthly online livestream, and templates.',
           f'TCM 会员：每月 RM{MEM["m"]}，或每年 RM{MEM["ytotal"]}。包含我们的 AI 工具（Scan Buddy；AI Video 推出后加入）、课程库与回放、每月一场线上直播，以及模板资料。'),
+        Z(f'TCM Course + Live: RM{COURSE["m"]} a month, or RM{COURSE["ytotal"]} a year. Includes the course library and replays, a monthly online livestream with Q&A, and templates. It does not include our AI tools (Scan Buddy, AI Video); those are part of the TCM Membership.',
+          f'TCM 课程＋直播：每月 RM{COURSE["m"]}，或每年 RM{COURSE["ytotal"]}。包含课程库与回放、每月一场线上直播与问答，以及模板资料。不包含我们的 AI 工具（Scan Buddy、AI Video），这些工具属于 TCM 会员。'),
         Z(f'Live Class: RM{LIVE["price"]}, one payment, for 6 months of in-person classes. It includes 6 months of the Membership, starting from your first class.',
           f'线下实战班：RM{LIVE["price"]}，一次付清，包含半年线下课程，以及从第一堂课起算的 6 个月会员。'),
         Z(f'Scan Buddy: RM{SB["m"]} a month, or RM{SB["yf"]} a year.', f'Scan Buddy：每月 RM{SB["m"]}，或每年 RM{SB["yf"]}。'),
@@ -29,6 +32,8 @@ TERMS = [
           f'以下价格适用于新加坡的客户，显示在我们的新加坡版页面（topcreationmedia.com/sg），并以新加坡元（SGD）付款。'),
         Z(f'TCM Membership: S${SG.mem["m"]} a month, or S${SG.mem["ytotal"]} a year. It includes the same tools, course library, replays, monthly livestream and templates as above.',
           f'TCM 会员：每月 S${SG.mem["m"]}，或每年 S${SG.mem["ytotal"]}。包含与上述相同的工具、课程库、回放、每月直播和模板资料。'),
+        Z(f'TCM Course + Live: S${SG.course["m"]} a month, or S${SG.course["ytotal"]} a year. It includes the same course library, replays, monthly livestream and templates as above, and does not include the AI tools.',
+          f'TCM 课程＋直播：每月 S${SG.course["m"]}，或每年 S${SG.course["ytotal"]}。包含与上述相同的课程库、回放、每月直播和模板资料，不包含 AI 工具。'),
         Z(f'Live Class: S${SG.live["price"]}, one payment, for 6 months of classes: in-person classes for the first 3 months, then online classes for the next 3. It includes 6 months of the Membership, starting from your first class. The in-person venue and the class dates are confirmed with you on WhatsApp before you pay.',
           f'线下＋线上实战班：S${SG.live["price"]}，一次付清，包含 6 个月课程：前 3 个月线下上课，接下来 3 个月线上上课，以及从第一堂课起算的 6 个月会员。线下上课的地点和上课日期会在你付款前通过 WhatsApp 和你确认。'),
         Z(f'Scan Buddy: S${SG.sb["m"]} a month, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，或每年 S${SG.sb["yf"]}。'),
@@ -40,8 +45,8 @@ TERMS = [
           '线上付款由 Stripe 安全处理，我们不会看到或保存你的完整卡号。'),
         Z('After you pay, WhatsApp us and we send your personal invite code, normally within one working day.',
           '付款后请 WhatsApp 我们，我们一般会在一个工作日内发出你的专属邀请码。'),
-        Z('Membership and Scan Buddy are subscriptions. They renew automatically at the end of each month or year, and charge the same payment method, until you cancel.',
-          '会员和 Scan Buddy 属于订阅，每月或每年到期时会自动续订，并从同一个付款方式扣款，直到你取消为止。'),
+        Z('Membership, Course + Live and Scan Buddy are subscriptions. They renew automatically at the end of each month or year, and charge the same payment method, until you cancel.',
+          '会员、课程＋直播和 Scan Buddy 属于订阅，每月或每年到期时会自动续订，并从同一个付款方式扣款，直到你取消为止。'),
     ]),
     ('cancel', Z('Cancel anytime', '随时取消'), [
         Z('You can cancel a subscription at any time. WhatsApp us, or log in to the customer portal (button below) with the email you paid with.',

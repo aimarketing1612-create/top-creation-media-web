@@ -92,7 +92,7 @@
             <a href="/marketing-classes">Marketing Academy<small>Facebook, TikTok, Google, Xiaohongshu</small></a>
             <a href="/ai-classes">AI Academy<small>7 modules, no coding needed</small></a>
             <hr>
-            <a class="dd-hl" href="/membership">Membership<small>Every class and AI tool, from RM250/mo</small></a>
+            <a class="dd-hl" href="/membership">Membership<small>Every class and AI tool, RM350/mo</small></a>
           </div>
         </div>
         <div class="dd">
@@ -138,7 +138,7 @@
           <div class="ty-claim" id="ty-claim" hidden aria-live="polite">
             <div class="ty-wait" data-s="wait">
               <span class="ty-spin" aria-hidden="true"></span>
-              <p><b>Setting up your Scan Buddy…</b><span lang="zh-Hans">正在为你开通 Scan Buddy…</span></p>
+              <p><b>Checking your order…</b><span lang="zh-Hans">正在确认你的订单…</span></p>
             </div>
             <div data-s="ready" hidden>
               <p class="ty-code-h"><b>Your Scan Buddy invite code</b><span lang="zh-Hans">你的 Scan Buddy 邀请码</span></p>
@@ -188,7 +188,7 @@
     <section class="tile ty-inside">
       <div class="wrap">
         <div class="eyebrow">What you get · 你会得到</div>
-        <div class="ty-gets"><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></i><b>Scan Buddy AI tool</b><span lang="zh-Hans">Scan Buddy AI 工具</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4M10 8.5v4l3.5-2z"/></svg></i><b>Full course library and replays</b><span lang="zh-Hans">完整课程库与回放</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></i><b>Monthly livestream with Q&amp;A</b><span lang="zh-Hans">每月直播与问答</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><b>Templates, checklists and prompts</b><span lang="zh-Hans">模板、清单与提示词</span></div></div>
+        <div class="ty-gets"><div class="ty-get" id=ty-get-sb data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></i><b>Scan Buddy AI tool (not in Course + Live)</b><span lang="zh-Hans">Scan Buddy AI 工具（课程＋直播不含）</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4M10 8.5v4l3.5-2z"/></svg></i><b>Full course library and replays</b><span lang="zh-Hans">完整课程库与回放</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></i><b>Monthly livestream with Q&amp;A</b><span lang="zh-Hans">每月直播与问答</span></div><div class="ty-get" data-rv><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><b>Templates, checklists and prompts</b><span lang="zh-Hans">模板、清单与提示词</span></div></div>
       </div>
     </section>
 
@@ -206,11 +206,14 @@
       if (window.fbq) fbq('track', 'Purchase', { currency: 'MYR', value: 0 }, { eventID: id });
     })();
     // Scan Buddy: show the invitation code straight away. Without JS (or on any problem) the page above stays as it is.
+    // TCM Course + Live has no AI tools, so nothing is set up in Scan Buddy: its Stripe links redirect to
+    // /thank-you?plan=course&session_id=..., which keeps the WhatsApp step and hides the Scan Buddy tile.
     (function () {
-      var id = new URLSearchParams(location.search).get('session_id');
+      var q = new URLSearchParams(location.search), id = q.get('session_id');
+      if (q.get('plan') === 'course') { var t = document.getElementById('ty-get-sb'); if (t) t.hidden = true; document.getElementById('ty-later').hidden = false; return; }
       if (!id || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(id) || !window.fetch) return;
       var API = 'https://scan.topcreationmedia.com/stripe/claim?session_id=', SB = 'https://scan.topcreationmedia.com/', WA = 'https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid.%20My%20Scan%20Buddy%20code%20is%20';
-      var PLANS = {"sb_monthly": ["Scan Buddy monthly", "Scan Buddy 月付"], "sb_yearly": ["Scan Buddy yearly", "Scan Buddy 年付"], "mem_monthly": ["TCM Membership monthly", "TCM 会员月付"], "mem_yearly": ["TCM Membership yearly", "TCM 会员年付"], "live_6m": ["TCM Live Class", "TCM 线下实战班"]};
+      var PLANS = {"sb_monthly": ["Scan Buddy monthly", "Scan Buddy 月付"], "sb_yearly": ["Scan Buddy yearly", "Scan Buddy 年付"], "mem_monthly": ["TCM Membership monthly", "TCM 会员月付"], "mem_yearly": ["TCM Membership yearly", "TCM 会员年付"], "live_6m": ["TCM Live Class", "TCM 线下实战班"], "course_monthly": ["TCM Course + Live monthly", "TCM 课程＋直播月付"], "course_yearly": ["TCM Course + Live yearly", "TCM 课程＋直播年付"]};
       var $ = function (x) { return document.getElementById(x); };
       var claim = $('ty-claim'), manual = $('ty-manual'), steps = $('ty-steps'), card = $('ty-card');
       if (!claim || !manual) return;
@@ -235,6 +238,7 @@
         $('ty-go').href = go;
         $('ty-wa2').href = WA + encodeURIComponent(code + '. Order ref: ' + ref);
         var p = PLANS[d.plan];
+        if (/^course/.test(d.plan || '')) return fallback();   // Course + Live: no Scan Buddy account
         if (p) { $('ty-plan').textContent = p[0] + ' · ' + p[1]; $('ty-plan').hidden = false; }
         show('ready');
       }

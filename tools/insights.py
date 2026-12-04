@@ -660,8 +660,8 @@ ARTICLES = [
                '制作方面可以：文案、海报、视频剪辑、简单网站和聊天流程，都能用每月几百到约 RM1,000 的 AI 工具完成。你需要的是用好它们的技能，这正是我们的 AI 学院和会员在教的。')),
         ],
         'next': ('/ai-classes', T('Turn a RM9,000 monthly bill into a skill you keep', '把每月 RM9,000 的账单，变成学会就是你的技能'),
-                 T('Our AI Academy teaches you to make videos, posters, captions, websites and auto-chat with AI, hands-on. The Membership (from RM250 a month) keeps the tools and lessons coming. Prefer us to run it? See our marketing services.',
-                   '我们的 AI 学院手把手教你用 AI 做视频、海报、文案、网站和自动回复。会员（每月 RM250 起）持续提供工具和新课程。想直接交给我们？可以看看我们的营销服务。'),
+                 T('Our AI Academy teaches you to make videos, posters, captions, websites and auto-chat with AI, hands-on. The Membership (RM350 a month, or RM3,000 a year) keeps the tools and lessons coming. Prefer us to run it? See our marketing services.',
+                   '我们的 AI 学院手把手教你用 AI 做视频、海报、文案、网站和自动回复。会员（每月 RM350，或每年 RM3,000）持续提供工具和新课程。想直接交给我们？可以看看我们的营销服务。'),
                  T('See the AI Academy', '了解 AI 学院')),
     },
     {

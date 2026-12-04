@@ -5,16 +5,27 @@
 # This file is exec'd inside build_site.py (it uses its helpers: esc, head, ticks, tabs, wa…).
 from insights import T as Z
 
-MEM = dict(m=350, y=250, ytotal='3,000', full='4,200', save='1,200')
+MEM = dict(m=350, ytotal='3,000', full='4,200', save='1,200')
+# TCM Course + Live: the course library and replays, a monthly livestream with Q&A, and templates. No AI tools:
+# Scan Buddy and AI Video stay with the Membership. Never write the Membership's yearly price as "RM250 a month":
+# RM250 a month is this plan's price.
+_C_M, _C_Y = 250, 2288
+COURSE = dict(m=_C_M, y=_C_Y, ytotal=f'{_C_Y:,}', full=f'{_C_M * 12:,}', save=_C_M * 12 - _C_Y, per=round(_C_Y / 12))
+COURSE_NAME = Z('Course + Live', '课程＋直播')
+Z('Every class and AI tool, RM350/mo', '全部课程与 AI 工具，每月 RM350')   # nav dropdown
 SB = dict(m=99, y=888, yf='888', full='1,188', save=300, pct=25, launch=100)   # launch price, locked for the first `launch` shops
 SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan Buddy merchant sign-up
 # Stripe Payment Links. While a value is empty, that plan's button opens WhatsApp instead.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
+# For the two Course + Live links (here and in PAY_SG) use https://www.topcreationmedia.com/thank-you?plan=course&session_id={CHECKOUT_SESSION_ID}
+# so the thank-you page does not look for a Scan Buddy account: Course + Live has no AI tools.
 PAY = {'mem_m': 'https://buy.stripe.com/5kQaEY06Q1vcgMrcfmabK03',   # TCM Membership RM350 / month
        'mem_y': 'https://buy.stripe.com/6oU9AUf1Kb5MfIna7eabK04',   # TCM Membership RM3,000 / year
        'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month (launch price)
        'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year (launch price)
-       'live': 'https://buy.stripe.com/5kQaEYcTC7TAbs7gvCabK00'}    # TCM Live Class RM2,500 one-off
+       'live': 'https://buy.stripe.com/5kQaEYcTC7TAbs7gvCabK00',    # TCM Live Class RM2,500 one-off
+       'course_m': 'https://buy.stripe.com/5kQ6oI3j20r8fIncfmabK0c',   # TCM Course + Live RM250 / month (price_1Uin6LJ0GzGgth7bqVXyb7ur)
+       'course_y': 'https://buy.stripe.com/fZueVe3j2fm2dAf93aabK0d'}   # TCM Course + Live RM2,288 / year (price_1Uin6rJ0GzGgth7bJQCcHWVT)
 PORTAL = 'https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00'   # Stripe customer portal: change card, receipts, switch plan, cancel
 CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
 LIVE = dict(price='2,500', months=6, worth='{:,}'.format(MEM['m'] * 6))
@@ -23,6 +34,8 @@ MEM_M = f"Hi, I'd like to subscribe to the TCM Membership, monthly plan (RM{MEM[
 MEM_Y = f"Hi, I'd like to subscribe to the TCM Membership, yearly plan (RM{MEM['ytotal']}/year)."
 SB_M = f"Hi, I'd like to subscribe to Scan Buddy, monthly plan (RM{SB['m']}/month)."
 SB_Y = f"Hi, I'd like to subscribe to Scan Buddy, yearly plan (RM{SB['yf']}/year)."
+COURSE_M = Z(f"Hi, I'd like to subscribe to TCM Course + Live, monthly plan (RM{COURSE['m']}/month).", f"你好，我想订阅 TCM 课程＋直播月付配套（每月 RM{COURSE['m']}）。")
+COURSE_Y = Z(f"Hi, I'd like to subscribe to TCM Course + Live, yearly plan (RM{COURSE['ytotal']}/year).", f"你好，我想订阅 TCM 课程＋直播年付配套（每年 RM{COURSE['ytotal']}）。")
 for _en, _zh in [(MEM_M, f"你好，我想订阅 TCM 会员月付配套（每月 RM{MEM['m']}）。"), (MEM_Y, f"你好，我想订阅 TCM 会员年付配套（每年 RM{MEM['ytotal']}）。"),
                  (LIVE_MSG, '你好，我想报名 TCM 线下实战班（半年线下课程，RM2,500）。'), (SB_M, f"你好，我想订阅 Scan Buddy 月付配套（每月 RM{SB['m']}）。"), (SB_Y, f"你好，我想订阅 Scan Buddy 年付配套（每年 RM{SB['yf']}）。")]:
     Z(_en, _zh)
@@ -40,12 +53,16 @@ PAY_SG = {'mem_m': '',    # TCM Membership S$150 / month
           'mem_y': '',    # TCM Membership S$1,500 / year
           'live': '',     # TCM Live Class S$800 one-off
           'sb_m': '',     # Scan Buddy S$50 / month
-          'sb_y': ''}     # Scan Buddy S$449 / year
+          'sb_y': '',     # Scan Buddy S$488 / year
+          'course_m': 'https://buy.stripe.com/9B628sg5Oc9QfIn6V2abK0e',   # TCM Course + Live S$100 / month (price_1Uin7KJ0GzGgth7bFEZl8Qcr)
+          'course_y': ''}   # TCM Course + Live S$988 / year: paste the new S$988 payment link here (the earlier S$1,188 link must not be used)
 
-_SG_MEM_M, _SG_MEM_Y, _SG_SB_M, _SG_SB_Y, _SG_LIVE = 150, 1500, 50, 449, 800   # owner-confirmed Singapore prices (SGD)
-MEM_SG = dict(m=_SG_MEM_M, y=round(_SG_MEM_Y / 12), ytotal=f'{_SG_MEM_Y:,}', full=f'{_SG_MEM_M * 12:,}', save=f'{_SG_MEM_M * 12 - _SG_MEM_Y:,}')
+_SG_MEM_M, _SG_MEM_Y, _SG_SB_M, _SG_SB_Y, _SG_LIVE = 150, 1500, 50, 488, 800   # owner-confirmed Singapore prices (SGD)
+MEM_SG = dict(m=_SG_MEM_M, ytotal=f'{_SG_MEM_Y:,}', full=f'{_SG_MEM_M * 12:,}', save=f'{_SG_MEM_M * 12 - _SG_MEM_Y:,}')
 SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}', save=_SG_SB_M * 12 - _SG_SB_Y, per=round(_SG_SB_Y / 12))
 LIVE_SG = dict(price=f'{_SG_LIVE:,}', months=6)
+_SG_C_M, _SG_C_Y = 100, 988   # TCM Course + Live in Singapore (SGD), owner-confirmed. Yearly saves S$212 against 12 monthly payments.
+COURSE_SG = dict(m=_SG_C_M, y=_SG_C_Y, ytotal=f'{_SG_C_Y:,}', full=f'{_SG_C_M * 12:,}', save=_SG_C_M * 12 - _SG_C_Y, per=round(_SG_C_Y / 12))
 
 
 class Region:
@@ -60,17 +77,24 @@ class Region:
     def track(self, pay):
         return self.checkout if self.pay.get(pay) else CONV   # Stripe checkout is not a WhatsApp lead
 
+    def saves(self, plan):
+        """True when paying yearly is a real saving (5% or more of 12 monthly payments). Below that, no "Save" flag."""
+        full = int(str(plan['full']).replace(',', ''))
+        return int(str(plan['save']).replace(',', '')) * 20 >= full
+
     @property
     def paid(self):
         """True once every plan in this region has a payment link (the copy then describes card checkout)."""
         return all(self.pay.values())
 
 
-MY = Region(key='my', cur='RM', iso='MYR', pre='', lang='en', mem=MEM, sb=SB, live=LIVE, pay=PAY, checkout=CHECKOUT,
-            msg=dict(mem_m=MEM_M, mem_y=MEM_Y, live=LIVE_MSG, sb_m=SB_M, sb_y=SB_Y))
-SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', mem=MEM_SG, sb=SB_SG, live=LIVE_SG, pay=PAY_SG,
+MY = Region(key='my', cur='RM', iso='MYR', pre='', lang='en', mem=MEM, sb=SB, live=LIVE, course=COURSE, pay=PAY, checkout=CHECKOUT,
+            msg=dict(mem_m=MEM_M, mem_y=MEM_Y, live=LIVE_MSG, sb_m=SB_M, sb_y=SB_Y, course_m=COURSE_M, course_y=COURSE_Y))
+SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', mem=MEM_SG, sb=SB_SG, live=LIVE_SG, course=COURSE_SG, pay=PAY_SG,
             checkout=CHECKOUT.replace("'MYR'", "'SGD'"),
             msg=dict(
+                course_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to TCM Course + Live, monthly plan (S${COURSE_SG['m']}/month).", f"你好，我在新加坡，想订阅 TCM 课程＋直播月付配套（每月 S${COURSE_SG['m']}）。"),
+                course_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to TCM Course + Live, yearly plan (S${COURSE_SG['ytotal']}/year).", f"你好，我在新加坡，想订阅 TCM 课程＋直播年付配套（每年 S${COURSE_SG['ytotal']}）。"),
                 mem_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to the TCM Membership, monthly plan (S${MEM_SG['m']}/month).", f"你好，我在新加坡，想订阅 TCM 会员月付配套（每月 S${MEM_SG['m']}）。"),
                 mem_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to the TCM Membership, yearly plan (S${MEM_SG['ytotal']}/year).", f"你好，我在新加坡，想订阅 TCM 会员年付配套（每年 S${MEM_SG['ytotal']}）。"),
                 live=Z(f"Hi, I'm in Singapore. I'd like to join the TCM Live Class (6 months, S${LIVE_SG['price']}). Please share the dates and venue.", f"你好，我在新加坡，想报名 TCM 线下实战班（6 个月，S${LIVE_SG['price']}）。请告诉我上课日期和地点。"),
@@ -248,14 +272,14 @@ def module_samples(rg=None):
 
 
 # ------------------------------------------------ plans
-def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None):
+def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None, lead=''):
     rg = rg or MY
     href = rg.link(pay, msg)
     track = rg.track(pay)
-    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe", "由 Stripe 安全结账"))}</p>' if rg.pay.get(pay) else ''
+    secure = _secure(rg, pay) if rg.pay.get(pay) or rg is not MY else ''
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
     return f'''<div class="plan{' plan-best' if best else ''}{' ' + cls if cls else ''}" data-rv>
-            <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
+            <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>{f'<p class="pc-for">{esc(lead)}</p>' if lead else ''}
             <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
             <p class="plan-note">{note}</p>
             {ticks(feats)}
@@ -263,13 +287,30 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
           </div>'''
 
 
+def sg_card_plan():
+    """Which Singapore Course + Live plans have card checkout so far: (English subject, Chinese subject), or None."""
+    m, y = PAY_SG.get('course_m'), PAY_SG.get('course_y')
+    if m and y:
+        return 'Course + Live is', '课程＋直播'
+    if m:
+        return 'The monthly Course + Live plan is', '课程＋直播月付配套'
+    return None
+
+
 def join_steps(product, rg=None):
     rg = rg or MY
     rows = [(Z('Choose your plan', '选择配套'), Z('Monthly or yearly. Tap the button on the plan you want.', '月付或年付，点击你要的配套按钮。')),
             (Z('Pay by card', '刷卡付款'), Z('Credit or debit card, processed securely by Stripe.', '信用卡或扣账卡，由 Stripe 安全处理。')),
             (Z('Get your invite code', '领取邀请码'), Z('Your Scan Buddy invite code appears on screen right after payment. We also WhatsApp you within one working day to get you started.', '付款后，Scan Buddy 邀请码马上显示在画面上。我们也会在一个工作日内 WhatsApp 你，帮你开始。'))]
+    if product == 'mem' and rg is MY:   # Course + Live has no AI tools, so nothing is set up in Scan Buddy for it
+        rows[2] = (rows[2][0], Z('Membership: your Scan Buddy invite code appears on screen right after payment. Course + Live: WhatsApp us after payment and we send your personal invite code, normally within one working day.',
+                                 '会员：付款后，Scan Buddy 邀请码马上显示在画面上。课程＋直播：付款后 WhatsApp 我们，我们一般会在一个工作日内发出你的专属邀请码。'))
     if rg is SG and rg.paid:
         rows[1] = (Z('Pay by card, in S$', '用新币刷卡付款'), Z('Credit or debit card, charged in Singapore dollars and processed securely by Stripe.', '信用卡或扣账卡，以新加坡元扣款，由 Stripe 安全处理。'))
+    elif rg is SG and product == 'mem' and sg_card_plan():   # Course + Live has card checkout; the other plans are arranged on WhatsApp
+        rows = [(rows[0][0], Z('Monthly or yearly. Tap the button on the plan you want.', '月付或年付，点击你要的配套按钮。')),
+                (Z('Pay in Singapore dollars', '用新加坡元付款'), Z(sg_card_plan()[0] + ' paid by card through Stripe, in S$. For the other plans, the button opens WhatsApp and our team arranges payment in S$ with you.', sg_card_plan()[1] + '通过 Stripe 以新币刷卡付款。其他配套的按钮会打开 WhatsApp，由我们的团队和你安排以新币付款。')),
+                (Z('Get your invite code', '领取邀请码'), Z('After payment, WhatsApp us and we send your personal invite code, normally within one working day.', '付款后请 WhatsApp 我们，我们一般会在一个工作日内发出你的专属邀请码。'))]
     elif rg is SG:
         rows = [(rows[0][0], Z('Tap the button on the plan you want. It opens WhatsApp with your plan already written.', '点击你要的配套按钮，会打开 WhatsApp，配套内容已经帮你写好。')),
                 (Z('Pay in Singapore dollars', '用新加坡元付款'), Z('Our team confirms your plan and arranges payment in S$ with you.', '我们的团队和你确认配套，并安排以新币付款。')),
@@ -278,11 +319,14 @@ def join_steps(product, rg=None):
     return f'<ol class="join">{li}</ol>'
 
 
-def plans_terms(rg, privacy=False):
+def plans_terms(rg, privacy=False, course=False):
     """The small line under the plan cards: how payment works, Terms, and the customer portal once Stripe is live."""
     pv = f' · <a href="/privacy">{esc(Z("Privacy", "隐私"))}</a>' if privacy else ''
     if rg is MY or rg.paid:
         lead = Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·') if rg is MY else Z('Secure payment by Stripe, in Singapore dollars · Cancel subscriptions anytime ·', '由 Stripe 安全付款，以新加坡元计算 · 订阅随时可取消 ·')
+        return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv} · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z("Manage my subscription", "管理我的订阅"))}</a></p>'
+    if course and sg_card_plan():
+        lead = Z('Prices in Singapore dollars · ' + sg_card_plan()[0] + ' paid by card through Stripe · The other buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · ' + sg_card_plan()[1] + '通过 Stripe 刷卡付款 · 其他按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·')
         return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv} · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z("Manage my subscription", "管理我的订阅"))}</a></p>'
     lead = Z('Prices in Singapore dollars · The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·')
     return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}</p>'
@@ -305,7 +349,7 @@ def sb_plans(rg=None):
         sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay monthly, or pay yearly for less.', '两个配套都包含全部功能。可以月付，年付更省。')))
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', rg=rg)
                  + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), feats, rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', rg=rg))
-    inc = (Z('Scan Buddy is included in the TCM Membership, from RM' + str(MEM['y']) + ' a month.', 'TCM 会员已包含 Scan Buddy，每月 RM' + str(MEM['y']) + ' 起。') if rg is MY else
+    inc = (Z('Scan Buddy is included in the TCM Membership: RM' + str(MEM['m']) + ' a month, or RM' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 RM' + str(MEM['m']) + '，或每年 RM' + MEM['ytotal'] + '。') if rg is MY else
            Z('Scan Buddy is included in the TCM Membership: S$' + str(MEM['m']) + ' a month, or S$' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 S$' + str(MEM['m']) + '，或每年 S$' + MEM['ytotal'] + '。'))
     return f'''    <section class="tile tile-dark" id="plans">
       <div class="wrap">
@@ -332,18 +376,21 @@ def tool_extra(key):
     return sb_plans() if key == 'scan-buddy' else av_samples()
 
 
-# ------------------------------------------------ Membership vs Live Class (offline + Zoom)
+# ------------------------------------------------ Course + Live vs Membership vs Live Class
 MEM_FEATS2 = [Z('Scan Buddy (AI Video coming soon)', 'Scan Buddy（AI Video 即将推出）'), Z('Full course library and replays', '完整课程库与回放'), Z('A monthly online livestream with Q&A', '每月一场线上直播与问答'),
               Z('Templates, checklists and prompts', '模板、清单和提示词'), Z('Cancel anytime, no lock-in', '随时取消，没有绑约')]
+COURSE_FEATS = [MEM_FEATS2[1], MEM_FEATS2[2], Z('Templates', '模板资料'), MEM_FEATS2[4]]
 LIVE_FEATS = [Z('6 months of offline classes', '半年线下课程'), Z('Trainers teach every tool in front of you', '导师现场示范每一个工具'),
               Z('Guides help you practise, step by step', '助教一步步带你练习'), Z('6 months of the Membership included', '包含 6 个月会员')]
+# (icon, label, Course + Live, Membership, Live Class)
 CMP_ROWS = [
-    ('tool', Z('AI tools (Scan Buddy, AI Video coming soon)', 'AI 工具（Scan Buddy，AI Video 即将推出）'), True, True),
-    ('play', Z('Course library and replays', '课程库与回放'), True, True),
-    ('live', Z('Monthly online livestream with Q&A', '每月线上直播与问答'), True, True),
-    ('class', Z('6 months of offline classes', '半年线下课程'), False, True),
-    ('trainer', Z('Trainers teach in front of you', '导师现场教学'), False, True),
-    ('guide', Z('Guides help you practise', '助教带你练习'), False, True),
+    ('play', Z('Course library and replays', '课程库与回放'), True, True, True),
+    ('live', Z('Monthly online livestream with Q&A', '每月线上直播与问答'), True, True, True),
+    ('doc', Z('Templates', '模板资料'), True, True, True),
+    ('tool', Z('AI tools (Scan Buddy, AI Video coming soon)', 'AI 工具（Scan Buddy，AI Video 即将推出）'), False, True, True),
+    ('class', Z('6 months of offline classes', '半年线下课程'), False, False, True),
+    ('trainer', Z('Trainers teach in front of you', '导师现场教学'), False, False, True),
+    ('guide', Z('Guides help you practise', '助教带你练习'), False, False, True),
 ]
 
 
@@ -351,6 +398,7 @@ CMP_IC = {
     'tool': '<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/>',
     'play': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
     'live': '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.6 4.6a10.5 10.5 0 000 14.8M19.4 4.6a10.5 10.5 0 010 14.8"/>',
+    'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
     'class': '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>',
     'trainer': '<circle cx="9" cy="7" r="3"/><path d="M3.5 20a5.5 5.5 0 0111 0"/><path d="M15 5h6v7h-4"/>',
     'guide': '<path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><path d="M9.2 11l2 2 3.6-3.8"/>',
@@ -358,29 +406,191 @@ CMP_IC = {
 }
 
 
+def _save_flag(rg, plan):
+    """'Save RM712' when the yearly price is a real saving; nothing when it is not (Singapore Course + Live)."""
+    if not rg.saves(plan):
+        return ''
+    amt = plan['save'] if isinstance(plan['save'], str) else f"{plan['save']:,}"
+    return Z('Save ' + rg.cur + amt, '省 ' + rg.cur + amt)
+
+
+def _yearly_note(rg, plan):
+    if rg.saves(plan) and plan is rg.course:   # never for the Membership: its yearly price per month equals the Course + Live monthly price
+        return Z('About ' + rg.cur + str(plan['per']) + ' a month, billed yearly. 12 monthly payments would be ' + rg.cur + plan['full'] + '.', '约每月 ' + rg.cur + str(plan['per']) + '，按年付款。12 次月付合计 ' + rg.cur + plan['full'] + '。')
+    if rg.saves(plan):
+        return Z('Billed yearly. 12 monthly payments would be ' + rg.cur + plan['full'] + '.', '按年付款。12 次月付合计 ' + rg.cur + plan['full'] + '。')
+    return Z(rg.cur + str(plan['per']) + ' a month, billed yearly.', '相当于每月 ' + rg.cur + str(plan['per']) + '，按年付款。')
+
+
+def _secure(rg, pay, cls=''):
+    """The small line under a plan button: card checkout by Stripe, or WhatsApp while that plan has no payment link."""
+    t = Z('Secure checkout by Stripe', '由 Stripe 安全结账') if rg.pay.get(pay) else Z('Opens WhatsApp to arrange payment', '打开 WhatsApp 安排付款')
+    return f'<p class="plan-secure{" " + cls if cls else ""}">{esc(t)}</p>'
+
+
+def _btn(rg, pay, label, cls):
+    return f'<a class="btn {cls}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a>'
+
+
+def sub_plan(rg, key, name, lead, feats, flag_m='', best=False, foot=''):
+    """A subscription card with both billing periods inside it: the Monthly / Yearly switch above the cards shows one."""
+    plan = getattr(rg, key if key == 'mem' else 'course')
+    pm, py = ('mem_m', 'mem_y') if key == 'mem' else ('course_m', 'course_y')
+    fy = _save_flag(rg, plan)
+    flags = (f'<span class="plan-flag bm">{esc(flag_m)}</span>' if flag_m else '') + (f'<span class="plan-flag by">{esc(fy)}</span>' if fy else '')
+    kind = 'btn-primary' if best else 'btn-ghost'
+    return f'''<div class="plan pc pc-{key}{' plan-best' if best else ''}" data-plan="{key}" data-rv>
+            <div class="plan-top"><span class="plan-name">{esc(name)}</span>{flags}</div>
+            <p class="pc-for">{esc(lead)}</p>
+            <div class="bm" data-bill="m"><div class="plan-price"><span class="plan-cur">{rg.cur}</span>{plan['m']}<span class="plan-unit">{esc(Z('/month', '/月'))}</span></div>
+              <p class="plan-note">{esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。'))}</p></div>
+            <div class="by" data-bill="y"><div class="plan-price"><span class="plan-cur">{rg.cur}</span>{plan['ytotal']}<span class="plan-unit">{esc(Z('/year', '/年'))}</span></div>
+              <p class="plan-note">{esc(_yearly_note(rg, plan))}</p></div>
+            {ticks(feats)}{foot}
+            {_btn(rg, pm, Z('Subscribe monthly', '订阅月付'), kind + ' bm')}{_btn(rg, py, Z('Subscribe yearly', '订阅年付'), kind + ' by')}{_secure(rg, pm, 'bm')}{_secure(rg, py, 'by')}
+          </div>'''
+
+
+def course_plan(rg):
+    foot = f'<p class="pc-not">{esc(Z("No AI tools: Scan Buddy and AI Video are in the Membership.", "不含 AI 工具：Scan Buddy 和 AI Video 属于会员配套。"))}</p>'
+    return sub_plan(rg, 'course', COURSE_NAME, Z('The courses, online, at your own pace.', '线上课程，按自己的步调学。'), COURSE_FEATS, foot=foot)
+
+
+def mem_plan(rg):
+    return sub_plan(rg, 'mem', Z('Membership', '会员'), Z('Every course, plus the AI tools.', '全部课程，加上 AI 工具。'), MEM_FEATS2, flag_m=Z('With AI tools', '含 AI 工具'), best=True)
+
+
+def plan_cards(rg, live_card):
+    """Course + Live, Membership and the Live Class side by side, under a Monthly / Yearly switch.
+    The switch is two radio buttons and CSS, so it works without JavaScript."""
+    lab = esc(Z('Billing period', '付款周期'))
+    return f'''<div class="bill" data-rv>
+          <input class="bill-in" type="radio" name="bill" id="bill-m" checked>
+          <input class="bill-in" type="radio" name="bill" id="bill-y">
+          <div class="bill-sw" role="group" aria-label="{lab}"><label for="bill-m">{esc(Z('Monthly', '月付'))}</label><label for="bill-y">{esc(Z('Yearly', '年付'))}</label></div>
+          <div class="plans three">
+          {course_plan(rg)}
+          {mem_plan(rg)}
+          {live_card}
+          </div>
+        </div>'''
+
+
 def compare_table(rg=None):
     rg = rg or MY
-    mem_price = 'RM250–350' if rg is MY else f'S${rg.mem["m"]}'
+    C, M = rg.course, rg.mem
     def ic(k):
         return f'<svg viewBox="0 0 24 24" aria-hidden="true">{CMP_IC[k]}</svg>'
-    yes = '<span class="cx-y" role="img" aria-label="Included"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
-    no = '<span class="cx-n" role="img" aria-label="Not included"></span>'
+    yes = f'<span class="cx-y" role="img" aria-label="{esc(Z("Included", "包含"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
+    no = f'<span class="cx-n" role="img" aria-label="{esc(Z("Not included", "不包含"))}"></span>'
     cmp_rows = CMP_ROWS
-    intro = Z('Both include every lesson online. The Live Class puts a trainer in the room with you.', '两者都包含所有线上课程。线下实战班让导师和你在同一个教室。')
+    intro = Z('All three include every lesson online. The Membership adds the AI tools. The Live Class puts a trainer in the room with you.', '三个配套都包含所有线上课程。会员多了 AI 工具。线下实战班让导师和你在同一个教室。')
     live_b, live_s = Z('Offline classes', '线下课程'), Z('A trainer teaches you in person', '导师现场教你')
     if rg is SG:   # Singapore Live Class: 3 months in person, then 3 months online
-        cmp_rows = CMP_ROWS[:3] + [('class', Z('3 months of in-person classes', '3 个月线下课程'), False, True), ('zoom', Z('Then 3 months of online classes', '接着 3 个月线上课程'), False, True),
-                                   ('trainer', Z('Trainers teach live, in the classroom and online', '课堂和线上都由导师实时授课'), False, True)] + CMP_ROWS[5:]
-        intro = Z('Both include every lesson online. The Live Class adds 3 months in a classroom with a trainer, then 3 months of online classes.', '两者都包含所有线上课程。线下实战班多了 3 个月和导师在教室上课，接着 3 个月线上课程。')
+        cmp_rows = CMP_ROWS[:4] + [('class', Z('3 months of in-person classes', '3 个月线下课程'), False, False, True), ('zoom', Z('Then 3 months of online classes', '接着 3 个月线上课程'), False, False, True),
+                                   ('trainer', Z('Trainers teach live, in the classroom and online', '课堂和线上都由导师实时授课'), False, False, True)] + CMP_ROWS[6:]
+        intro = Z('All three include every lesson online. The Membership adds the AI tools. The Live Class adds 3 months in a classroom with a trainer, then 3 months of online classes.', '三个配套都包含所有线上课程。会员多了 AI 工具。线下实战班多了 3 个月和导师在教室上课，接着 3 个月线上课程。')
         live_b, live_s = Z('In person, then online', '先线下，后线上'), Z('3 months in a classroom, then 3 months online', '3 个月课堂，接着 3 个月线上')
-    rows = ''.join(f'''<div class="cx-row{' cx-only' if not a else ''}"><div class="cx-label"><i>{ic(k)}</i>{esc(t)}</div><div class="cx-cell">{yes if a else no}</div><div class="cx-cell cx-livecell">{yes if b else no}</div></div>''' for k, t, a, b in cmp_rows)
-    return f'''<div class="cx" data-rv>
+    def cells(a, b, c):
+        return ''.join(f'<div class="cx-cell{cl}">{yes if v else no}</div>' for v, cl in ((a, ''), (b, ' cx-memcell'), (c, ' cx-livecell')))
+    rows = ''.join(f'<div class="cx-row{" cx-only" if not a and not b else ""}"><div class="cx-label"><i>{ic(k)}</i>{esc(t)}</div>{cells(a, b, c)}</div>' for k, t, a, b, c in cmp_rows)
+    mo, yr = esc(Z('a month', '每月')), lambda p: esc(Z('or ' + p + ' a year', '或每年 ' + p))
+    for _p in (rg.cur + str(C['m']), rg.cur + str(M['m']), rg.cur + rg.live['price']):
+        Z(_p, _p)   # a price is the same in Chinese
+    return f'''<div class="cx cx3" data-rv>
           <div class="cx-head">
             <div class="cx-intro"><b>{esc(Z('What is the difference?', '有什么不同？'))}</b><span>{esc(intro)}</span></div>
-            <div class="cx-col"><small>{esc(Z('Membership', '会员'))}</small><b>{esc(Z('Online only', '纯线上'))}</b><span>{esc(Z('Videos, replays and a monthly livestream', '视频、回放与每月直播'))}</span></div>
+            <div class="cx-col"><small>{esc(COURSE_NAME)}</small><b>{esc(Z('Courses online', '线上课程'))}</b><span>{esc(Z('Videos, replays and a monthly livestream', '视频、回放与每月直播'))}</span></div>
+            <div class="cx-col cx-memhead"><small>{esc(Z('Membership', '会员'))}</small><b>{esc(Z('Courses + AI tools', '课程 + AI 工具'))}</b><span>{esc(Z('Everything online, with Scan Buddy', '线上全部内容，加上 Scan Buddy'))}</span></div>
             <div class="cx-col cx-livehead"><em>{esc(Z('Real classroom', '真实课堂'))}</em><small>{esc(Z('Live Class', '线下实战班'))}</small><b>{esc(live_b)}</b><span>{esc(live_s)}</span></div>
           </div>
           {rows}
-          <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>{mem_price}</b><span>{esc(Z('a month', '每月'))}</span></div><div class="cx-cell cx-livecell"><b>{rg.cur}{rg.live['price']}</b><span>{esc(Z('for 6 months', '6 个月'))}</span></div></div>
-          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell"><a class="btn btn-ghost btn-sm" href="{rg.link('mem_y', rg.msg['mem_y'])}" onclick="{rg.track('mem_y') if rg is SG else CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Subscribe', '订阅会员'))}</a></div><div class="cx-cell cx-livecell"><a class="btn btn-primary btn-sm cx-livebtn" href="{rg.link('live', rg.msg['live'])}" onclick="{rg.track('live') if rg is SG else CHECKOUT}" target="_blank" rel="noopener">{esc(Z('Join the Live Class', '报名线下实战班'))}</a></div></div>
+          <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell" data-plan="course"><b>{rg.cur}{C['m']}</b><span>{mo}</span><small>{yr(rg.cur + C['ytotal'])}</small></div><div class="cx-cell cx-memcell"><b>{rg.cur}{M['m']}</b><span>{mo}</span><small>{yr(rg.cur + M['ytotal'])}</small></div><div class="cx-cell cx-livecell"><b>{rg.cur}{rg.live['price']}</b><span>{esc(Z('for 6 months', '6 个月'))}</span><small>{esc(Z('one payment', '一次付清'))}</small></div></div>
+          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell">{_btn(rg, 'course_m', Z('Subscribe', '订阅'), 'btn-ghost btn-sm')}</div><div class="cx-cell cx-memcell">{_btn(rg, 'mem_m', Z('Subscribe', '订阅'), 'btn-ghost btn-sm')}</div><div class="cx-cell cx-livecell">{_btn(rg, 'live', Z('Join the Live Class', '报名线下实战班'), 'btn-primary btn-sm cx-livebtn')}</div></div>
         </div>'''
+
+
+def learn_ways(rg=None):
+    """AI Academy and Marketing Academy pages: the three ways to learn, with a one-line answer to "which should I choose?"."""
+    rg = rg or MY
+    C, M, pre = rg.course, rg.mem, rg.pre
+    mo = Z('/month', '/月')
+    def card(cls, name, flag, pick, price, unit, note, feats, cta):
+        return f'''<div class="plan pk {cls}" data-plan="{cls.split()[0][3:]}" data-rv>
+            <div class="plan-top"><span class="plan-name">{esc(name)}</span><span class="plan-flag">{esc(flag)}</span></div>
+            <p class="pk-pick">{esc(pick)}</p>
+            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <p class="plan-note">{esc(note)}</p>
+            {ticks(feats)}
+            {cta}
+          </div>'''
+    yearly = f'<a href="{pre}/membership#plans">{esc(Z("See the yearly plan", "查看年付配套"))}</a>'
+    sub = lambda inner: f'<p class="plan-secure">{inner}</p>'
+    live_feats = LIVE_FEATS if rg is MY else [Z('3 months of in-person classes', '3 个月线下课程'), Z('Then 3 months of online classes', '接着 3 个月线上课程'), LIVE_FEATS[3]]
+    live_pick = Z('Choose this for in-person training.', '想到现场上课，选这个。') if rg is MY else Z('Choose this for classes with a trainer: in person, then online.', '想跟着导师上课，选这个：先线下，后线上。')
+    cards = [
+        card('pk-course', COURSE_NAME, Z('Entry plan', '入门配套'), Z('Choose this to learn online, at your own pace.', '想在线上按自己的步调学，选这个。'), C['m'], mo,
+             Z('or ' + rg.cur + C['ytotal'] + ' a year. No AI tools.', '或每年 ' + rg.cur + C['ytotal'] + '。不含 AI 工具。'), COURSE_FEATS[:3],
+             _btn(rg, 'course_m', Z('Start Course + Live', '开始课程＋直播'), 'btn-ghost') + sub(esc(Z('Secure checkout by Stripe ·', '由 Stripe 安全结账 ·') if rg.pay.get('course_m') else Z('Opens WhatsApp to arrange payment ·', '打开 WhatsApp 安排付款 ·')) + ' ' + yearly)),
+        card('pk-live plan-live', Z('Live Class', '线下实战班'), Z('In person', '线下上课') if rg is MY else Z('3 + 3 months', '3 + 3 个月'), live_pick, rg.live['price'], Z('/6 months', '/6 个月'),
+             Z('One payment. Includes 6 months of the Membership.', '一次付清，已包含 6 个月会员。'), live_feats[:3],
+             _btn(rg, 'live', Z('Join the Live Class', '报名线下实战班'), 'btn-primary') + _secure(rg, 'live')),
+        card('pk-mem', Z('Membership', '会员'), Z('With AI tools', '含 AI 工具'), Z('Choose this for the courses plus the AI tools.', '想要课程加上 AI 工具，选这个。'), M['m'], mo,
+             Z('or ' + rg.cur + M['ytotal'] + ' a year. Cancel anytime.', '或每年 ' + rg.cur + M['ytotal'] + '。随时可以取消。'), MEM_FEATS2[:3],
+             f'<a class="btn btn-ghost" href="{pre}/membership#plans">{esc(Z("See the Membership", "了解会员"))}</a>' + sub(esc(Z('Monthly and yearly plans, compared', '月付与年付配套，一次比较')))),
+    ]
+    return f'''    <section class="tile tile-dark" id="ways">
+      <div class="wrap">
+        {head(esc(Z('Which one', '哪一个')) + ' <span class="accent">' + esc(Z('should I choose?', '适合我？')) + '</span>', esc(Z('Three ways to learn', '三种学习方式')), esc(Z('Every option includes the lessons online. Pick the way you want to learn.', '每个选择都包含线上课程，选一个适合你的学习方式。')))}
+        <div class="plans three pks">
+          {cards[0]}
+          {cards[1]}
+          {cards[2]}
+        </div>
+        {plans_terms(rg, course=True)}
+      </div>
+    </section>'''
+
+
+def course_price(rg, zh=False):
+    """'RM250 a month, or RM2,288 a year' for Course + Live, in this edition's currency."""
+    C = rg.course
+    return (f"每月 {rg.cur}{C['m']}，或每年 {rg.cur}{C['ytotal']}" if zh else f"{rg.cur}{C['m']} a month, or {rg.cur}{C['ytotal']} a year")
+
+
+def mem_price(rg, zh=False):
+    M = rg.mem
+    return (f"每月 {rg.cur}{M['m']}，或每年 {rg.cur}{M['ytotal']}" if zh else f"{rg.cur}{M['m']} a month, or {rg.cur}{M['ytotal']} a year")
+
+
+def course_faq(rg=None):
+    """Two questions every pricing page needs now that there are two online plans."""
+    rg = rg or MY
+    C = rg.course
+    if rg.saves(C):
+        yr_en, yr_zh = f", which saves {rg.cur}{C['save']:,} against 12 monthly payments", f"，比 12 次月付省 {rg.cur}{C['save']:,}"
+    else:
+        yr_en, yr_zh = f" ({rg.cur}{C['per']} a month, billed yearly)", f"（相当于每月 {rg.cur}{C['per']}，按年付款）"
+    return [
+        (Z('What is TCM Course + Live?', 'TCM 课程＋直播是什么？'),
+         Z('The courses without the AI tools: the full course library and replays, a monthly online livestream with Q&A, and templates. TCM Course + Live is ' + course_price(rg) + yr_en + '. Cancel anytime. Scan Buddy and AI Video are not included: they are part of the Membership.',
+           '不含 AI 工具的课程配套：完整课程库与回放、每月一场线上直播与问答，以及模板资料。TCM 课程＋直播' + course_price(rg, True) + yr_zh + '。随时可以取消。不包含 Scan Buddy 和 AI Video，这两个工具属于会员配套。')),
+        (Z('Should I choose Course + Live or the Membership?', '课程＋直播和会员，我该选哪一个？'),
+         Z('Choose Course + Live if you want the lessons only and like to learn online at your own pace. Choose the Membership (' + mem_price(rg) + ') if you also want the AI tools: it has the course library, replays, monthly livestream and templates, plus Scan Buddy, and AI Video when it launches.',
+           '只想上课、喜欢在线上按自己的步调学，选课程＋直播。也想用 AI 工具，就选会员（' + mem_price(rg, True) + '）：会员有课程库、回放、每月直播和模板资料，再加上 Scan Buddy，AI Video 推出后也包含在内。')),
+    ]
+
+
+def course_ld(rg=None):
+    """JSON-LD Product for TCM Course + Live, in this edition's currency."""
+    rg = rg or MY
+    C, url = rg.course, SITE + (rg.pre + '/membership').lstrip('/')
+    def offer(name, price, pay):
+        o = {'@type': 'Offer', 'name': name, 'price': str(price), 'priceCurrency': rg.iso, 'url': rg.pay.get(pay) or url + '#plans', 'availability': 'https://schema.org/InStock'}
+        if rg is SG:
+            o['eligibleRegion'] = {'@type': 'Country', 'name': 'Singapore'}
+        return o
+    return {'@type': 'Product', 'name': 'TCM Course + Live',
+            'description': Z('The full course library and replays, a monthly livestream with Q&A, and templates. AI tools are not included.', '完整课程库与回放、每月一场直播与问答，以及模板资料。不包含 AI 工具。'),
+            'brand': {'@id': ORG_ID}, 'url': url,
+            'offers': [offer(Z('Monthly', '月付'), C['m'], 'course_m'), offer(Z('Yearly', '年付'), C['y'], 'course_y')]}

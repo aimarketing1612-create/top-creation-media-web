@@ -1923,3 +1923,61 @@ html[lang^="zh"] .sgx-why-row dt{font-family:var(--zh-serif)}
 }
 @media (max-width:380px){.sgx-rail span{font-size:11.5px}.sgx-rail a{padding:15px 16px}}
 @media (prefers-reduced-motion:reduce){.sgx-offer,.sgx-offer:hover,.geo{transition:none;transform:none;animation:none}}
+
+/* =================== Course + Live next to the Membership =================== */
+/* Monthly / Yearly switch above the plan cards: two radio buttons and CSS, so it works without JavaScript. */
+.bill{display:flex;flex-direction:column;align-items:center}
+.bill .plans{width:100%}
+.bill-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.bill-sw{display:inline-flex;gap:4px;padding:5px;margin:0 auto 30px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:var(--shadow)}
+.bill-sw label{display:flex;align-items:center;min-height:44px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15.5px;color:var(--ink-2);cursor:pointer;transition:color .25s var(--ease),background .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.bill-sw label:hover{color:#fff}
+#bill-m:checked~.bill-sw label[for="bill-m"],#bill-y:checked~.bill-sw label[for="bill-y"]{background:var(--btn);color:#fff}
+#bill-m:focus-visible~.bill-sw label[for="bill-m"],#bill-y:focus-visible~.bill-sw label[for="bill-y"]{outline:2px solid #7FE3FF;outline-offset:3px}
+#bill-m:checked~.plans .by,#bill-y:checked~.plans .bm{display:none}
+:is(.pc,.pk) .plan-top{min-height:30px;gap:10px}
+.pc-for,.pk-pick{margin-top:12px;font-size:16.5px;line-height:1.45;color:var(--ink-2)}
+.pk-pick{font-weight:600;color:var(--ink)}
+.pc .plan-price,.pk .plan-price{margin-top:20px}
+.pc-not{position:relative;margin:-16px 0 28px;padding-left:32px;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.pc-not::before{content:"";position:absolute;left:5px;top:.72em;width:12px;height:2px;border-radius:2px;background:rgba(255,255,255,.42)}
+.plan-secure a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.plan-secure a:hover{color:#fff}
+.pk-pick{min-height:2.9em}
+@media (min-width:1101px){.pc-for{min-height:2.9em}}
+.ty-get[hidden]{display:none}
+.pks .plan-price{font-size:clamp(46px,4.2vw,60px)}
+.pks .plan-cur{vertical-align:.95em}
+.lede-alt{margin-top:14px;font-size:16.5px;color:var(--ink-2)}
+.lede-alt a{font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:4px}
+.lede-alt a:hover{text-decoration-color:#fff}
+/* the comparison with three plan columns */
+.cx3{max-width:1180px}
+.cx3::before,.cx3::after{width:24.41%}
+.cx3 .cx-col b,.cx3 .cx-intro b{font-size:clamp(20px,1.75vw,26px)}
+.cx3 .cx-intro span{max-width:38ch}
+.cx3 .cx-head,.cx3 .cx-row{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) minmax(0,1.13fr)}
+.cx-memhead small{color:#E3B8FF}
+.cx-price small{display:block;margin-top:5px;font-size:13.5px;color:var(--ink-3);text-align:center}
+.cx3 .cx-price{align-items:start;padding-top:22px}
+.cx3 .cx-price .cx-label{padding-top:20px}
+.cx3 .cx-cta .btn{max-width:190px}
+@media (max-width:1100px) and (min-width:761px){.cx3 .cx-col b{font-size:20px}.cx3 .cx-col span{font-size:13px}.cx3 .cx-intro,.cx3 .cx-label{padding-left:22px;padding-right:12px}}
+@media (max-width:760px){
+  .cx3::before,.cx3::after{width:33.34%}
+  .cx3 .cx-head,.cx3 .cx-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cx3 .cx-head{align-items:end}
+  .cx3 .cx-col{padding:0 5px}
+  .cx3 .cx-col small{font-size:10.5px;letter-spacing:.1em}
+  .cx3 .cx-col b{font-size:15.5px;line-height:1.25}
+  .cx3 .cx-livehead em{margin-bottom:8px;padding:4px 8px;font-size:9.5px;letter-spacing:.08em}
+  .cx3 .cx-cell{padding:10px 4px}
+  .cx3 .cx-price{padding-top:14px}
+  .cx3 .cx-price b{font-size:19px}
+  .cx3 .cx-price span,.cx3 .cx-price small{font-size:12px}
+  .cx3 .cx-cta .btn{min-height:44px;padding:6px 6px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:center}
+  .bill-sw label{padding:0 24px}
+}
+@media (min-width:1101px){.sgx-rail-4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1180px}.sgx-rail-4 a{padding:22px 22px}}
+@media (min-width:769px) and (max-width:1100px){.sgx-rail-4{grid-template-columns:repeat(2,minmax(0,1fr))}.sgx-rail-4 a:nth-child(3){border-left:0}.sgx-rail-4 a:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+@media (min-width:901px){.sgx-offers-4{grid-template-columns:repeat(3,minmax(0,1fr))}}
