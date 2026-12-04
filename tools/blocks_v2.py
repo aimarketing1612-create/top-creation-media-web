@@ -49,13 +49,13 @@ for _en, _zh in [(MEM_M, f"你好，我想订阅 TCM 会员月付配套（每月
 # Paste each Stripe Payment Link (charged in SGD) between the quotes. While a value is empty, that
 # plan's button opens WhatsApp with a ready message instead. Never put the Malaysian (MYR) links here.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
-PAY_SG = {'mem_m': '',    # TCM Membership S$150 / month
-          'mem_y': '',    # TCM Membership S$1,500 / year
-          'live': '',     # TCM Live Class S$800 one-off
-          'sb_m': '',     # Scan Buddy S$50 / month
-          'sb_y': '',     # Scan Buddy S$488 / year
+PAY_SG = {'mem_m': 'https://buy.stripe.com/3cIbJ206Q5Ls67N6V2abK09',    # TCM Membership S$150 / month
+          'mem_y': 'https://buy.stripe.com/5kQ8wQg5OddU67N3IQabK0a',    # TCM Membership S$1,500 / year
+          'live': 'https://buy.stripe.com/dRm9AU8Dm5Lscwb6V2abK0b',     # TCM Live Class S$800 one-off
+          'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan Buddy S$50 / month
+          'sb_y': 'https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08',     # Scan Buddy S$488 / year
           'course_m': 'https://buy.stripe.com/9B628sg5Oc9QfIn6V2abK0e',   # TCM Course + Live S$100 / month (price_1Uin7KJ0GzGgth7bFEZl8Qcr)
-          'course_y': ''}   # TCM Course + Live S$988 / year: paste the new S$988 payment link here (the earlier S$1,188 link must not be used)
+          'course_y': 'https://buy.stripe.com/3cIeVe7zi5LsgMrfryabK0g'}   # TCM Course + Live S$988 / year (price_1Uion0J0GzGgth7bhz1Yv8eB)
 
 _SG_MEM_M, _SG_MEM_Y, _SG_SB_M, _SG_SB_Y, _SG_LIVE = 150, 1500, 50, 488, 800   # owner-confirmed Singapore prices (SGD)
 MEM_SG = dict(m=_SG_MEM_M, ytotal=f'{_SG_MEM_Y:,}', full=f'{_SG_MEM_M * 12:,}', save=f'{_SG_MEM_M * 12 - _SG_MEM_Y:,}')
