@@ -48,6 +48,9 @@ ICON_PATHS = {
     'qr': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1',
     'sparkles': 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z',
     'facebook': 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
+    'gift': 'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z',
+    'cake': 'M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.2 0 1.2 1 2.3 1s1.2-1 2.4-1 1.2 1 2.3 1 1.2-1 2.3-1 1.2 1 2.4 1 1.1-1 2.3-1M12 12V8.5M12 5.2v.3',
+    'ticket': 'M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6zM14 5v3M14 11v2M14 16v3',
 }
 
 
@@ -213,6 +216,10 @@ TRACK_NOSCRIPT = ('<noscript><img height="1" width="1" alt="" style="display:non
                   'src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>')
 
 
+# Bump when a share image is redrawn: WhatsApp and Facebook keep the old picture for an unchanged URL.
+OG_V = {'scan-buddy': '?v=2', 'sg-scan-buddy': '?v=2'}
+
+
 def og_key(slug):
     """Share-preview image (1200 x 630, made by tools/og_images.js) for a page."""
     if is_sg(slug):   # Singapore cards carry S$ prices
@@ -250,7 +257,7 @@ def sb_alternates():
 def page(slug, title, desc, cur, ld, body, scripts=()):
     rg = SG if is_sg(slug) else MY
     canon = SITE + slug
-    og = SITE + 'assets/og/' + og_key(slug) + '.jpg'
+    og = SITE + 'assets/og/' + og_key(slug) + '.jpg' + OG_V.get(og_key(slug), '')
     alts = '\n  '.join(f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in alternates(slug))
     bc = crumbs_ld(body, slug)
     if bc and ld:
@@ -660,7 +667,7 @@ INDEX = [
     ]),
     ('AI tools & proof', [
         ('AI tools for marketing', '/ai-tools'),
-        ('Scan Buddy: reviews and followers QR code', '/scan-buddy'),
+        (Z('Scan Buddy: reviews, followers and membership QR code', 'Scan Buddy：好评、粉丝与会员二维码'), '/scan-buddy'),
         ('AI Video (coming soon)', '/ai-video'),
         ('Portfolio & campaign results', '/portfolio'),
         ('Insights: AI & marketing guides', '/insights'),
@@ -1261,6 +1268,9 @@ def av_mockup():
 
 
 # Scan Buddy page: tools/blocks_sb.py (SB_FAQ, sb_page)
+SB_TITLE = Z('Scan Buddy | Google Reviews, Followers & Membership QR | TCM', 'Scan Buddy | 好评、粉丝与会员二维码 | TCM')
+SB_DESC = Z('Scan Buddy: one QR code for shops in Malaysia. More real Google, Xiaohongshu and Facebook reviews, more followers and a stamp-card membership. RM99/month.',
+            'Scan Buddy：给马来西亚店家的一个二维码，带来更多真实的 Google、小红书和 Facebook 好评、更多粉丝，还有会员集章卡。每月 RM99。')
 sb_body = sb_page()
 
 AV_FAQ = [
@@ -1307,7 +1317,7 @@ mem_ld = {'@context': 'https://schema.org', '@graph': [
 MEM_C = "Hi, I joined a TCM offline course and would like my 6 free months of the Membership."
 MEM_MSG = MEM_Y
 MEM_INSIDE = [
-    ('Every AI tool', 'Scan Buddy for reviews and followers now, AI Video for product ads coming soon, and every new tool we release.', '/ai-tools', 'photo', 'mem-tools', 'Customer scanning a review QR code at a counter beside a laptop running an AI video tool'),
+    ('Every AI tool', Z('Scan Buddy for reviews, followers and repeat customers now, AI Video for product ads coming soon, and every new tool we release.', '现在就能用 Scan Buddy 累积评价、粉丝和回头客，即将推出 AI Video 帮你做产品广告，以后的新工具也都包含。'), '/ai-tools', 'photo', 'mem-tools', 'Customer scanning a review QR code at a counter beside a laptop running an AI video tool'),
     ('The full course library', 'Every marketing platform and all 7 AI modules, in short episodes you can finish.', '/ai-classes', 'photo', 'mem-library', 'Member browsing a library of video lessons on a monitor'),
     ('Marketing resources', 'The checklists, calendars and prompts we use for our own clients.', '#plans', 'photo', 'mem-resources', 'Campaign checklist, content calendar and ad copy prompts on a desk'),
 ]
@@ -1400,7 +1410,7 @@ mem_body = f'''    <section class="hero">
 
 # =================================================================== AI TOOLS HUB
 TOOLS_FAQ = [
-    ('What AI tools does TCM offer?', 'Scan Buddy is live: one QR code that turns walk-in customers into reviews and posts on Google, Xiaohongshu, Facebook and Dianping, and followers on Facebook, Instagram, TikTok and Xiaohongshu. AI Video, which turns a product photo into ready-to-post video ads, is coming soon.'),
+    ('What AI tools does TCM offer?', Z('Scan Buddy is live: one QR code that turns walk-in customers into reviews and posts on Google, Xiaohongshu, Facebook and Dianping, followers on Facebook, Instagram, TikTok and Xiaohongshu, and members of your digital stamp card, with no app to download. AI Video, which turns a product photo into ready-to-post video ads, is coming soon.', 'Scan Buddy 已上线：一个二维码，把进店顾客变成 Google、小红书、Facebook 和大众点评上的好评与笔记，Facebook、Instagram、TikTok 和小红书上的粉丝，以及你电子集章卡的会员，不用下载 App。AI Video（把产品照片变成可直接发布的视频广告）即将推出。')),
     ('Do I need technical skills to use them?', 'No. If you can use WhatsApp, you can use both. Add your links or upload a photo, and the tool does the rest.'),
     ('How much do the AI tools cost?', Z('Scan Buddy alone is RM99 a month, or RM888 a year. Scan Buddy and every course are included in the TCM Membership (RM350 a month, or RM3,000 a year), and members get AI Video when it launches.', '单独使用 Scan Buddy 每月 RM99，或每年 RM888。TCM 会员已包含 Scan Buddy 和所有课程（每月 RM350，或每年 RM3,000），AI Video 推出后会员也可以直接使用。')),
     ('Which tool should I start with?', 'Start with Scan Buddy if you have a shop, a booth or packaging. AI Video is coming soon; WhatsApp us to join the waitlist.'),
@@ -1412,7 +1422,7 @@ def tools_hub_body():
     chips = ''.join(f'<li>{esc(t)}</li>' for t in (
         Z('No coding', '不用写程序'), Z('No app to download', '不用下载 App'),
         Z('Scan Buddy is live', 'Scan Buddy 已上线'), Z('AI Video is coming soon', 'AI Video 即将推出')))
-    sb_ticks = ticks(['Reviews on Google, Xiaohongshu, Facebook, Dianping', 'Followers on Instagram, TikTok, Facebook, Xiaohongshu', 'AI drafts the review from their answers', 'See every scan'])
+    sb_ticks = ticks(['Reviews on Google, Xiaohongshu, Facebook, Dianping', 'Followers on Instagram, TikTok, Facebook, Xiaohongshu', 'AI drafts the review from their answers', Z('Membership stamp card, no app to download', '会员集章卡，不用下载 App')])
     av_ticks = ticks(['No filming, no editing', 'Showcase, lifestyle and UGC styles', 'Captions in English, 中文 and Bahasa', 'Every format: 9:16, 1:1, 16:9'])
     poster = ''.join(f'<img class="l-{L}" src="/assets/sb/sb-poster-{L}.webp" alt="{esc(Z("The Scan Buddy QR poster customers scan", "顾客扫描的 Scan Buddy 二维码海报"))}" width="560" height="792" loading="lazy" decoding="async">' for L in ('en', 'zh'))
     cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k)}<h3>{esc(t)}</h3></article>' for k, t, _ in RESULTS)
@@ -1450,7 +1460,7 @@ def tools_hub_body():
             <div class="aix-body">
               <div class="aix-top"><span class="way-k">Offline to online</span><span class="aix-status aix-status-live">{esc(Z('Live now', '已上线'))}</span></div>
               <h3 class="way-t aix-t">Scan Buddy</h3>
-              <p class="way-d aix-d">One QR code that turns walk-in customers into reviews and followers.</p>
+              <p class="way-d aix-d">{esc(Z('One QR code that turns walk-in customers into reviews, followers and members.', '一个二维码，把进店顾客变成好评、粉丝和会员。'))}</p>
               {sb_ticks}
               <p class="aix-price"><strong>RM{SB['m']}<span>{esc(Z('/month', '/月'))}</span></strong><span>{esc(Z('or RM' + SB['yf'] + ' a year', '或每年 RM' + SB['yf']))}</span></p>
               <div class="aix-cta">
@@ -1812,11 +1822,11 @@ PAGES = [
     ('portfolio.html', 'portfolio', 'Portfolio | Video, Ads & KOL Work in Malaysia & Singapore | TCM',
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
-    ('scan-buddy.html', 'scan-buddy', 'Scan Buddy | More Google & Xiaohongshu Reviews in Malaysia | TCM',
-     'Scan Buddy: one QR code for real Google, Xiaohongshu and Facebook reviews plus Instagram and TikTok followers. AI drafts from customer answers. RM99/month.',
+    ('scan-buddy.html', 'scan-buddy', SB_TITLE, SB_DESC,
      'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, sb_howto_ld(), faq_ld(sb_faq_items())]}, sb_body, ()),
     ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
-     'TCM AI tools for Malaysian businesses: Scan Buddy smart QR codes, available now, and AI Video, coming soon. Scan Buddy is included in the Membership.',
+     Z('TCM AI tools for Malaysian businesses: Scan Buddy, the review, follower and membership QR code, available now, and AI Video, coming soon.',
+       'TCM 为马来西亚商家打造的 AI 工具：已上线的 Scan Buddy（好评、粉丝与会员二维码），以及即将推出的 AI Video。'),
      'tools', tools_ld, tools_body, ()),
     ('ai-video.html', 'ai-video', 'AI Video (Coming Soon) | Product Photos into Video Ads | TCM',
      'Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.',

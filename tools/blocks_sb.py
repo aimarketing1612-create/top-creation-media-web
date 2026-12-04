@@ -79,10 +79,10 @@ def _notes(n, rg=None):
     return ''.join(out)
 
 
-def _xcard(rg=None):
+def _xcard(rg=None, n=4):
     return f'''<div class="sbr-card sbr-x">
             <div class="sbr-x-top"><span class="sbr-dot sbr-dot-x" aria-hidden="true"></span><b>{esc(Z('Xiaohongshu notes', '小红书笔记'))}</b><span class="sbr-up">+48</span></div>
-            <ul class="sbr-notes">{_notes(4, rg)}</ul>
+            <ul class="sbr-notes">{_notes(n, rg)}</ul>
           </div>'''
 
 
@@ -99,6 +99,93 @@ def _fcard():
 
 
 
+# ------------------------------------------------ hero: three outcomes from one QR code, and the member card
+# Small line icons drawn for the member card (24 x 24, same stroke as icon()).
+_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+_GIFT = _SVG.format(w='2', d=ICON_PATHS['gift'])
+_CHECK = _SVG.format(w='3', d='M5 12.5l4.5 4.5L19 7.5')
+
+
+def sb_wins_html(items):
+    """The three outcomes under the hero headline: (icon, title, detail)."""
+    return '<ul class="sbx-wins rise" style="animation-delay:.2s">' + ''.join(
+        f'<li>{icon(ic)}<div><b>{esc(t)}</b><span>{esc(d)}</span></div></li>' for ic, t, d in items) + '</ul>'
+
+
+def sb_mcard_html(t, cls=''):
+    """Member stamp card (illustration): 10 stamps, gift markers at 5 and 10, the product's default tiers.
+    t: shop, label, r5, r10, alt."""
+    done = 6
+    cells = []
+    for i in range(1, 11):
+        gift, on = i in (5, 10), i <= done
+        c = 'sbr-st' + (' is-on' if on else '') + (' is-gift' if gift else '')
+        cells.append(f'<li class="{c}">{_GIFT if gift else (_CHECK if on else i)}</li>')
+    return f'''<div class="sbr-card sbr-m {cls}" role="img" aria-label="{esc(t['alt'])}">
+            <div class="sbr-m-top"><span class="sbr-m-ic" aria-hidden="true">{_GIFT}</span><div><b>{esc(t['shop'])}</b><small>{esc(t['label'])}</small></div><span class="sbr-up">{done} / 10</span></div>
+            <ol class="sbr-stamps" aria-hidden="true">{''.join(cells)}</ol>
+            <ul class="sbr-m-tiers" aria-hidden="true"><li><b>5</b><span>{esc(t['r5'])}</span></li><li><b>10</b><span>{esc(t['r10'])}</span></li></ul>
+          </div>'''
+
+
+def sb_member_html(t):
+    """Membership section. t carries every string, so the Malay page reuses the same markup."""
+    rows = ''.join(f'<li data-rv>{icon(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['rows'])
+    perks = ''.join(f'<li class="sbm-perk sbm-perk-{k}">{icon(ic)}<div><small>{esc(a)}</small><b>{esc(b)}</b></div></li>' for k, ic, a, b in t['perks'])
+    return f'''    <section class="tile sbm-tile" id="{t['id']}">
+      <div class="wrap sbm">
+        <div class="sbm-visual" data-rv>
+          {sb_mcard_html(t['card'], 'sbr-m-lg')}
+          <ul class="sbm-perks" aria-label="{esc(t['perks_label'])}">{perks}</ul>
+          <span class="sbr-illu">{esc(t['illu'])}</span>
+        </div>
+        <div class="sbm-copy">
+          <div data-rv>
+            <div class="eyebrow">{esc(t['eyebrow'])}</div>
+            <h2 class="h2">{esc(t['h_a'])} <span class="accent">{esc(t['h_b'])}</span></h2>
+            <p class="lede">{esc(t['lede'])}</p>
+          </div>
+          <ul class="sbm-list">{rows}</ul>
+          <p class="sbm-rule" data-rv>{esc(t['rule'])}</p>
+          <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">{esc(t['cta'])}</a></div>
+        </div>
+      </div>
+    </section>'''
+
+
+SB_EYEBROW = Z('Reviews · Followers · Membership', '好评 · 粉丝 · 会员')
+SB_H1 = (Z('One QR code.', '一个二维码，'), Z('More reviews, followers and', '带来更多好评、粉丝和'), Z('repeat customers.', '回头客。'))
+SB_LEDE = Z('Customers scan, tap a few answers, and AI drafts a review in their own words for them to post. In the same few seconds they join your membership. No app to download.',
+            '顾客扫码、点选几个答案，AI 用他自己的话写好评价，由他自己发布。同样几秒钟，他就加入了你的会员。不用下载 App。')
+SB_WINS = [
+    ('star', Z('More real reviews', '更多真实好评'), Z('Google, Xiaohongshu, Facebook and more', 'Google、小红书、Facebook 等平台')),
+    ('users', Z('More followers', '更多粉丝'), Z('Instagram, TikTok, Facebook and Xiaohongshu, in one tap', '一键关注 Instagram、TikTok、Facebook 和小红书')),
+    ('gift', Z('More repeat customers', '更多回头客'), Z('Stamp-card membership: birthday treat, return-visit voucher, shop campaigns', '会员集章卡：生日礼、回访优惠券、店铺活动')),
+]
+SB_MCARD = dict(shop='Luna Cafe', label=Z('Member card', '会员卡'), r5=Z('Free coffee', '免费咖啡'), r10=Z('Free cake set', '免费蛋糕套餐'),
+                alt=Z('Illustration of a Scan Buddy member card: 6 of 10 stamps collected, with a reward at 5 stamps and at 10 stamps', 'Scan Buddy 会员卡示意图：已集 6 个章（共 10 个），集满 5 个和 10 个章各有奖励'))
+SB_MEMBER = dict(
+    id='membership', card=SB_MCARD, illu=ILLU, perks_label=Z('Member perks', '会员福利'),
+    perks=[('bday', 'cake', Z('Birthday treat', '生日礼'), Z('A free slice of cake', '免费蛋糕一片')),
+           ('back', 'ticket', Z('Return-visit voucher', '回访优惠券'), Z('10% off the next visit', '下次到店享 9 折')),
+           ('camp', 'calendar', Z('Happy hour', '欢乐时光'), Z('Weekdays, 3 to 5pm', '平日下午 3–5 点'))],
+    eyebrow=Z('Membership · No app to download', '会员 · 不用下载 App'),
+    h_a=Z('Bring customers back with', '用你自己的会员卡，'), h_b=Z('your own member card.', '让顾客一来再来。'),
+    lede=Z('Customers join from the same QR page in seconds and collect a digital stamp on each visit. It all runs in the phone browser, so there is nothing to install.',
+           '顾客在同一个扫码页面几秒钟就加入会员，每次到店集一个电子印章。全部在手机浏览器里完成，什么都不用安装。'),
+    rows=[('coins', Z('Digital stamp card', '电子集章卡'), Z('One stamp per visit. New cards start with a free item at 5 stamps and a better reward at 10. Change them, or set up to 3 milestone rewards of your own.',
+                                                        '每次到店盖一个章。新卡默认集满 5 个章送一件免费商品，集满 10 个章送更好的奖励。你可以随意修改，最多设定 3 个里程碑奖励。')),
+          ('cake', Z('Birthday treat', '生日礼'), Z('Add a birthday treat for your members.', '为会员加上一份生日礼。')),
+          ('ticket', Z('Return-visit voucher', '回访优惠券'), Z('A voucher that gives a customer a reason to come back.', '一张优惠券，给顾客一个再来的理由。')),
+          ('calendar', Z('Shop campaigns', '店铺活动'), Z('Happy hour, weekday, limited-time and festival campaigns for your members.', '为会员设定欢乐时光、平日、限时和节日活动。'))],
+    rule=Z('Rewards are for visits, never for reviews. Google does not allow rewards for reviews, so Scan Buddy keeps the two apart.', '奖励只给到店消费，从不用来换评价。Google 禁止以奖励换评价，所以 Scan Buddy 把两者分开。'),
+    cta=Z('See plans', '查看配套'))
+
+
+def sb_member():
+    return sb_member_html(SB_MEMBER)
+
+
 def sb_hero(rg=None):
     rg = rg or MY
     SB = rg.sb
@@ -108,8 +195,7 @@ def sb_hero(rg=None):
     plats = ''.join(f'<span class="sbx-plat sbx-plat-{k}">{esc(n)}</span>' for k, n in PLATFORMS_ROW)
     if rg is MY:
         top = f'''<div class="crumbs rise"><a href="/">{esc(Z('Home', '首页'))}</a> / <a href="/ai-tools">{esc(Z('AI Tools', 'AI 工具'))}</a> / Scan Buddy</div>
-          {sb_langs()}
-          {tool_switch('scan')}'''
+          {sb_langs()}'''
         start_href, start_track = PAY['sb_m'], CHECKOUT
         start = Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始')
         tag_b, tag_t = Z('Launch price', '开业价'), Z('First ' + str(SB['launch']) + ' shops lock in RM' + str(SB['m']) + '/month', '前 ' + str(SB['launch']) + ' 家店锁定每月 RM' + str(SB['m']))
@@ -119,27 +205,29 @@ def sb_hero(rg=None):
         start_href, start_track = rg.link('sb_m', rg.msg['sb_m']), rg.track('sb_m')
         start = Z('Start for S$' + str(SB['m']) + '/month', '每月只要 S$' + str(SB['m']) + '，马上开始')
         tag_b, tag_t = Z('Yearly plan', '年付配套'), Z('S$' + SB['yf'] + ' a year, about S$' + str(SB['per']) + ' a month', '每年 S$' + SB['yf'] + '，约每月 S$' + str(SB['per']))
-    return f'''    <section class="sbx-hero">
+    return f'''    <section class="sbx-hero sbx-hero2">
       {arches('arches-side')}
       <div class="wrap sbx-hero-grid">
         <div class="sbx-hero-copy">
-          {top}
-          {('<img class="sbx-logo rise" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
-          <div class="eyebrow rise">{esc(Z('Scan Buddy · Reviews & followers on autopilot', 'Scan Buddy · 自动带来好评与粉丝'))}</div>
-          <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('Turn every customer into', '让每位进店的顾客，'))} <span class="accent">{esc(Z('reviews, posts and followers.', '变成好评、笔记和粉丝。'))}</span></h1>
-          <p class="lede rise" style="animation-delay:.15s">{esc(Z('One QR code on your counter. Customers tap a few answers, AI turns their own words into a review they post on Google, Xiaohongshu, Facebook or Dianping, and they can follow your Instagram, TikTok and Facebook in one tap. More real reviews, more people finding you, more visits.', '柜台放一个二维码。顾客点选几个答案，AI 用他自己的内容写成评价，让他发到 Google、小红书、Facebook 或大众点评，还能一键关注你的 Instagram、TikTok 和 Facebook。真实评价越来越多，找到你的人越来越多，上门的客人也越来越多。'))}</p>
-          <div class="sbx-plats rise" style="animation-delay:.22s" aria-label="{esc(Z('Supported platforms', '支持的平台'))}">{plats}</div>
-          <div class="btn-row rise" style="animation-delay:.3s">
+          <div class="sbx-top">{top}</div>
+          <div class="sbx-brand rise">{('<img class="sbx-logo" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
+          <div class="eyebrow">{esc(SB_EYEBROW)}</div></div>
+          <h1 class="h1 rise" style="animation-delay:.05s"><span class="sbx-h1a">{esc(SB_H1[0])}</span> <span class="sbx-h1b">{esc(SB_H1[1])}</span> <span class="accent">{esc(SB_H1[2])}</span></h1>
+          <p class="lede rise" style="animation-delay:.12s">{esc(SB_LEDE)}</p>
+          {sb_wins_html(SB_WINS)}
+          <div class="btn-row rise" style="animation-delay:.28s">
             <a class="btn btn-primary btn-lg" href="{start_href}" onclick="{start_track}" target="_blank" rel="noopener">{esc(start)}</a>
             <a class="btn btn-ghost btn-lg" href="#how">{esc(Z('See how it works', '看看怎么运作'))}</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.34s"><b>{esc(tag_b)}</b>{esc(tag_t)}</p>
-          <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
+          <p class="sbx-launch rise" style="animation-delay:.32s"><b>{esc(tag_b)}</b>{esc(tag_t)}</p>
+          <ul class="sbx-chips rise" style="animation-delay:.36s">{chips}</ul>
+          <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="{esc(Z('Supported platforms', '支持的平台'))}">{plats}</div>
         </div>
-        <div class="sbx-hero-visual sbr-stack rise" style="animation-delay:.2s" aria-label="{esc(Z('Illustration of the results: more Google reviews, more Xiaohongshu notes and more followers', '效果示意图：更多 Google 评价、更多小红书笔记和更多粉丝'))}">
+        <div class="sbx-hero-visual sbr-stack sbr-stack4 rise" style="animation-delay:.2s" aria-label="{esc(Z('Illustration of the results: more Google reviews, more Xiaohongshu notes, more followers and a member stamp card', '效果示意图：更多 Google 评价、更多小红书笔记、更多粉丝和会员集章卡'))}">
           {_rcard(rg)}
-          {_xcard(rg)}
+          {_xcard(rg, 2)}
           {_fcard()}
+          {sb_mcard_html(SB_MCARD)}
           <span class="sbr-illu">{esc(ILLU)}</span>
         </div>
       </div>
@@ -196,7 +284,7 @@ def sb_results(rg=None):
         vs = ''
     return f'''    <section class="tile tile-raise" id="why">
       <div class="wrap">
-        {head(esc(Z('What Scan Buddy does for your shop', 'Scan Buddy 能为你的店带来什么')), esc(Z('Why shops use it', '为什么要用')), esc(Z('Most happy customers never leave a review or follow you, simply because it takes effort. Scan Buddy turns that moment at the counter into reviews, posts and followers.', '大部分满意的顾客从来不留评价、也不关注你，只因为太麻烦。Scan Buddy 把柜台前的那一刻，变成评价、笔记和粉丝。')))}
+        {head(esc(Z('What Scan Buddy does for your shop', 'Scan Buddy 能为你的店带来什么')), esc(Z('Why shops use it', '为什么要用')), esc(Z('Most happy customers never leave a review or follow you, simply because it takes effort. Scan Buddy turns that moment at the counter into reviews, posts, followers and members.', '大部分满意的顾客从来不留评价、也不关注你，只因为太麻烦。Scan Buddy 把柜台前的那一刻，变成评价、笔记、粉丝和会员。')))}
         <div class="sbr-grid">{cards}</div>
         <p class="sbr-illu-note">{esc(Z('Cards above are illustrations, not real client data.', '以上卡片为示意图，并非真实客户数据。'))}</p>
         <div class="sbr-bottom">
@@ -367,7 +455,7 @@ def sb_facts(rg):
 def sb_define(rg=None):
     rg = rg or MY
     facts = ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in sb_facts(rg))
-    return f'''    <section class="tile" id="what">
+    return f'''    <section class="tile tile-raise" id="what">
       <div class="wrap sbx-define">
         <div data-rv>
           <div class="eyebrow">{esc(Z('In one paragraph', '一段话说明'))}</div>
@@ -409,8 +497,8 @@ SB_PER_DAY_Y = f"{SB['y'] / 365:.1f}"
 SB_PRIVACY_LINK = Z('Read the privacy policy for the details.', '详情请看隐私政策。')
 SB_FAQ = [
     (Z('What is Scan Buddy?', '什么是 Scan Buddy？'),
-     Z('Scan Buddy is a review and follower QR code for shops in Malaysia. Customers scan it, tap answers to 5 quick questions, and AI drafts a post in their own words that they publish themselves on Google, Facebook, Dianping or Xiaohongshu. The same page has follow buttons and a no-download membership stamp card.',
-       'Scan Buddy 是给马来西亚店家用的评价与粉丝二维码。顾客扫码、点选 5 道简单问题的答案，AI 就用他自己的内容写成贴文草稿，由他自己发到 Google、Facebook、大众点评或小红书。同一个页面还有一键关注按钮和免下载的会员集章卡。')),
+     Z('Scan Buddy is a review, follower and membership QR code for shops in Malaysia. Customers scan it, tap answers to 5 quick questions, and AI drafts a post in their own words that they publish themselves on Google, Facebook, Dianping or Xiaohongshu. The same page has follow buttons and a no-download membership stamp card.',
+       'Scan Buddy 是给马来西亚店家用的评价、粉丝与会员二维码。顾客扫码、点选 5 道简单问题的答案，AI 就用他自己的内容写成贴文草稿，由他自己发到 Google、Facebook、大众点评或小红书。同一个页面还有一键关注按钮和免下载的会员集章卡。')),
     (Z('How can my shop get more Google reviews in Malaysia?', '我的店在马来西亚怎样获得更多 Google 评价？'),
      Z('Ask every customer at the right moment, and make it take less than a minute. Most happy customers never leave a review only because it feels like effort. A QR code on the counter, a short invitation from staff and a ready draft in the customer\'s own words remove that effort, which is exactly what Scan Buddy is built for.',
        '在对的时机邀请每一位顾客，并让整个过程不到一分钟。大部分满意的顾客不留评价，只是因为觉得麻烦。柜台上的二维码、员工一句简短邀请，加上用顾客自己内容写好的草稿，就能消除这份麻烦，这正是 Scan Buddy 的用途。')),
@@ -575,9 +663,11 @@ def sb_page(rg=None):
     guides = f'\n\n{sb_guides()}' if rg is MY else ''   # the guides are written for Malaysian shops
     return f'''{sb_hero(rg)}
 
-{sb_define(rg)}
-
 {sb_results(rg)}
+
+{sb_member()}
+
+{sb_define(rg)}
 
 {sb_customer_flow()}
 
