@@ -14,8 +14,8 @@ const overflowScan = require('./overflow_scan.js');
 const root = path.join(__dirname, '..', 'deploy');
 const PORT = +process.env.TEST_PORT || 8790, BASE = 'http://127.0.0.1:' + PORT;
 const SG = ['/sg', '/sg/ai-classes', '/sg/membership', '/sg/scan-buddy'];   // Singapore edition: S$ prices only
-const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy'].concat(SG);
-const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)), ['/ms/scan-buddy']);   // Scan Buddy also has a Bahasa Melayu page
+const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy', '/scan-buddy/reseller', '/sg/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
+const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)), ['/ms/scan-buddy', '/ms/scan-buddy/reseller']);   // Scan Buddy also has a Bahasa Melayu page
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 let GEO = '';   // country the mock /api/geo answers with (Vercel answers from x-vercel-ip-country)
@@ -153,6 +153,60 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     }
   }
   check(await page.locator('a[href*="wa.me/60127816121"][href*="Scan%20Buddy"]').count() > 0, '/ms/scan-buddy has no WhatsApp link');
+
+  // ---- Scan Buddy reseller programme: unlisted pages (noindex, not in the sitemap, the nav or any page's links)
+  const RSL = ['/scan-buddy/reseller', '/zh/scan-buddy/reseller', '/ms/scan-buddy/reseller', '/sg/scan-buddy/reseller', '/zh/sg/scan-buddy/reseller'];
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8') + fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+  check(!/reseller/.test(sitemap), 'a reseller page is in sitemap.xml or llms.txt');
+  for (const p of RSL) {
+    await page.goto(BASE + p);
+    check(/noindex/.test(await page.getAttribute('meta[name=robots]', 'content').catch(() => '')), `${p} is not noindex`);
+    check(await page.locator('link[rel=alternate]').count() === 0, `${p} has hreflang alternates (it is unlisted)`);
+    check(!(await page.locator('#rsl-draft').isVisible()), `${p} shows the draft banner without ?draft`);
+    check(await page.locator('#terms .terms-sec').count() === 17, `${p} does not have the 17 numbered terms`);
+    const text = await page.evaluate(() => document.body.innerText);
+    for (const want of ['20%', '25%', '30%', '15%']) check(text.includes(want), `${p} does not show ${want}`);
+    const sg = p.includes('/sg/');
+    for (const want of sg ? ['S$4,880', 'S$976', 'S$732'] : ['RM8,880', 'RM1,776', 'RM1,332']) check(text.includes(want), `${p} worked example has no ${want}`);
+    check(!/bonus|奖金|bonus100/i.test(text), `${p} mentions a bonus`);
+    check(!/30[- ]day hold|hold period|holding period of|冻结 30 天/i.test(text), `${p} mentions a holding period`);
+    check(await page.locator('a[href*="wa.me/60127816121"][href*="reseller"], a[href*="wa.me/60127816121"][href*="%E4%BB%A3%E7%90%86"], a[href*="wa.me/60127816121"][href*="penjual%20semula"]').count() >= 2, `${p} has no "apply" WhatsApp button`);
+    await page.goto(BASE + p + '?draft');
+    check(await page.locator('#rsl-draft').isVisible(), `${p}?draft does not show the draft banner`);
+  }
+  for (const p of PAGES.filter(x => !RSL.includes(x)).slice(0, 12).concat(['/scan-buddy', '/zh/scan-buddy', '/ms/scan-buddy', '/sg/scan-buddy'])) {
+    await page.goto(BASE + p);
+    check(await page.locator('a[href*="/reseller"]').count() === 0, `${p} links to a reseller page`);
+  }
+  // Reseller link: /p/RCODE on Scan Buddy opens /scan-buddy?rs=RCODE. The code is kept 60 days (first touch), added to the
+  // Scan Buddy payment links as client_reference_id=rs_RCODE (never to other payment links) and named above the plans.
+  {
+    const rctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const rp = await rctx.newPage();
+    const sbLinks = () => rp.$$eval('a[data-sb-pay]', as => as.map(a => a.href));
+    await rp.goto(BASE + '/scan-buddy');
+    check((await sbLinks()).length >= 2 && (await sbLinks()).every(h => !h.includes('client_reference_id')), '/scan-buddy: Scan Buddy links carry a reference without a reseller');
+    check(await rp.locator('.rs-note').count() === 0, '/scan-buddy shows a reseller note without a reseller');
+    await rp.goto(BASE + '/scan-buddy?rs=r7k2qh');
+    let hs = await sbLinks();
+    check(hs.length >= 2 && hs.every(h => /^https:\/\/buy\.stripe\.com\/[^?]+\?client_reference_id=rs_R7K2QH$/.test(h)), `/scan-buddy?rs: Scan Buddy links do not carry rs_R7K2QH (${hs})`);
+    check((await rp.locator('#plans .rs-note').innerText().catch(() => '')).includes('R7K2QH'), '/scan-buddy?rs: no "referred by reseller" note above the plans');
+    check(await rp.locator('a[href^="https://buy.stripe.com/"]:not([data-sb-pay])[href*="client_reference_id"]').count() === 0, '/scan-buddy?rs: a non-Scan Buddy payment link got the reseller reference');
+    await rp.goto(BASE + '/zh/scan-buddy');
+    check((await sbLinks()).every(h => h.endsWith('client_reference_id=rs_R7K2QH')), '/zh/scan-buddy: the reseller code was not remembered');
+    check((await rp.locator('#plans .rs-note').innerText().catch(() => '')).includes('推荐人：代理 R7K2QH'), '/zh/scan-buddy: the note is not 推荐人：代理 R7K2QH');
+    await rp.goto(BASE + '/ms/scan-buddy?rs=RABCDE');
+    check((await sbLinks()).every(h => h.endsWith('client_reference_id=rs_R7K2QH')), '/ms/scan-buddy: a second reseller code replaced the first (first touch)');
+    await rp.goto(BASE + '/sg/scan-buddy');
+    hs = await sbLinks();
+    check(hs.length >= 2 && hs.every(h => h.endsWith('client_reference_id=rs_R7K2QH')), '/sg/scan-buddy: the Singapore Scan Buddy links do not carry the reseller');
+    await rp.evaluate(() => localStorage.setItem('tcm-rs', JSON.stringify({ c: 'R7K2QH', t: Date.now() - 61 * 864e5 })));
+    await rp.goto(BASE + '/scan-buddy');
+    check((await sbLinks()).every(h => !h.includes('client_reference_id')), '/scan-buddy: a reseller code older than 60 days is still used');
+    await rp.goto(BASE + '/scan-buddy?rs=BADCODE');
+    check((await sbLinks()).every(h => !h.includes('client_reference_id')) && await rp.locator('.rs-note').count() === 0, '/scan-buddy?rs=BADCODE: an invalid code was used');
+    await rctx.close();
+  }
 
   // ---- Singapore edition (/sg and /zh/sg)
   const SITE = 'https://www.topcreationmedia.com';
@@ -435,5 +489,5 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp, reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
 })();

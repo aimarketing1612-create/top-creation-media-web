@@ -224,7 +224,8 @@ def build_all():
     global sg_page
     os.makedirs(os.path.join(OUT, 'zh'), exist_ok=True)
     missing.clear()
-    files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')) + glob.glob(os.path.join(OUT, 'sg', '*.html')))
+    files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')) + glob.glob(os.path.join(OUT, 'sg', '*.html'))
+                   + glob.glob(os.path.join(OUT, 'scan-buddy', '*.html')) + glob.glob(os.path.join(OUT, 'sg', 'scan-buddy', '*.html')))   # unlisted reseller pages
     for f in files:
         name = os.path.relpath(f, OUT)
         if name in ('404.html', 'thank-you.html', 'offline.html'):   # one bilingual 404 page, served by Vercel for any unknown path

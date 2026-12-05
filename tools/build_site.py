@@ -128,7 +128,8 @@ def nav(cur, slug='', rg=None):
 # ---------------------------------------------------------------- editions (Malaysia RM / Singapore S$)
 # A Singapore page and its Malaysian twin point at each other (region switch, hreflang, geo banner).
 # Pages without a twin lead to the other edition's front page.
-SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy'}
+SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy',
+           'scan-buddy/reseller': 'sg/scan-buddy/reseller'}   # unlisted (tools/blocks_reseller.py)
 MY_TWIN = {v: k for k, v in SG_TWIN.items()}
 FLAGS = {
     'sg': '<svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>',
@@ -144,7 +145,7 @@ def other_edition(slug):
     """Path of the same page in the other edition ('/sg/membership' for 'membership', '/' for 'sg')."""
     if is_sg(slug):
         return '/' + MY_TWIN.get(slug, '')
-    return '/' + SG_TWIN.get(slug.split('/')[-1] if slug.startswith('ms/') else slug, 'sg')
+    return '/' + SG_TWIN.get(slug[3:] if slug.startswith('ms/') else slug, 'sg')
 
 
 def region_switch(slug):
@@ -222,6 +223,8 @@ OG_V = {'scan-buddy': '?v=2', 'sg-scan-buddy': '?v=2'}
 
 def og_key(slug):
     """Share-preview image (1200 x 630, made by tools/og_images.js) for a page."""
+    if slug.endswith('scan-buddy/reseller'):   # the unlisted reseller pages share the Scan Buddy card
+        return 'sg-scan-buddy' if is_sg(slug) else 'scan-buddy'
     if is_sg(slug):   # Singapore cards carry S$ prices
         return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy'}[slug]
     if slug.endswith('scan-buddy'):
@@ -1511,6 +1514,7 @@ tool_ld = lambda faq: {'@context': 'https://schema.org', '@graph': [faq_ld(faq)]
 
 # =================================================================== SINGAPORE EDITION
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sg.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_reseller.py'), encoding='utf8').read())
 
 # =================================================================== WRITE
 # ---------------------------------------------------------------- Insights (articles)
@@ -2113,6 +2117,24 @@ def build_pwa():
         f.write(h.replace('<script type="application/ld+json">{}</script>\n', ''))
 
 
+# ---------------------------------------------------------------- Scan Buddy payment links
+def mark_sb_pay():
+    """Marks every Scan Buddy payment link (MYR and SGD) with data-sb-pay. site.js adds the reseller reference
+    (client_reference_id=rs_CODE) to these links only, so a reseller never earns on the Membership or a course."""
+    import glob
+    links = [u for u in (PAY.get('sb_m'), PAY.get('sb_y'), PAY_SG.get('sb_m'), PAY_SG.get('sb_y')) if u]
+    n = 0
+    for f in glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
+        h = open(f, encoding='utf8').read()
+        new = h
+        for u in links:
+            new = new.replace(f'href="{u}" data-sb-pay', f'href="{u}"').replace(f'href="{u}"', f'href="{u}" data-sb-pay')
+        if new != h:
+            open(f, 'w', encoding='utf8').write(new)
+            n += 1
+    print(f'marked Scan Buddy payment links on {n} pages')
+
+
 # ---------------------------------------------------------------- last pass over every page
 SMALL_W = 640   # phones get a 640px copy of any photo that is 1000px or wider
 
@@ -2189,16 +2211,32 @@ if __name__ == '__main__':
         with open(os.path.join(OUT, fname), 'w', encoding='utf8') as f:
             f.write(page(slug, title, desc, cur, ld, body, scripts))
         print(f'wrote {fname:24} title={len(title):3} desc={len(desc):3}')
+    # Unlisted Scan Buddy reseller pages (noindex, not in PAGES, so never in the sitemap or llms.txt): tools/blocks_reseller.py
+    rsl_slugs = []
+    for lang, rg in RSL_PAGES:
+        slug = ('sg/' if rg is SG else '') + RSL_SLUG
+        rsl_slugs.append(slug)
+        os.makedirs(os.path.dirname(os.path.join(OUT, slug)), exist_ok=True)
+        with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf8') as f:
+            f.write(rsl_page(lang, rg))
+        print(f'wrote {slug}.html (unlisted)')
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
     build_zh.ZH.update(INS.PAIRS)
     build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES)
+    build_zh.PAGES.update(rsl_slugs)
+    for k, (have, mine) in RSL_ZH_KEPT.items():
+        print(f'reseller pages keep the site Chinese for {k!r}: {have} (not {mine})')
     build_zh.build_all()
     os.makedirs(os.path.join(OUT, 'ms'), exist_ok=True)
     with open(os.path.join(OUT, MS_SLUG + '.html'), 'w', encoding='utf8') as f:
         f.write(ms_scan_buddy_page())
     print('wrote ms/scan-buddy.html')
+    os.makedirs(os.path.join(OUT, 'ms', 'scan-buddy'), exist_ok=True)
+    with open(os.path.join(OUT, 'ms', RSL_SLUG + '.html'), 'w', encoding='utf8') as f:
+        f.write(rsl_page('ms', MY))
+    print(f'wrote ms/{RSL_SLUG}.html (unlisted)')
     with open(os.path.join(OUT, '404.html'), 'w', encoding='utf8') as f:
         f.write(not_found_page())
     print('wrote 404.html')
@@ -2208,4 +2246,5 @@ if __name__ == '__main__':
     print('wrote sitemap.xml, robots.txt, llms.txt')
     build_pwa()
     print('wrote manifest.webmanifest, manifest-zh.webmanifest, offline.html')
+    mark_sb_pay()
     polish_pages()
