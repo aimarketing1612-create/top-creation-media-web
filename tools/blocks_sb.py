@@ -303,22 +303,23 @@ def sb_value(rg=None, count=True):
     return sb_value_html(sb_value_text(rg), rg.cur, round(rg.sb['y'] / 12), count)
 
 
-def sb_sg_note(lang='en'):
+def sb_sg_note():
     """Shown only inside the Singapore templates on a Malaysian Scan Buddy page (site.js swaps them in for a
-    visitor in Singapore): says the prices are now in S$, links to the full Singapore page, and lets the
-    visitor go back to ringgit."""
-    if lang == 'ms':
-        t = ('Anda di Singapura, jadi harga di sini kini dalam dolar Singapura (S$) dan butang membayar dalam S$.', 'Buka halaman Singapura', 'Tunjuk harga Malaysia (RM)')
-    else:
-        t = (Z('You are in Singapore, so the prices here are now in Singapore dollars (S$) and the buttons pay in S$.', '你在新加坡，所以这里的价格已换成新加坡元（S$），付款按钮也以新币付款。'),
-             Z('Open the Singapore page', '打开新加坡版页面'), Z('Show Malaysia prices', '显示马来西亚价格'))
+    visitor in Singapore): says the prices are now in S$ and links to the full Singapore page. There is no way
+    back to ringgit for a visitor in Singapore, and no Malay version: Singapore is English and Chinese only
+    (the Malay page swaps in the English one, marked lang="en")."""
+    t = (Z('You are in Singapore, so the prices here are now in Singapore dollars (S$) and the buttons pay in S$.', '你在新加坡，所以这里的价格已换成新加坡元（S$），付款按钮也以新币付款。'),
+         Z('Open the Singapore page', '打开新加坡版页面'))
     return (f'<div class="sbp-sg" role="note">{FLAGS["sg"]}<p>{esc(t[0])}</p>'
-            f'<span class="sbp-sg-act"><a class="btn btn-primary btn-sm" href="/sg/scan-buddy">{esc(t[1])}</a>'
-            f'<button type="button" class="sbp-sg-my" data-sb-my>{esc(t[2])}</button></span></div>')
+            f'<span class="sbp-sg-act"><a class="btn btn-primary btn-sm" href="/sg/scan-buddy">{esc(t[1])}</a></span></div>')
 
 
-def sb_sg_tpl(target, inner):
-    """A Singapore version of the element with id `target`: inert until site.js swaps it in (visitor in Singapore)."""
+def sb_sg_tpl(target, inner, lang=None):
+    """A Singapore version of the element with id `target`: inert until site.js swaps it in (visitor in Singapore).
+    lang: set on the swapped-in element when it is not in the page's language (English on the Malay page)."""
+    if lang:
+        import re as _re
+        inner = _re.sub(r'^(\s*<[a-zA-Z][\w-]*)', rf'\1 lang="{lang}"', inner, count=1)
     return f'<template data-sg-for="{target}">{inner}</template>'
 
 

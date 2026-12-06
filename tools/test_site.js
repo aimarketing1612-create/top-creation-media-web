@@ -310,6 +310,78 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check(await g2.locator('.geo a').getAttribute('href').catch(() => '') === '/scan-buddy', 'geo: no banner to /scan-buddy for a Malaysian visitor on /sg/scan-buddy');
   check(await g2.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'geo: banner causes sideways scroll on a phone');
   await gctx2.close();
+  // Scan Buddy for a visitor in Singapore: the Malaysian pages (EN, /zh, /ms) always swap in S$ prices and S$ payment
+  // links, with no way back to ringgit (a "Show Malaysia prices" flag left by the old version changes nothing), and
+  // the Singapore copy is English or Chinese, never Malay (the /ms page swaps in the English one, lang="en").
+  GEO = 'SG';
+  for (const [p, lang] of [['/scan-buddy', 'en'], ['/zh/scan-buddy', 'zh'], ['/ms/scan-buddy', 'en']]) {
+    for (const stale of [false, true]) {
+      const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      if (stale) await c.addInitScript(() => { try { localStorage.setItem('tcm-sb-my', '1'); } catch (e) {} });
+      const sp = await c.newPage();
+      await sp.goto(BASE + p + (p === '/ms/scan-buddy' ? '?rs=R7K2QH' : ''));
+      const tag = `${p} (SG${stale ? ', old tcm-sb-my flag' : ''})`;
+      const ok = await sp.locator('#sb-plans-in.sbp-in-sg').waitFor({ state: 'attached', timeout: 5000 }).then(() => true, () => false);
+      check(ok, `${tag}: the S$ plans were not swapped in`);
+      if (!ok) { await c.close(); continue; }
+      const st = await sp.evaluate(() => ({
+        cur: document.documentElement.getAttribute('data-sb-cur'),
+        pay: [...document.querySelectorAll('a[data-sb-pay]')].map(a => [a.href, a.getAttribute('data-cur')]),
+        note: (document.querySelector('.sbp-sg') || {}).textContent || '',
+        go: [...document.querySelectorAll('.sbp-sg a')].map(a => a.getAttribute('href')),
+        btns: document.querySelectorAll('.sbp-sg button, [data-sb-my]').length,
+        lang: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => { const e = document.getElementById(id); return e ? (e.closest('[lang]') || document.documentElement).lang : ''; }),
+        swapped: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
+        rs: (document.querySelector('#plans .rs-note') || {}).textContent || '',
+        geo: document.querySelectorAll('.geo').length,
+        bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]:not([aria-current])').length,
+        flag: localStorage.getItem('tcm-sb-my'),
+      }));
+      check(st.cur === 'sgd', `${tag}: page not marked as S$`);
+      check(st.pay.length >= 3 && st.pay.every(([h, cu]) => cu === 'SGD' && h.startsWith('https://buy.stripe.com/')), `${tag}: a Scan Buddy payment link is not an S$ Stripe link (${st.pay.map(x => x[1])})`);
+      check(!/RM\s?\d/.test(st.swapped), `${tag}: the swapped hero or plans still show RM`);
+      const sgPage = lang === 'zh' ? '/zh/sg/scan-buddy' : '/sg/scan-buddy';
+      check(st.go.length === 1 && st.go[0] === sgPage, `${tag}: the Singapore note does not offer exactly one link, to ${sgPage} (${st.go})`);
+      check(st.btns === 0 && !/Malaysia prices|马来西亚价格|harga Malaysia/i.test(st.note), `${tag}: the Singapore note still offers Malaysia prices`);
+      check(st.geo === 0, `${tag}: the geo banner is shown on top of the swapped prices`);
+      check(st.flag === null, `${tag}: the old tcm-sb-my flag was not cleared`);
+      check(st.bm === 0, `${tag}: the language row still offers the Malay page to a visitor in Singapore`);
+      if (lang === 'zh') check(st.note.includes('你在新加坡') && st.lang.every(l => /^zh/.test(l)), `${tag}: the Singapore note or prices are not in Chinese`);
+      else check(st.note.includes('You are in Singapore') && st.lang.every(l => l === 'en'), `${tag}: the Singapore note or prices are not in English (lang ${st.lang})`);
+      check(!/Anda di Singapura|Harga Singapura|Bulanan|Tahunan|sebulan|Buka halaman|Tunjuk harga/.test(st.note + st.swapped), `${tag}: Malay text in the Singapore note or prices`);
+      if (p === '/ms/scan-buddy') {
+        check(st.pay.every(([h]) => h.endsWith('client_reference_id=rs_R7K2QH')), `${tag}: the S$ links lost the reseller reference (${st.pay.map(x => x[0])})`);
+        check(st.rs.startsWith('Referred by reseller R7K2QH'), `${tag}: the reseller note is not in English (${st.rs})`);
+        check(await sp.evaluate(() => document.documentElement.lang) === 'ms' && new URL(sp.url()).pathname === '/ms/scan-buddy', `${tag}: the Malay page was redirected or lost its language`);
+      }
+      await c.close();
+    }
+  }
+  {   // JavaScript off: the static page, in ringgit, even for a visitor in Singapore
+    const c = await browser.newContext({ javaScriptEnabled: false });
+    const sp = await c.newPage();
+    await sp.goto(BASE + '/ms/scan-buddy');
+    check(await sp.locator('#sb-plans-in.sbp-in-sg').count() === 0 && await sp.locator('#sb-cta[data-cur="MYR"]').count() === 1, '/ms/scan-buddy without JS is not the static ringgit page');
+    await c.close();
+  }
+  for (const country of ['MY', '']) {   // Malaysia, or no answer from /api/geo: ringgit, untouched
+    GEO = country;
+    for (const p of ['/scan-buddy', '/zh/scan-buddy', '/ms/scan-buddy']) {
+      const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const sp = await c.newPage();
+      await sp.goto(BASE + p);
+      await sp.waitForTimeout(700);
+      const st = await sp.evaluate(() => ({
+        sg: document.querySelectorAll('.sbp-in-sg, .sbp-sg').length,
+        cur: document.documentElement.getAttribute('data-sb-cur'),
+        pay: [...document.querySelectorAll('a[data-sb-pay]')].map(a => a.getAttribute('data-cur')),
+        geo: document.querySelectorAll('.geo').length,
+        bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]').length,
+      }));
+      check(st.sg === 0 && st.cur !== 'sgd' && st.bm === 1 && st.pay.length >= 3 && st.pay.every(cu => cu === 'MYR') && st.geo === 0, `${p} (${country || 'no geo'}): not the plain ringgit page (${JSON.stringify(st)})`);
+      await c.close();
+    }
+  }
   GEO = '';
 
 
@@ -486,5 +558,5 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp, reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp, reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
 })();

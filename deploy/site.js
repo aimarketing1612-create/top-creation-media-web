@@ -379,17 +379,19 @@
   // Singapore: they carry inert Singapore versions of the hero button, the price card and the plans
   // (<template data-sg-for="id">, built from the Singapore prices and S$ payment links), and those replace the
   // ringgit ones in place, with a clear note at the plans. The static HTML (no JS, crawlers) stays in ringgit.
-  // "Show Malaysia prices" in that note keeps ringgit from then on (tcm-sb-my).
+  // A visitor in Singapore always gets S$: there is no way back to ringgit (the old "Show Malaysia prices"
+  // choice and its tcm-sb-my flag are gone, and a flag left by the old version is cleared and ignored).
+  // Singapore is English and Chinese only: the Malay page carries English Singapore templates (lang="en").
   (function () {
     var sw = document.querySelector('.region[data-edition]');
     if (!sw || !window.fetch) return;
     var here = sw.getAttribute('data-edition'), KEY = 'tcm-geo-x-' + here;
     function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
     function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
+    try { localStorage.removeItem('tcm-sb-my'); } catch (e) {}
     function sgSwap() {
       var tpls = document.querySelectorAll('template[data-sg-for]');
       if (!tpls.length || !('content' in tpls[0])) return false;
-      if (get(localStorage, 'tcm-sb-my')) return true;   // chose ringgit: no swap and no banner
       Array.prototype.forEach.call(tpls, function (t) {
         var old = document.getElementById(t.getAttribute('data-sg-for'));
         if (!old) return;
@@ -401,8 +403,11 @@
         rv.forEach(function (x) { shown(x, 0); });
       });
       root.setAttribute('data-sb-cur', 'sgd');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-sb-my]'), function (b) {
-        b.addEventListener('click', function () { set(localStorage, 'tcm-sb-my', '1'); location.reload(); });
+      // Singapore is English and Chinese only: the language row stops offering the Malay page
+      Array.prototype.forEach.call(document.querySelectorAll('.sbx-langs a[hreflang="ms"]:not([aria-current])'), function (a) {
+        var s = a.previousElementSibling;
+        if (s && s.tagName === 'SPAN') s.remove();
+        a.remove();
       });
       rsApply();   // a reseller code reaches the S$ payment links too
       return true;
@@ -560,7 +565,7 @@
     });
     var plans = document.querySelector('#plans .plans');
     if (!plans || !links.length || document.querySelector('#plans .rs-note')) return;
-    var lang = document.documentElement.lang || 'en';
+    var lang = (plans.closest('[lang]') || document.documentElement).lang || 'en';   // the Malay page's Singapore plans are English
     var note = document.createElement('p');
     note.className = 'rs-note';
     note.setAttribute('role', 'note');
