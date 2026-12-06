@@ -55,8 +55,10 @@ def rsl_apply_msg(lang, rg):
     return _rz("Hi, I'd like to apply to be a Scan Buddy reseller.", '你好，我想申请成为 Scan Buddy 代理。')
 
 
-def rsl_terms(t):
+def rsl_terms(t, rg):
     """The numbered programme terms: (heading, [paragraphs], [(label, text) prohibited items])."""
+    mp = _rmoney(rg, rg.sb['m'])
+    mc = f"{rg.cur}{rg.sb['m'] * RSL_TIERS[0][1] / 100:,.2f}"
     return [
         (t('The programme', '计划说明', 'Program ini'), [
             t('The Scan Buddy Reseller Programme (the "Programme") is run by Top Creation Media, registration number 202303107067 ("TCM"). These terms apply between TCM and each reseller TCM approves ("you").',
@@ -78,7 +80,10 @@ def rsl_terms(t):
               'Keahlian TCM, TCM Course + Live, Kelas Live, kursus, perkhidmatan pemasaran dan semua produk TCM lain tidak layak mendapat komisen, walaupun ia termasuk Scan Buddy.'),
             t('Commission is worked out on the amount the shop actually paid for each Scan Buddy payment, in the currency it paid (RM or S$), and is paid in that currency.',
               '佣金按商家每一次 Scan Buddy 付款的实际金额计算，以商家付款的货币（RM 或 S$）计算，并以同一货币支付。',
-              'Komisen dikira atas jumlah sebenar yang dibayar oleh kedai bagi setiap bayaran Scan Buddy, dalam mata wang kedai itu membayar (RM atau S$), dan dibayar dalam mata wang yang sama.')], []),
+              'Komisen dikira atas jumlah sebenar yang dibayar oleh kedai bagi setiap bayaran Scan Buddy, dalam mata wang kedai itu membayar (RM atau S$), dan dibayar dalam mata wang yang sama.'),
+            t(f'Commission is recorded automatically from Stripe each time a payment succeeds, on monthly plans as well as yearly plans. Example: a shop pays {mp} for a month, and at the 20% rate you earn {mc}.',
+              f'每一次付款成功后，佣金由 Stripe 自动记录，月付和年付都一样。例子：商家付一个月 {mp}，按 20% 佣金率，你可得 {mc}。',
+              f'Komisen direkodkan secara automatik daripada Stripe setiap kali bayaran berjaya, bagi pelan bulanan dan juga tahunan. Contoh: kedai membayar {mp} untuk sebulan, dan pada kadar 20% anda mendapat {mc}.')], []),
         (t("Rates in a shop's first 12 months", '商家头 12 个月的佣金率', 'Kadar dalam 12 bulan pertama kedai'), [
             t('Every payment a shop makes in the 12 months after its first Scan Buddy payment earns your tier rate: 20% while you have 0 to 49 active paying shops, 25% from 50, and 30% from 100.',
               '商家首次支付 Scan Buddy 后的 12 个月内，每一次付款按你的级别佣金率计算：有效付费商家 0 至 49 家为 20%，50 家起为 25%，100 家起为 30%。',
@@ -161,9 +166,9 @@ def rsl_terms(t):
                'mengutip wang daripada kedai untuk Scan Buddy atau mengenakan apa-apa caj tambahan. Kedai membayar terus kepada TCM.')),
         ]),
         (t('Ads plan', '广告计划', 'Pelan iklan'), [
-            t('TCM may offer an ads plan to selected resellers: TCM runs Scan Buddy ads and passes the leads to you. TCM decides who joins and when it starts.',
-              'TCM 可以为部分代理提供广告计划：由 TCM 投放 Scan Buddy 广告，并把潜在客户名单交给你。由 TCM 决定谁参加以及何时开始。',
-              'TCM boleh menawarkan pelan iklan kepada penjual semula terpilih: TCM menjalankan iklan Scan Buddy dan menyerahkan prospek kepada anda. TCM memutuskan siapa yang menyertai dan bila ia bermula.'),
+            t('TCM may offer an ads plan to selected resellers: TCM runs Scan Buddy ads and sends the leads to your WhatsApp. TCM decides who joins and when it starts.',
+              'TCM 可以为部分代理提供广告计划：由 TCM 投放 Scan Buddy 广告，并把潜在客户发到你的 WhatsApp。由 TCM 决定谁参加以及何时开始。',
+              'TCM boleh menawarkan pelan iklan kepada penjual semula terpilih: TCM menjalankan iklan Scan Buddy dan menghantar prospek ke WhatsApp anda. TCM memutuskan siapa yang menyertai dan bila ia bermula.'),
             t('Every lead belongs to TCM. You must contact each lead within 24 hours of receiving it.',
               '所有潜在客户都属于 TCM。你必须在收到每一位潜在客户后 24 小时内联系对方。',
               'Setiap prospek adalah milik TCM. Anda mesti menghubungi setiap prospek dalam masa 24 jam selepas menerimanya.'),
@@ -171,7 +176,7 @@ def rsl_terms(t):
               '潜在客户只能用来销售 Scan Buddy，绝不可用于其他产品或服务，也绝不可出售、分享或转交给任何人。',
               'Gunakan prospek hanya untuk menjual Scan Buddy. Jangan sekali-kali menggunakannya untuk produk atau perkhidmatan lain, dan jangan menjual, berkongsi atau menyerahkannya kepada sesiapa.'),
             t("Handle leads under Malaysia's Personal Data Protection Act (PDPA) and, for Singapore leads, Singapore's PDPA: keep them secure, delete every lead and every copy when the ads plan ends or you leave the Programme, and confirm the deletion to TCM if asked.",
-              '必须依照马来西亚个人资料保护法令（PDPA）处理潜在客户资料，新加坡的潜在客户则依照新加坡的 PDPA：妥善保管；广告计划结束或你退出本计划时，删除所有名单及副本；TCM 要求时须确认已删除。',
+              '必须依照马来西亚个人资料保护法令（PDPA）处理潜在客户资料，新加坡的潜在客户则依照新加坡的 PDPA：妥善保管；广告计划结束或你退出本计划时，删除所有潜在客户资料及副本；TCM 要求时须确认已删除。',
               'Kendalikan prospek mengikut Akta Perlindungan Data Peribadi (PDPA) Malaysia dan, bagi prospek di Singapura, PDPA Singapura: simpan dengan selamat, padam setiap prospek dan setiap salinan apabila pelan iklan tamat atau anda keluar daripada Program, dan sahkan pemadaman kepada TCM jika diminta.'),
             t('TCM may cancel the ads plan if 30 days pass with no new paid shop.',
               '如果连续 30 天没有新的付费商家，TCM 可以取消广告计划。',
@@ -321,7 +326,7 @@ def rsl_body(lang, rg):
         t('Commission is in the currency the shop pays: RM or S$.', '佣金以商家付款的货币计算：RM 或 S$。', 'Komisen dalam mata wang kedai membayar: RM atau S$.'),
     ]
     ads_points = [
-        t('Leads belong to TCM. Contact each one within 24 hours.', '潜在客户属于 TCM，每一位都要在 24 小时内联系。', 'Prospek adalah milik TCM. Hubungi setiap satu dalam masa 24 jam.'),
+        t('Leads go to your WhatsApp and belong to TCM. Contact each one within 24 hours.', '潜在客户会发到你的 WhatsApp，但属于 TCM；每一位都要在 24 小时内联系。', 'Prospek dihantar ke WhatsApp anda dan adalah milik TCM. Hubungi setiap satu dalam masa 24 jam.'),
         t('Use leads only to sell Scan Buddy: never for other products, and never sell or share them.',
           '潜在客户只能用来卖 Scan Buddy：不可用于其他产品，也不可出售或分享。',
           'Gunakan prospek hanya untuk menjual Scan Buddy: bukan untuk produk lain, dan jangan jual atau kongsi.'),
@@ -330,7 +335,7 @@ def rsl_body(lang, rg):
         t('If 30 days pass with no new paid shop, TCM may end the ads plan.', '如果连续 30 天没有新的付费商家，TCM 可以结束广告计划。',
           'Jika 30 hari berlalu tanpa kedai baharu yang membayar, TCM boleh menamatkan pelan iklan.'),
     ]
-    terms = rsl_terms(t)
+    terms = rsl_terms(t, rg)
     toc = ''.join(f'<li><a href="#t{i}">{esc(h)}</a></li>' for i, (h, _, _) in enumerate(terms, 1))
     secs = []
     for i, (h, paras, items) in enumerate(terms, 1):
@@ -339,9 +344,11 @@ def rsl_body(lang, rg):
             ps += '<li class="rsl-no"><ol type="a">' + ''.join(f'<li><b>{esc(a)}</b> {esc(b)}</li>' for a, b in items) + '</ol></li>'
         secs.append(f'<section class="terms-sec" id="t{i}"><h3><span class="rsl-n">{i:02d}</span><span class="rsl-h">{esc(h)}</span></h3><ul>{ps}</ul></section>')
     faq = rsl_faq(t)
-    note = t(f'Example at the {_rmoney(rg, price)} yearly price. A shop on the monthly plan earns the same rates on every monthly payment.',
-             f'以年付价 {_rmoney(rg, price)} 为例。月付的商家，每次月付按同样的佣金率计算。',
-             f'Contoh pada harga tahunan {_rmoney(rg, price)}. Kedai dengan pelan bulanan mendapat kadar yang sama bagi setiap bayaran bulanan.')
+    m_price = rg.sb['m']
+    m_com = f"{rg.cur}{m_price * RSL_TIERS[0][1] / 100:,.2f}"
+    note = t(f'Example at the {_rmoney(rg, price)} yearly price. Monthly plans earn too: when a shop pays {_rmoney(rg, m_price)} for a month, you earn {m_com} at 20%. Every commission is recorded automatically from the Stripe payment.',
+             f'以年付价 {_rmoney(rg, price)} 为例。月付同样有佣金：商家每付一次月费 {_rmoney(rg, m_price)}，你按 20% 可得 {m_com}。每一笔佣金都由 Stripe 付款自动记录。',
+             f'Contoh pada harga tahunan {_rmoney(rg, price)}. Pelan bulanan juga layak: apabila kedai membayar {_rmoney(rg, m_price)} untuk sebulan, anda dapat {m_com} pada kadar 20%. Setiap komisen direkodkan secara automatik daripada bayaran Stripe.')
     return f'''    <div class="rsl-draft" id="rsl-draft" role="note" hidden>{esc(t('Draft · terms to be confirmed', '草稿 · 条款待确认', 'Draf · terma belum dimuktamadkan'))}</div>
     <script>if (/[?&]draft(=|&|$)/.test(location.search)) document.getElementById('rsl-draft').hidden = false;</script>
     <section class="sbx-hero sbx-hero2 rsl-hero">
@@ -419,10 +426,10 @@ def rsl_body(lang, rg):
       <div class="wrap rsl-ads">
         <div data-rv>
           <div class="eyebrow">{esc(t('Ads plan', '广告计划', 'Pelan iklan'))}</div>
-          <h2 class="h2">{esc(t('Want leads? Ask about the ads plan.', '想要客户名单？问问广告计划。', 'Mahu prospek? Tanya tentang pelan iklan.'))}</h2>
-          <p class="lede">{esc(t('For selected resellers, TCM can run Scan Buddy ads and pass you the shop owners who reply. TCM decides who joins and agrees the details with you first.',
-                                 'TCM 可以为部分代理投放 Scan Buddy 广告，把回复广告的商家老板交给你跟进。由 TCM 决定谁参加，并先和你谈好细节。',
-                                 'Bagi penjual semula terpilih, TCM boleh menjalankan iklan Scan Buddy dan menyerahkan pemilik kedai yang membalas kepada anda. TCM memutuskan siapa yang menyertai dan bersetuju tentang butirannya dengan anda dahulu.'))}</p>
+          <h2 class="h2">{esc(t('Want leads? Ask about the ads plan.', '想要潜在客户？问问广告计划。', 'Mahu prospek? Tanya tentang pelan iklan.'))}</h2>
+          <p class="lede">{esc(t('For selected resellers, TCM can run Scan Buddy ads and send the shop owners who reply to your WhatsApp. TCM decides who joins and agrees the details with you first.',
+                                 'TCM 可以为部分代理投放 Scan Buddy 广告，把回复广告的商家老板发到你的 WhatsApp，由你跟进。由 TCM 决定谁参加，并先和你谈好细节。',
+                                 'Bagi penjual semula terpilih, TCM boleh menjalankan iklan Scan Buddy dan menghantar pemilik kedai yang membalas ke WhatsApp anda. TCM memutuskan siapa yang menyertai dan bersetuju tentang butirannya dengan anda dahulu.'))}</p>
           {ticks(ads_points)}
         </div>
         <div class="rsl-ads-card" data-rv aria-hidden="true">
