@@ -157,12 +157,11 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   // ---- Scan Buddy reseller programme: unlisted pages (noindex, not in the sitemap, the nav or any page's links)
   const RSL = ['/scan-buddy/reseller', '/zh/scan-buddy/reseller', '/ms/scan-buddy/reseller', '/sg/scan-buddy/reseller', '/zh/sg/scan-buddy/reseller'];
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8') + fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
-  check(!/reseller/.test(sitemap), 'a reseller page is in sitemap.xml or llms.txt');
+  check(/scan-buddy\/reseller/.test(sitemap) && /zh\/sg\/scan-buddy\/reseller|zh\/scan-buddy\/reseller/.test(sitemap), 'the reseller pages are missing from sitemap.xml');
   for (const p of RSL) {
     await page.goto(BASE + p);
-    check(/noindex/.test(await page.getAttribute('meta[name=robots]', 'content').catch(() => '')), `${p} is not noindex`);
+    check(!/noindex/.test(await page.getAttribute('meta[name=robots]', 'content').catch(() => '') || ''), `${p} is still noindex`);
     check(await page.locator('link[rel=alternate]').count() === 0, `${p} has hreflang alternates (it is unlisted)`);
-    check(!(await page.locator('#rsl-draft').isVisible()), `${p} shows the draft banner without ?draft`);
     check(await page.locator('#terms .terms-sec').count() === 17, `${p} does not have the 17 numbered terms`);
     const text = await page.evaluate(() => document.body.innerText);
     for (const want of ['20%', '25%', '30%', '15%']) check(text.includes(want), `${p} does not show ${want}`);
@@ -171,12 +170,10 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(!/bonus|奖金|bonus100/i.test(text), `${p} mentions a bonus`);
     check(!/30[- ]day hold|hold period|holding period of|冻结 30 天/i.test(text), `${p} mentions a holding period`);
     check(await page.locator('a[href*="wa.me/60127816121"][href*="reseller"], a[href*="wa.me/60127816121"][href*="%E4%BB%A3%E7%90%86"], a[href*="wa.me/60127816121"][href*="penjual%20semula"]').count() >= 2, `${p} has no "apply" WhatsApp button`);
-    await page.goto(BASE + p + '?draft');
-    check(await page.locator('#rsl-draft').isVisible(), `${p}?draft does not show the draft banner`);
   }
-  for (const p of PAGES.filter(x => !RSL.includes(x)).slice(0, 12).concat(['/scan-buddy', '/zh/scan-buddy', '/ms/scan-buddy', '/sg/scan-buddy'])) {
+  for (const p of ['/scan-buddy', '/zh/scan-buddy', '/ms/scan-buddy', '/sg/scan-buddy']) {
     await page.goto(BASE + p);
-    check(await page.locator('a[href*="/reseller"]').count() === 0, `${p} links to a reseller page`);
+    check(await page.locator('footer a[href*="/reseller"]').count() >= 1, `${p} footer has no reseller link`);
   }
   // Reseller link: /p/RCODE on Scan Buddy opens /scan-buddy?rs=RCODE. The code is kept 60 days (first touch), added to the
   // Scan Buddy payment links as client_reference_id=rs_RCODE (never to other payment links) and named above the plans.

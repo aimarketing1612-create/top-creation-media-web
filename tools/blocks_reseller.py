@@ -1,4 +1,4 @@
-# Scan Buddy reseller (代理) programme: UNLISTED pages, kept out of the nav, the sitemap and search (noindex).
+# Scan Buddy reseller (代理) programme: pages (public since the owner confirmed the terms).
 #   /scan-buddy/reseller, /zh/scan-buddy/reseller, /ms/scan-buddy/reseller   (Malaysia, RM)
 #   /sg/scan-buddy/reseller, /zh/sg/scan-buddy/reseller                        (Singapore, S$)
 # exec'd inside build_site.py after blocks_sg.py. English and Chinese are Z(en, zh) pairs (the /zh pages come from
@@ -349,9 +349,7 @@ def rsl_body(lang, rg):
     note = t(f'Example at the {_rmoney(rg, price)} yearly price. Monthly plans earn too: when a shop pays {_rmoney(rg, m_price)} for a month, you earn {m_com} at 20%. Every commission is recorded automatically from the Stripe payment.',
              f'以年付价 {_rmoney(rg, price)} 为例。月付同样有佣金：商家每付一次月费 {_rmoney(rg, m_price)}，你按 20% 可得 {m_com}。每一笔佣金都由 Stripe 付款自动记录。',
              f'Contoh pada harga tahunan {_rmoney(rg, price)}. Pelan bulanan juga layak: apabila kedai membayar {_rmoney(rg, m_price)} untuk sebulan, anda dapat {m_com} pada kadar 20%. Setiap komisen direkodkan secara automatik daripada bayaran Stripe.')
-    return f'''    <div class="rsl-draft" id="rsl-draft" role="note" hidden>{esc(t('Draft · terms to be confirmed', '草稿 · 条款待确认', 'Draf · terma belum dimuktamadkan'))}</div>
-    <script>if (/[?&]draft(=|&|$)/.test(location.search)) document.getElementById('rsl-draft').hidden = false;</script>
-    <section class="sbx-hero sbx-hero2 rsl-hero">
+    return f'''    <section class="sbx-hero sbx-hero2 rsl-hero">
       {arches('arches-side')}
       <div class="wrap sbx-hero-grid">
         <div class="sbx-hero-copy">
@@ -483,7 +481,6 @@ def rsl_page(lang, rg):
     h = page(slug, title, desc, 'sg-scan' if rg is SG else 'scan', {}, rsl_body(lang, rg))
     h = _re.sub(r'  <link rel="alternate"[^>]*>\n', '', h)
     h = h.replace('<script type="application/ld+json">{}</script>\n', '')
-    h = h.replace('  <meta name="theme-color"', '  <meta name="robots" content="noindex, nofollow">\n  <meta name="theme-color"', 1)
     if lang == 'ms':
         h = h.replace('<html lang="en">', '<html lang="ms">', 1)
         h = h.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="ms_MY">', 1)
