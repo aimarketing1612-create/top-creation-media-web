@@ -654,6 +654,7 @@ def sb_features():
         {head(esc(Z('Everything in one QR code', '一个二维码，全部搞定')), esc(Z('What is included', '包含什么')), esc(Z('The merchant dashboard walks you through setup with a step-by-step checklist, in large, simple screens that any owner can use.', '商家后台用一步步的清单带你完成设置，画面大而简单，任何年龄的老板都会用。')))}
         <div class="grid sbx-feats">{cards}</div>
         <p class="sbx-note sbx-rule">{esc(Z('Rewards are for visits, never for reviews. Google does not allow incentives for reviews, so Scan Buddy keeps the two completely apart.', '奖励只给到店消费，从不用来换评价。Google 禁止以奖励换评价，所以 Scan Buddy 把两者完全分开。'))}</p>
+        <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a></div>
       </div>
     </section>'''
 
@@ -871,21 +872,35 @@ def sb_grow_html(t, conv=''):
     </section>'''
 
 
+def sb_jump_html(t):
+    """A short "on this page" row under the hero: the page is long, so this is the map (what it is, how it works,
+    what the shop gets, price, questions). t = (aria label, [(anchor, label), ...]); the Malay page passes its own."""
+    links = ''.join(f'<a href="#{a}">{esc(x)}</a>' for a, x in t[1])
+    return f'''    <nav class="sbj" aria-label="{esc(t[0])}"><div class="wrap sbj-in">{links}</div></nav>'''
+
+
+SB_JUMP = (Z('On this page', '本页内容'), [
+    ('what', Z('What it is', '是什么')), ('how', Z('How it works', '怎么用')), ('why', Z('What you get', '带来什么')),
+    ('plans', Z('Price', '价格')), ('faq', Z('FAQ', '常见问题'))])
+
+
 def sb_page(rg=None):
     rg = rg or MY
     ask = Z("Hi, I'd like to know more about Scan Buddy.", '你好，我想了解 Scan Buddy。') if rg is MY else Z("Hi, I'm in Singapore and I'd like to know more about Scan Buddy.", '你好，我在新加坡，想了解 Scan Buddy。')
     guides = f'\n\n{sb_guides()}' if rg is MY else ''   # the guides are written for Malaysian shops
     return f'''{sb_hero(rg)}
 
+{sb_jump_html(SB_JUMP)}
+
+{sb_define(rg)}
+
+{sb_customer_flow()}
+
 {sb_results(rg)}
 
 {sb_member()}
 
 {sb_social(rg)}
-
-{sb_define(rg)}
-
-{sb_customer_flow()}
 
 {sb_features()}
 
