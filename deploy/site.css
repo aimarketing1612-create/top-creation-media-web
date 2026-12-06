@@ -2716,3 +2716,53 @@ html[lang^="zh"] .sbs-cap{font-size:14px}
   html[lang^="zh"] .sbs-post-text p{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.sbs-fan img{transition:none}}
+
+/* ---------- Scan Buddy: the big per-month price (yearly plan / 12) at the top of the plans ---------- */
+.sbv{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(22px,3.4vw,44px);max-width:980px;margin:0 auto 26px;padding:clamp(24px,3.4vw,42px);border-radius:28px;border:1.5px solid transparent;background:radial-gradient(70% 60% at 0% 0%,rgba(255,197,49,.16),transparent 62%) padding-box,linear-gradient(160deg,#2B1C63,#1B1345) padding-box,var(--neon) border-box;box-shadow:var(--glow-hot)}
+.sbv-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sbv-k{font-size:13.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFD66B}
+.sbv-big{display:flex;align-items:flex-start;flex-wrap:wrap;margin:2px 0 4px;line-height:.86;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.sbv-cur{margin:.32em 8px 0 0;font-size:clamp(26px,3vw,38px);letter-spacing:0;color:var(--ink-2)}
+.sbv-big b{font-size:clamp(104px,12vw,156px);letter-spacing:-.055em;background:linear-gradient(100deg,#fff 10%,#E6DCFF 45%,#9FE6FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.sbv-unit{align-self:flex-end;margin:0 0 .45em 8px;font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:0;color:var(--ink-3)}
+.sbv-meal{font-size:clamp(21px,2vw,25px);font-weight:800;line-height:1.3;color:#fff}
+.sbv-math{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.sbv-alt{margin-top:auto;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--ink-2)}
+.sbv-get{min-width:0}
+.sbv-get-h{margin-bottom:16px;font-size:17.5px;font-weight:800;line-height:1.35;color:#fff}
+.sbv-list{list-style:none;display:grid;gap:14px}
+.sbv-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.sbv-list .ico{width:44px;height:44px;border-radius:13px}
+.sbv-list .ico svg{width:22px;height:22px}
+.sbv-list b{display:block;font-size:16.5px;line-height:1.3;color:#fff}
+.sbv-list span{display:block;margin-top:2px;font-size:14.5px;line-height:1.5;color:var(--ink-3)}
+.sbv-honest{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink-3)}
+html:not([lang^="zh"]) :is(.sbv-big,.sbr-price strong){font-family:'Outfit',var(--font)}
+html[lang^="zh"] .sbv-k{font-size:15px;letter-spacing:.06em}
+html[lang^="zh"] .sbv-meal{font-size:clamp(25px,2.4vw,30px)}
+html[lang^="zh"] :is(.sbv-math,.sbv-alt){font-size:17px;line-height:1.7}
+html[lang^="zh"] .sbv-get-h{font-size:19px}
+html[lang^="zh"] .sbv-list b{font-size:18px}
+html[lang^="zh"] .sbv-list span{font-size:16.5px;line-height:1.7}
+html[lang^="zh"] .sbv-honest{font-size:15.5px;line-height:1.75}
+.sbv .nb{white-space:normal}
+@media (max-width:760px){.sbv{grid-template-columns:1fr}.sbv-alt{margin-top:6px}}
+/* the price card beside the share loop: same per-month figure, big */
+.sbr-price strong{font-size:clamp(64px,6.6vw,92px);line-height:.9}
+.sbr-price strong .sbr-cur{margin-right:4px;font-size:clamp(22px,2vw,28px);vertical-align:.9em;color:var(--ink-2)}
+.sbr-price .sbr-meal{font-size:20px;font-weight:800;line-height:1.35;color:#fff}
+html[lang^="zh"] .sbr-price .sbr-meal{font-size:23px}
+.sbr-price small{display:flex;align-items:center;gap:8px}
+.sbr-price .flag,.sbp-sg .flag,.sbx-launch-sg .flag{flex:none}
+/* a visitor in Singapore on a Malaysian Scan Buddy page: the S$ versions swapped in by site.js */
+.sbp-sg{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;max-width:980px;margin:0 auto 36px;padding:16px 18px 16px 20px;border-radius:20px;background:linear-gradient(95deg,rgba(238,37,54,.22),rgba(124,77,255,.2));border:1.5px solid rgba(255,128,140,.6);box-shadow:var(--glow);animation:rise .7s var(--ease) both}
+.sbp-sg .flag{width:33px;height:22px}
+.sbp-sg p{flex:1 1 300px;min-width:0;font-size:16.5px;font-weight:700;line-height:1.45;color:#fff}
+html[lang^="zh"] .sbp-sg p{font-size:18px;line-height:1.65}
+.sbp-sg-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.sbp-sg-my{font-size:14.5px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.sbp-sg-my:hover{color:#fff}
+.sbx-launch-sg{background:rgba(238,37,54,.12);border-color:rgba(255,128,140,.55)}
+.sbx-launch-sg b{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#C8102E}
+.sbx-launch-sg .flag{width:18px;height:12px}
+@media (max-width:560px){.sbp-sg{padding:14px 16px}.sbp-sg p{flex-basis:calc(100% - 50px)}}

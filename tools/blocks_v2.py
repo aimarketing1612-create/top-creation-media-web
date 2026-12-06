@@ -332,8 +332,9 @@ def plans_terms(rg, privacy=False, course=False):
     return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}</p>'
 
 
-def sb_plans(rg=None):
-    rg = rg or MY
+def sb_plans_inner(rg, swap=False):
+    """Everything inside the Scan Buddy plans section: heading, the big per-month price, the plan cards and the
+    lines under them. swap: the Singapore version carried (inert) on a Malaysian page, for site.js to swap in."""
     SB, MEM = rg.sb, rg.mem
     # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens SB_REGISTER_URL; regenerate it if the link changes.
     qr = '<img src="/assets/scanbuddy-qr.svg" alt="' + esc(Z('QR code that opens Scan Buddy', '打开 Scan Buddy 的二维码')) + '" width="132" height="132" loading="lazy">'
@@ -351,23 +352,31 @@ def sb_plans(rg=None):
                  + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), feats, rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', rg=rg))
     inc = (Z('Scan Buddy is included in the TCM Membership: RM' + str(MEM['m']) + ' a month, or RM' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 RM' + str(MEM['m']) + '，或每年 RM' + MEM['ytotal'] + '。') if rg is MY else
            Z('Scan Buddy is included in the TCM Membership: S$' + str(MEM['m']) + ' a month, or S$' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 S$' + str(MEM['m']) + '，或每年 S$' + MEM['ytotal'] + '。'))
-    return f'''    <section class="tile tile-dark" id="plans">
-      <div class="wrap">
+    return f'''{sb_sg_note() if swap else ''}
         {sec_head}
+        {sb_value(rg, count=not swap)}
         <div class="plans">
           {cards}
         </div>
         {plans_terms(rg)}
-        <div class="apply" data-rv>
+        <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>
           <a class="btn btn-ghost btn-sm" href="{SB_REGISTER_URL}" target="_blank" rel="noopener">{esc(Z('Register your shop', '登记你的店'))}</a>
         </div>
-        <div class="offer" data-rv>
+        <div class="offer"{'' if swap else ' data-rv'}>
           <div><b>{esc(Z('Want every tool and every course?', '想要全部工具和全部课程？'))}</b><span>{esc(inc)}</span></div>
           <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">{esc(Z('See the Membership', '了解会员'))}</a>
-        </div>
-      </div>
+        </div>'''
+
+
+def sb_plans(rg=None):
+    rg = rg or MY
+    tpl = sb_sg_tpl('sb-plans-in', f'<div class="wrap sbp-in sbp-in-sg" id="sb-plans-in">{sb_plans_inner(SG, swap=True)}\n      </div>') if rg is MY else ''
+    return f'''    <section class="tile tile-dark" id="plans">
+      <div class="wrap sbp-in" id="sb-plans-in">
+        {sb_plans_inner(rg)}
+      </div>{tpl}
     </section>
 '''
 

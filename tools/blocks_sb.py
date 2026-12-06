@@ -260,6 +260,87 @@ def sb_social(rg=None):
         cap=Z('Posters: real Scan Buddy designs for a demo shop. Post card: illustration.', '海报：Scan Buddy 为示范店做的真实设计。贴文卡片：示意图。')))
 
 
+def sb_value_html(t, cur, per, count=True):
+    """The big price: the yearly plan worked out per month, what it buys and an honest line about results.
+    t carries every string (the Malay page passes its own); cur + per is the big number (RM74, S$41)."""
+    items = ''.join(f'<li>{icon(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['get'])
+    return f'''<div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k">{esc(t['k'])}</p>
+            <p class="sbv-big"><span class="sbv-cur">{cur}</span><b{' data-count' if count else ''}>{per}</b><span class="sbv-unit">{esc(t['unit'])}</span></p>
+            <p class="sbv-meal">{esc(t['meal'])}</p>
+            <p class="sbv-math">{esc(t['math'])}</p>
+            <p class="sbv-alt">{esc(t['alt'])}</p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h">{esc(t['get_h'])}</p>
+            <ul class="sbv-list">{items}</ul>
+            <p class="sbv-honest">{esc(t['honest'])}</p>
+          </div>
+        </div>'''
+
+
+def sb_value_text(rg):
+    """English/Chinese strings for sb_value_html, with this edition's numbers."""
+    SB, c = rg.sb, rg.cur
+    per, exact = round(SB['y'] / 12), SB['y'] % 12 == 0
+    return dict(
+        k=Z('Yearly plan, per month', '年付配套，平均每月'), unit=Z('/month', '/月'),
+        meal=Z('About the price of one meal.', '大约一餐饭的钱。'),
+        math=Z(f"{c}{SB['yf']} is billed once a year. {c}{SB['yf']} ÷ 12 months = {'' if exact else 'about '}{c}{per} a month.", f"年付 {c}{SB['yf']}，一年付一次。{c}{SB['yf']} ÷ 12 个月 {'=' if exact else '≈'} 每月 {c}{per}。"),
+        alt=Z(f"Prefer to pay monthly? {c}{SB['m']} a month, cancel anytime.", f"想按月付？每月 {c}{SB['m']}，随时可以取消。"),
+        get_h=Z('What one meal a month can do for your shop', '每月一餐饭的钱，能为你的店做什么'),
+        get=[('star', Z('More real reviews', '更多真实评价'), Z('Real customers write them on Google, Facebook, Xiaohongshu and Dianping, in their own words.', '真实顾客用自己的话，写在 Google、Facebook、小红书和大众点评。')),
+             ('users', Z('More followers', '更多粉丝'), Z('One tap to follow your Facebook, Instagram, TikTok and Xiaohongshu.', '顾客一键关注你的 Facebook、Instagram、TikTok 和小红书。')),
+             ('gift', Z('More repeat customers', '更多回头客'), Z('A member stamp card and birthday offers bring them back. Rewards are for visits, never for reviews.', '会员集章卡和生日优惠，让顾客再回来。奖励只看到店消费，从不看评价。')),
+             ('qr', Z('Share cards', '分享卡'), Z('Festive posters and a WhatsApp card that you and your customers can pass on to friends.', '节日海报和 WhatsApp 分享卡，你和顾客都可以转发给朋友。'))],
+        honest=Z('A better chance of more sales and more word of mouth. Results depend on your shop and how often your team invites customers, so no one can guarantee sales or rankings.',
+                 '让你有更大的机会多做生意、多一些口碑。效果要看你的店和员工邀请顾客的次数，没有人能保证营业额或排名。'))
+
+
+def sb_value(rg=None, count=True):
+    rg = rg or MY
+    return sb_value_html(sb_value_text(rg), rg.cur, round(rg.sb['y'] / 12), count)
+
+
+def sb_sg_note(lang='en'):
+    """Shown only inside the Singapore templates on a Malaysian Scan Buddy page (site.js swaps them in for a
+    visitor in Singapore): says the prices are now in S$, links to the full Singapore page, and lets the
+    visitor go back to ringgit."""
+    if lang == 'ms':
+        t = ('Anda di Singapura, jadi harga di sini kini dalam dolar Singapura (S$) dan butang membayar dalam S$.', 'Buka halaman Singapura', 'Tunjuk harga Malaysia (RM)')
+    else:
+        t = (Z('You are in Singapore, so the prices here are now in Singapore dollars (S$) and the buttons pay in S$.', '你在新加坡，所以这里的价格已换成新加坡元（S$），付款按钮也以新币付款。'),
+             Z('Open the Singapore page', '打开新加坡版页面'), Z('Show Malaysia prices', '显示马来西亚价格'))
+    return (f'<div class="sbp-sg" role="note">{FLAGS["sg"]}<p>{esc(t[0])}</p>'
+            f'<span class="sbp-sg-act"><a class="btn btn-primary btn-sm" href="/sg/scan-buddy">{esc(t[1])}</a>'
+            f'<button type="button" class="sbp-sg-my" data-sb-my>{esc(t[2])}</button></span></div>')
+
+
+def sb_sg_tpl(target, inner):
+    """A Singapore version of the element with id `target`: inert until site.js swaps it in (visitor in Singapore)."""
+    return f'<template data-sg-for="{target}">{inner}</template>'
+
+
+def _sb_hero_cta(rg, swap=False):
+    """The hero's start button and the yellow price line under it, for an edition. swap: the Singapore
+    version shown on a Malaysian page, which says plainly that these are Singapore prices."""
+    SB = rg.sb
+    if rg is MY:
+        href, track = PAY['sb_m'], CHECKOUT
+        start = Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始')
+        tag_b, tag_t = Z('Launch price', '开业价'), Z('First ' + str(SB['launch']) + ' shops lock in RM' + str(SB['m']) + '/month', '前 ' + str(SB['launch']) + ' 家店锁定每月 RM' + str(SB['m']))
+    else:
+        href, track = rg.link('sb_m', rg.msg['sb_m']), rg.track('sb_m')
+        start = Z('Start for S$' + str(SB['m']) + '/month', '每月只要 S$' + str(SB['m']) + '，马上开始')
+        tag_b, tag_t = Z('Yearly plan', '年付配套'), Z('S$' + SB['yf'] + ' a year, about S$' + str(SB['per']) + ' a month', '每年 S$' + SB['yf'] + '，约每月 S$' + str(SB['per']))
+        if swap:
+            tag_b = Z('Singapore price', '新加坡价格')
+    btn = f'<a class="btn btn-primary btn-lg" id="sb-cta" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(start)}</a>'
+    tag = f'<p class="sbx-launch{" sbx-launch-sg" if swap else ""} rise" id="sb-launch" style="animation-delay:.32s"><b>{FLAGS["sg"] if swap else ""}{esc(tag_b)}</b>{esc(tag_t)}</p>'
+    return btn, tag
+
+
 def sb_hero(rg=None):
     rg = rg or MY
     SB = rg.sb
@@ -270,15 +351,13 @@ def sb_hero(rg=None):
     if rg is MY:
         top = f'''<div class="crumbs rise"><a href="/">{esc(Z('Home', '首页'))}</a> / <a href="/ai-tools">{esc(Z('AI Tools', 'AI 工具'))}</a> / Scan Buddy</div>
           {sb_langs()}'''
-        start_href, start_track = PAY['sb_m'], CHECKOUT
-        start = Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始')
-        tag_b, tag_t = Z('Launch price', '开业价'), Z('First ' + str(SB['launch']) + ' shops lock in RM' + str(SB['m']) + '/month', '前 ' + str(SB['launch']) + ' 家店锁定每月 RM' + str(SB['m']))
     else:
         top = f'''<div class="crumbs rise"><a href="{rg.pre}">{esc(Z('Singapore', '新加坡'))}</a> / Scan Buddy</div>
           {sb_langs(rg)}'''
-        start_href, start_track = rg.link('sb_m', rg.msg['sb_m']), rg.track('sb_m')
-        start = Z('Start for S$' + str(SB['m']) + '/month', '每月只要 S$' + str(SB['m']) + '，马上开始')
-        tag_b, tag_t = Z('Yearly plan', '年付配套'), Z('S$' + SB['yf'] + ' a year, about S$' + str(SB['per']) + ' a month', '每年 S$' + SB['yf'] + '，约每月 S$' + str(SB['per']))
+    btn, tag = _sb_hero_cta(rg)
+    if rg is MY:   # Singapore versions, swapped in by site.js for a visitor in Singapore
+        sbtn, stag = _sb_hero_cta(SG, swap=True)
+        tag += sb_sg_tpl('sb-cta', sbtn) + sb_sg_tpl('sb-launch', stag)
     return f'''    <section class="sbx-hero sbx-hero2">
       {arches('arches-side')}
       <div class="wrap sbx-hero-grid">
@@ -290,10 +369,10 @@ def sb_hero(rg=None):
           <p class="lede rise" style="animation-delay:.12s">{esc(SB_LEDE)}</p>
           {sb_wins_html(SB_WINS)}
           <div class="btn-row rise" style="animation-delay:.28s">
-            <a class="btn btn-primary btn-lg" href="{start_href}" onclick="{start_track}" target="_blank" rel="noopener">{esc(start)}</a>
+            {btn}
             <a class="btn btn-ghost btn-lg" href="#how">{esc(Z('See how it works', '看看怎么运作'))}</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.32s"><b>{esc(tag_b)}</b>{esc(tag_t)}</p>
+          {tag}
           <ul class="sbx-chips rise" style="animation-delay:.36s">{chips}</ul>
           <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="{esc(Z('Supported platforms', '支持的平台'))}">{plats}</div>
         </div>
@@ -341,21 +420,35 @@ FLY = [Z('Customers review, post and share', '顾客评价、发笔记、分享'
        Z('More people visit', '更多人上门'), Z('More sales', '营业额增加')]
 
 
-def sb_results(rg=None):
-    rg = rg or MY
-    SB = rg.sb
-    cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k, rg)}<h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for k, t, d in RESULTS)
-    fly = ''.join(f'<li><b class="sbr-n">{i}</b><em>{esc(t)}</em></li>' for i, t in enumerate(FLY, 1))
-    per_day = f"{SB['m'] / 30:.1f}"
-    per_day_y = f"{SB['y'] / 365:.1f}"
+def _sb_price_card(rg, swap=False):
+    """The price card beside the share loop: the yearly plan worked out per month, big."""
+    SB, c = rg.sb, rg.cur
+    per = round(SB['y'] / 12)
     if rg is MY:
         small = Z('Launch price · first ' + str(SB['launch']) + ' shops', '开业价 · 前 ' + str(SB['launch']) + ' 家店')
-        note = Z('About RM' + per_day + ' a day, less than a cup of coffee. Or RM' + SB['yf'] + ' a year (about RM' + per_day_y + ' a day, save RM' + str(SB['save']) + ').', '大约每天 RM' + per_day + '，比一杯咖啡还便宜。年付 RM' + SB['yf'] + '（约每天 RM' + per_day_y + '，省 RM' + str(SB['save']) + '）。')
         vs = '\n' + f'''            <p class="sbr-vs">{esc(Z('Costs less than one influencer post, and it keeps working every day.', '比请网红发一篇文还便宜，而且每天都在帮你带客。'))}</p>'''
     else:
-        small = Z('Scan Buddy · Singapore pricing', 'Scan Buddy · 新加坡价格')
-        note = Z('About S$' + per_day + ' a day, less than a cup of coffee. Or S$' + SB['yf'] + ' a year (about S$' + str(SB['per']) + ' a month, save S$' + str(SB['save']) + ').', '大约每天 S$' + per_day + '，比一杯咖啡还便宜。年付 S$' + SB['yf'] + '（约每月 S$' + str(SB['per']) + '，省 S$' + str(SB['save']) + '）。')
+        small = Z('Singapore price', '新加坡价格') if swap else Z('Scan Buddy · Singapore pricing', 'Scan Buddy · 新加坡价格')
         vs = ''
+    note = Z(f"That is the yearly plan: {c}{SB['yf']} billed once a year, divided by 12 months. Or pay {c}{SB['m']} a month and cancel anytime.",
+             f"这是年付配套：{c}{SB['yf']} 一年付一次，除以 12 个月。也可以每月付 {c}{SB['m']}，随时取消。")
+    fl = FLAGS['sg'] if swap else ''
+    return f'''<div class="sbr-price{' sbr-price-sg' if swap else ''}" id="sb-price-card"{'' if swap else ' data-rv'}>
+            <small>{fl}{esc(small)}</small>
+            <strong><span class="sbr-cur">{c}</span>{per}<span>{esc(Z('/month', '/月'))}</span></strong>
+            <p class="sbr-meal">{esc(Z('About the price of one meal.', '大约一餐饭的钱。'))}</p>
+            <p>{esc(note)}</p>{vs}
+            <a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a>
+          </div>'''
+
+
+def sb_results(rg=None):
+    rg = rg or MY
+    cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k, rg)}<h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for k, t, d in RESULTS)
+    fly = ''.join(f'<li><b class="sbr-n">{i}</b><em>{esc(t)}</em></li>' for i, t in enumerate(FLY, 1))
+    card = _sb_price_card(rg)
+    if rg is MY:
+        card += sb_sg_tpl('sb-price-card', _sb_price_card(SG, swap=True))
     return f'''    <section class="tile tile-raise" id="why">
       <div class="wrap">
         {head(esc(Z('What Scan Buddy does for your shop', 'Scan Buddy 能为你的店带来什么')), esc(Z('Why shops use it', '为什么要用')), esc(Z('Most happy customers never leave a review or follow you, simply because it takes effort. Scan Buddy turns that moment at the counter into reviews, posts, followers and members.', '大部分满意的顾客从来不留评价、也不关注你，只因为太麻烦。Scan Buddy 把柜台前的那一刻，变成评价、笔记、粉丝和会员。')))}
@@ -367,12 +460,7 @@ def sb_results(rg=None):
             <ol class="sbr-loop">{fly}</ol>
             <p>{esc(Z('Every review, note, comment and follow puts your shop in front of new people. Some of them visit, and some of them scan and share too.', '每一则评价、笔记、留言和关注，都让新的人看到你的店。其中一些人会上门，再扫码分享，循环越转越大。'))}</p>
           </div>
-          <div class="sbr-price" data-rv>
-            <small>{esc(small)}</small>
-            <strong>{rg.cur}{SB['m']}<span>{esc(Z('/month', '/月'))}</span></strong>
-            <p>{esc(note)}</p>{vs}
-            <a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a>
-          </div>
+          {card}
         </div>
       </div>
     </section>'''

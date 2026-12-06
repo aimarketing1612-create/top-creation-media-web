@@ -145,15 +145,70 @@ MS_SOCIAL = dict(
     cap='Poster: reka bentuk sebenar Scan Buddy untuk kedai demo. Kad hantaran: ilustrasi.')
 
 
-def _ms_plan(name, price, unit, note, label, pay, flag='', best=False):
+def _ms_plan(name, price, unit, note, label, pay, flag='', best=False, rg=None):
+    rg = rg or MY
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
+    sec = 'Pembayaran selamat melalui Stripe' + ('' if rg is MY else ', dalam S$')
     return f'''<div class="plan{' plan-best' if best else ''}" data-rv>
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
-            <div class="plan-price"><span class="plan-cur">RM</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
             <p class="plan-note">{note}</p>
             {ticks(MS_PLAN_FEATS)}
-            <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{PAY[pay]}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
+            <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">{sec}</p>
           </div>'''
+
+
+def ms_value(rg):
+    SB, c = rg.sb, rg.cur
+    per = round(SB['y'] / 12)
+    return sb_value_html(dict(
+        k='Pelan tahunan, sebulan', unit='/bulan', meal='Lebih kurang harga sekali makan.',
+        math=f"{c}{SB['yf']} dibayar sekali setahun. {c}{SB['yf']} ÷ 12 bulan = {'' if SB['y'] % 12 == 0 else 'lebih kurang '}{c}{per} sebulan.",
+        alt=f"Lebih suka bayar bulanan? {c}{SB['m']} sebulan, batal bila-bila masa.",
+        get_h='Apa yang harga sekali makan sebulan boleh buat untuk kedai anda',
+        get=[('star', 'Lebih banyak ulasan sebenar', 'Pelanggan sebenar menulisnya di Google, Facebook, Xiaohongshu dan Dianping, dalam kata-kata mereka sendiri.'),
+             ('users', 'Lebih ramai pengikut', 'Satu tekan untuk ikuti Facebook, Instagram, TikTok dan Xiaohongshu anda.'),
+             ('gift', 'Lebih ramai pelanggan datang semula', 'Kad cop ahli dan tawaran hari jadi buat mereka kembali. Ganjaran untuk kunjungan, bukan untuk ulasan.'),
+             ('qr', 'Kad kongsi', 'Poster perayaan dan kad WhatsApp yang anda dan pelanggan boleh kongsi dengan kawan.')],
+        honest='Peluang yang lebih baik untuk lebih banyak jualan dan lebih banyak promosi mulut ke mulut. Hasil bergantung pada kedai anda dan sekerap mana pasukan anda menjemput pelanggan, jadi tiada siapa boleh menjamin jualan atau kedudukan.'),
+        c, per, rg is MY)
+
+
+def ms_plans_inner(rg):
+    SB, M = rg.sb, rg.mem
+    if rg is MY:
+        h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
+        cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
+                 + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True))
+        terms = 'Bayaran kad melalui Stripe'
+        note = ''
+    else:
+        h = head('Harga mudah, <span class="accent">dalam dolar Singapura.</span>', 'Pelan Scan Buddy', 'Setiap ciri ada dalam kedua-dua pelan. Bayar bulanan, atau bayar tahunan untuk lebih jimat.')
+        cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', rg=rg)
+                 + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f"Lebih kurang S${SB['per']} sebulan.", 'Langgan tahunan', 'sb_y', flag=f"Jimat S${SB['save']}", best=True, rg=rg))
+        terms = 'Bayaran kad melalui Stripe, dalam dolar Singapura'
+        note = sb_sg_note('ms')
+    return f'''{note}
+        {h}
+        {ms_value(rg)}
+        <div class="plans">
+          {cards}
+        </div>
+        <p class="plans-terms" data-rv>{terms} · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
+        <div class="offer" data-rv>
+          <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, {rg.cur}{M['m']} sebulan atau {rg.cur}{M['ytotal']} setahun.</span></div>
+          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">Lihat Keahlian</a>
+        </div>'''
+
+
+def ms_hero_cta(rg):
+    SB = rg.sb
+    btn = f'<a class="btn btn-primary btn-lg" id="sb-cta" href="{rg.link("sb_m", rg.msg["sb_m"])}" onclick="{rg.track("sb_m")}" target="_blank" rel="noopener">Mula dengan {rg.cur}{SB["m"]} sebulan</a>'
+    if rg is MY:
+        tag = f'<p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Harga pelancaran</b>{SB["launch"]} kedai pertama kunci RM{SB["m"]} sebulan</p>'
+    else:
+        tag = f'<p class="sbx-launch sbx-launch-sg rise" id="sb-launch" style="animation-delay:.32s"><b>{FLAGS["sg"]}Harga Singapura</b>S${SB["yf"]} setahun, lebih kurang S${SB["per"]} sebulan</p>'
+    return btn, tag
 
 
 def _ms_rcard():
@@ -219,10 +274,10 @@ def ms_body():
           <p class="lede rise" style="animation-delay:.12s">Pelanggan imbas, tekan beberapa jawapan, dan AI sediakan draf ulasan dalam kata-kata mereka sendiri untuk mereka siarkan. Dalam beberapa saat itu juga, mereka sertai keahlian kedai anda. Tak perlu muat turun app.</p>
           {sb_wins_html(MS_WINS)}
           <div class="btn-row rise" style="animation-delay:.28s">
-            <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">Mula dengan RM{SB['m']} sebulan</a>
+            {ms_hero_cta(MY)[0]}
             <a class="btn btn-ghost btn-lg" href="#cara">Lihat cara ia berfungsi</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.32s"><b>Harga pelancaran</b>{SB['launch']} kedai pertama kunci RM{SB['m']} sebulan</p>
+          {ms_hero_cta(MY)[1]}{sb_sg_tpl('sb-cta', ms_hero_cta(SG)[0])}{sb_sg_tpl('sb-launch', ms_hero_cta(SG)[1])}
           <ul class="sbx-chips rise" style="animation-delay:.36s">{chips}</ul>
           <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="Platform yang disokong">{plats}</div>
         </div>
@@ -284,18 +339,9 @@ def ms_body():
     </section>
 
     <section class="tile tile-dark" id="plans">
-      <div class="wrap">
-        {head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')}
-        <div class="plans">
-          {_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')}
-          {_ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True)}
-        </div>
-        <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
-        <div class="offer" data-rv>
-          <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, RM{MEM['m']} sebulan atau RM{MEM['ytotal']} setahun.</span></div>
-          <a class="btn btn-ghost btn-sm" href="/membership">Lihat Keahlian</a>
-        </div>
-      </div>
+      <div class="wrap sbp-in" id="sb-plans-in">
+        {ms_plans_inner(MY)}
+      </div>{sb_sg_tpl('sb-plans-in', '<div class="wrap sbp-in sbp-in-sg" id="sb-plans-in">' + ms_plans_inner(SG) + '</div>')}
     </section>
 
 {sb_grow_html(MS_GROW, CONV)}

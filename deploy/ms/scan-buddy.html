@@ -137,10 +137,10 @@
           <p class="lede rise" style="animation-delay:.12s">Pelanggan imbas, tekan beberapa jawapan, dan AI sediakan draf ulasan dalam kata-kata mereka sendiri untuk mereka siarkan. Dalam beberapa saat itu juga, mereka sertai keahlian kedai anda. Tak perlu muat turun app.</p>
           <ul class="sbx-wins rise" style="animation-delay:.2s"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b>Lebih banyak ulasan tulen</b><span>Google, Xiaohongshu, Facebook dan lain-lain</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Lebih ramai pengikut</b><span>Instagram, TikTok, Facebook dan Xiaohongshu, dengan satu tekan</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>Lebih ramai pelanggan setia</b><span>Keahlian kad cop: hadiah hari jadi, baucar kunjungan semula, kempen kedai</span></div></li></ul>
           <div class="btn-row rise" style="animation-delay:.28s">
-            <a class="btn btn-primary btn-lg" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Mula dengan RM99 sebulan</a>
+            <a class="btn btn-primary btn-lg" id="sb-cta" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Mula dengan RM99 sebulan</a>
             <a class="btn btn-ghost btn-lg" href="#cara">Lihat cara ia berfungsi</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.32s"><b>Harga pelancaran</b>100 kedai pertama kunci RM99 sebulan</p>
+          <p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Harga pelancaran</b>100 kedai pertama kunci RM99 sebulan</p><template data-sg-for="sb-cta"><a class="btn btn-primary btn-lg" id="sb-cta" href="https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'SGD'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Mula dengan S$50 sebulan</a></template><template data-sg-for="sb-launch"><p class="sbx-launch sbx-launch-sg rise" id="sb-launch" style="animation-delay:.32s"><b><svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>Harga Singapura</b>S$488 setahun, lebih kurang S$41 sebulan</p></template>
           <ul class="sbx-chips rise" style="animation-delay:.36s"><li>Tiada app perlu dimuat turun</li><li>BM, English &amp; 中文</li><li>Lebih kurang 1 minit untuk pelanggan</li><li>Batal bila-bila masa</li></ul>
           <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="Platform yang disokong"><span class="sbx-plat sbx-plat-google">Google</span><span class="sbx-plat sbx-plat-xiaohongshu">Xiaohongshu</span><span class="sbx-plat sbx-plat-facebook">Facebook</span><span class="sbx-plat sbx-plat-instagram">Instagram</span><span class="sbx-plat sbx-plat-tiktok">TikTok</span><span class="sbx-plat sbx-plat-dianping">Dianping</span></div>
         </div>
@@ -266,22 +266,37 @@
     </section>
 
     <section class="tile tile-dark" id="plans">
-      <div class="wrap">
+      <div class="wrap sbp-in" id="sb-plans-in">
+        
         <div class="sec-head"><div data-rv><div class="eyebrow">Pelan Scan Buddy</div><h2 class="h2">Harga pelancaran. <span class="accent">Dikunci untuk 100 kedai pertama.</span></h2></div><p class="lede" data-rv style="margin-top:18px">100 kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.</p></div>
+        <div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k">Pelan tahunan, sebulan</p>
+            <p class="sbv-big"><span class="sbv-cur">RM</span><b data-count>74</b><span class="sbv-unit">/bulan</span></p>
+            <p class="sbv-meal">Lebih kurang harga sekali makan.</p>
+            <p class="sbv-math">RM888 dibayar sekali setahun. RM888 ÷ 12 bulan = RM74 sebulan.</p>
+            <p class="sbv-alt">Lebih suka bayar bulanan? RM99 sebulan, batal bila-bila masa.</p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h">Apa yang harga sekali makan sebulan boleh buat untuk kedai anda</p>
+            <ul class="sbv-list"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b>Lebih banyak ulasan sebenar</b><span>Pelanggan sebenar menulisnya di Google, Facebook, Xiaohongshu dan Dianping, dalam kata-kata mereka sendiri.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Lebih ramai pengikut</b><span>Satu tekan untuk ikuti Facebook, Instagram, TikTok dan Xiaohongshu anda.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>Lebih ramai pelanggan datang semula</b><span>Kad cop ahli dan tawaran hari jadi buat mereka kembali. Ganjaran untuk kunjungan, bukan untuk ulasan.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><div><b>Kad kongsi</b><span>Poster perayaan dan kad WhatsApp yang anda dan pelanggan boleh kongsi dengan kawan.</span></div></li></ul>
+            <p class="sbv-honest">Peluang yang lebih baik untuk lebih banyak jualan dan lebih banyak promosi mulut ke mulut. Hasil bergantung pada kedai anda dan sekerap mana pasukan anda menjemput pelanggan, jadi tiada siapa boleh menjamin jualan atau kedudukan.</p>
+          </div>
+        </div>
         <div class="plans">
           <div class="plan" data-rv>
             <div class="plan-top"><span class="plan-name">Bulanan</span><span class="plan-flag">Harga pelancaran</span></div>
             <div class="plan-price"><span class="plan-cur">RM</span>99<span class="plan-unit">/bulan</span></div>
             <p class="plan-note">Dibayar setiap bulan. Batal bila-bila masa.</p>
             <ul class="ticks"><li>Ulasan Google</li><li>Hantaran Xiaohongshu</li><li>Ulasan Facebook</li><li>Ulasan Dianping (大众点评)</li><li>Butang follow: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Kad cop keahlian dan tawaran hari jadi</li><li>AI tulis ulasan dalam 4 bahasa</li><li>Jejak imbasan</li></ul>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Mula bulanan</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Mula bulanan</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
           </div>
           <div class="plan plan-best" data-rv>
             <div class="plan-top"><span class="plan-name">Tahunan</span><span class="plan-flag">Jimat RM300 (25%)</span></div>
             <div class="plan-price"><span class="plan-cur">RM</span>888<span class="plan-unit">/tahun</span></div>
             <p class="plan-note">Lebih kurang RM74 sebulan. <s>RM1,188</s></p>
             <ul class="ticks"><li>Ulasan Google</li><li>Hantaran Xiaohongshu</li><li>Ulasan Facebook</li><li>Ulasan Dianping (大众点评)</li><li>Butang follow: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Kad cop keahlian dan tawaran hari jadi</li><li>AI tulis ulasan dalam 4 bahasa</li><li>Jejak imbasan</li></ul>
-            <a class="btn btn-primary" href="https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02" data-sb-pay onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Langgan tahunan</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
+            <a class="btn btn-primary" href="https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Langgan tahunan</a><p class="plan-secure">Pembayaran selamat melalui Stripe</p>
           </div>
         </div>
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener">Urus langganan saya</a></p>
@@ -289,7 +304,43 @@
           <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, RM350 sebulan atau RM3,000 setahun.</span></div>
           <a class="btn btn-ghost btn-sm" href="/membership">Lihat Keahlian</a>
         </div>
-      </div>
+      </div><template data-sg-for="sb-plans-in"><div class="wrap sbp-in sbp-in-sg" id="sb-plans-in"><div class="sbp-sg" role="note"><svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg><p>Anda di Singapura, jadi harga di sini kini dalam dolar Singapura (S$) dan butang membayar dalam S$.</p><span class="sbp-sg-act"><a class="btn btn-primary btn-sm" href="/sg/scan-buddy">Buka halaman Singapura</a><button type="button" class="sbp-sg-my" data-sb-my>Tunjuk harga Malaysia (RM)</button></span></div>
+        <div class="sec-head"><div data-rv><div class="eyebrow">Pelan Scan Buddy</div><h2 class="h2">Harga mudah, <span class="accent">dalam dolar Singapura.</span></h2></div><p class="lede" data-rv style="margin-top:18px">Setiap ciri ada dalam kedua-dua pelan. Bayar bulanan, atau bayar tahunan untuk lebih jimat.</p></div>
+        <div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k">Pelan tahunan, sebulan</p>
+            <p class="sbv-big"><span class="sbv-cur">S$</span><b>41</b><span class="sbv-unit">/bulan</span></p>
+            <p class="sbv-meal">Lebih kurang harga sekali makan.</p>
+            <p class="sbv-math">S$488 dibayar sekali setahun. S$488 ÷ 12 bulan = lebih kurang S$41 sebulan.</p>
+            <p class="sbv-alt">Lebih suka bayar bulanan? S$50 sebulan, batal bila-bila masa.</p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h">Apa yang harga sekali makan sebulan boleh buat untuk kedai anda</p>
+            <ul class="sbv-list"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b>Lebih banyak ulasan sebenar</b><span>Pelanggan sebenar menulisnya di Google, Facebook, Xiaohongshu dan Dianping, dalam kata-kata mereka sendiri.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Lebih ramai pengikut</b><span>Satu tekan untuk ikuti Facebook, Instagram, TikTok dan Xiaohongshu anda.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>Lebih ramai pelanggan datang semula</b><span>Kad cop ahli dan tawaran hari jadi buat mereka kembali. Ganjaran untuk kunjungan, bukan untuk ulasan.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><div><b>Kad kongsi</b><span>Poster perayaan dan kad WhatsApp yang anda dan pelanggan boleh kongsi dengan kawan.</span></div></li></ul>
+            <p class="sbv-honest">Peluang yang lebih baik untuk lebih banyak jualan dan lebih banyak promosi mulut ke mulut. Hasil bergantung pada kedai anda dan sekerap mana pasukan anda menjemput pelanggan, jadi tiada siapa boleh menjamin jualan atau kedudukan.</p>
+          </div>
+        </div>
+        <div class="plans">
+          <div class="plan" data-rv>
+            <div class="plan-top"><span class="plan-name">Bulanan</span></div>
+            <div class="plan-price"><span class="plan-cur">S$</span>50<span class="plan-unit">/bulan</span></div>
+            <p class="plan-note">Dibayar setiap bulan. Batal bila-bila masa.</p>
+            <ul class="ticks"><li>Ulasan Google</li><li>Hantaran Xiaohongshu</li><li>Ulasan Facebook</li><li>Ulasan Dianping (大众点评)</li><li>Butang follow: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Kad cop keahlian dan tawaran hari jadi</li><li>AI tulis ulasan dalam 4 bahasa</li><li>Jejak imbasan</li></ul>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'SGD'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Mula bulanan</a><p class="plan-secure">Pembayaran selamat melalui Stripe, dalam S$</p>
+          </div>
+          <div class="plan plan-best" data-rv>
+            <div class="plan-top"><span class="plan-name">Tahunan</span><span class="plan-flag">Jimat S$112</span></div>
+            <div class="plan-price"><span class="plan-cur">S$</span>488<span class="plan-unit">/tahun</span></div>
+            <p class="plan-note">Lebih kurang S$41 sebulan.</p>
+            <ul class="ticks"><li>Ulasan Google</li><li>Hantaran Xiaohongshu</li><li>Ulasan Facebook</li><li>Ulasan Dianping (大众点评)</li><li>Butang follow: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Kad cop keahlian dan tawaran hari jadi</li><li>AI tulis ulasan dalam 4 bahasa</li><li>Jejak imbasan</li></ul>
+            <a class="btn btn-primary" href="https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'SGD'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Langgan tahunan</a><p class="plan-secure">Pembayaran selamat melalui Stripe, dalam S$</p>
+          </div>
+        </div>
+        <p class="plans-terms" data-rv>Bayaran kad melalui Stripe, dalam dolar Singapura · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener">Urus langganan saya</a></p>
+        <div class="offer" data-rv>
+          <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, S$150 sebulan atau S$1,500 setahun.</span></div>
+          <a class="btn btn-ghost btn-sm" href="/sg/membership">Lihat Keahlian</a>
+        </div></div></template>
     </section>
 
     <section class="tile sbg" id="grow">

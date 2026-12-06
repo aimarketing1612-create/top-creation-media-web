@@ -1985,8 +1985,12 @@ ty_body = f'''    <section class="hero ty">
       // Count each Stripe payment once for ads (refreshing the page does not count it again).
       var seen; try {{ seen = localStorage.getItem('tcm-paid-' + ref); localStorage.setItem('tcm-paid-' + ref, '1'); }} catch (e) {{}}
       if (seen) return;
-      if (window.gtag) gtag('event', 'purchase', {{ transaction_id: id, currency: 'MYR' }});
-      if (window.fbq) fbq('track', 'Purchase', {{ currency: 'MYR', value: 0 }}, {{ eventID: id }});
+      // Currency: Stripe's redirect does not say what was paid, so it is the currency of the payment link this
+      // browser tapped in the last 2 days (site.js keeps it as tcm-cur: MYR or SGD). Unknown: no currency is sent.
+      var cur = null;
+      try {{ var k = JSON.parse(localStorage.getItem('tcm-cur') || 'null'); if (k && /^(MYR|SGD)$/.test(k.c) && Date.now() - k.t < 2 * 864e5) cur = k.c; }} catch (e) {{}}
+      if (window.gtag) gtag('event', 'purchase', cur ? {{ transaction_id: id, currency: cur }} : {{ transaction_id: id }});
+      if (window.fbq) fbq('track', 'Purchase', cur ? {{ currency: cur, value: 0 }} : {{}}, {{ eventID: id }});
     }})();
     // Scan Buddy: show the invitation code straight away. Without JS (or on any problem) the page above stays as it is.
     // TCM Course + Live has no AI tools, so nothing is set up in Scan Buddy: its Stripe links redirect to
@@ -2126,19 +2130,24 @@ def build_pwa():
 # ---------------------------------------------------------------- Scan Buddy payment links
 def mark_sb_pay():
     """Marks every Scan Buddy payment link (MYR and SGD) with data-sb-pay. site.js adds the reseller reference
-    (client_reference_id=rs_CODE) to these links only, so a reseller never earns on the Membership or a course."""
-    import glob
-    links = [u for u in (PAY.get('sb_m'), PAY.get('sb_y'), PAY_SG.get('sb_m'), PAY_SG.get('sb_y')) if u]
+    (client_reference_id=rs_CODE) to these links only, so a reseller never earns on the Membership or a course.
+    Every Stripe payment link also gets data-cur (MYR or SGD): site.js remembers the currency of the link a
+    visitor taps, and the thank-you page reports the purchase in that currency (Stripe does not tell it)."""
+    import glob, re as _re
+    sb = {u for u in (PAY.get('sb_m'), PAY.get('sb_y'), PAY_SG.get('sb_m'), PAY_SG.get('sb_y')) if u}
+    cur = {u: 'MYR' for u in PAY.values() if u}
+    cur.update({u: 'SGD' for u in PAY_SG.values() if u})
     n = 0
     for f in glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
         h = open(f, encoding='utf8').read()
         new = h
-        for u in links:
-            new = new.replace(f'href="{u}" data-sb-pay', f'href="{u}"').replace(f'href="{u}"', f'href="{u}" data-sb-pay')
+        for u, c in cur.items():
+            mark = f'href="{u}"' + (' data-sb-pay' if u in sb else '') + f' data-cur="{c}"'
+            new = _re.sub(r'(?<![\w-])href="' + _re.escape(u) + r'"(?: data-sb-pay)?(?: data-cur="\w+")?', mark, new)
         if new != h:
             open(f, 'w', encoding='utf8').write(new)
             n += 1
-    print(f'marked Scan Buddy payment links on {n} pages')
+    print(f'marked payment links on {n} pages')
 
 
 # ---------------------------------------------------------------- last pass over every page

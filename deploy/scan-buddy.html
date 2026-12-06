@@ -136,10 +136,10 @@
           <p class="lede rise" style="animation-delay:.12s">Customers scan, tap a few answers, and AI drafts a review in their own words for them to post. In the same few seconds they join your membership. No app to download.</p>
           <ul class="sbx-wins rise" style="animation-delay:.2s"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b>More real reviews</b><span>Google, Xiaohongshu, Facebook and more</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>More followers</b><span>Instagram, TikTok, Facebook and Xiaohongshu, in one tap</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>More repeat customers</b><span>Stamp-card membership: birthday treat, return-visit voucher, shop campaigns</span></div></li></ul>
           <div class="btn-row rise" style="animation-delay:.28s">
-            <a class="btn btn-primary btn-lg" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Start for RM99/month</a>
+            <a class="btn btn-primary btn-lg" id="sb-cta" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Start for RM99/month</a>
             <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.32s"><b>Launch price</b>First 100 shops lock in RM99/month</p>
+          <p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Launch price</b>First 100 shops lock in RM99/month</p><template data-sg-for="sb-cta"><a class="btn btn-primary btn-lg" id="sb-cta" href="https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'SGD'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Start for S$50/month</a></template><template data-sg-for="sb-launch"><p class="sbx-launch sbx-launch-sg rise" id="sb-launch" style="animation-delay:.32s"><b><svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>Singapore price</b>S$488 a year, about S$41 a month</p></template>
           <ul class="sbx-chips rise" style="animation-delay:.36s"><li>No app to download</li><li>4 languages</li><li>About 1 minute for customers</li><li>Cancel anytime</li></ul>
           <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="Supported platforms"><span class="sbx-plat sbx-plat-google">Google</span><span class="sbx-plat sbx-plat-xiaohongshu">Xiaohongshu</span><span class="sbx-plat sbx-plat-facebook">Facebook</span><span class="sbx-plat sbx-plat-instagram">Instagram</span><span class="sbx-plat sbx-plat-tiktok">TikTok</span><span class="sbx-plat sbx-plat-dianping">Dianping</span></div>
         </div>
@@ -187,13 +187,20 @@
             <ol class="sbr-loop"><li><b class="sbr-n">1</b><em>Customers review, post and share</em></li><li><b class="sbr-n">2</b><em>More people see your shop</em></li><li><b class="sbr-n">3</b><em>More people visit</em></li><li><b class="sbr-n">4</b><em>More sales</em></li></ol>
             <p>Every review, note, comment and follow puts your shop in front of new people. Some of them visit, and some of them scan and share too.</p>
           </div>
-          <div class="sbr-price" data-rv>
+          <div class="sbr-price" id="sb-price-card" data-rv>
             <small>Launch price · first 100 shops</small>
-            <strong>RM99<span>/month</span></strong>
-            <p>About RM3.3 a day, less than a cup of coffee. Or RM888 a year (about RM2.4 a day, save RM300).</p>
+            <strong><span class="sbr-cur">RM</span>74<span>/month</span></strong>
+            <p class="sbr-meal">About the price of one meal.</p>
+            <p>That is the yearly plan: RM888 billed once a year, divided by 12 months. Or pay RM99 a month and cancel anytime.</p>
             <p class="sbr-vs">Costs less than one influencer post, and it keeps working every day.</p>
             <a class="btn btn-primary" href="#plans">See plans</a>
-          </div>
+          </div><template data-sg-for="sb-price-card"><div class="sbr-price sbr-price-sg" id="sb-price-card">
+            <small><svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>Singapore price</small>
+            <strong><span class="sbr-cur">S$</span>41<span>/month</span></strong>
+            <p class="sbr-meal">About the price of one meal.</p>
+            <p>That is the yearly plan: S$488 billed once a year, divided by 12 months. Or pay S$50 a month and cancel anytime.</p>
+            <a class="btn btn-primary" href="#plans">See plans</a>
+          </div></template>
         </div>
       </div>
     </section>
@@ -314,22 +321,37 @@
     </section>
 
     <section class="tile tile-dark" id="plans">
-      <div class="wrap">
+      <div class="wrap sbp-in" id="sb-plans-in">
+        
         <div class="sec-head"><div data-rv><div class="eyebrow">Scan Buddy plans</div><h2 class="h2">Launch price. <span class="accent">Locked for the first 100 shops.</span></h2></div><p class="lede" data-rv style="margin-top:18px">The first 100 shops that subscribe keep this price for as long as their subscription stays active.</p></div>
+        <div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k">Yearly plan, per month</p>
+            <p class="sbv-big"><span class="sbv-cur">RM</span><b data-count>74</b><span class="sbv-unit">/month</span></p>
+            <p class="sbv-meal">About the price of one meal.</p>
+            <p class="sbv-math">RM888 is billed once a year. RM888 ÷ 12 months = RM74 a month.</p>
+            <p class="sbv-alt">Prefer to pay monthly? RM99 a month, cancel anytime.</p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h">What one meal a month can do for your shop</p>
+            <ul class="sbv-list"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b>More real reviews</b><span>Real customers write them on Google, Facebook, Xiaohongshu and Dianping, in their own words.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>More followers</b><span>One tap to follow your Facebook, Instagram, TikTok and Xiaohongshu.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>More repeat customers</b><span>A member stamp card and birthday offers bring them back. Rewards are for visits, never for reviews.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><div><b>Share cards</b><span>Festive posters and a WhatsApp card that you and your customers can pass on to friends.</span></div></li></ul>
+            <p class="sbv-honest">A better chance of more sales and more word of mouth. Results depend on your shop and how often your team invites customers, so no one can guarantee sales or rankings.</p>
+          </div>
+        </div>
         <div class="plans">
           <div class="plan" data-rv>
             <div class="plan-top"><span class="plan-name">Monthly</span><span class="plan-flag">Launch price</span></div>
             <div class="plan-price"><span class="plan-cur">RM</span>99<span class="plan-unit">/month</span></div>
             <p class="plan-note">Billed monthly. Cancel anytime.</p>
             <ul class="ticks"><li>Google reviews</li><li>Xiaohongshu posts</li><li>Facebook reviews</li><li>Dianping (大众点评) reviews</li><li>Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Membership stamp card and birthday offers</li><li>AI writes reviews in 4 languages</li><li>Scan tracking</li></ul>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Start monthly</a><p class="plan-secure">Secure checkout by Stripe</p>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Start monthly</a><p class="plan-secure">Secure checkout by Stripe</p>
           </div>
           <div class="plan plan-best" data-rv>
             <div class="plan-top"><span class="plan-name">Yearly</span><span class="plan-flag">Save RM300 (25%)</span></div>
             <div class="plan-price"><span class="plan-cur">RM</span>888<span class="plan-unit">/year</span></div>
             <p class="plan-note">About RM74 a month. <s>RM1,188</s></p>
             <ul class="ticks"><li>Google reviews</li><li>Xiaohongshu posts</li><li>Facebook reviews</li><li>Dianping (大众点评) reviews</li><li>Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Membership stamp card and birthday offers</li><li>AI writes reviews in 4 languages</li><li>Scan tracking</li></ul>
-            <a class="btn btn-primary" href="https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02" data-sb-pay onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Subscribe yearly</a><p class="plan-secure">Secure checkout by Stripe</p>
+            <a class="btn btn-primary" href="https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Subscribe yearly</a><p class="plan-secure">Secure checkout by Stripe</p>
           </div>
         </div>
         <p class="plans-terms" data-rv>Secure payment by Stripe · Cancel subscriptions anytime · <a href="/terms">Terms</a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener">Manage my subscription</a></p>
@@ -342,7 +364,49 @@
           <div><b>Want every tool and every course?</b><span>Scan Buddy is included in the TCM Membership: RM350 a month, or RM3,000 a year.</span></div>
           <a class="btn btn-ghost btn-sm" href="/membership">See the Membership</a>
         </div>
-      </div>
+      </div><template data-sg-for="sb-plans-in"><div class="wrap sbp-in sbp-in-sg" id="sb-plans-in"><div class="sbp-sg" role="note"><svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg><p>You are in Singapore, so the prices here are now in Singapore dollars (S$) and the buttons pay in S$.</p><span class="sbp-sg-act"><a class="btn btn-primary btn-sm" href="/sg/scan-buddy">Open the Singapore page</a><button type="button" class="sbp-sg-my" data-sb-my>Show Malaysia prices</button></span></div>
+        <div class="sec-head"><div data-rv><div class="eyebrow">Scan Buddy plans</div><h2 class="h2">Simple pricing, <span class="accent">in Singapore dollars.</span></h2></div><p class="lede" data-rv style="margin-top:18px">Every feature is in both plans. Pay monthly, or pay yearly for less.</p></div>
+        <div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k">Yearly plan, per month</p>
+            <p class="sbv-big"><span class="sbv-cur">S$</span><b>41</b><span class="sbv-unit">/month</span></p>
+            <p class="sbv-meal">About the price of one meal.</p>
+            <p class="sbv-math">S$488 is billed once a year. S$488 ÷ 12 months = about S$41 a month.</p>
+            <p class="sbv-alt">Prefer to pay monthly? S$50 a month, cancel anytime.</p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h">What one meal a month can do for your shop</p>
+            <ul class="sbv-list"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b>More real reviews</b><span>Real customers write them on Google, Facebook, Xiaohongshu and Dianping, in their own words.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>More followers</b><span>One tap to follow your Facebook, Instagram, TikTok and Xiaohongshu.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>More repeat customers</b><span>A member stamp card and birthday offers bring them back. Rewards are for visits, never for reviews.</span></div></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><div><b>Share cards</b><span>Festive posters and a WhatsApp card that you and your customers can pass on to friends.</span></div></li></ul>
+            <p class="sbv-honest">A better chance of more sales and more word of mouth. Results depend on your shop and how often your team invites customers, so no one can guarantee sales or rankings.</p>
+          </div>
+        </div>
+        <div class="plans">
+          <div class="plan" data-rv>
+            <div class="plan-top"><span class="plan-name">Monthly</span></div>
+            <div class="plan-price"><span class="plan-cur">S$</span>50<span class="plan-unit">/month</span></div>
+            <p class="plan-note">Billed monthly. Cancel anytime.</p>
+            <ul class="ticks"><li>Google reviews</li><li>Xiaohongshu posts</li><li>Facebook reviews</li><li>Dianping (大众点评) reviews</li><li>Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Membership stamp card and birthday offers</li><li>AI writes reviews in 4 languages</li><li>Scan tracking</li></ul>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'SGD'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Start monthly</a><p class="plan-secure">Secure checkout by Stripe</p>
+          </div>
+          <div class="plan plan-best" data-rv>
+            <div class="plan-top"><span class="plan-name">Yearly</span><span class="plan-flag">Save S$112</span></div>
+            <div class="plan-price"><span class="plan-cur">S$</span>488<span class="plan-unit">/year</span></div>
+            <p class="plan-note">About S$41 a month.</p>
+            <ul class="ticks"><li>Google reviews</li><li>Xiaohongshu posts</li><li>Facebook reviews</li><li>Dianping (大众点评) reviews</li><li>Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu</li><li>Membership stamp card and birthday offers</li><li>AI writes reviews in 4 languages</li><li>Scan tracking</li></ul>
+            <a class="btn btn-primary" href="https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag('event', 'begin_checkout', {currency: 'SGD'}); if (window.fbq) fbq('track', 'InitiateCheckout');" target="_blank" rel="noopener">Subscribe yearly</a><p class="plan-secure">Secure checkout by Stripe</p>
+          </div>
+        </div>
+        <p class="plans-terms" data-rv>Secure payment by Stripe, in Singapore dollars · Cancel subscriptions anytime · <a href="/terms">Terms</a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener">Manage my subscription</a></p>
+        <div class="apply">
+          <div class="apply-qr"><img src="/assets/scanbuddy-qr.svg" alt="QR code that opens Scan Buddy" width="132" height="132" loading="lazy" decoding="async"></div>
+          <div><b>Apply as a merchant</b><span>Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://scan.topcreationmedia.com/merchant/register" target="_blank" rel="noopener">Register your shop</a>
+        </div>
+        <div class="offer">
+          <div><b>Want every tool and every course?</b><span>Scan Buddy is included in the TCM Membership: S$150 a month, or S$1,500 a year.</span></div>
+          <a class="btn btn-ghost btn-sm" href="/sg/membership">See the Membership</a>
+        </div>
+      </div></template>
     </section>
 
 

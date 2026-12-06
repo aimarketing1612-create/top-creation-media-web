@@ -198,8 +198,12 @@
       // Count each Stripe payment once for ads (refreshing the page does not count it again).
       var seen; try { seen = localStorage.getItem('tcm-paid-' + ref); localStorage.setItem('tcm-paid-' + ref, '1'); } catch (e) {}
       if (seen) return;
-      if (window.gtag) gtag('event', 'purchase', { transaction_id: id, currency: 'MYR' });
-      if (window.fbq) fbq('track', 'Purchase', { currency: 'MYR', value: 0 }, { eventID: id });
+      // Currency: Stripe's redirect does not say what was paid, so it is the currency of the payment link this
+      // browser tapped in the last 2 days (site.js keeps it as tcm-cur: MYR or SGD). Unknown: no currency is sent.
+      var cur = null;
+      try { var k = JSON.parse(localStorage.getItem('tcm-cur') || 'null'); if (k && /^(MYR|SGD)$/.test(k.c) && Date.now() - k.t < 2 * 864e5) cur = k.c; } catch (e) {}
+      if (window.gtag) gtag('event', 'purchase', cur ? { transaction_id: id, currency: cur } : { transaction_id: id });
+      if (window.fbq) fbq('track', 'Purchase', cur ? { currency: cur, value: 0 } : {}, { eventID: id });
     })();
     // Scan Buddy: show the invitation code straight away. Without JS (or on any problem) the page above stays as it is.
     // TCM Course + Live has no AI tools, so nothing is set up in Scan Buddy: its Stripe links redirect to

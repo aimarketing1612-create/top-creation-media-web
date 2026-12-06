@@ -6,6 +6,7 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
+  var rsCode = null;   // Scan Buddy reseller code (see rsApply near the end)
 
   // ---- Ambient motion (drifting background, hero glow, button light) starts only after the page has loaded,
   // so it can never delay the first paint. Never for reduced-motion visitors.
@@ -374,16 +375,42 @@
   // ---- Editions: a visitor in Singapore on a Malaysian page (or the reverse) gets one small, dismissible
   // banner that points to their own prices. Nobody is redirected, crawlers see the page as it is, and a
   // dismissal is remembered. The country comes from /api/geo (Vercel's x-vercel-ip-country header).
+  // Malaysian Scan Buddy pages (/scan-buddy, /zh/scan-buddy, /ms/scan-buddy) go further for a visitor in
+  // Singapore: they carry inert Singapore versions of the hero button, the price card and the plans
+  // (<template data-sg-for="id">, built from the Singapore prices and S$ payment links), and those replace the
+  // ringgit ones in place, with a clear note at the plans. The static HTML (no JS, crawlers) stays in ringgit.
+  // "Show Malaysia prices" in that note keeps ringgit from then on (tcm-sb-my).
   (function () {
     var sw = document.querySelector('.region[data-edition]');
     if (!sw || !window.fetch) return;
     var here = sw.getAttribute('data-edition'), KEY = 'tcm-geo-x-' + here;
     function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
     function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
-    if (get(localStorage, KEY)) return;
+    function sgSwap() {
+      var tpls = document.querySelectorAll('template[data-sg-for]');
+      if (!tpls.length || !('content' in tpls[0])) return false;
+      if (get(localStorage, 'tcm-sb-my')) return true;   // chose ringgit: no swap and no banner
+      Array.prototype.forEach.call(tpls, function (t) {
+        var old = document.getElementById(t.getAttribute('data-sg-for'));
+        if (!old) return;
+        var frag = t.content.cloneNode(true), el = frag.firstElementChild;
+        if (!el) return;
+        old.parentNode.replaceChild(frag, old);
+        var rv = Array.prototype.slice.call(el.querySelectorAll('[data-rv]'));
+        if (el.hasAttribute('data-rv')) rv.push(el);
+        rv.forEach(function (x) { shown(x, 0); });
+      });
+      root.setAttribute('data-sb-cur', 'sgd');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sb-my]'), function (b) {
+        b.addEventListener('click', function () { set(localStorage, 'tcm-sb-my', '1'); location.reload(); });
+      });
+      rsApply();   // a reseller code reaches the S$ payment links too
+      return true;
+    }
     function show(country) {
       var want = country === 'SG' ? 'sg' : country === 'MY' ? 'my' : '';
-      if (!want || want === here || document.querySelector('.geo')) return;
+      if (want === 'sg' && here === 'my' && sgSwap()) return;
+      if (!want || want === here || document.querySelector('.geo') || get(localStorage, KEY)) return;
       var el = document.createElement('div');
       el.className = 'geo';
       el.setAttribute('role', 'region');
@@ -409,6 +436,17 @@
       show(c);
     }).catch(function () {});
   })();
+
+  // ---- Purchase currency: Stripe sends every buyer to /thank-you without saying which currency was paid, so
+  // the currency of the payment link tapped (data-cur, MYR or SGD, written by the build) is kept for the
+  // thank-you page's purchase event. A thank-you visit without a recent tap reports no currency at all.
+  function keepCur(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-cur]') : null;
+    if (!a) return;
+    try { localStorage.setItem('tcm-cur', JSON.stringify({ c: a.getAttribute('data-cur'), t: Date.now() })); } catch (x) {}
+  }
+  document.addEventListener('click', keepCur, true);
+  document.addEventListener('auxclick', keepCur, true);
 
   // ---- Installable app: service worker + a gentle "add to home screen" card (phones only)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -497,6 +535,7 @@
   // The code is kept for 60 days (first touch: a code already kept wins), added to the Scan Buddy payment links as
   // client_reference_id=rs_RCODE (links marked data-sb-pay by the build; a link that already carries a reference
   // keeps it), and named above the plans. The Scan Buddy webhook attributes the paid shop to that reseller.
+  // rsApply runs again after the Singapore prices are swapped in (above), so the S$ links carry the code too.
   (function () {
     var RE = /^R[A-HJ-NP-Z2-9]{5}$/, KEY = 'tcm-rs', DAYS = 60, now = Date.now(), code = null;
     try {
@@ -508,6 +547,11 @@
       code = q;
       try { localStorage.setItem(KEY, JSON.stringify({ c: q, t: now })); } catch (e) {}
     }
+    rsCode = code;
+    rsApply();
+  })();
+  function rsApply() {
+    var code = rsCode;
     if (!code) return;
     var links = document.querySelectorAll('a[data-sb-pay]');
     Array.prototype.forEach.call(links, function (a) {
@@ -515,14 +559,14 @@
       a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=rs_' + code;
     });
     var plans = document.querySelector('#plans .plans');
-    if (!plans || !links.length) return;
+    if (!plans || !links.length || document.querySelector('#plans .rs-note')) return;
     var lang = document.documentElement.lang || 'en';
     var note = document.createElement('p');
     note.className = 'rs-note';
     note.setAttribute('role', 'note');
     note.textContent = (/^zh/.test(lang) ? '推荐人：代理 ' : lang === 'ms' ? 'Dirujuk oleh penjual semula ' : 'Referred by reseller ') + code;
     plans.parentNode.insertBefore(note, plans);
-  })();
+  }
 
   // ---- Footer year
   var y = document.getElementById('year');
