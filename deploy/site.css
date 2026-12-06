@@ -2501,9 +2501,10 @@ html[lang^="zh"] .chat-q > span{font-size:12.5px;letter-spacing:.06em}
 /* ---- Ambient: the nebula drifts very slowly behind the page (compositor only: one layer, transform).
    html.amb is added by site.js a moment after the page has loaded, so ambient layers never slow the first paint. */
 @media (prefers-reduced-motion:no-preference){
-  .amb body::before{inset:-5%;will-change:transform;animation:nebula 38s ease-in-out infinite alternate}
+  .amb body::before{will-change:transform;animation:nebula 44s ease-in-out infinite}
 }
-@keyframes nebula{from{transform:translate3d(-2.4%,-1.6%,0)}to{transform:translate3d(2.4%,2%,0)}}
+/* starts and ends at rest, and only ever grows, so it never jumps, shifts layout or shows an edge */
+@keyframes nebula{0%,100%{transform:none}50%{transform:translate3d(2.6%,2%,0) scale(1.09)}}
 
 /* ---- Hero entrance: copy rises in order, the visual settles in behind it */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -2545,13 +2546,14 @@ html[lang^="zh"] .chat-q > span{font-size:12.5px;letter-spacing:.06em}
 /* ---- Cards: the same lift everywhere, mouse only; linked cards give under a press */
 :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot){transition:transform var(--t-med) var(--ease-out),box-shadow var(--t-med) var(--ease-out),border-color var(--t-fast) ease}
 @media (hover:hover) and (pointer:fine){
-  :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover{transform:translateY(-4px)}
+  /* the second selector outranks the reveal's resting state (.js [data-rv].in), which used to cancel the lift */
+  :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover,.js [data-rv].in:is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover{transform:translateY(-4px)}
   :is(.plan,.index-col,.sbx-step,.sbx-tip,.wb-card,.wb-tr,.aix-tool,.stepc,.smp-card):hover{border-color:rgba(138,107,255,.55)}
 }
 @media (hover:none){
   :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot,.steps li):hover{transform:none}
 }
-a:is(.svc,.post-card,.work,.sgx-offer,.aix-tool):active,button.work:active{transform:scale(.985)}
+:is(a,button):is(.svc,.post-card,.work,.sgx-offer,.aix-tool):active,.js [data-rv].in:is(a,button):is(.svc,.post-card,.work,.sgx-offer,.aix-tool):active{transform:scale(.985)}
 
 /* ---- Tabs: the chosen tab answers at once, the new panel eases in */
 .seg button,.switch a{-webkit-tap-highlight-color:transparent;transition:background-color var(--t-fast) ease,color var(--t-fast) ease,transform var(--t-press) var(--ease-out)}
@@ -2661,6 +2663,6 @@ details[open] > :not(summary){animation:acc-in .34s var(--ease-out) both}
   .js [data-rv] .ticks li::before{transform:none;transition:none}
   .btn-primary::after{display:none}
   .dd-menu{transition:none}
-  :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover{transform:none}
+  :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover,.js [data-rv].in:is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover,.js [data-rv].in:is(a,button):active{transform:none}
   .btn:active,.btn:hover:active,.seg button:active,.switch a:active{transform:none}
 }
