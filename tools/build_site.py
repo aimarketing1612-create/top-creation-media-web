@@ -308,7 +308,7 @@ def page(slug, title, desc, cur, ld, body, scripts=()):
   <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
   <link rel="stylesheet" href="/site.css">
-  <script>document.documentElement.className='js'</script>
+  <script>document.documentElement.className='js';setTimeout(function(){{if(!window.__tcm)document.documentElement.className=''}},4000)</script>
   {TRACK}
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
