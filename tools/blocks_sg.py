@@ -56,7 +56,6 @@ FOOT_SG = f'''<footer class="foot">
       <a href="/sg/ai-classes">AI Classes</a>
       <a href="/sg/membership">Membership</a>
       <a href="/sg/scan-buddy">Scan Buddy</a>
-      <a href="/sg/scan-buddy/reseller">Reseller</a>
       <a href="/marketing-services">Services</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>

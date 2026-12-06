@@ -128,8 +128,7 @@ def nav(cur, slug='', rg=None):
 # ---------------------------------------------------------------- editions (Malaysia RM / Singapore S$)
 # A Singapore page and its Malaysian twin point at each other (region switch, hreflang, geo banner).
 # Pages without a twin lead to the other edition's front page.
-SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy',
-           'scan-buddy/reseller': 'sg/scan-buddy/reseller'}   # unlisted (tools/blocks_reseller.py)
+SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy'}
 MY_TWIN = {v: k for k, v in SG_TWIN.items()}
 FLAGS = {
     'sg': '<svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>',
@@ -1733,7 +1732,6 @@ def build_seo_files(pages):
         links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n' for l, u in alternates(slug))
         rows.append(f'  <url>\n    <loc>{SITE}{ms_slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n{links}  </url>\n')
     for key, loc in (('scan-buddy/reseller.html', 'scan-buddy/reseller'), ('zh/scan-buddy/reseller.html', 'zh/scan-buddy/reseller'),
-                     ('sg/scan-buddy/reseller.html', 'sg/scan-buddy/reseller'), ('zh/sg/scan-buddy/reseller.html', 'zh/sg/scan-buddy/reseller'),
                      ('ms/scan-buddy/reseller.html', 'ms/scan-buddy/reseller')):
         h = hashlib.sha1(open(os.path.join(OUT, key), 'rb').read()).hexdigest()
         if state.get(key, [None])[0] != h:
