@@ -131,7 +131,7 @@ class Tr(HTMLParser):
             elif k == 'href' and tag == 'link' and a.get('rel') == 'canonical':
                 v = zh_href_abs(v)
             elif k == 'href' and tag == 'link' and 'fonts.googleapis.com/css2' in v:
-                v = v.replace('&display=swap', '&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap')
+                v = v.replace('&display=swap', '&family=Noto+Sans+SC:wght@400;500;700&display=swap')
             elif k == 'href' and tag == 'link' and a.get('rel') == 'manifest':
                 v = '/manifest-zh.webmanifest'
             elif k == 'href' and tag == 'link':
@@ -224,7 +224,8 @@ def build_all():
     global sg_page
     os.makedirs(os.path.join(OUT, 'zh'), exist_ok=True)
     missing.clear()
-    files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')) + glob.glob(os.path.join(OUT, 'sg', '*.html')))
+    files = sorted(glob.glob(os.path.join(OUT, '*.html')) + glob.glob(os.path.join(OUT, 'insights', '*.html')) + glob.glob(os.path.join(OUT, 'sg', '*.html'))
+                   + glob.glob(os.path.join(OUT, 'scan-buddy', '*.html')) + glob.glob(os.path.join(OUT, 'sg', 'scan-buddy', '*.html')))   # unlisted reseller pages
     for f in files:
         name = os.path.relpath(f, OUT)
         if name in ('404.html', 'thank-you.html', 'offline.html'):   # one bilingual 404 page, served by Vercel for any unknown path

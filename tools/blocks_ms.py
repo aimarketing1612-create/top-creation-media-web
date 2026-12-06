@@ -241,6 +241,23 @@ def ms_body():
       </div>
     </section>
 
+    <section class="tile tile-dark" id="staff">
+      <div class="wrap">
+        {head('Petua kakitangan: latih pasukan dalam 5 minit', 'Petua kakitangan', 'Kedai yang dapat paling banyak ulasan buat satu perkara mudah: kakitangan menjemput pelanggan pada masa yang tepat.')}
+        <div class="sbx-staff-photos">
+          <figure data-rv>{_photo('staff', 'Kakitangan kafe menunjuk ke arah dirian kod QR di sebelah terminal kad sementara pelanggan melihatnya')}<figcaption>Di kaunter: tunjukkan semasa mereka membayar</figcaption></figure>
+          <figure data-rv>{_photo('table', 'Dirian kod QR kecil di atas meja restoran, di sebelah sepinggan nasi lemak dan teh tarik ais')}<figcaption>Di meja: dirian kecil yang boleh diimbas sambil duduk</figcaption></figure>
+        </div>
+        <div class="sbx-staff sbx-staff-np">
+          <div class="sbx-tips">
+            <div class="sbx-tip" data-rv><h3>Di mana hendak letak</h3><ul class="ticks"><li>Di kaunter atau sebelah terminal kad</li><li>Dirian kecil di setiap meja</li><li>Pada menu, resit dan beg bungkus</li><li>Di pintu masuk atau ruang menunggu</li></ul></div>
+            <div class="sbx-tip" data-rv><h3>Bila hendak minta</h3><ul class="ticks"><li>Bila pelanggan kata sedap atau puas hati</li><li>Semasa membayar dan memulangkan baki</li><li>Selepas rawatan, kelas atau servis selesai</li></ul></div>
+          </div>
+        </div>
+        <p class="sbx-note sbx-rule" data-rv>Jemput setiap pelanggan dengan cara yang sama, sama ada pengalaman mereka baik atau tidak. Jangan beri diskaun atau hadiah sebagai tukaran ulasan: Google dan platform lain melarangnya.</p>
+      </div>
+    </section>
+
     <section class="tile tile-dark" id="plans">
       <div class="wrap">
         {head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')}

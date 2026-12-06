@@ -422,6 +422,37 @@
     window.addEventListener('appinstalled', function () { set('tcm-app-snooze', Date.now() + 3650 * 864e5); track('pwa_installed'); });
   })();
 
+  // ---- Scan Buddy reseller (代理) link: scan.topcreationmedia.com/p/RCODE opens a Scan Buddy page with ?rs=RCODE.
+  // The code is kept for 60 days (first touch: a code already kept wins), added to the Scan Buddy payment links as
+  // client_reference_id=rs_RCODE (links marked data-sb-pay by the build; a link that already carries a reference
+  // keeps it), and named above the plans. The Scan Buddy webhook attributes the paid shop to that reseller.
+  (function () {
+    var RE = /^R[A-HJ-NP-Z2-9]{5}$/, KEY = 'tcm-rs', DAYS = 60, now = Date.now(), code = null;
+    try {
+      var kept = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (kept && RE.test(kept.c) && now - kept.t < DAYS * 864e5) code = kept.c;
+    } catch (e) {}
+    var m = /[?&]rs=([^&#]*)/.exec(location.search), q = m ? decodeURIComponent(m[1]).toUpperCase() : '';
+    if (!code && RE.test(q)) {
+      code = q;
+      try { localStorage.setItem(KEY, JSON.stringify({ c: q, t: now })); } catch (e) {}
+    }
+    if (!code) return;
+    var links = document.querySelectorAll('a[data-sb-pay]');
+    Array.prototype.forEach.call(links, function (a) {
+      if (/[?&]client_reference_id=/.test(a.href) || !/^https:\/\/buy\.stripe\.com\//.test(a.href)) return;
+      a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=rs_' + code;
+    });
+    var plans = document.querySelector('#plans .plans');
+    if (!plans || !links.length) return;
+    var lang = document.documentElement.lang || 'en';
+    var note = document.createElement('p');
+    note.className = 'rs-note';
+    note.setAttribute('role', 'note');
+    note.textContent = (/^zh/.test(lang) ? '推荐人：代理 ' : lang === 'ms' ? 'Dirujuk oleh penjual semula ' : 'Referred by reseller ') + code;
+    plans.parentNode.insertBefore(note, plans);
+  })();
+
   // ---- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

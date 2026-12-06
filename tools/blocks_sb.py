@@ -400,6 +400,10 @@ def sb_staff():
     return f'''    <section class="tile tile-dark" id="staff">
       <div class="wrap">
         {head(esc(Z('Staff tips: 5 minutes to train your team', '员工小贴士：5 分钟教会团队')), esc(Z('Staff tips', '员工小贴士')), esc(Z('Shops that get the most reviews do one simple thing: a staff member invites the customer at the right moment.', '评价最多的店家都做了一件简单的事：员工在对的时机邀请顾客。')))}
+        <div class="sbx-staff-photos">
+          <figure data-rv>{_photo('staff', Z('A café staff member points to the QR stand beside the card terminal while a customer looks at it', '咖啡店员工指着刷卡机旁的二维码立牌，顾客正在看'))}<figcaption>{esc(Z('At the cashier: point to it when they pay', '收银台：结账时顺手指一下'))}</figcaption></figure>
+          <figure data-rv>{_photo('table', Z('A small QR stand on a restaurant table next to a plate of nasi lemak and iced teh tarik', '餐厅桌上的小型二维码立牌，旁边是一盘椰浆饭和冰拉茶'))}<figcaption>{esc(Z('On the table: a small stand they can scan while seated', '餐桌上：放个小立牌，坐着就能扫'))}</figcaption></figure>
+        </div>
         <div class="sbx-staff sbx-staff-np">
           <div class="sbx-tips">
             <div class="sbx-tip" data-rv><h3>{esc(Z('Where to place it', '放在哪里'))}</h3><ul class="ticks">{places}</ul></div>
@@ -519,7 +523,7 @@ SB_FAQ = [
        '评价和贴文：Google、Facebook、大众点评、Shopee（适合在你 Shopee 店买过的顾客）、小红书、Lemon8、Threads、TikTok，以及 Instagram 限时动态图片制作。小红书、Lemon8、Threads 和 IG 限时动态可一键发布；Google、Facebook、大众点评、Shopee 和 TikTok 会自动复制文案并打开 App，因为这些平台不允许预先填入文字。一键关注支持 Facebook、Instagram、小红书、TikTok、Threads 和 Lemon8。')),
     (Z('How does Scan Buddy help with Xiaohongshu?', 'Scan Buddy 怎样帮店家做小红书？'),
      Z('Scan Buddy hands the photos, a title and the text to the Xiaohongshu app, so the customer only checks the note and posts it. 100 Xiaohongshu photo templates help their photos look ready to share. It suits Malaysian shops that want to be found by Chinese-speaking locals and tourists who search Xiaohongshu before they visit.',
-       'Scan Buddy 会把照片、标题和内文直接带进小红书 App，顾客只要确认笔记就能发布。100 款小红书照片模板让照片一套就好看。很适合想被出门前会先搜小红书的本地华人和游客找到的马来西亚店家。')),
+       'Scan Buddy 会把照片、标题和内文直接带进小红书 App，顾客只要确认笔记就能发布。100 款小红书照片模板让照片一套就好看。很适合想让本地华人和游客在出门前搜小红书时找到自己的马来西亚店家。')),
     (Z('Which languages does Scan Buddy support?', 'Scan Buddy 支持哪些语言？'),
      Z('The customer page works in English, Simplified Chinese, Traditional Chinese and Bahasa Melayu, and AI writes the draft in the language the customer chooses. The merchant dashboard is in English or Chinese.',
        '顾客页面有英文、简体中文、繁体中文和马来文，AI 会用顾客选择的语言写草稿。商家后台有英文和中文。')),

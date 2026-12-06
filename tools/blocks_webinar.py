@@ -28,9 +28,9 @@ WB_LEARN_IMG = {'sparkles': ('/assets/samples/poster-boba.webp', Z('AI-made post
 WB_AGENDA = [('0–10', Z('Where AI saves you the most time', 'AI 最能帮你省时间的地方')), ('10–40', Z('Live demo: content, ads and follow-up', '现场示范：内容、广告与跟进')),
              ('40–60', Z('Q&A with our trainers', '导师真人问答'))]
 WB_TEAM = [('emma', 'Emma', Z('AI & Marketing Director', 'AI 与营销总监')), ('mac', 'Mac', Z('SEO & AI Strategist', 'SEO 与 AI 策略师')),
-           ('jess', 'Jess', Z('HR & Media Advertising Manager', '人事与媒体广告经理')), ('marcus', 'Marcus', Z('Planning & Operation Consultant', '策划与营运顾问'))]
+           ('jess', 'Jess', Z('HR & Media Advertising Manager', '人力资源与媒体广告经理')), ('marcus', 'Marcus', Z('Planning & Operation Consultant', '策划与运营顾问'))]
 WB_LEARN = [
-    ('sparkles', Z('Make a month of content in one afternoon', '一个下午做完一个月的内容'), Z('The prompts and tools we use to plan posts, write captions and make videos with AI.', '我们用来规划贴文、写文案、做视频的 AI 指令和工具。')),
+    ('sparkles', Z('Make a month of content in one afternoon', '一个下午做完一个月的内容'), Z('The prompts and tools we use to plan posts, write captions and make videos with AI.', '我们用来规划贴文、写文案、做视频的 AI 提示词和工具。')),
     ('target', Z('Ads that bring enquiries, not just likes', '带来询问的广告，不只是点赞'), Z('How to set up a Meta ad that sends people to your WhatsApp, and which numbers to watch.', '怎样设置把人带到 WhatsApp 的 Meta 广告，以及要看哪几个数字。')),
     ('zap', Z('Follow up every lead, even while you sleep', '睡觉时也能跟进每一个顾客'), Z('A simple AI flow that replies on WhatsApp and reminds you who to call back.', '一个简单的 AI 流程，自动在 WhatsApp 回复，并提醒你该回电给谁。')),
 ]
@@ -58,7 +58,7 @@ WB_PIC = {
 }
 WB_FOR = [Z('Business owners who want more customers without hiring more staff', '想多一些顾客、又不想多请人的老板'),
           Z('Marketing teams that want to work faster with AI', '想用 AI 提高效率的营销团队'),
-          Z('Beginners: no coding or design skills needed', '零基础：不需要会写程式或设计')]
+          Z('Beginners: no coding or design skills needed', '零基础：不需要会写程序或设计')]
 WB_FAQ = [
     (Z('Is the class really free?', '分享会真的免费吗？'), Z('Yes. There is no fee and no card needed. At the end we share how our Live Class and Membership work, for those who want to go further.', '是的，完全免费，也不需要信用卡。最后我们会介绍线下实战班和会员，给想继续深入的人参考。')),
     (Z('Where does the class happen?', '分享会在哪里进行？'), Z('Online. After you sign up, we send the link to your WhatsApp before the class starts.', '线上进行。报名后，我们会在开课前把链接发到你的 WhatsApp。')),
