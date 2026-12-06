@@ -2829,23 +2829,24 @@ html[lang^="zh"] .sbj a{font-size:16.5px;letter-spacing:.02em}
 }
 .sbr-loop li em{text-wrap:balance}
 =======
-/* ---- Floating WhatsApp button: a small speech bubble beside it (site.js adds it about 3 seconds after load,
-   once a week at most; no JS, no bubble). Fixed, so it never moves the page; it steps aside with the button. */
-.wa-tip{position:fixed;right:90px;bottom:25px;z-index:60;display:flex;align-items:center;max-width:calc(100vw - 110px);min-height:48px;border-radius:16px;background:#fff;color:#16123A;box-shadow:0 14px 34px -12px rgba(10,8,30,.7);
-  opacity:0;transform:translateX(10px) scale(.9);transform-origin:right center;transition:opacity .3s var(--ease),transform .45s cubic-bezier(.34,1.56,.64,1)}
-.wa-tip.on{opacity:1;transform:none}
-.wa-tip::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;border-radius:2px;transform:rotate(45deg);pointer-events:none}
-.wa-tip-msg{position:relative;z-index:1;display:block;padding:12px 4px 12px 16px;font-size:16px;font-weight:600;line-height:1.3;color:#16123A;text-decoration:none;border-radius:16px 0 0 16px}
-html[lang^="zh"] .wa-tip-msg{font-size:18px;letter-spacing:.02em}
-.wa-tip-msg:hover{color:#0B6B37}
-.wa-tip-x{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:44px;height:48px;margin:0;padding:0;border:0;border-radius:0 16px 16px 0;background:none;color:#5B5876;cursor:pointer}
-.wa-tip-x span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EEEDF5}
-.wa-tip-x:hover span{background:#E2E0EE;color:#16123A}
-.wa-tip a:focus-visible,.wa-tip-x:focus-visible{outline:3px solid #25D366;outline-offset:-3px}
-.wa-float.is-away ~ .wa-tip,.wa-tip.is-away,body.app-open .wa-tip,body:has(.ty) .wa-tip{opacity:0;transform:translateX(10px) scale(.9);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+/* ---- Floating WhatsApp button: now and then it grows leftwards into a green pill with a short line beside the
+   logo, then folds back (site.js adds .wa-pill and sets the width; no JS, plain round button). Fixed and only as
+   tall as the button, so nothing moves; the line is clipped inside the pill, so it seems to slide out of the logo. */
+.wa-float{place-items:center end;transition:transform .35s var(--ease),opacity .25s var(--ease),width .55s cubic-bezier(.22,1,.36,1);transform-origin:right center}
+.wa-float svg{margin-right:14px}
+.wa-pill{position:absolute;top:0;bottom:0;left:0;right:58px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:999px 0 0 999px;pointer-events:none}
+.wa-pill span{flex:none;padding:0 2px 0 22px;font-size:16px;font-weight:700;line-height:1;letter-spacing:.005em;color:#fff;white-space:nowrap;opacity:0;transform:translateX(12px);transition:opacity .2s var(--ease),transform .4s var(--ease)}
+html[lang^="zh"] .wa-pill span{font-size:17px;letter-spacing:.03em}
+.wa-float.is-open .wa-pill span{opacity:1;transform:none;transition:opacity .35s var(--ease) .12s,transform .5s cubic-bezier(.22,1,.36,1) .05s}
+.wa-float.is-open:hover{transform:none}
+.wa-float.is-open::after{animation:none;opacity:0}
+.wa-float:focus-visible{border-radius:999px;outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #25D366,0 14px 30px -10px rgba(20,18,59,.5)}
 @media (max-width:768px){
-  .wa-tip{right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 88px)}
+  .wa-float svg{margin-right:12.5px}
+  .wa-pill{right:52px}
+  .wa-pill span{padding-left:18px;font-size:15px}
+  html[lang^="zh"] .wa-pill span{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.wa-tip,.wa-tip.on,.wa-float.is-away ~ .wa-tip,.wa-tip.is-away{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.wa-float,.wa-pill span,.wa-float.is-open .wa-pill span{transition:none;transform:none}}
 
 /* ==============================================================

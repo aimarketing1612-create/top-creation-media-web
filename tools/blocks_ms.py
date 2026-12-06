@@ -401,4 +401,5 @@ def ms_scan_buddy_page():
     for en, ms in (("Hi, I'd like a customized package!", 'Hai, saya berminat dengan pakej yang disesuaikan!'),
                    ("Hi, I'd like to know more!", 'Hai, saya nak tahu lebih lanjut!')):
         h = h.replace(wa(en), wa(ms))
+    h = h.replace('rel="noopener" aria-label="Chat with us on WhatsApp"', 'rel="noopener" aria-label="Chat dengan kami di WhatsApp"')   # floating button, read aloud in Malay
     return h
