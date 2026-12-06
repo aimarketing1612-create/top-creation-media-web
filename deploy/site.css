@@ -16,7 +16,8 @@
   --glow:0 0 0 1px rgba(124,77,255,.12),0 14px 34px -14px rgba(124,77,255,.55),0 0 28px -10px rgba(34,211,238,.5);
   --glow-hot:0 0 0 1px rgba(124,77,255,.2),0 20px 46px -12px rgba(124,77,255,.75),0 0 44px -6px rgba(34,211,238,.7);
   --ease:cubic-bezier(.16,1,.3,1);
-  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --cjk:'PingFang SC','Microsoft YaHei','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC';
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,var(--cjk),sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -493,10 +494,12 @@ a.tag:hover{color:#fff}
 /* ---------- Language switch + Chinese type ---------- */
 .nav-links a.lang{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:13.5px;font-weight:700}
 .nav-links a.lang:hover{border-color:#fff;color:#fff}
-html[lang^="zh"]{--zh-serif:'TCM XuanZhen Song','Noto Serif SC','Source Han Serif SC','Songti SC','STSong',serif;--zh-sans:'Plus Jakarta Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
-html[lang^="zh"] body{font-family:var(--zh-serif);font-size:17px;letter-spacing:.02em;line-break:strict}
-html[lang^="zh"] :is(.h1,.h2,.h3,.card-t,.way-t,.col-t,.mod-t,.split .h2,.faq summary,.plan-name,.price-k,.stat-l,.why-list p){font-family:var(--zh-serif);letter-spacing:.04em}
-html[lang^="zh"] .h1{font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:1.3}
+/* Chinese pages use one clear sans stack everywhere (headings and body): Latin and digits from Plus Jakarta Sans,
+   Chinese from Noto Sans SC (Google Fonts, sliced by unicode-range, font-display:swap), then the system sans fonts. */
+html[lang^="zh"]{--zh-sans:'Plus Jakarta Sans','Noto Sans SC','PingFang SC','Microsoft YaHei','Hiragino Sans GB','Source Han Sans SC',system-ui,sans-serif;--font:var(--zh-sans)}
+html[lang^="zh"] body{font-family:var(--zh-sans);font-size:17.5px;line-height:1.8;letter-spacing:0;line-break:strict}
+html[lang^="zh"] :is(.h1,.h2,.h3,.card-t,.way-t,.col-t,.mod-t,.split .h2,.faq summary,.plan-name,.price-k,.stat-l,.why-list p){font-family:var(--zh-sans);letter-spacing:.01em}
+html[lang^="zh"] .h1{font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.3}
 html[lang^="zh"] :is(.h1,.h2) br{display:none}
 html[lang^="zh"] :is(.h1,.h2) .accent{display:inline-block}
 html[lang^="zh"] :is(.h1,.h2,.h3){text-spacing-trim:trim-both;hanging-punctuation:allow-end}
@@ -504,10 +507,10 @@ html[lang^="zh"] .sec-head .h2,html[lang^="zh"] .page-hero .h1,html[lang^="zh"] 
 @media (max-width:560px){html[lang^="zh"] :is(.h2,.page-hero .h1) .accent{display:block}html[lang^="zh"] :is(.h2,.page-hero .h1) .zh-p{display:none}}
 html[lang^="zh"] .hero .h1{font-size:clamp(38px,4.8vw,68px);white-space:nowrap}
 html[lang^="zh"] .mem-h1{font-size:clamp(32px,3.6vw,50px);white-space:normal}
-html[lang^="zh"] .h2{font-weight:900;font-size:clamp(27px,3.1vw,42px);line-height:1.4}
+html[lang^="zh"] .h2{font-weight:700;font-size:clamp(27px,3.1vw,42px);line-height:1.4}
 html[lang^="zh"] .split .h2,html[lang^="zh"] .guarantee .h2{font-size:clamp(25px,2.6vw,34px)}
 html[lang^="zh"] .h3{font-weight:700;font-size:clamp(21px,2.1vw,27px)}
-html[lang^="zh"] .mvp-title{font-family:var(--zh-serif);font-weight:900;font-size:clamp(48px,8vw,116px);letter-spacing:.02em}
+html[lang^="zh"] .mvp-title{font-family:var(--zh-sans);font-weight:700;font-size:clamp(48px,8vw,116px);letter-spacing:.02em}
 html[lang^="zh"] .mvp-title .accent{font-family:'Unbounded',var(--font);letter-spacing:-.02em}
 html[lang^="zh"] .lede{font-size:clamp(16.5px,1.35vw,19px);line-height:1.85}
 html[lang^="zh"] .card-t,html[lang^="zh"] .col-t{font-size:19px;font-weight:700}
@@ -593,7 +596,7 @@ html[lang^="zh"] :is(.lede,.card-d,.col-d,.mod-d,.way-d,.list span,.faq details 
 .nav-links a[aria-current="page"]::before{background:var(--flow);background-size:200% 100%;animation:flow 6s linear infinite;box-shadow:0 0 10px rgba(92,141,255,.8)}
 .subnav a{font-family:'Outfit',var(--font);letter-spacing:.06em}
 .subnav a[aria-current="page"]{box-shadow:inset 0 -2px 0 #5C8DFF}
-html[lang^="zh"] .nav-links > a:not(.btn):not(.lang),html[lang^="zh"] .dd > a{font-family:var(--zh-serif);font-size:15.5px;letter-spacing:.16em;font-weight:700}
+html[lang^="zh"] .nav-links > a:not(.btn):not(.lang),html[lang^="zh"] .dd > a{font-family:var(--zh-sans);font-size:15.5px;letter-spacing:.16em;font-weight:700}
 /* English headings in a geometric face close to the logo's lettering */
 html:not([lang^="zh"]) :is(.h1,.h2,.h3,.way-t,.card-t,.col-t,.mod-t,.plan-price,.member figcaption b){font-family:'Outfit',var(--font)}
 html:not([lang^="zh"]) .h1{font-weight:700;letter-spacing:-.025em}
@@ -908,9 +911,9 @@ html[lang^="zh"] .mvp .split .lede{font-size:clamp(18px,1.4vw,23px)}
 .post-meta>span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink-3);opacity:.6;margin-right:12px}
 .post{max-width:760px;margin:0 auto;font-size:1.08rem;line-height:1.8;color:var(--ink-2)}
 .post>p,.post .post-list,.post .post-table,.post .post-prompt,.post .post-tip{margin:0 0 22px}
-.post-h2{font-family:Outfit,sans-serif;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.25;color:var(--ink);margin:52px 0 18px;letter-spacing:-.01em}
+.post-h2{font-family:'Outfit',var(--font);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.25;color:var(--ink);margin:52px 0 18px;letter-spacing:-.01em}
 .post-tldr{border:1px solid rgba(138,107,255,.45);background:linear-gradient(135deg,rgba(180,85,255,.14),rgba(53,196,240,.08));border-radius:20px;padding:22px 26px;margin:0 0 30px;box-shadow:0 0 40px rgba(138,107,255,.12)}
-.post-tldr b{display:block;font-family:Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#9FD8FF;margin-bottom:8px}
+.post-tldr b{display:block;font-family:'Outfit',var(--font);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#9FD8FF;margin-bottom:8px}
 .post-tldr p{margin:0;color:var(--ink);font-size:1.1rem;line-height:1.75}
 .post-list{padding-left:1.3em}
 .post-list li{margin:0 0 12px;padding-left:.3em}
@@ -919,12 +922,12 @@ html[lang^="zh"] .mvp .split .lede{font-size:clamp(18px,1.4vw,23px)}
 .post-table{overflow-x:auto;border:1px solid rgba(255,255,255,.12);border-radius:16px;-webkit-overflow-scrolling:touch}
 .post-table table{width:100%;border-collapse:collapse;min-width:560px;font-size:.96rem;line-height:1.55}
 .post-table th,.post-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}
-.post-table thead th{font-family:Outfit,sans-serif;color:var(--ink);background:rgba(138,107,255,.14)}
+.post-table thead th{font-family:'Outfit',var(--font);color:var(--ink);background:rgba(138,107,255,.14)}
 .post-table tbody th{color:#B9C8FF;font-weight:600;white-space:nowrap}
 .post-table tbody tr:last-child>*{border-bottom:0}
 .post-prompt{position:relative;border-radius:16px;padding:20px 22px 18px;background:#120A2C;border:1px dashed rgba(53,196,240,.45)}
-.post-prompt span{position:absolute;top:-11px;left:16px;padding:2px 10px;border-radius:999px;background:#35C4F0;color:#0B0620;font:700 .72rem Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.post-prompt p{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;line-height:1.7;color:#DDEBFF}
+.post-prompt span{position:absolute;top:-11px;left:16px;padding:2px 10px;border-radius:999px;background:#35C4F0;color:#0B0620;font:700 .72rem 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase}
+.post-prompt p{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,var(--cjk),monospace;font-size:.92rem;line-height:1.7;color:#DDEBFF}
 .post-tip{padding:16px 20px;border-radius:16px;background:rgba(138,107,255,.10);border:1px solid rgba(138,107,255,.22);color:var(--ink)}
 .post-tip p{margin:0}
 .post-next{margin-top:48px;border-radius:22px;padding:28px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
@@ -940,7 +943,7 @@ html[lang^="zh"] .mvp .split .lede{font-size:clamp(18px,1.4vw,23px)}
 .post-more{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#9FD8FF}
 @media (prefers-reduced-motion:reduce){.post-card,.post-card:hover{transition:none;transform:none}}
 html[lang^="zh"] .post{line-height:1.95}
-html[lang^="zh"] .post-h2{font-family:"TCM XuanZhen Song","Noto Serif SC",serif}
+html[lang^="zh"] .post-h2{font-family:var(--zh-sans)}
 .page-hero .post-meta{justify-content:center}
 .post-wrap{padding-top:clamp(12px,3vw,40px)}
 /* AI Tools cards: the scaled clip preview must not set the card's minimum width on phones */
@@ -1065,7 +1068,6 @@ html[lang^="zh"] .mvp-head .lede{max-width:none}
 @media (max-width:900px){.smp-grid.g3{grid-template-columns:1fr}.smp-grid.posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.smp-grid.posters figcaption{font-size:12.5px;padding:8px 4px}}
 .hero .mem-h1~.lede{font-size:clamp(19px,1.6vw,25px)}
 .plan-secure{margin-top:10px;font-size:13px;text-align:center;color:var(--ink-3)}
-.smp-img a{display:block;cursor:zoom-in}
 @media (max-width:900px){.smp-grid.flowimgs,.smp-grid.sites{grid-template-columns:1fr}}
 
 /* =================== QA pass: no page may be wider than its screen =================== */
@@ -1116,7 +1118,7 @@ html:not([lang^="zh"]) .result .ticks li::before{width:31px;height:31px}
 .cmp-n{color:var(--ink-3);opacity:.6}
 .cmp .cmp-price td,.cmp .cmp-price th{border-bottom:0;font-weight:700;color:#fff}
 .cmp-note{max-width:980px;margin:16px auto 0;text-align:center;font-size:15.5px;color:var(--ink-2)}
-html[lang^="zh"] .cmp thead th{font-family:var(--zh-serif)}
+html[lang^="zh"] .cmp thead th{font-family:var(--zh-sans)}
 
 /* =================== Membership vs Live Class: premium comparison =================== */
 .cmp{display:none}
@@ -1155,7 +1157,7 @@ html[lang^="zh"] .cmp thead th{font-family:var(--zh-serif)}
 .cx-cta{border-bottom:0;padding:6px 0 30px}
 .cx-cta .btn{width:100%;max-width:220px;justify-content:center}
 .cx-livebtn{background:linear-gradient(90deg,#8A6BFF,#35C4F0) !important;box-shadow:0 14px 34px -12px rgba(53,196,240,.8)}
-html[lang^="zh"] :is(.cx-intro b,.cx-col b){font-family:var(--zh-serif)}
+html[lang^="zh"] :is(.cx-intro b,.cx-col b){font-family:var(--zh-sans)}
 @media (max-width:760px){
   .cx::before,.cx::after{width:42%}
   .cx-head,.cx-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -1221,7 +1223,7 @@ html[lang^="zh"] :is(.cx-intro b,.cx-col b){font-family:var(--zh-serif)}
 .wb-card p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--ink-2)}
 .wb-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .wb-split .banner{margin:0}
-html[lang^="zh"] :is(.wb-form-head b,.wb-card h3,.wb-done h2){font-family:var(--zh-serif)}
+html[lang^="zh"] :is(.wb-form-head b,.wb-card h3,.wb-done h2){font-family:var(--zh-sans)}
 @media (max-width:900px){.wb-grid,.wb-split,.wb-cards{grid-template-columns:minmax(0,1fr)}.wb-hero{padding:40px 16px 56px}.wb-copy{text-align:center}.wb-facts{justify-content:center}.wb-copy .lede{margin-left:auto;margin-right:auto}}
 
 /* Language switch: neon ring that draws the eye, so visitors know they can change language */
@@ -1287,7 +1289,7 @@ html[lang^="zh"] :is(.wb-form-head b,.wb-card h3,.wb-done h2){font-family:var(--
 .wb-tr b{font-size:22px}.wb-tr span{font-size:15px}
 .wb-split .ticks li{font-size:clamp(17px,1.35vw,20px)}
 .wb-cta .h2{font-size:clamp(32px,3.6vw,54px)}
-html[lang^="zh"] :is(.wb-pain h3,.wb-turn .h2){font-family:var(--zh-serif)}
+html[lang^="zh"] :is(.wb-pain h3,.wb-turn .h2){font-family:var(--zh-sans)}
 @media (max-width:1000px){.wb-pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.wb-pains,.wb-turn{grid-template-columns:minmax(0,1fr)}.wb-why-in{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-why-in li:nth-child(3){border-left:0}.wb-why-in li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.wb-turn{text-align:center}}
 /* Pain cards: five cards (3 + 2), highlighted key words and a glowing outline */
@@ -1353,7 +1355,7 @@ body.app-open .wa-float{opacity:0;pointer-events:none;transition:opacity .3s}
 .terms-date{color:var(--ink-3);font-size:15px;margin:0 0 8px}
 .terms-sec{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:96px}
 .terms-sec h2{display:flex;align-items:baseline;gap:14px;margin:0 0 14px;font-size:24px;line-height:1.3;color:var(--ink)}
-.terms-sec h2 span{font-size:14px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.terms-sec h2 > span:first-child{font-size:14px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .terms-sec ul{margin:0;padding-left:20px;display:grid;gap:10px}
 .terms-sec li{font-size:17px;line-height:1.7;color:var(--ink-2)}
 .terms-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:20px 22px;border-radius:18px;background:rgba(157,123,255,.1);border:1px solid rgba(157,123,255,.3)}
@@ -1398,7 +1400,7 @@ body.app-open .wa-float{opacity:0;pointer-events:none;transition:opacity .3s}
 .ty-wa small{font-size:16px;font-weight:600;opacity:.95}
 @keyframes tywa{0%,100%{box-shadow:0 18px 40px -14px rgba(37,211,102,.75),0 0 0 0 rgba(37,211,102,.35)}50%{box-shadow:0 18px 40px -14px rgba(37,211,102,.75),0 0 0 10px rgba(37,211,102,0)}}
 .ty-ref{margin:14px 0 0;font-size:15px;color:var(--ink-3)}
-.ty-ref code{font-family:ui-monospace,Menlo,monospace;color:var(--ink);font-size:15px}
+.ty-ref code{font-family:ui-monospace,Menlo,var(--cjk),monospace;color:var(--ink);font-size:15px}
 .ty-trust{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:15px;color:var(--ink-3)}
 .ty-trust li{display:flex;align-items:center;gap:8px}
 .ty-trust svg{width:18px;height:18px;color:#7FE3F7;flex:none}
@@ -1438,7 +1440,7 @@ body:has(.ty) .wa-float{display:none}
 .ty-code-h b{font-size:clamp(22px,2.8vw,26px);font-weight:800;color:var(--ink)}
 .ty-code-h span{font-size:20px;font-weight:700;color:#7FE3F7}
 .ty-plan{margin:8px 0 0;font-size:16px;color:var(--ink-3)}
-.ty-code{margin:18px auto 0;max-width:420px;padding:16px 10px 16px calc(10px + .22em);border-radius:20px;border:2px dashed rgba(127,227,247,.6);background:rgba(255,255,255,.06);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(46px,13vw,64px);line-height:1.1;font-weight:800;letter-spacing:.22em;color:#fff;user-select:all;-webkit-user-select:all}
+.ty-code{margin:18px auto 0;max-width:420px;padding:16px 10px 16px calc(10px + .22em);border-radius:20px;border:2px dashed rgba(127,227,247,.6);background:rgba(255,255,255,.06);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,var(--cjk),monospace;font-size:clamp(46px,13vw,64px);line-height:1.1;font-weight:800;letter-spacing:.22em;color:#fff;user-select:all;-webkit-user-select:all}
 .ty-copy{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;min-height:52px;padding:10px 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;transition:background-color .2s,border-color .2s}
 .ty-copy svg{width:20px;height:20px}
 .ty-copy:hover{background:rgba(255,255,255,.12)}
@@ -1495,7 +1497,7 @@ body:has(.ty) .wa-float{display:none}
   .post-table table,.post-table tbody,.post-table tr,.post-table th,.post-table td{display:block;width:100%}
   .post-table thead{display:none}
   .post-table tbody tr{margin:0 0 14px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
-  .post-table tbody th{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid rgba(255,255,255,.1);color:var(--ink);font-family:Outfit,sans-serif;font-size:1.05rem;background:none!important}
+  .post-table tbody th{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid rgba(255,255,255,.1);color:var(--ink);font-family:'Outfit',var(--font);font-size:1.05rem;background:none!important}
   .post-table td{padding:6px 0;border:0;background:none!important}
   .post-table td::before{content:attr(data-l-c);display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#9FD8FF;margin-bottom:2px}
   html[lang^="zh"] .post-table td::before{letter-spacing:.04em;text-transform:none}
@@ -1605,6 +1607,11 @@ html[lang^="zh"] .l-en{display:none!important}
 .sbx-step-poster{align-items:center;padding:18px}
 .sbx-step-poster img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
 .sbx-staff-np{grid-template-columns:minmax(0,1fr)}
+.sbx-staff-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.sbx-staff-photos figure{margin:0;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.sbx-staff-photos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.sbx-staff-photos figcaption{padding:14px 18px 16px;font-size:16px;font-weight:600;line-height:1.45;color:var(--ink-2)}
+@media (max-width:700px){.sbx-staff-photos{grid-template-columns:1fr;gap:14px}.sbx-staff-photos img{aspect-ratio:16/10}}
 .sbx-staff-np .sbx-tips{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .sbr-card{border-radius:22px;background:#fff;color:#1a1530;box-shadow:0 30px 60px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);padding:18px 20px}
@@ -1857,7 +1864,7 @@ a.sgx-offer-big:hover{border-color:transparent;box-shadow:var(--glow-hot)}
 .sgx-go svg{transition:transform .35s var(--ease)}
 .sgx-offer:hover .sgx-go svg{transform:translateX(5px)}
 .sgx-offer-big .sgx-go{margin-top:26px;padding-top:0;min-height:52px;padding:0 28px;border-radius:999px;background:linear-gradient(90deg,#8A6BFF,#35C4F0);box-shadow:0 10px 24px -10px rgba(92,141,255,.8)}
-html[lang^="zh"] .sgx-name{font-family:var(--zh-serif);letter-spacing:.04em}
+html[lang^="zh"] .sgx-name{font-family:var(--zh-sans);letter-spacing:.01em}
 
 /* ---------- /sg why TCM: a list with hairlines, not cards ---------- */
 .sgx-why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
@@ -1872,7 +1879,7 @@ html[lang^="zh"] .sgx-name{font-family:var(--zh-serif);letter-spacing:.04em}
 .sgx-why-row .ico svg{width:23px;height:23px}
 .sgx-why-row dt{font-family:'Outfit',var(--font);font-size:clamp(19px,1.6vw,22px);font-weight:700;line-height:1.25;color:var(--ink)}
 .sgx-why-row dd{margin-top:6px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:58ch}
-html[lang^="zh"] .sgx-why-row dt{font-family:var(--zh-serif)}
+html[lang^="zh"] .sgx-why-row dt{font-family:var(--zh-sans)}
 
 /* ---------- /sg/ai-classes: the Live Class and its price ---------- */
 .sgx-live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);max-width:1120px;margin:0 auto;border-radius:28px;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#FF7AF0,#8A6BFF 50%,#35C4F0) border-box;box-shadow:var(--glow);overflow:hidden}
@@ -2434,9 +2441,43 @@ html[lang="ms"] .sbg-h{font-size:clamp(40px,6.8vw,92px)}
   .rsl-renew strong{font-size:60px}
   .rsl-calc-card{padding:24px 22px}
   .rsl-terms .terms-sec h3{font-size:19px}
+  .rsl-chips{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 /* "Referred by reseller R…" above the Scan Buddy plans, when a reseller link brought the visitor (site.js) */
 .rs-note{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:0 auto 22px;padding:8px 16px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);font-size:14.5px;font-weight:700;color:var(--ink)}
 .rs-note::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 10px rgba(52,211,153,.9)}
 .rsl-dash .sbr-illu,.rsl-ads-card .sbr-illu{position:absolute;top:-14px;right:18px;left:auto;bottom:auto;margin:0}
 .rsl-lead{list-style:none;margin-left:-20px}
+
+/* =================== Chinese legibility (every /zh page, and Chinese inside English pages) ===================
+   Visitors are often 40-50: one clear sans stack (Noto Sans SC webfont, sliced and font-display:swap, then PingFang /
+   Microsoft YaHei), no negative tracking on Chinese, nothing tiny, medium weight for small text. */
+body [lang|="zh"]{font-family:'Plus Jakarta Sans',var(--cjk),system-ui,sans-serif;letter-spacing:0}
+html[lang^="zh"] body :is(h1,h2,h3,h4,.h1,.h2,.h3,.post-h2,.work-title,.mem-h1,.cx-intro b,.cx-col b,.sbx-h1b,.sbx-owner b,.steps b){letter-spacing:.01em}
+html[lang^="zh"] body .post-hero .h1{letter-spacing:.01em}
+html[lang^="zh"] body :is(h1,h2,h3,.h1,.h2,.h3) :is(.accent,.nb,span,b,em){letter-spacing:inherit}
+/* body copy a step larger, with relaxed line height */
+html[lang^="zh"] :is(.card-d,.col-d,.mod-d,.way-d,.list span,.faq details p,.stepc-b,.plan-note,.cmp-note,.sbx-note,.pc-not){font-size:16.5px;line-height:1.8}
+html[lang^="zh"] .post :is(td,th){font-size:16px;line-height:1.75}
+/* small text: never under 14px, and medium weight so the strokes do not look thin */
+html[lang^="zh"] :is(.plans-terms,.plan-secure,.rsl-calc-note,.sgx-when,.wb-note,.cmp-note,.sbr-count,.post-meta,time,small){font-weight:500}
+html[lang^="zh"] :is(.plans-terms,.plan-secure,.rsl-calc-note,.sgx-when){font-size:15px;line-height:1.75}
+html[lang^="zh"] .wb-note{font-size:14px}
+html[lang^="zh"] :is(.region-k,.mod-k,.way-k,.sgx-kick,.plan-flag,.sbr-illu,.rsl-calc-k,.rsl-renew-k,.rsl-cap,.rsl-table thead th,.aix-status){font-size:14px}
+html[lang^="zh"] :is(.crumbs,.sbx-top .crumbs){font-size:14px}
+html[lang^="zh"] :is(.sbx-facts dt,.post-tldr b,.promise-seal span,.post-prompt span){font-size:14px;letter-spacing:.08em}
+html[lang^="zh"] .subnav a{font-size:14.5px;letter-spacing:.04em}
+html[lang^="zh"] .cx-livehead em{font-size:12px;letter-spacing:.04em}
+html[lang^="zh"] :is(.clip-tag,.clip-cap){font-size:12.5px}
+html[lang^="zh"] :is(dt,dd){letter-spacing:0}
+html[lang^="zh"] :is(.sbr-card small,.sbr-mini small){font-size:13.5px}
+html[lang^="zh"] .sbx-wins li span{letter-spacing:0}
+/* Chinese terms/privacy headings: build_zh wraps the heading text in .nb spans, so keep it one inline run after the number */
+html[lang^="zh"] .terms-sec h2{display:block}
+html[lang^="zh"] .terms-sec h2 > span:first-child{margin-right:12px}
+/* build_zh wraps Chinese phrases in span.nb (to avoid bad line breaks). Descendant rules written for English markup
+   such as ".cshot figcaption span" or ".post-prompt span" must not restyle those phrases: they always read as plain
+   text of their parent (same size, weight, colour, inline). */
+html[lang^="zh"] span.nb{display:inline;position:static;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;-webkit-text-fill-color:inherit;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;width:auto;height:auto}
+html[lang^="zh"] .chat-q > span{font-size:12.5px;letter-spacing:.06em}
+@media (max-width:560px){html[lang^="zh"] .wb-h1 .accent{display:block}html[lang^="zh"] .wb-h1 .zh-p{display:none}}

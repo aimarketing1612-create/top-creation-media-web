@@ -112,7 +112,7 @@ def terms_body():
         <div class="terms-key rise" style="animation-delay:.25s">
           <div><b>{esc(Z('Cancel anytime', '随时取消'))}</b><span>{esc(Z('No lock-in, no fee', '没有绑约，没有取消费'))}</span></div>
           <div><b>{esc(Z('Secure payment', '安全付款'))}</b><span>{esc(Z('Processed by Stripe', '由 Stripe 处理'))}</span></div>
-          <div><b>{esc(Z('Learn it, guaranteed', '保证学会'))}</b><span>{esc(Z('Malaysian Live Class: free retake or 1-to-1', '马来西亚线下班：免费重上或一对一'))}</span></div>
+          <div><b>{esc(Z('Learn it, guaranteed', '保证学会'))}</b><span>{esc(Z('Malaysian Live Class: free retake or 1-to-1', '马来西亚线下实战班：免费重上或一对一'))}</span></div>
         </div>
       </div>
     </section>

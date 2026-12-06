@@ -405,7 +405,7 @@ sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
 
 def sg_live_section():
     href, track = SG.link('live', SG.msg['live']), SG.track('live')
-    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe", "由 Stripe 安全结账"))}</p>' if SG.pay.get('live') else ''
+    secure = f'<p class="plan-secure">{esc(Z("Secure checkout by Stripe", "由 Stripe 安全付款"))}</p>' if SG.pay.get('live') else ''
     return f'''    <section class="tile tile-raise" id="live">
       <div class="wrap">
         <div class="sgx-live" data-rv>

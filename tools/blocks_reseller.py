@@ -176,7 +176,7 @@ def rsl_terms(t, rg):
               '潜在客户只能用来销售 Scan Buddy，绝不可用于其他产品或服务，也绝不可出售、分享或转交给任何人。',
               'Gunakan prospek hanya untuk menjual Scan Buddy. Jangan sekali-kali menggunakannya untuk produk atau perkhidmatan lain, dan jangan menjual, berkongsi atau menyerahkannya kepada sesiapa.'),
             t("Handle leads under Malaysia's Personal Data Protection Act (PDPA) and, for Singapore leads, Singapore's PDPA: keep them secure, delete every lead and every copy when the ads plan ends or you leave the Programme, and confirm the deletion to TCM if asked.",
-              '必须依照马来西亚个人资料保护法令（PDPA）处理潜在客户资料，新加坡的潜在客户则依照新加坡的 PDPA：妥善保管；广告计划结束或你退出本计划时，删除所有潜在客户资料及副本；TCM 要求时须确认已删除。',
+              '必须依照马来西亚《2010 年个人资料保护法》（PDPA）处理潜在客户资料，新加坡的潜在客户则依照新加坡《个人资料保护法》（PDPA）：妥善保管；广告计划结束或你退出本计划时，删除所有潜在客户资料及副本；TCM 要求时须确认已删除。',
               'Kendalikan prospek mengikut Akta Perlindungan Data Peribadi (PDPA) Malaysia dan, bagi prospek di Singapura, PDPA Singapura: simpan dengan selamat, padam setiap prospek dan setiap salinan apabila pelan iklan tamat atau anda keluar daripada Program, dan sahkan pemadaman kepada TCM jika diminta.'),
             t('TCM may cancel the ads plan if 30 days pass with no new paid shop.',
               '如果连续 30 天没有新的付费商家，TCM 可以取消广告计划。',

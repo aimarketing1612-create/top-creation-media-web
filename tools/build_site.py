@@ -1528,7 +1528,7 @@ def _adate(a):
 
 def _date_txt(iso):
     d = _dt.date.fromisoformat(iso)
-    return INS.T(d.strftime('%-d %b %Y'), f'{d.year}年{d.month}月{d.day}日')
+    return INS.T(d.strftime('%-d %b %Y'), f'{d.year} 年 {d.month} 月 {d.day} 日')
 
 
 for _a in INS.ARTICLES:

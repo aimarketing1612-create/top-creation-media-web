@@ -163,7 +163,7 @@ CHAT_SAMPLES = [
       Z('Unusual: clause 9.2 lets the supplier raise prices with 7 days notice. Ask to change this to 60 days.', '不寻常：第 9.2 条允许供应商提前 7 天通知就涨价，建议要求改为 60 天。')]),
     ('Gemini', Z('Enquiries sorted into a sheet', '把询问整理成表格'),
      Z('Read last month\'s enquiry emails in Gmail and build a Google Sheet: name, what they asked, budget, and whether we replied.', '读取上个月 Gmail 里的询问邮件，整理成 Google 表格：姓名、询问内容、预算、是否已回复。'),
-     [Z('Done. 46 enquiries added to "Enquiries, October".', '完成。已把 46 个询问加入「十月询问」表格。'),
+     [Z('Done. 46 enquiries added to "Enquiries, October".', '完成。已把 46 个询问加入“十月询问”表格。'),
       Z('31 asked about pricing, 9 about delivery, 6 about bulk orders.', '31 个问价格，9 个问配送，6 个问批发。'),
       Z('8 have not been replied to. I marked them in red.', '有 8 个还没回复，我已经用红色标出来。')]),
 ]
@@ -248,7 +248,7 @@ def sg_copy(s):
 
 def module_samples(rg=None):
     L = (lambda x: x) if (rg or MY) is MY else sg_copy   # sample prices, places and hashtags follow the edition
-    lbl = {k: esc(v) for k, v in dict(prompt=Z('Prompt', '指令'), hook=Z('Hook', '开头'), body=Z('Body', '内容'), cta=Z('CTA', '行动呼吁'), tags=Z('Hashtags', '话题标签')).items()}
+    lbl = {k: esc(v) for k, v in dict(prompt=Z('Prompt', '提示词'), hook=Z('Hook', '开头'), body=Z('Body', '内容'), cta=Z('CTA', '行动呼吁'), tags=Z('Hashtags', '话题标签')).items()}
     chat = '<div class="smp-grid g3">' + ''.join(
         f'''<div class="smp-card" data-rv><div class="smp-k">{tool}</div><h3 class="smp-t">{esc(t)}</h3>
           <div class="chat-q"><span>{lbl["prompt"]}</span><p>{esc(L(q))}</p></div><div class="chat-a">{"".join(f"<p>{esc(L(x))}</p>" for x in a)}</div></div>''' for tool, t, q, a in CHAT_SAMPLES) + '</div>'
@@ -424,7 +424,7 @@ def _yearly_note(rg, plan):
 
 def _secure(rg, pay, cls=''):
     """The small line under a plan button: card checkout by Stripe, or WhatsApp while that plan has no payment link."""
-    t = Z('Secure checkout by Stripe', '由 Stripe 安全结账') if rg.pay.get(pay) else Z('Opens WhatsApp to arrange payment', '打开 WhatsApp 安排付款')
+    t = Z('Secure checkout by Stripe', '由 Stripe 安全付款') if rg.pay.get(pay) else Z('Opens WhatsApp to arrange payment', '打开 WhatsApp 安排付款')
     return f'<p class="plan-secure{" " + cls if cls else ""}">{esc(t)}</p>'
 
 
@@ -531,7 +531,7 @@ def learn_ways(rg=None):
     cards = [
         card('pk-course', COURSE_NAME, Z('Entry plan', '入门配套'), Z('Choose this to learn online, at your own pace.', '想在线上按自己的步调学，选这个。'), C['m'], mo,
              Z('or ' + rg.cur + C['ytotal'] + ' a year. No AI tools.', '或每年 ' + rg.cur + C['ytotal'] + '。不含 AI 工具。'), COURSE_FEATS[:3],
-             _btn(rg, 'course_m', Z('Start Course + Live', '开始课程＋直播'), 'btn-ghost') + sub(esc(Z('Secure checkout by Stripe ·', '由 Stripe 安全结账 ·') if rg.pay.get('course_m') else Z('Opens WhatsApp to arrange payment ·', '打开 WhatsApp 安排付款 ·')) + ' ' + yearly)),
+             _btn(rg, 'course_m', Z('Start Course + Live', '开始课程＋直播'), 'btn-ghost') + sub(esc(Z('Secure checkout by Stripe ·', '由 Stripe 安全付款 ·') if rg.pay.get('course_m') else Z('Opens WhatsApp to arrange payment ·', '打开 WhatsApp 安排付款 ·')) + ' ' + yearly)),
         card('pk-live plan-live', Z('Live Class', '线下实战班'), Z('In person', '线下上课') if rg is MY else Z('3 + 3 months', '3 + 3 个月'), live_pick, rg.live['price'], Z('/6 months', '/6 个月'),
              Z('One payment. Includes 6 months of the Membership.', '一次付清，已包含 6 个月会员。'), live_feats[:3],
              _btn(rg, 'live', Z('Join the Live Class', '报名线下实战班'), 'btn-primary') + _secure(rg, 'live')),
