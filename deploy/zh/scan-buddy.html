@@ -134,12 +134,12 @@
           <div class="eyebrow">好评 · 粉丝 · 会员</div></div>
           <h1 class="h1 rise" style="animation-delay:.05s"><span class="sbx-h1a"><span class="nb">一个二维码，</span></span> <span class="sbx-h1b"><span class="nb">带来更多好评、</span><span class="nb">粉丝和</span></span> <span class="accent"><span class="nb">回头客</span></span></h1>
           <p class="lede rise" style="animation-delay:.12s"><span class="nb">顾客扫码、</span><span class="nb">点选几个答案，</span><span class="nb">AI 用他自己的话写好评价，</span><span class="nb">由他自己发布。</span><span class="nb">同样几秒钟，</span><span class="nb">他就加入了你的会员。</span><span class="nb">不用下载 App。</span></p>
-          <ul class="sbx-wins rise" style="animation-delay:.2s"><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b><span class="nb">更多真实好评</span></b><span><span class="nb">Google、</span><span class="nb">小红书、</span><span class="nb">Facebook 等平台</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b><span class="nb">更多粉丝</span></b><span><span class="nb">一键关注 Instagram、</span><span class="nb">TikTok、</span><span class="nb">Facebook 和小红书</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b><span class="nb">更多回头客</span></b><span><span class="nb">会员集章卡：</span><span class="nb">生日礼、</span><span class="nb">回访优惠券、</span><span class="nb">店铺活动</span></span></div></li></ul>
+          <ul class="sbx-wins rise" style="animation-delay:.2s"><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b><span class="nb">更多真实评价</span></b><span><span class="nb">Google、</span><span class="nb">小红书、</span><span class="nb">Facebook 等平台</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b><span class="nb">更多粉丝</span></b><span><span class="nb">一键关注 Instagram、</span><span class="nb">TikTok、</span><span class="nb">Facebook 和小红书</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b><span class="nb">更多回头客</span></b><span><span class="nb">会员集章卡：</span><span class="nb">生日礼、</span><span class="nb">回访优惠券、</span><span class="nb">店铺活动</span></span></div></li></ul>
           <div class="btn-row rise" style="animation-delay:.28s">
-            <a class="btn btn-primary btn-lg" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;MYR&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">每月只要 RM99，马上开始</a>
+            <a class="btn btn-primary btn-lg" id="sb-cta" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;MYR&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">每月只要 RM99，马上开始</a>
             <a class="btn btn-ghost btn-lg" href="#how">看看怎么运作</a>
           </div>
-          <p class="sbx-launch rise" style="animation-delay:.32s"><b><span class="nb">开业价</span></b><span class="nb">前 100 家店锁定每月 RM99</span></p>
+          <p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b><span class="nb">开业价</span></b><span class="nb">前 100 家店锁定每月 RM99</span></p><template data-sg-for="sb-cta"><a class="btn btn-primary btn-lg" id="sb-cta" href="https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;SGD&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">每月只要 S$50，马上开始</a></template><template data-sg-for="sb-launch"><p class="sbx-launch sbx-launch-sg rise" id="sb-launch" style="animation-delay:.32s"><b><svg class="flag" viewbox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg><span class="nb">新加坡价格</span></b><span class="nb">每年 S$488，</span><span class="nb">约每月 S$41</span></p></template>
           <ul class="sbx-chips rise" style="animation-delay:.36s"><li><span class="nb">不用下载 App</span></li><li><span class="nb">4 种语言</span></li><li><span class="nb">顾客约 1 分钟完成</span></li><li><span class="nb">随时取消</span></li></ul>
           <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="支持的平台"><span class="sbx-plat sbx-plat-google">Google</span><span class="sbx-plat sbx-plat-xiaohongshu">小红书</span><span class="sbx-plat sbx-plat-facebook">Facebook</span><span class="sbx-plat sbx-plat-instagram">Instagram</span><span class="sbx-plat sbx-plat-tiktok">TikTok</span><span class="sbx-plat sbx-plat-dianping">大众点评</span></div>
         </div>
@@ -187,13 +187,20 @@
             <ol class="sbr-loop"><li><b class="sbr-n">1</b><em><span class="nb">顾客评价、</span><span class="nb">发笔记、</span><span class="nb">分享</span></em></li><li><b class="sbr-n">2</b><em><span class="nb">更多人看到你的店</span></em></li><li><b class="sbr-n">3</b><em><span class="nb">更多人上门</span></em></li><li><b class="sbr-n">4</b><em><span class="nb">营业额增加</span></em></li></ol>
             <p><span class="nb">每一则评价、</span><span class="nb">笔记、</span><span class="nb">留言和关注，</span><span class="nb">都让新的人看到你的店。</span><span class="nb">其中一些人会上门，</span><span class="nb">再扫码分享，</span><span class="nb">循环越转越大。</span></p>
           </div>
-          <div class="sbr-price" data-rv>
+          <div class="sbr-price" id="sb-price-card" data-rv>
             <small>开业价 · 前 100 家店</small>
-            <strong>RM99<span>/月</span></strong>
-            <p><span class="nb">大约每天 RM3.3，</span><span class="nb">比一杯咖啡还便宜。</span><span class="nb">年付 RM888（约每天 RM2.4，</span><span class="nb">省 RM300）。</span></p>
+            <strong><span class="sbr-cur">RM</span>74<span>/月</span></strong>
+            <p class="sbr-meal"><span class="nb">大约一餐饭的钱。</span></p>
+            <p><span class="nb">这是年付配套：</span><span class="nb">RM888 一年付一次，</span><span class="nb">除以 12 个月。</span><span class="nb">也可以每月付 RM99，</span><span class="nb">随时取消。</span></p>
             <p class="sbr-vs"><span class="nb">比请网红发一篇文还便宜，</span><span class="nb">而且每天都在帮你带客。</span></p>
             <a class="btn btn-primary" href="#plans">查看配套</a>
-          </div>
+          </div><template data-sg-for="sb-price-card"><div class="sbr-price sbr-price-sg" id="sb-price-card">
+            <small><svg class="flag" viewbox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>新加坡价格</small>
+            <strong><span class="sbr-cur">S$</span>41<span>/月</span></strong>
+            <p class="sbr-meal"><span class="nb">大约一餐饭的钱。</span></p>
+            <p><span class="nb">这是年付配套：</span><span class="nb">S$488 一年付一次，</span><span class="nb">除以 12 个月。</span><span class="nb">也可以每月付 S$50，</span><span class="nb">随时取消。</span></p>
+            <a class="btn btn-primary" href="#plans">查看配套</a>
+          </div></template>
         </div>
       </div>
     </section>
@@ -314,22 +321,37 @@
     </section>
 
     <section class="tile tile-dark" id="plans">
-      <div class="wrap">
+      <div class="wrap sbp-in" id="sb-plans-in">
+        
         <div class="sec-head"><div data-rv><div class="eyebrow">Scan Buddy 配套</div><h2 class="h2"><span class="nb">开业价</span><span class="accent"><span class="nb">前 100 家店锁定</span></span></h2></div><p class="lede" data-rv style="margin-top:18px"><span class="nb">前 100 家订阅的店，</span><span class="nb">只要订阅不中断，</span><span class="nb">就一直保持这个价格。</span></p></div>
+        <div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k"><span class="nb">年付配套，</span><span class="nb">平均每月</span></p>
+            <p class="sbv-big"><span class="sbv-cur">RM</span><b data-count>74</b><span class="sbv-unit"><span class="nb">/月</span></span></p>
+            <p class="sbv-meal"><span class="nb">大约一餐饭的钱。</span></p>
+            <p class="sbv-math"><span class="nb">年付 RM888，</span><span class="nb">一年付一次。</span>RM888 ÷ 12 个月 = 每月 RM74。</p>
+            <p class="sbv-alt"><span class="nb">想按月付？</span><span class="nb">每月 RM99，</span><span class="nb">随时可以取消。</span></p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h"><span class="nb">每月一餐饭的钱，</span><span class="nb">能为你的店做什么</span></p>
+            <ul class="sbv-list"><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b><span class="nb">更多真实评价</span></b><span><span class="nb">真实顾客用自己的话，</span><span class="nb">写在 Google、</span><span class="nb">Facebook、</span><span class="nb">小红书和大众点评。</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b><span class="nb">更多粉丝</span></b><span><span class="nb">顾客一键关注你的 Facebook、</span><span class="nb">Instagram、</span><span class="nb">TikTok 和小红书。</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b><span class="nb">更多回头客</span></b><span><span class="nb">会员集章卡和生日优惠，</span><span class="nb">让顾客再回来。</span><span class="nb">奖励只看到店消费，</span><span class="nb">从不看评价。</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><div><b><span class="nb">分享卡</span></b><span><span class="nb">节日海报和 WhatsApp 分享卡，</span><span class="nb">你和顾客都可以转发给朋友。</span></span></div></li></ul>
+            <p class="sbv-honest"><span class="nb">让你有更大的机会多做生意、</span><span class="nb">多一些口碑。</span>效果要看你的店和员工邀请顾客的次数，<span class="nb">没有人能保证营业额或排名。</span></p>
+          </div>
+        </div>
         <div class="plans">
           <div class="plan" data-rv>
             <div class="plan-top"><span class="plan-name">月付</span><span class="plan-flag">开业价</span></div>
             <div class="plan-price"><span class="plan-cur">RM</span>99<span class="plan-unit">/月</span></div>
             <p class="plan-note"><span class="nb">按月付款，</span><span class="nb">随时可以取消。</span></p>
             <ul class="ticks"><li><span class="nb">Google 评价</span></li><li><span class="nb">小红书笔记</span></li><li><span class="nb">Facebook 评价</span></li><li><span class="nb">大众点评评价</span></li><li><span class="nb">一键关注：</span><span class="nb">Facebook、</span><span class="nb">Instagram、</span><span class="nb">TikTok、</span><span class="nb">小红书</span></li><li><span class="nb">会员集章卡与生日优惠</span></li><li><span class="nb">AI 用 4 种语言写评价</span></li><li><span class="nb">扫码数据追踪</span></li></ul>
-            <a class="btn btn-ghost" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;MYR&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">开始月付</a><p class="plan-secure"><span class="nb">由 Stripe 安全付款</span></p>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;MYR&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">开始月付</a><p class="plan-secure"><span class="nb">由 Stripe 安全付款</span></p>
           </div>
           <div class="plan plan-best" data-rv>
             <div class="plan-top"><span class="plan-name">年付</span><span class="plan-flag">省 RM300（25%）</span></div>
             <div class="plan-price"><span class="plan-cur">RM</span>888<span class="plan-unit">/年</span></div>
             <p class="plan-note"><span class="nb">约每月 RM74。</span><s>RM1,188</s></p>
             <ul class="ticks"><li><span class="nb">Google 评价</span></li><li><span class="nb">小红书笔记</span></li><li><span class="nb">Facebook 评价</span></li><li><span class="nb">大众点评评价</span></li><li><span class="nb">一键关注：</span><span class="nb">Facebook、</span><span class="nb">Instagram、</span><span class="nb">TikTok、</span><span class="nb">小红书</span></li><li><span class="nb">会员集章卡与生日优惠</span></li><li><span class="nb">AI 用 4 种语言写评价</span></li><li><span class="nb">扫码数据追踪</span></li></ul>
-            <a class="btn btn-primary" href="https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02" data-sb-pay onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;MYR&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">订阅年付</a><p class="plan-secure"><span class="nb">由 Stripe 安全付款</span></p>
+            <a class="btn btn-primary" href="https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02" data-sb-pay data-cur="MYR" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;MYR&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">订阅年付</a><p class="plan-secure"><span class="nb">由 Stripe 安全付款</span></p>
           </div>
         </div>
         <p class="plans-terms" data-rv>由 Stripe 安全付款 · 订阅随时可取消 ·<a href="/zh/terms"><span class="nb">条款</span></a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener"><span class="nb">管理我的订阅</span></a></p>
@@ -342,7 +364,49 @@
           <div><b>想要全部工具和全部课程？</b><span>TCM 会员已包含 Scan Buddy：每月 RM350，或每年 RM3,000。</span></div>
           <a class="btn btn-ghost btn-sm" href="/zh/membership">了解会员</a>
         </div>
-      </div>
+      </div><template data-sg-for="sb-plans-in"><div class="wrap sbp-in sbp-in-sg" id="sb-plans-in"><div class="sbp-sg" role="note"><svg class="flag" viewbox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg><p><span class="nb">你在新加坡，</span>所以这里的价格已换成新加坡元（S$），<span class="nb">付款按钮也以新币付款。</span></p><span class="sbp-sg-act"><a class="btn btn-primary btn-sm" href="/zh/sg/scan-buddy">打开新加坡版页面</a><button type="button" class="sbp-sg-my" data-sb-my>显示马来西亚价格</button></span></div>
+        <div class="sec-head"><div data-rv><div class="eyebrow">Scan Buddy 配套</div><h2 class="h2"><span class="nb">价格简单</span><span class="zh-p">，</span><span class="accent"><span class="nb">以新加坡元计算</span></span></h2></div><p class="lede" data-rv style="margin-top:18px"><span class="nb">两个配套都包含全部功能。</span><span class="nb">可以月付，</span><span class="nb">年付更省。</span></p></div>
+        <div class="sbv" data-rv>
+          <div class="sbv-main">
+            <p class="sbv-k"><span class="nb">年付配套，</span><span class="nb">平均每月</span></p>
+            <p class="sbv-big"><span class="sbv-cur">S$</span><b>41</b><span class="sbv-unit"><span class="nb">/月</span></span></p>
+            <p class="sbv-meal"><span class="nb">大约一餐饭的钱。</span></p>
+            <p class="sbv-math"><span class="nb">年付 S$488，</span><span class="nb">一年付一次。</span>S$488 ÷ 12 个月 ≈ 每月 S$41。</p>
+            <p class="sbv-alt"><span class="nb">想按月付？</span><span class="nb">每月 S$50，</span><span class="nb">随时可以取消。</span></p>
+          </div>
+          <div class="sbv-get">
+            <p class="sbv-get-h"><span class="nb">每月一餐饭的钱，</span><span class="nb">能为你的店做什么</span></p>
+            <ul class="sbv-list"><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><div><b><span class="nb">更多真实评价</span></b><span><span class="nb">真实顾客用自己的话，</span><span class="nb">写在 Google、</span><span class="nb">Facebook、</span><span class="nb">小红书和大众点评。</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b><span class="nb">更多粉丝</span></b><span><span class="nb">顾客一键关注你的 Facebook、</span><span class="nb">Instagram、</span><span class="nb">TikTok 和小红书。</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b><span class="nb">更多回头客</span></b><span><span class="nb">会员集章卡和生日优惠，</span><span class="nb">让顾客再回来。</span><span class="nb">奖励只看到店消费，</span><span class="nb">从不看评价。</span></span></div></li><li><span class="ico" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><div><b><span class="nb">分享卡</span></b><span><span class="nb">节日海报和 WhatsApp 分享卡，</span><span class="nb">你和顾客都可以转发给朋友。</span></span></div></li></ul>
+            <p class="sbv-honest"><span class="nb">让你有更大的机会多做生意、</span><span class="nb">多一些口碑。</span>效果要看你的店和员工邀请顾客的次数，<span class="nb">没有人能保证营业额或排名。</span></p>
+          </div>
+        </div>
+        <div class="plans">
+          <div class="plan" data-rv>
+            <div class="plan-top"><span class="plan-name">月付</span></div>
+            <div class="plan-price"><span class="plan-cur">S$</span>50<span class="plan-unit">/月</span></div>
+            <p class="plan-note"><span class="nb">按月付款，</span><span class="nb">随时可以取消。</span></p>
+            <ul class="ticks"><li><span class="nb">Google 评价</span></li><li><span class="nb">小红书笔记</span></li><li><span class="nb">Facebook 评价</span></li><li><span class="nb">大众点评评价</span></li><li><span class="nb">一键关注：</span><span class="nb">Facebook、</span><span class="nb">Instagram、</span><span class="nb">TikTok、</span><span class="nb">小红书</span></li><li><span class="nb">会员集章卡与生日优惠</span></li><li><span class="nb">AI 用 4 种语言写评价</span></li><li><span class="nb">扫码数据追踪</span></li></ul>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;SGD&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">开始月付</a><p class="plan-secure"><span class="nb">由 Stripe 安全付款</span></p>
+          </div>
+          <div class="plan plan-best" data-rv>
+            <div class="plan-top"><span class="plan-name">年付</span><span class="plan-flag">省 S$112</span></div>
+            <div class="plan-price"><span class="plan-cur">S$</span>488<span class="plan-unit">/年</span></div>
+            <p class="plan-note"><span class="nb">约每月 S$41。</span></p>
+            <ul class="ticks"><li><span class="nb">Google 评价</span></li><li><span class="nb">小红书笔记</span></li><li><span class="nb">Facebook 评价</span></li><li><span class="nb">大众点评评价</span></li><li><span class="nb">一键关注：</span><span class="nb">Facebook、</span><span class="nb">Instagram、</span><span class="nb">TikTok、</span><span class="nb">小红书</span></li><li><span class="nb">会员集章卡与生日优惠</span></li><li><span class="nb">AI 用 4 种语言写评价</span></li><li><span class="nb">扫码数据追踪</span></li></ul>
+            <a class="btn btn-primary" href="https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08" data-sb-pay data-cur="SGD" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;begin_checkout&#x27;, {currency: &#x27;SGD&#x27;}); if (window.fbq) fbq(&#x27;track&#x27;, &#x27;InitiateCheckout&#x27;);" target="_blank" rel="noopener">订阅年付</a><p class="plan-secure"><span class="nb">由 Stripe 安全付款</span></p>
+          </div>
+        </div>
+        <p class="plans-terms" data-rv><span class="nb">由 Stripe 安全付款，</span>以新加坡元计算 · 订阅随时可取消 ·<a href="/zh/terms"><span class="nb">条款</span></a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener"><span class="nb">管理我的订阅</span></a></p>
+        <div class="apply">
+          <div class="apply-qr"><img src="/assets/scanbuddy-qr.svg" alt="打开 Scan Buddy 的二维码" width="132" height="132" loading="lazy" decoding="async"></div>
+          <div><b>申请成为商家</b><span>已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://scan.topcreationmedia.com/merchant/register" target="_blank" rel="noopener">登记你的店</a>
+        </div>
+        <div class="offer">
+          <div><b>想要全部工具和全部课程？</b><span>TCM 会员已包含 Scan Buddy：每月 S$150，或每年 S$1,500。</span></div>
+          <a class="btn btn-ghost btn-sm" href="/zh/sg/membership">了解会员</a>
+        </div>
+      </div></template>
     </section>
 
 
