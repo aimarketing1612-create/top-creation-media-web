@@ -118,7 +118,7 @@
   var waf = document.querySelector('.wa-float');
   if (waf) {
     var blockSel = '.plan,.cx,.sbr-card,.sbr-mini,.sbr-price,.sbx-launch,.price,.compare-scroll,.post-table,form,main .btn,.cta .btn,.aix-price,.ty-card';
-    var blocks = [], waTick = 0;
+    var blocks = [], waTick = 0, tip = null;
     var waCheck = function () {
       waTick = 0;
       var w = window.innerWidth, h = window.innerHeight;
@@ -128,6 +128,16 @@
         away = r.width > 0 && r.right > box.l && r.left < box.r && r.bottom > box.t + 6 && r.top < box.b - 6;
       }
       waf.classList.toggle('is-away', away);
+      if (tip) {   // the bubble also steps aside while it would sit on a plan card, a chart, a form or the geo banner
+        var tb = tip.getBoundingClientRect(), hit = false, list = blocks.concat(Array.prototype.slice.call(document.querySelectorAll('.geo')));
+        for (var j = 0; j < list.length && !hit; j++) {
+          var q = list[j].getBoundingClientRect();
+          hit = q.width > 0 && q.right > tb.left && q.left < tb.right && q.bottom > tb.top + 4 && q.top < tb.bottom - 4;
+        }
+        hit = hit || away || document.body.classList.contains('app-open');
+        tip.classList.toggle('is-away', hit);
+        if (!hit && tip._go) tip._go();   // first moment it can really be seen: start its 8 seconds
+      }
     };
     var waQueue = function () { if (!waTick) waTick = requestAnimationFrame(waCheck); };
     var waInit = function () { blocks = Array.prototype.slice.call(document.querySelectorAll(blockSel)); waCheck(); };
@@ -135,6 +145,57 @@
     window.addEventListener('load', waInit);
     window.addEventListener('scroll', waQueue, { passive: true });
     window.addEventListener('resize', waQueue);
+
+    // ---- A small speech bubble beside it, about 3 seconds after the page has loaded (never earlier, so it costs
+    // the first paint nothing). It hides itself after 8 seconds, has a close button, and once seen it rests for
+    // 7 days on every page. Tapping it is the same as tapping the button (same link and message, same tracking).
+    // Fixed position, added by script: no layout shift, and without JS there is simply no bubble.
+    var TIP_KEY = 'tcm-wa-tip', TIP_DAYS = 7;
+    var tipGet = function () { try { return +localStorage.getItem(TIP_KEY) || 0; } catch (e) { return Date.now() + 1; } };   // no storage: stay quiet
+    var tipRest = function () { try { localStorage.setItem(TIP_KEY, String(Date.now() + TIP_DAYS * 864e5)); } catch (e) {} };
+    waf.addEventListener('click', tipRest);   // they have found the button: no need to point at it
+    var tipShow = function () {
+      if (tipGet() > Date.now() || document.querySelector('.wa-tip') || !waf.getClientRects().length) return;
+      if (document.body.classList.contains('app-open')) return;   // the "add to home screen" card is up
+      var lang = ((waf.closest('[lang]') || root).getAttribute('lang') || 'en').toLowerCase();
+      var L = lang.indexOf('zh') === 0 ? { t: '有疑问？联系我们！', x: '关闭' }
+            : lang.indexOf('ms') === 0 ? { t: 'Ada soalan? Hubungi kami!', x: 'Tutup' }
+            : { t: 'Got questions? Chat with us!', x: 'Close' };
+      tip = document.createElement('div');
+      tip.className = 'wa-tip';
+      tip.setAttribute('role', 'status');
+      var a = document.createElement('a'), x = document.createElement('button');
+      a.className = 'wa-tip-msg'; a.href = waf.href; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = L.t;
+      x.className = 'wa-tip-x'; x.type = 'button'; x.setAttribute('aria-label', L.x);
+      x.innerHTML = '<span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></span>';
+      tip.appendChild(a); tip.appendChild(x);
+      waf.insertAdjacentElement('afterend', tip);
+      var timer = 0, gone = false;
+      var hide = function () {
+        if (gone) return;
+        gone = true; clearTimeout(timer);
+        var el = tip; tip = null;
+        el.classList.remove('on');
+        setTimeout(function () { el.remove(); }, reduce ? 0 : 350);
+      };
+      var later = function (ms) { clearTimeout(timer); timer = setTimeout(hide, ms); };
+      a.addEventListener('click', function (e) {
+        a.href = waf.href;   // whatever the button links to right now
+        if (typeof waf.onclick === 'function') waf.onclick.call(waf, e);
+        hide();
+      });
+      x.addEventListener('click', function () { if (document.activeElement === x) waf.focus(); hide(); });   // keyboard focus lands on the button, not lost
+      tip.addEventListener('mouseenter', function () { clearTimeout(timer); });   // reading it: wait
+      tip.addEventListener('mouseleave', function () { later(3000); });
+      tip.addEventListener('focusin', function () { clearTimeout(timer); });
+      tip.addEventListener('focusout', function () { later(3000); });
+      // It waits, unseen, while it would cover a plan, a form or a banner; the week of rest starts only once it is shown.
+      tip._go = function () { tip._go = null; tipRest(); later(8000); };
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (!tip) return; tip.classList.add('on'); waCheck(); }); });
+    };
+    var tipStart = function () { setTimeout(tipShow, 3000); };
+    if (document.readyState === 'complete') tipStart(); else window.addEventListener('load', tipStart);
   }
 
   // ---- Tabs: <div role="tablist"> buttons[role=tab][aria-controls] + [role=tabpanel]
