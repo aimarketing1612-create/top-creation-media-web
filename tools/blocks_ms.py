@@ -17,12 +17,14 @@ MS_GROW = dict(
     btn='Beritahu apa yang anda perlukan',
     ask='Hai, saya guna (atau nak guna) Scan Buddy. Ini idea ciri untuk kedai saya: ',
     new_t='Baru ditambah',
-    new=['Kongsi ke Lemon8, Threads, TikTok dan Shopee', 'Pembuat IG Story', 'Templat foto', 'Keahlian dengan hadiah hari jadi', 'Baucar kunjungan semula', 'Kempen kedai',
-         'Sertai keahlian dengan Gmail atau telefon, tanpa kod', 'Papan pemuka peniaga dalam Bahasa Melayu', 'Edisi Singapura'],
+    new=[('share', 'Kongsi ke Lemon8, Threads, TikTok dan Shopee'), ('story', 'Pembuat IG Story'), ('image', 'Templat foto'), ('cake', 'Keahlian dengan hadiah hari jadi'),
+         ('ticket', 'Baucar kunjungan semula'), ('megaphone', 'Kempen kedai'), ('userplus', 'Sertai keahlian dengan Gmail atau telefon, tanpa kod'),
+         ('globe', 'Papan pemuka peniaga dalam Bahasa Melayu'), ('pin', 'Edisi Singapura')],
     ref_t='Rujuk sebuah kedai, dapat 1 bulan percuma',
     ref_d='Beri kod rujukan anda kepada pemilik kedai lain. Bila kedai mereka dibuka di Scan Buddy, anda dapat 1 bulan percuma lagi, ditambah secara automatik.',
     ref_btn='Tanya kami di WhatsApp',
     ref_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat 1 bulan percuma).',
+    ref_steps=[('share', 'Kongsi kod anda'), ('shop', 'Kedai mereka dibuka'), ('gift', 'Anda dapat 1 bulan percuma')],
 )
 MS_PER_DAY = f"{SB['m'] / 30:.2f}"
 MS_PER_MONTH_Y = round(SB['y'] / 12)
