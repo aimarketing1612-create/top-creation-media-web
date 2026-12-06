@@ -80,6 +80,8 @@ MS_FAQ = [
      'Tidak. Kamera telefon apa pun boleh imbas kod itu dan halaman terus dibuka di pelayar. Kad cop keahlian juga berfungsi di pelayar, tanpa perlu pasang apa-apa.'),
     ('Platform apa yang disokong?',
      'Ulasan Google, ulasan Facebook, Dianping dan Xiaohongshu, Shopee (untuk pelanggan yang membeli di kedai Shopee anda), Lemon8, Threads, TikTok serta pembuat imej Instagram Story. Xiaohongshu, Lemon8, Threads dan Instagram Story boleh disiarkan dengan satu ketikan; untuk Google, Facebook, Dianping, Shopee dan TikTok, teks disalin dan app dibuka kerana platform itu tidak benarkan teks diisi awal. Butang follow untuk Facebook, Instagram, Xiaohongshu, TikTok, Threads dan Lemon8.'),
+    ('Boleh Scan Buddy bantu media sosial kedai saya sendiri?',
+     'Boleh. Ia sediakan poster perayaan dengan nama kedai dan kod QR anda, tulis hantaran Facebook dan Instagram bulanan daripada pilihan yang paling banyak ditekan pelanggan, serta beri templat nota Xiaohongshu dan kad kongsi WhatsApp. Anda tekan salin dan siarkan sendiri; tiada apa disiarkan secara automatik.'),
     ('Bahasa apa yang disokong?',
      'Halaman pelanggan ada dalam Bahasa Melayu, English, Cina Ringkas dan Cina Tradisional, dan AI tulis draf dalam bahasa yang pelanggan pilih. Papan pemuka peniaga dalam English atau Cina.'),
     ('Adakah Scan Buddy tulis ulasan palsu atau siarkan bagi pihak pelanggan?',
@@ -120,6 +122,27 @@ MS_MEMBER = dict(
           ('calendar', 'Kempen kedai', 'Kempen happy hour, hari biasa, masa terhad dan perayaan untuk ahli anda.')],
     rule='Ganjaran untuk kunjungan, bukan untuk ulasan. Google tidak membenarkan ganjaran untuk ulasan, jadi Scan Buddy asingkan kedua-duanya.',
     cta='Lihat pelan')
+
+
+MS_SOCIAL = dict(
+    id='media-sosial',
+    eyebrow='Baharu · Termasuk dalam Scan Buddy',
+    h_a='Media sosial kedai anda,', h_b='siap dengan satu tekan setiap bulan.',
+    lede='Scan Buddy kini tuliskan hantaran untuk Facebook, Instagram dan Xiaohongshu kedai anda sendiri, dan sediakan poster perayaan. Anda baca, tekan salin, dan siarkan sendiri.',
+    rows=[('gift', 'Poster perayaan', 'Tahun Baru Cina, Hari Raya, Deepavali, Krismas, Hari Kebangsaan dan banyak lagi, dengan nama kedai dan kod QR anda. Kongsi dengan satu tekan, atau cetak A4.'),
+          ('facebook', 'Hantaran Facebook dan Instagram bulanan', 'Ditulis daripada pilihan yang paling banyak ditekan pelanggan bulan ini, serta item istimewa dan tawaran anda. Tekan salin, buka app dan tampal. Ia tidak pernah siarkan bagi pihak anda.'),
+          ('pen', 'Templat nota Xiaohongshu', 'Pengenalan kedai, item istimewa, ucapan perayaan dan lain-lain: tajuk dalam had 20 aksara Xiaohongshu, teks dan hashtag, siap ditulis untuk anda.'),
+          ('qr', 'Kad kongsi WhatsApp', 'Hantar kedai anda kepada kawan, pelanggan tetap dan kumpulan. Mesej sudah ditulis, dengan kad imej dan kod QR anda untuk Status.')],
+    rule='Alat ini hanya membantu anda berkongsi kedai. Ganjaran tidak pernah dikaitkan dengan ulasan, like atau follow.',
+    posters=[('christmas', 'Poster Krismas yang dibuat dalam Scan Buddy untuk kedai demo, dengan ucapan dalam bahasa Cina dan kod QR kedai'),
+             ('cny', 'Poster Tahun Baru Cina yang dibuat dalam Scan Buddy, dengan ucapan Bahasa Melayu dan kod QR kedai'),
+             ('deepavali', 'Poster Deepavali yang dibuat dalam Scan Buddy, dengan ucapan Bahasa Melayu dan kod QR kedai')],
+    post=dict(title='Hantaran bulanan', sub='Facebook · Disember',
+              lines=['Terima kasih kepada semua yang singgah di Kopi Luna bulan Disember ini 🙏', 'Kegemaran anda bulan ini: latte karamel ais dan croissant mentega.', 'Krismas hampir tiba. Jemput datang meraikannya bersama kami! 🎄'],
+              btn='Salin & buka Facebook',
+              alt='Ilustrasi hantaran Facebook bulanan yang ditulis Scan Buddy untuk kedai demo, dengan butang Salin & buka Facebook'),
+    chip_x='Tajuk Xiaohongshu', chip_wa='Kongsi di WhatsApp',
+    cap='Poster: reka bentuk sebenar Scan Buddy untuk kedai demo. Kad hantaran: ilustrasi.')
 
 
 def _ms_plan(name, price, unit, note, label, pay, flag='', best=False):
@@ -214,6 +237,8 @@ def ms_body():
     </section>
 
 {sb_member_html(MS_MEMBER)}
+
+{sb_social_html(MS_SOCIAL)}
 
     <section class="tile tile-raise" id="apa">
       <div class="wrap sbx-define">
