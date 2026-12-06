@@ -186,6 +186,80 @@ def sb_member():
     return sb_member_html(SB_MEMBER)
 
 
+# ------------------------------------------------ social media tools for the shop's own accounts (festive posters, monthly
+# post, Xiaohongshu templates, WhatsApp card). The posters are real Scan Buddy output for the demo shop "Kopi Luna"
+# (address line removed); the post card is an illustration. Never promise auto-posting or results here: the owner copies
+# and posts. The Google reply reminder is left out on purpose (its timing is only an estimate).
+def sb_social_html(t):
+    """t carries every string, so the Malay page reuses the same markup."""
+    rows = ''.join(f'<li data-rv>{icon(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['rows'])
+    fan = ''.join(f'<img src="/assets/sb/sb-fest-{k}.webp" alt="{esc(a)}" width="480" height="600" loading="lazy" decoding="async">' for k, a in t['posters'])
+    p = t['post']
+    lines = ''.join(f'<p>{esc(x)}</p>' for x in p['lines'])
+    return f'''    <section class="tile sbs-tile" id="{t['id']}">
+      <div class="wrap sbs">
+        <div class="sbs-copy">
+          <div data-rv>
+            <div class="eyebrow">{esc(t['eyebrow'])}</div>
+            <h2 class="h2">{esc(t['h_a'])} <span class="accent">{esc(t['h_b'])}</span></h2>
+            <p class="lede">{esc(t['lede'])}</p>
+          </div>
+          <ul class="sbm-list sbs-list">{rows}</ul>
+          <p class="sbs-rule" data-rv>{esc(t['rule'])}</p>
+        </div>
+        <div class="sbs-visual" data-rv>
+          <div class="sbs-fan">{fan}</div>
+          <div class="sbr-card sbs-post" role="img" aria-label="{esc(p['alt'])}">
+            <div class="sbs-post-top"><span class="sbr-dot sbr-dot-facebook" aria-hidden="true"></span><div><b>{esc(p['title'])}</b><small>{esc(p['sub'])}</small></div></div>
+            <div class="sbs-post-text" aria-hidden="true">{lines}</div>
+            <span class="sbs-post-btn" aria-hidden="true">{esc(p['btn'])}</span>
+          </div>
+          <ul class="sbs-chips">
+            <li class="sbs-chip sbs-chip-x"><span class="sbr-dot sbr-dot-x" aria-hidden="true"></span><span>{esc(t['chip_x'])}</span><b>9/20</b></li>
+            <li class="sbs-chip sbs-chip-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span>{esc(t['chip_wa'])}</span></li>
+          </ul>
+          <p class="sbs-cap">{esc(t['cap'])}</p>
+        </div>
+      </div>
+    </section>'''
+
+
+def sb_social(rg=None):
+    rg = rg or MY
+    fest = (Z('Chinese New Year, Hari Raya, Deepavali, Christmas, Merdeka and more, with your shop name and QR code. Share in one tap, or print an A4.',
+              '农历新年、开斋节、屠妖节、圣诞节、国庆日等等，海报上有你的店名和二维码。一键分享，也可以下载 A4 打印。') if rg is MY else
+            Z('Chinese New Year, Hari Raya, Deepavali, Christmas and more, with your shop name and QR code. Share in one tap, or print an A4.',
+              '农历新年、开斋节、屠妖节、圣诞节等等，海报上有你的店名和二维码。一键分享，也可以下载 A4 打印。'))
+    return sb_social_html(dict(
+        id='social',
+        eyebrow=Z('New · Included in Scan Buddy', '新功能 · Scan Buddy 已包含'),
+        h_a=Z('Your social media, handled', '你的社交媒体，'), h_b=Z('in one tap each month.', '每个月点一下就搞定。'),
+        lede=Z('Scan Buddy now writes posts for your own Facebook, Instagram and Xiaohongshu, and makes your festive greetings. You read it, tap copy, and post it yourself.',
+               'Scan Buddy 现在会帮你写好自己 Facebook、Instagram 和小红书的贴文，也帮你做好节日海报。你看一遍，按复制，再自己发布。'),
+        rows=[('gift', Z('Festive posters', '节日海报'), fest),
+              ('facebook', Z('A monthly Facebook and Instagram post', '每月 Facebook / IG 贴文'),
+               Z('Written from what your customers tapped most this month, plus your signature items and deals. Tap copy, open the app and paste. It never posts for you.',
+                 '根据这个月顾客点选最多的内容、你的招牌和优惠写好贴文。按复制、打开 App、贴上就好，不会替你自动发布。')),
+              ('pen', Z('Xiaohongshu note templates', '小红书笔记模板'),
+               Z('Shop intro, signature item, festive greeting and more: a title within Xiaohongshu’s 20 characters, the text and hashtags, written for you.',
+                 '探店推荐、招牌推荐、节日问候等模板：20 个字以内的标题、内文和话题标签，都帮你写好。')),
+              ('qr', Z('WhatsApp share card', 'WhatsApp 分享卡'),
+               Z('Send your shop to friends, regulars and groups. The message is already written, with an image card and your QR code for your Status.',
+                 '把你的店发给朋友、熟客和群组。信息已经写好，还有一张带二维码的图片卡，可以放到状态（Status）。'))],
+        rule=Z('These tools only help you share your shop. Rewards are never tied to reviews, likes or follows.', '这些工具只帮你分享你的店。奖励从不和评价、点赞或关注挂钩。'),
+        posters=[('christmas', Z('Christmas poster made in Scan Buddy for a demo shop, with a greeting in Chinese and the shop QR code', 'Scan Buddy 为示范店做的圣诞节海报，有中文祝福和店铺二维码')),
+                 ('cny', Z('Chinese New Year poster made in Scan Buddy, with a Malay greeting and the shop QR code', 'Scan Buddy 做的农历新年海报，有马来文祝福和店铺二维码')),
+                 ('deepavali', Z('Deepavali poster made in Scan Buddy, with a Malay greeting and the shop QR code', 'Scan Buddy 做的屠妖节海报，有马来文祝福和店铺二维码'))],
+        post=dict(title=Z('Monthly post', '每月贴文'), sub=Z('Facebook · December', 'Facebook · 12 月'),
+                  lines=[Z('Thank you to everyone who visited Kopi Luna this December 🙏', '12 月，谢谢每一位来 Kopi Luna 的朋友 🙏'),
+                         Z('Your favourites this month: iced caramel latte and butter croissant.', '这个月大家最爱：冰焦糖拿铁、牛油可颂。'),
+                         Z('Christmas is coming. Come and celebrate with us! 🎄', '圣诞节快到了，欢迎来坐坐！🎄')],
+                  btn=Z('Copy & open Facebook', '复制并打开 Facebook'),
+                  alt=Z('Illustration of a monthly Facebook post written by Scan Buddy for a demo shop, with a Copy and open Facebook button', 'Scan Buddy 为示范店写好的每月 Facebook 贴文示意图，下方是「复制并打开 Facebook」按钮')),
+        chip_x=Z('Xiaohongshu title', '小红书标题'), chip_wa=Z('Share on WhatsApp', '用 WhatsApp 分享'),
+        cap=Z('Posters: real Scan Buddy designs for a demo shop. Post card: illustration.', '海报：Scan Buddy 为示范店做的真实设计。贴文卡片：示意图。')))
+
+
 def sb_hero(rg=None):
     rg = rg or MY
     SB = rg.sb
@@ -524,6 +598,9 @@ SB_FAQ = [
     (Z('How does Scan Buddy help with Xiaohongshu?', 'Scan Buddy 怎样帮店家做小红书？'),
      Z('Scan Buddy hands the photos, a title and the text to the Xiaohongshu app, so the customer only checks the note and posts it. 100 Xiaohongshu photo templates help their photos look ready to share. It suits Malaysian shops that want to be found by Chinese-speaking locals and tourists who search Xiaohongshu before they visit.',
        'Scan Buddy 会把照片、标题和内文直接带进小红书 App，顾客只要确认笔记就能发布。100 款小红书照片模板让照片一套就好看。很适合想让本地华人和游客在出门前搜小红书时找到自己的马来西亚店家。')),
+    (Z('Can Scan Buddy help with my shop’s own social media?', 'Scan Buddy 能帮我做自己店的社交媒体吗？'),
+     Z('Yes. It makes festive posters with your shop name and QR code, writes a monthly Facebook and Instagram post from what your customers tapped most, gives you Xiaohongshu note templates and a WhatsApp share card. You tap copy and post it yourself; nothing is posted automatically.',
+       '可以。它会做好有你店名和二维码的节日海报，根据顾客点选最多的内容写好每月 Facebook 和 Instagram 贴文，还有小红书笔记模板和 WhatsApp 分享卡。你按复制后自己发布，不会自动发布。')),
     (Z('Which languages does Scan Buddy support?', 'Scan Buddy 支持哪些语言？'),
      Z('The customer page works in English, Simplified Chinese, Traditional Chinese and Bahasa Melayu, and AI writes the draft in the language the customer chooses. The merchant dashboard is in English or Chinese.',
        '顾客页面有英文、简体中文、繁体中文和马来文，AI 会用顾客选择的语言写草稿。商家后台有英文和中文。')),
@@ -714,6 +791,8 @@ def sb_page(rg=None):
 {sb_results(rg)}
 
 {sb_member()}
+
+{sb_social(rg)}
 
 {sb_define(rg)}
 

@@ -2666,3 +2666,53 @@ details[open] > :not(summary){animation:acc-in .34s var(--ease-out) both}
   :is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover,.js [data-rv].in:is(.card,.way,.col,.stat,.mod,.svc,.plan,.post-card,.index-col,.sbx-step,.sbx-tip,.wb-pain,.wb-card,.wb-tr,.aix-tool,.sgx-offer,.stepc,.smp-card,.work,.cshot):hover,.js [data-rv].in:is(a,button):active{transform:none}
   .btn:active,.btn:hover:active,.seg button:active,.switch a:active{transform:none}
 }
+
+/* Scan Buddy #social: festive posters, monthly post, Xiaohongshu templates, WhatsApp card (copy left, posters right) */
+.sbs-tile{overflow-x:clip}
+.sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5.5vw,96px);align-items:center}
+.sbs-copy{min-width:0}
+.sbs-copy .h2{font-size:clamp(30px,3.5vw,50px)}
+.sbs-copy .lede{margin-top:18px;max-width:54ch;text-wrap:pretty}
+.sbs-rule{margin-top:22px;padding:14px 18px;border-radius:16px;background:rgba(255,197,49,.09);border:1px solid rgba(255,197,49,.34);font-size:15.5px;line-height:1.55;color:#FFE9B0}
+.sbs-visual{position:relative;width:100%;max-width:560px;justify-self:center;min-width:0}
+.sbs-visual::before{content:"";position:absolute;inset:4% -6% 10%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,92,140,.30),rgba(138,107,255,.18) 55%,transparent 75%)}
+.sbs-fan{display:flex;justify-content:center;align-items:flex-start;padding:8px 4% 0}
+.sbs-fan img{display:block;flex:none;width:40%;height:auto;aspect-ratio:4/5;border-radius:16px;box-shadow:0 26px 50px -22px rgba(0,0,0,.85);transition:transform .6s var(--ease-out)}
+.sbs-fan img:nth-child(1){transform:rotate(-9deg) translate(16%,9%)}
+.sbs-fan img:nth-child(2){position:relative;z-index:2;width:44%}
+.sbs-fan img:nth-child(3){transform:rotate(9deg) translate(-16%,9%)}
+.sbs-visual:hover .sbs-fan img:nth-child(1){transform:rotate(-12deg) translate(10%,8%)}
+.sbs-visual:hover .sbs-fan img:nth-child(3){transform:rotate(12deg) translate(-10%,8%)}
+.sbs-post{position:relative;z-index:3;width:min(360px,74%);margin:-11% 2% 0 auto;padding:16px 18px 18px}
+.sbs-post-top{display:flex;align-items:center;gap:10px}
+.sbs-post-top b{font-size:15.5px;line-height:1.25}
+.sbs-post-text{margin-top:10px;padding:12px 14px;border-radius:14px;background:#F4F2FA}
+.sbs-post-text p{font-size:14.5px;line-height:1.5;color:#2A2440}
+.sbs-post-text p+p{margin-top:6px}
+.sbs-post-btn{display:block;margin-top:12px;padding:11px 14px;border-radius:999px;background:#1877F2;color:#fff;font-size:15px;font-weight:800;text-align:center}
+.sbs-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}
+.sbs-chip{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:8px 14px;border-radius:999px;background:#fff;color:#1A1530;font-size:14px;font-weight:700;box-shadow:0 16px 30px -18px rgba(0,0,0,.8)}
+.sbs-chip .sbr-dot{width:18px;height:18px;border-radius:6px}
+.sbs-chip b{padding:2px 8px;border-radius:999px;background:#FFE4E9;color:#D3123A;font-size:12.5px}
+.sbs-chip-wa svg{width:18px;height:18px;color:#1FA855}
+.sbs-cap{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--ink-3);text-align:right}
+.sbs .nb{white-space:normal}
+html[lang^="zh"] .sbs-copy .h2{font-size:clamp(27px,3vw,42px)}
+html[lang^="zh"] .sbs-copy .h2 .accent{display:block}
+html[lang^="zh"] .sbs-rule{line-height:1.75}
+html[lang^="zh"] .sbs-post-text p{font-size:15px;line-height:1.65}
+html[lang^="zh"] .sbs-cap{font-size:14px}
+@media (max-width:900px){
+  .sbs{grid-template-columns:1fr}
+  .sbs-visual{max-width:480px;order:-1}
+  .sbs-chips{justify-content:center}
+  .sbs-cap{text-align:center}
+}
+@media (max-width:560px){
+  .sbs-fan{padding:4px 5% 0}
+  .sbs-fan img{border-radius:12px}
+  .sbs-post{width:88%;margin:-8% auto 0;padding:14px 14px 16px}
+  .sbs-post-text p{font-size:14px}
+  html[lang^="zh"] .sbs-post-text p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.sbs-fan img{transition:none}}
