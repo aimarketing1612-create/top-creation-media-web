@@ -176,6 +176,7 @@ FOOT = f'''<footer class="foot">
       <a href="/ai-classes">AI Academy</a>
       <a href="/membership">Membership</a>
       <a href="/scan-buddy">Scan Buddy</a>
+      <a href="/scan-buddy/reseller">Reseller</a>
       <a href="/ai-video">AI Video</a>
       <a href="/ai-tools">AI Tools</a>
       <a href="/portfolio">Portfolio</a>
@@ -1731,6 +1732,13 @@ def build_seo_files(pages):
             state[key] = [h, today]
         links = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>\n' for l, u in alternates(slug))
         rows.append(f'  <url>\n    <loc>{SITE}{ms_slug}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n{links}  </url>\n')
+    for key, loc in (('scan-buddy/reseller.html', 'scan-buddy/reseller'), ('zh/scan-buddy/reseller.html', 'zh/scan-buddy/reseller'),
+                     ('sg/scan-buddy/reseller.html', 'sg/scan-buddy/reseller'), ('zh/sg/scan-buddy/reseller.html', 'zh/sg/scan-buddy/reseller'),
+                     ('ms/scan-buddy/reseller.html', 'ms/scan-buddy/reseller')):
+        h = hashlib.sha1(open(os.path.join(OUT, key), 'rb').read()).hexdigest()
+        if state.get(key, [None])[0] != h:
+            state[key] = [h, today]
+        rows.append(f'  <url>\n    <loc>{SITE}{loc}</loc>\n    <lastmod>{state[key][1]}</lastmod>\n  </url>\n')
     json.dump(state, open(state_f, 'w'), indent=1, sort_keys=True)
     with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

@@ -430,4 +430,24 @@
     <xhtml:link rel="alternate" hreflang="zh-SG" href="https://www.topcreationmedia.com/zh/sg/scan-buddy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/scan-buddy"/>
   </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/scan-buddy/reseller</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/zh/scan-buddy/reseller</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/sg/scan-buddy/reseller</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/zh/sg/scan-buddy/reseller</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/ms/scan-buddy/reseller</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
 </urlset>
