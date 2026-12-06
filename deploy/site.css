@@ -2760,8 +2760,6 @@ html[lang^="zh"] .sbr-price .sbr-meal{font-size:23px}
 .sbp-sg p{flex:1 1 300px;min-width:0;font-size:16.5px;font-weight:700;line-height:1.45;color:#fff}
 html[lang^="zh"] .sbp-sg p{font-size:18px;line-height:1.65}
 .sbp-sg-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.sbp-sg-my{font-size:14.5px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
-.sbp-sg-my:hover{color:#fff}
 .sbx-launch-sg{background:rgba(238,37,54,.12);border-color:rgba(255,128,140,.55)}
 .sbx-launch-sg b{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#C8102E}
 .sbx-launch-sg .flag{width:18px;height:12px}

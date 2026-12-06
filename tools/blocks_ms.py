@@ -174,41 +174,37 @@ def ms_value(rg):
         c, per, rg is MY)
 
 
-def ms_plans_inner(rg):
+def ms_plans_inner(rg=MY):
+    """The Malay plans (ringgit). A visitor in Singapore gets the English Singapore plans instead (sb_sg_tpl below):
+    Singapore is English and Chinese only, never Malay."""
     SB, M = rg.sb, rg.mem
-    if rg is MY:
-        h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
-        cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
-                 + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True))
-        terms = 'Bayaran kad melalui Stripe'
-        note = ''
-    else:
-        h = head('Harga mudah, <span class="accent">dalam dolar Singapura.</span>', 'Pelan Scan Buddy', 'Setiap ciri ada dalam kedua-dua pelan. Bayar bulanan, atau bayar tahunan untuk lebih jimat.')
-        cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', rg=rg)
-                 + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f"Lebih kurang S${SB['per']} sebulan.", 'Langgan tahunan', 'sb_y', flag=f"Jimat S${SB['save']}", best=True, rg=rg))
-        terms = 'Bayaran kad melalui Stripe, dalam dolar Singapura'
-        note = sb_sg_note('ms')
-    return f'''{note}
+    h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
+    cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
+             + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True))
+    return f'''
         {h}
         {ms_value(rg)}
         <div class="plans">
           {cards}
         </div>
-        <p class="plans-terms" data-rv>{terms} · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
+        <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
           <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, {rg.cur}{M['m']} sebulan atau {rg.cur}{M['ytotal']} setahun.</span></div>
           <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">Lihat Keahlian</a>
         </div>'''
 
 
-def ms_hero_cta(rg):
+def ms_hero_cta(rg=MY):
     SB = rg.sb
     btn = f'<a class="btn btn-primary btn-lg" id="sb-cta" href="{rg.link("sb_m", rg.msg["sb_m"])}" onclick="{rg.track("sb_m")}" target="_blank" rel="noopener">Mula dengan {rg.cur}{SB["m"]} sebulan</a>'
-    if rg is MY:
-        tag = f'<p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Harga pelancaran</b>{SB["launch"]} kedai pertama kunci RM{SB["m"]} sebulan</p>'
-    else:
-        tag = f'<p class="sbx-launch sbx-launch-sg rise" id="sb-launch" style="animation-delay:.32s"><b>{FLAGS["sg"]}Harga Singapura</b>S${SB["yf"]} setahun, lebih kurang S${SB["per"]} sebulan</p>'
+    tag = f'<p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Harga pelancaran</b>{SB["launch"]} kedai pertama kunci RM{SB["m"]} sebulan</p>'
     return btn, tag
+
+
+def ms_sg_tpls_hero():
+    """The English Singapore hero button and price line, swapped in by site.js for a visitor in Singapore."""
+    sbtn, stag = _sb_hero_cta(SG, swap=True)
+    return sb_sg_tpl('sb-cta', sbtn, lang='en') + sb_sg_tpl('sb-launch', stag, lang='en')
 
 
 def _ms_rcard():
@@ -277,7 +273,7 @@ def ms_body():
             {ms_hero_cta(MY)[0]}
             <a class="btn btn-ghost btn-lg" href="#cara">Lihat cara ia berfungsi</a>
           </div>
-          {ms_hero_cta(MY)[1]}{sb_sg_tpl('sb-cta', ms_hero_cta(SG)[0])}{sb_sg_tpl('sb-launch', ms_hero_cta(SG)[1])}
+          {ms_hero_cta(MY)[1]}{ms_sg_tpls_hero()}
           <ul class="sbx-chips rise" style="animation-delay:.36s">{chips}</ul>
           <div class="sbx-plats rise" style="animation-delay:.4s" aria-label="Platform yang disokong">{plats}</div>
         </div>
@@ -341,7 +337,7 @@ def ms_body():
     <section class="tile tile-dark" id="plans">
       <div class="wrap sbp-in" id="sb-plans-in">
         {ms_plans_inner(MY)}
-      </div>{sb_sg_tpl('sb-plans-in', '<div class="wrap sbp-in sbp-in-sg" id="sb-plans-in">' + ms_plans_inner(SG) + '</div>')}
+      </div>{sb_sg_tpl('sb-plans-in', '<div class="wrap sbp-in sbp-in-sg" id="sb-plans-in">' + sb_plans_inner(SG, swap=True) + '\n      </div>', lang='en')}
     </section>
 
 {sb_grow_html(MS_GROW, CONV)}
