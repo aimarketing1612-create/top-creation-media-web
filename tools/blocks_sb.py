@@ -839,23 +839,41 @@ SB_GROW = dict(
     btn=Z('Tell us what you need', '告诉我们你想要的功能'),
     ask=Z("Hi, I use (or want to use) Scan Buddy. Here's a feature idea for my shop: ", '你好，我在用（或想用）Scan Buddy。我想要这个功能：'),
     new_t=Z('Recently added', '最近新增'),
-    new=[Z('Lemon8, Threads, TikTok and Shopee sharing', 'Lemon8、Threads、TikTok、Shopee 分享'), Z('IG Story maker', 'IG Story 制作'), Z('Photo templates', '照片模板'),
-         Z('Membership with a birthday treat', '会员与生日礼'), Z('Return-visit voucher', '回头客优惠券'), Z('Shop campaigns', '店铺活动'),
-         Z('Join as a member with Gmail or phone, no code to type', '用 Gmail 或电话加入会员，不用验证码'), Z('Merchant dashboard in Bahasa Melayu', '马来文商家后台'), Z('Singapore edition', '新加坡版')],
+    # (icon, text): every item gets the same small neon sticker as the rest of the page
+    new=[('share', Z('Lemon8, Threads, TikTok and Shopee sharing', 'Lemon8、Threads、TikTok、Shopee 分享')), ('story', Z('IG Story maker', 'IG Story 制作')),
+         ('image', Z('Photo templates', '照片模板')), ('cake', Z('Membership with a birthday treat', '会员与生日礼')), ('ticket', Z('Return-visit voucher', '回头客优惠券')),
+         ('megaphone', Z('Shop campaigns', '店铺活动')), ('userplus', Z('Join as a member with Gmail or phone, no code to type', '用 Gmail 或电话加入会员，不用验证码')),
+         ('globe', Z('Merchant dashboard in Bahasa Melayu', '马来文商家后台')), ('pin', Z('Singapore edition', '新加坡版'))],
     ref_t=Z('Refer a shop, get 1 month free', '推荐一位商家开店，你多 1 个月免费'),
     ref_d=Z('Give your referral code to another shop owner. When their shop opens on Scan Buddy, you get 1 more month free, added for you automatically.',
             '把你的推荐码给其他老板。对方在 Scan Buddy 开店后，你自动多 1 个月免费。'),
     ref_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
     ref_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get 1 month free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，多 1 个月免费）。'),
+    # the same three facts as ref_d, as a step line (no new promise; the reward has nothing to do with reviews)
+    ref_steps=[('share', Z('Share your code', '分享推荐码')), ('shop', Z('Their shop opens', '对方开店')), ('gift', Z('You get 1 month free', '多 1 个月免费'))],
 )
-_GIFT_ICON = _SVG.format(w='2', d=ICON_PATHS['gift'])
-_SPARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>'
+# Line icons only used in this section (same stroke style as ICON_PATHS)
+_GROW_ICONS = dict(ICON_PATHS,
+    share='M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98',
+    story='M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.37a4 4 0 1 1-7.91 1.17A4 4 0 0 1 16 11.37zM17.5 6.5h.01',
+    image='M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21',
+    userplus='M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6',
+    globe='M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
+    pin='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    shop='M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6',
+)
+
+
+def _gico(name):
+    return f'<span class="ico" aria-hidden="true">{_SVG.format(w="1.8", d=_GROW_ICONS[name])}</span>'
 
 
 def sb_grow_html(t, conv=''):
-    """Big closing statement near the end of the Scan Buddy page (EN, 中文, BM, SG): feedback, recent updates, referral."""
+    """Big closing statement near the end of the Scan Buddy page (EN, 中文, BM, SG): feedback, recent updates, referral.
+    Recent updates: a grid of equal rows, each with its own sticker. Referral: the offer, a three-step line and one button."""
     oc = f' onclick="{conv}"' if conv else ''
-    items = ''.join(f'<li>{_SPARK}<span>{esc(x)}</span></li>' for x in t['new'])
+    items = ''.join(f'<li>{_gico(i)}<span class="sbg-x">{esc(x)}</span></li>' for i, x in t['new'])
+    steps = ''.join(f'<li>{_gico(i)}<span class="sbg-x">{esc(x)}</span></li>' for i, x in t['ref_steps'])
     return f'''    <section class="tile sbg" id="grow">
       <div class="sbg-glow" aria-hidden="true"></div>
       <div class="wrap sbg-wrap">
@@ -864,8 +882,9 @@ def sb_grow_html(t, conv=''):
         <p class="sbg-p" data-rv>{esc(t['p'])}</p>
         <div class="btn-row sbg-cta" data-rv><a class="btn btn-primary btn-lg" href="{wa(t['ask'])}"{oc} target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg>{esc(t['btn'])}</a></div>
         <div class="sbg-grid">
-          <div class="sbg-new" data-rv><h3 class="sbg-t">{esc(t['new_t'])}</h3><ul>{items}</ul></div>
-          <div class="sbg-ref" data-rv><span class="sbg-ref-i">{_GIFT_ICON}</span><h3 class="sbg-t">{esc(t['ref_t'])}</h3><p>{esc(t['ref_d'])}</p>
+          <div class="sbg-card sbg-new" data-rv><div class="sbg-top">{_gico('sparkles')}<h3 class="sbg-t">{esc(t['new_t'])}</h3></div><ul class="sbg-list">{items}</ul></div>
+          <div class="sbg-card sbg-ref" data-rv><div class="sbg-ref-main"><div class="sbg-top">{_gico('gift')}<h3 class="sbg-t">{esc(t['ref_t'])}</h3></div><p>{esc(t['ref_d'])}</p></div>
+            <ol class="sbg-steps">{steps}</ol>
             <a class="btn btn-ghost" href="{wa(t['ref_ask'])}"{oc} target="_blank" rel="noopener">{esc(t['ref_btn'])} {ARROW}</a></div>
         </div>
       </div>

@@ -220,6 +220,47 @@ def phrase_wrap(t, stack):
     return ''.join(wrap(x) for x in parts)
 
 
+HEADING = re.compile(r'(<(h[1-3])\b[^>]*>)(.*?)(</\2>)', re.S)
+_HP_END = re.compile(r'(?:</span>|<wbr>)*')
+
+
+def hang_punct(m):
+    """Optical centring for headlines. A full-width mark (，。？) is half ink, half blank: when it ends a centred
+    line, the line looks pushed to the left. Each mark in a heading goes into span.hp, which CSS pulls back by half
+    a character, so only the ink counts. Inside a heading a plain space follows it: the space gives the half back
+    when the text runs on, and disappears when the line breaks there (so the mark then hangs at the line end)."""
+    body = m.group(3)
+    if not any(c in body for c in CJK_PUNCT):
+        return m.group(0)
+    out, pos = [], 0
+    for t in re.finditer(r'<[^>]+>|[^<]+', body):
+        tok = t.group(0)
+        if tok[0] == '<':
+            out.append(tok)
+            continue
+        end = t.end()
+        buf = []
+        for i, c in enumerate(tok):
+            if c not in CJK_PUNCT:
+                buf.append(c)
+                continue
+            buf.append(f'<span class="hp">{c}</span>')
+            rest = tok[i + 1:]
+            if rest.strip():                      # more text in the same run
+                if not rest[:1].isspace() and rest[:1] not in '”’」』）)':
+                    buf.append(' ')
+            elif not rest:                        # the mark closes this run: is anything left in the heading?
+                after = body[end:]
+                tail = after[_HP_END.match(after).end():]
+                if re.sub(r'<[^>]+>|\s+', '', tail):
+                    buf.append('\x00')           # marker: put the space after the closing tags
+        out.append(''.join(buf))
+    s = ''.join(out)
+    s = re.sub(r'\x00((?:</span>|<wbr>)*)(\s?)', lambda k: k.group(1) + ' ', s)
+    s = s.replace('<span class="zh-p"><span class="hp">', '<span class="zh-p hp">').replace('</span></span> <span class="accent">', '</span> <span class="accent">') if 'zh-p' in s else s
+    return m.group(1) + s + m.group(4)
+
+
 def build_all():
     global sg_page
     os.makedirs(os.path.join(OUT, 'zh'), exist_ok=True)
@@ -242,6 +283,8 @@ def build_all():
             out = out.replace('，</span><span class="accent">', '</span><span class="zh-p">，</span><span class="accent">')
             # Keep the last four Chinese characters of a paragraph together, so no line ends with one or two orphans.
             out = re.sub(r'([\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]{4})</p>', r'<span class="nb">\1</span></p>', out)
+            if not re.match(r'(sg/)?(privacy|terms)', slug) and 'reseller' not in slug:   # legal pages keep their text untouched (left-aligned headings anyway)
+                out = HEADING.sub(hang_punct, out)
             w.write(out)
     if missing:
         print(f'zh: {len(missing)} strings not in tools/i18n/zh.json (kept in English):')
