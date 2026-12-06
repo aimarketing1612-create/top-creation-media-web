@@ -2735,7 +2735,7 @@ html[lang^="zh"] .sbs-cap{font-size:14px}
 .sbv-list .ico{width:44px;height:44px;border-radius:13px}
 .sbv-list .ico svg{width:22px;height:22px}
 .sbv-list b{display:block;font-size:16.5px;line-height:1.3;color:#fff}
-.sbv-list span{display:block;margin-top:2px;font-size:14.5px;line-height:1.5;color:var(--ink-3)}
+.sbv-list div>span{display:block;margin-top:2px;font-size:14.5px;line-height:1.5;color:var(--ink-3)}
 .sbv-honest{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink-3)}
 html:not([lang^="zh"]) :is(.sbv-big,.sbr-price strong){font-family:'Outfit',var(--font)}
 html[lang^="zh"] .sbv-k{font-size:15px;letter-spacing:.06em}
@@ -2743,7 +2743,7 @@ html[lang^="zh"] .sbv-meal{font-size:clamp(25px,2.4vw,30px)}
 html[lang^="zh"] :is(.sbv-math,.sbv-alt){font-size:17px;line-height:1.7}
 html[lang^="zh"] .sbv-get-h{font-size:19px}
 html[lang^="zh"] .sbv-list b{font-size:18px}
-html[lang^="zh"] .sbv-list span{font-size:16.5px;line-height:1.7}
+html[lang^="zh"] .sbv-list div>span{font-size:16.5px;line-height:1.7}
 html[lang^="zh"] .sbv-honest{font-size:15.5px;line-height:1.75}
 .sbv .nb{white-space:normal}
 @media (max-width:760px){.sbv{grid-template-columns:1fr}.sbv-alt{margin-top:6px}}
@@ -2765,6 +2765,70 @@ html[lang^="zh"] .sbp-sg p{font-size:18px;line-height:1.65}
 .sbx-launch-sg .flag{width:18px;height:12px}
 @media (max-width:560px){.sbp-sg{padding:14px 16px}.sbp-sg p{flex-basis:calc(100% - 50px)}}
 
+   Scan Buddy design pass: one "sticker" style for every icon tile on the page, a neon price, a page map.
+   - The price card's tiles were knocked out of shape by a rule written for the text beside them
+     (.sbv-list span also matched the tile, itself a span); that rule now names the text only (see above).
+   - Stickers: the same glass tile, neon rim and glowing line icon in the hero, the member and social lists,
+     the price card and the "everything included" cards. Motion is small and plays once on reveal (the tile pops,
+     the line draws itself); the slow glow only starts with html.amb (after load), so first paint pays nothing.
+     All of it sits inside prefers-reduced-motion:no-preference, and without JS nothing is ever hidden.
+   ===================================================================== */
+:is(.sbx-wins,.sbm-list,.sbv-list,.sbx-feats) .ico{position:relative;isolation:isolate;flex:none;color:#fff;
+  background:linear-gradient(140deg,rgba(180,85,255,.46),rgba(79,125,240,.28) 55%,rgba(53,196,240,.34));
+  box-shadow:inset 0 0 0 1px rgba(214,198,255,.36),inset 0 1px 0 rgba(255,255,255,.2),0 6px 18px -6px rgba(124,77,255,.8),0 0 22px -6px rgba(34,211,238,.6);
+  transition:transform var(--t-med) var(--ease)}
+:is(.sbx-wins,.sbm-list,.sbv-list,.sbx-feats) .ico svg{filter:drop-shadow(0 0 5px rgba(125,225,255,.8))}
+:is(.sbx-wins,.sbm-list,.sbv-list,.sbx-feats) .ico::after{content:"";position:absolute;inset:-8px;z-index:-1;border-radius:inherit;background:radial-gradient(closest-side,rgba(96,200,255,.5),rgba(155,90,255,.26) 62%,transparent);opacity:.4;pointer-events:none}
+.sbv-list li{align-items:center}
+.sbv-list .ico{width:48px;height:48px;border-radius:14px}
+.sbv-list .ico svg{width:24px;height:24px}
+@media (hover:hover) and (pointer:fine){
+  :is(.sbx-wins,.sbm-list,.sbv-list) li:hover .ico,.sbx-feats .card:hover .ico{transform:translateY(-2px) rotate(-6deg) scale(1.08)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .amb :is(.sbx-wins,.sbm-list,.sbv-list) .ico::after{animation:stk-glow 4.4s ease-in-out infinite}
+  .amb :is(.sbx-wins,.sbm-list,.sbv-list) li:nth-child(2n) .ico::after{animation-delay:-1.1s}
+  .amb :is(.sbx-wins,.sbm-list,.sbv-list) li:nth-child(3n) .ico::after{animation-delay:-2.3s}
+  .js .sbm-list li[data-rv].in .ico,.js .sbx-feats .card[data-rv].in .ico,.js .sbv[data-rv].in .sbv-list .ico{animation:stk-pop .7s var(--ease) .1s backwards}
+  .js .sbm-list li[data-rv].in .ico path,.js .sbx-feats .card[data-rv].in .ico path,.js .sbv[data-rv].in .sbv-list .ico path{animation:stk-draw 1.1s cubic-bezier(.45,0,.2,1) .2s backwards}
+  .js .sbv[data-rv].in .sbv-list li:nth-child(2) .ico{animation-delay:.22s}
+  .js .sbv[data-rv].in .sbv-list li:nth-child(2) .ico path{animation-delay:.32s}
+  .js .sbv[data-rv].in .sbv-list li:nth-child(3) .ico{animation-delay:.34s}
+  .js .sbv[data-rv].in .sbv-list li:nth-child(3) .ico path{animation-delay:.44s}
+  .js .sbv[data-rv].in .sbv-list li:nth-child(4) .ico{animation-delay:.46s}
+  .js .sbv[data-rv].in .sbv-list li:nth-child(4) .ico path{animation-delay:.56s}
+}
+@keyframes stk-glow{0%,100%{opacity:.3}50%{opacity:.95}}
+@keyframes stk-pop{from{opacity:0;transform:scale(.55) rotate(-14deg)}}
+@keyframes stk-draw{from{stroke-dasharray:120;stroke-dashoffset:120}to{stroke-dasharray:120;stroke-dashoffset:0}}
+
+/* ---- The big price (74, S$41): bright neon in the brand colours instead of near-white, with a soft glow behind it */
+.sbv-big b,.sbr-price strong{background:linear-gradient(96deg,#6FF2FF 0%,#8DB6FF 32%,#BE8FFF 64%,#FF8AE6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(124,90,255,.6)) drop-shadow(0 0 2px rgba(120,225,255,.35))}
+.sbv-cur,.sbr-price strong .sbr-cur{color:#fff}
+.sbr-price strong{align-self:flex-start;padding-right:.06em}
+.sbv-unit,.sbr-price strong span:not(.sbr-cur){color:var(--ink-2)}
+
+/* ---- Page map under the hero: five jumps, in the order the page is read */
+.sbj{position:relative;z-index:1;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.sbj-in{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;counter-reset:sbj}
+.sbj a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:15px;font-weight:700;line-height:1.2;color:var(--ink-2);transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.sbj a::before{counter-increment:sbj;content:counter(sbj);display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--btn);font-size:13px;font-weight:800;color:#fff}
+.sbj a:hover{background:rgba(157,123,255,.18);border-color:rgba(157,123,255,.55);color:#fff}
+html[lang^="zh"] .sbj a{font-size:16.5px;letter-spacing:.02em}
+@media (max-width:480px){.sbj{padding:12px 0}.sbj-in{gap:8px 6px}.sbj a{padding:5px 12px 5px 6px;font-size:14.5px}html[lang^="zh"] .sbj a{font-size:15.5px;letter-spacing:0}}
+
+/* ---- Small comfort fixes from the same pass */
+.sbr-mini:not([class*="sbr-mini-"]){display:flex;flex-direction:column;justify-content:center}   /* the followers card no longer leaves a blank band at the bottom */
+.sbr-mini:not([class*="sbr-mini-"]) .sbr-follow{margin-top:0}
+@media (max-width:560px){
+  /* "Everything included" on a phone: sticker beside the words instead of above them, so eight cards read as a list */
+  .sbx-feats .card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start;padding:20px}
+  .sbx-feats .card .ico{grid-row:1/3;width:48px;height:48px;margin:2px 0 0;border-radius:14px}
+  .sbx-feats .card .ico svg{width:24px;height:24px}
+  .sbx-feats .card-t{margin-top:0}
+}
+.sbr-loop li em{text-wrap:balance}
+=======
 /* ---- Floating WhatsApp button: now and then it grows leftwards into a green pill with a short line beside the
    logo, then folds back (site.js adds .wa-pill and sets the width; no JS, plain round button). Fixed and only as
    tall as the button, so nothing moves; the line is clipped inside the pill, so it seems to slide out of the logo. */
@@ -2784,3 +2848,5 @@ html[lang^="zh"] .wa-pill span{font-size:17px;letter-spacing:.03em}
   html[lang^="zh"] .wa-pill span{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.wa-float,.wa-pill span,.wa-float.is-open .wa-pill span{transition:none;transform:none}}
+
+/* ==============================================================
