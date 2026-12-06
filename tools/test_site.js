@@ -484,6 +484,22 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const wa = await page.locator('a[href*="wa.me/60127816121"]').count();
   check(wa > 0, 'no WhatsApp link on the home page');
 
+  // WhatsApp speech bubble: none before ~3 s, then in the page language with the button's own link; once seen it rests
+  for (const [p, txt] of [['/zh/', '有疑问？联系我们！'], ['/ms/scan-buddy', 'Ada soalan? Hubungi kami!']]) {
+    const bc = await browser.newContext(devices['iPhone 13']), bp = await bc.newPage();
+    await bp.goto(BASE + p, { waitUntil: 'load' });
+    await bp.waitForTimeout(2000);
+    check(await bp.locator('.wa-tip').count() === 0, `${p}: WhatsApp bubble shown before ~3 s`);
+    await bp.locator('.wa-tip').waitFor({ state: 'attached', timeout: 4000 }).catch(() => {});
+    const tb = await bp.evaluate(() => { const t = document.querySelector('.wa-tip'); return t && { txt: t.textContent, same: t.querySelector('a').href === document.querySelector('.wa-float').href, role: t.getAttribute('role'), x: t.querySelector('.wa-tip-x').getBoundingClientRect().width }; });
+    check(tb && tb.txt === txt && tb.same && tb.role === 'status' && tb.x >= 44, `${p}: WhatsApp bubble wrong (${JSON.stringify(tb)})`);
+    await bp.locator('.wa-tip-x').click({ force: true }).catch(() => {});
+    await bp.reload({ waitUntil: 'load' });
+    await bp.waitForTimeout(3800);
+    check(await bp.locator('.wa-tip').count() === 0, `${p}: WhatsApp bubble came back after it was closed`);
+    await bc.close();
+  }
+
   // Thank-you page: the Scan Buddy invitation code from scan.topcreationmedia.com/stripe/claim (mocked here).
   const CLAIM = 'https://scan.topcreationmedia.com/stripe/claim**';
   const SID = '/thank-you?session_id=cs_test_a1B2c3D4e5F6g7';
@@ -558,5 +574,5 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp, reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp (and its speech bubble), reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
 })();
