@@ -94,7 +94,10 @@
       gallery.appendChild(el('div', 'gallery-empty', 'New work is coming soon. Message us on WhatsApp to see more.'));
       return;
     }
-    shown.forEach(function (it) { gallery.appendChild(tile(it)); });
+    shown.forEach(function (it) {
+      var node = gallery.appendChild(tile(it));
+      if (window.TCM_REVEAL) window.TCM_REVEAL(node);   // site.js: tiles ease in as they scroll into view
+    });
   }
 
   function buildFilters() {

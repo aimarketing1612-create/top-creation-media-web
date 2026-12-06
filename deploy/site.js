@@ -2,26 +2,92 @@
 (function () {
   'use strict';
 
-  // ---- Scroll reveal (content stays visible if JS or IntersectionObserver is missing)
+  window.__tcm = 1;   // tells the inline failsafe in <head> that this file ran (otherwise it un-hides everything)
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  // ---- Ambient motion (drifting background, hero glow, button light) starts only after the page has loaded,
+  // so it can never delay the first paint. Never for reduced-motion visitors.
+  if (!reduce) window.addEventListener('load', function () { setTimeout(function () { root.classList.add('amb'); }, 700); });
+
+  // ---- Scroll reveal (content stays visible if JS or IntersectionObserver is missing).
+  // Elements that arrive together are staggered; once shown, an element hands its transition back
+  // to the quick hover/press one (.rv-done), so cards do not lift at reveal speed.
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
+  var STEP = 70, MAX_STEPS = 6;
+  function shown(el, delay) {
+    if (el.classList.contains('in')) return;
+    if (delay) el.style.setProperty('--rv-d', delay + 'ms');
+    el.classList.add('in');
+    setTimeout(function () { el.classList.add('rv-done'); el.style.removeProperty('--rv-d'); }, (delay || 0) + 1300);
+  }
+  var revealIO = null;
+  if (!hasIO) {
+    els.forEach(function (el) { shown(el, 0); });
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        io.unobserve(e.target);
+    revealIO = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      if (!batch.length) return;
+      batch.sort(function (a, b) {
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return Math.abs(ra.top - rb.top) > 8 ? ra.top - rb.top : ra.left - rb.left;
       });
-    }, { threshold: 0.12 });
-    els.forEach(function (el) { io.observe(el); });
+      batch.forEach(function (el, i) {
+        revealIO.unobserve(el);
+        shown(el, reduce ? 0 : Math.min(i, MAX_STEPS) * STEP);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -7% 0px' });
+    els.forEach(function (el) { revealIO.observe(el); });
     // Safety net: anything already on screen after load is shown.
     setTimeout(function () {
       els.forEach(function (el) {
         if (el.classList.contains('in')) return;
-        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) el.classList.add('in');
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) shown(el, 0);
       });
     }, 1200);
+  }
+  // Items added by a script (portfolio tiles) join the same reveal.
+  window.TCM_REVEAL = function (el) {
+    el.setAttribute('data-rv', '');
+    if (revealIO) revealIO.observe(el); else shown(el, 0);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.gallery > .work:not([data-rv])'), window.TCM_REVEAL);   // tiles portfolio.js drew before this file ran
+
+  // ---- Play-once illustrations (chart bars grow, stamps pop) and counting numbers.
+  // html.anim is set here, not in <head>, so nothing waits in its "before" state unless this file is running.
+  if (hasIO && !reduce) {
+    root.classList.add('anim');
+    var playIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        playIO.unobserve(e.target);
+        if (e.target._count) e.target._count(); else e.target.classList.add('play');
+      });
+    }, { threshold: 0.35 });
+    Array.prototype.forEach.call(document.querySelectorAll('.sbr-bars,.sbr-stamps'), function (el) { playIO.observe(el); });
+
+    // Stats count up to the number already written in the page (the final text never changes).
+    Array.prototype.forEach.call(document.querySelectorAll('.stat-n,.wb-facts b,[data-count]'), function (el) {
+      var txt = el.textContent, m = /^(\D*?)(\d[\d,]*)(\D*)$/.exec(txt.trim());
+      if (!m || el.children.length) return;
+      var end = parseInt(m[2].replace(/,/g, ''), 10), comma = m[2].indexOf(',') > -1;
+      if (!(end > 1)) return;
+      el.style.fontVariantNumeric = 'tabular-nums';
+      el._count = function () {
+        var t0 = null, dur = Math.min(1300, 700 + end * 0.4);
+        function fmt(n) { n = String(n); return comma ? n.replace(/\B(?=(\d{3})+$)/g, ',') : n; }
+        function frame(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+          el.textContent = k < 1 ? m[1] + fmt(Math.round(end * e)) + m[3] : txt;
+          if (k < 1) requestAnimationFrame(frame);
+        }
+        el.textContent = m[1] + '0' + m[3];
+        requestAnimationFrame(frame);
+      };
+      playIO.observe(el);
+    });
   }
 
   // ---- Phone tab strip: bring the current tab into view, and fade the edge where more tabs wait
@@ -81,7 +147,12 @@
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
+        if (panel) {
+          panel.hidden = !on;
+          if (on && !silent) {   // the new panel eases in (CSS .panel-in); never on first paint
+            panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in');
+          }
+        }
       });
       if (focus) tab.focus();
       if (!silent && history.replaceState) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
@@ -117,7 +188,6 @@
   // ---- Video slots: <div class="video" data-video="home"> (configured in site-media.js)
   // Browsers only allow autoplay when muted, so autoplay starts muted with an "unmute" button.
   // Reduced-motion visitors get a play button instead.
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SOUND_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>';
   var SOUND_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
@@ -271,6 +341,7 @@
       if (t) img.style.backgroundImage = 'url("' + t.replace(/"/g, '%22') + '")';
       if (it.type === 'dashboard') img.className = 'work-img';
       a.appendChild(img); hg.appendChild(a);
+      window.TCM_REVEAL(a);
     });
   }
 
