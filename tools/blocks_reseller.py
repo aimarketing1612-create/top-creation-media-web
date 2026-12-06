@@ -492,4 +492,4 @@ def rsl_page(lang, rg):
     return h
 
 
-RSL_PAGES = [('en', MY), ('en', SG)]   # the /zh twins are made by build_zh; the Malay page is written separately
+RSL_PAGES = [('en', MY)]   # the /zh twins are made by build_zh; the Malay page is written separately

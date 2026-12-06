@@ -14,7 +14,7 @@ const overflowScan = require('./overflow_scan.js');
 const root = path.join(__dirname, '..', 'deploy');
 const PORT = +process.env.TEST_PORT || 8790, BASE = 'http://127.0.0.1:' + PORT;
 const SG = ['/sg', '/sg/ai-classes', '/sg/membership', '/sg/scan-buddy'];   // Singapore edition: S$ prices only
-const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy', '/scan-buddy/reseller', '/sg/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
+const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy', '/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
 const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)), ['/ms/scan-buddy', '/ms/scan-buddy/reseller']);   // Scan Buddy also has a Bahasa Melayu page
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
@@ -155,7 +155,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check(await page.locator('a[href*="wa.me/60127816121"][href*="Scan%20Buddy"]').count() > 0, '/ms/scan-buddy has no WhatsApp link');
 
   // ---- Scan Buddy reseller programme: unlisted pages (noindex, not in the sitemap, the nav or any page's links)
-  const RSL = ['/scan-buddy/reseller', '/zh/scan-buddy/reseller', '/ms/scan-buddy/reseller', '/sg/scan-buddy/reseller', '/zh/sg/scan-buddy/reseller'];
+  const RSL = ['/scan-buddy/reseller', '/zh/scan-buddy/reseller', '/ms/scan-buddy/reseller'];
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8') + fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
   check(/scan-buddy\/reseller/.test(sitemap) && /zh\/sg\/scan-buddy\/reseller|zh\/scan-buddy\/reseller/.test(sitemap), 'the reseller pages are missing from sitemap.xml');
   for (const p of RSL) {
@@ -171,7 +171,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(!/30[- ]day hold|hold period|holding period of|冻结 30 天/i.test(text), `${p} mentions a holding period`);
     check(await page.locator('a[href*="wa.me/60127816121"][href*="reseller"], a[href*="wa.me/60127816121"][href*="%E4%BB%A3%E7%90%86"], a[href*="wa.me/60127816121"][href*="penjual%20semula"]').count() >= 2, `${p} has no "apply" WhatsApp button`);
   }
-  for (const p of ['/scan-buddy', '/zh/scan-buddy', '/ms/scan-buddy', '/sg/scan-buddy']) {
+  for (const p of ['/scan-buddy', '/zh/scan-buddy', '/ms/scan-buddy']) {
     await page.goto(BASE + p);
     check(await page.locator('footer a[href*="/reseller"]').count() >= 1, `${p} footer has no reseller link`);
   }
