@@ -226,7 +226,7 @@ def av_samples():
 
 def _imgs(rows, cls):
     return f'<div class="smp-grid {cls}">' + ''.join(
-        f'<figure class="smp-img" data-rv><a href="/assets/samples/{f}.webp" target="_blank" rel="noopener"><img src="/assets/samples/{f}.webp" alt="{esc(alt)}" loading="lazy"></a><figcaption>{esc(t)}</figcaption></figure>' for f, t, alt in rows) + '</div>'
+        f'<figure class="smp-img" data-rv><img src="/assets/samples/{f}.webp" alt="{esc(alt)}" loading="lazy"><figcaption>{esc(t)}</figcaption></figure>' for f, t, alt in rows) + '</div>'
 
 
 # Sample work and Scan Buddy copy are the same in every edition; only the money, places and hashtags change.
