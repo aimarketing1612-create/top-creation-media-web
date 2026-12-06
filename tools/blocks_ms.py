@@ -242,6 +242,9 @@ def _ms_fcard():
           </div>'''
 
 
+MS_JUMP = ('Di halaman ini', [('apa', 'Apa itu'), ('cara', 'Cara ia berfungsi'), ('ciri', 'Apa yang termasuk'), ('plans', 'Harga'), ('soalan', 'Soalan lazim')])
+
+
 def ms_body():
     plats = ''.join(f'<span class="sbx-plat sbx-plat-{k}">{esc(n)}</span>' for k, n in PLATFORMS_ROW)
     chips = ''.join(f'<li>{esc(t)}</li>' for t in ('Tiada app perlu dimuat turun', 'BM, English & 中文', 'Lebih kurang 1 minit untuk pelanggan', 'Batal bila-bila masa'))
@@ -287,9 +290,7 @@ def ms_body():
       </div>
     </section>
 
-{sb_member_html(MS_MEMBER)}
-
-{sb_social_html(MS_SOCIAL)}
+{sb_jump_html(MS_JUMP)}
 
     <section class="tile tile-raise" id="apa">
       <div class="wrap sbx-define">
@@ -309,11 +310,16 @@ def ms_body():
       </div>
     </section>
 
+{sb_member_html(MS_MEMBER)}
+
+{sb_social_html(MS_SOCIAL)}
+
     <section class="tile tile-raise" id="ciri">
       <div class="wrap">
         {head('Semuanya dalam satu kod QR', 'Apa yang termasuk', 'Papan pemuka peniaga bimbing anda dengan senarai semak langkah demi langkah, dengan skrin yang besar dan mudah, sesuai untuk pemilik kedai semua peringkat umur.')}
         <div class="grid sbx-feats">{feats}</div>
         <p class="sbx-note sbx-rule">Ganjaran untuk kunjungan, bukan untuk ulasan. Google tidak membenarkan insentif untuk ulasan, jadi Scan Buddy asingkan kedua-duanya sepenuhnya.</p>
+        <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">Lihat pelan</a></div>
       </div>
     </section>
 
