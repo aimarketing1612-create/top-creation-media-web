@@ -118,26 +118,31 @@
   var waf = document.querySelector('.wa-float');
   if (waf) {
     var blockSel = '.plan,.cx,.sbr-card,.sbr-mini,.sbr-price,.sbx-launch,.price,.compare-scroll,.post-table,form,main .btn,.cta .btn,.aix-price,.ty-card';
-    var blocks = [], waTick = 0, tip = null;
+    var blocks = [], waTick = 0, pill = null, pillW = 0, waOpen = false;
+    var waHits = function (box, list, pad) {
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.width > 0 && r.right > box.l && r.left < box.r && r.bottom > box.t + pad && r.top < box.b - pad) return true;
+      }
+      return false;
+    };
+    // Would the button, grown into a pill pillW wide, sit on a plan, a form, a main button, the geo banner, the install card...
+    var pillBlocked = function () {
+      if (waf.classList.contains('is-away') || document.body.classList.contains('app-open')) return true;
+      var b = waf.getBoundingClientRect();
+      if (!b.width) return true;
+      var box = { l: b.right - pillW, t: b.top, r: b.right, b: b.bottom };
+      if (box.l < 8 || waHits(box, blocks.concat(Array.prototype.slice.call(document.querySelectorAll('.geo,.app-card'))), 4)) return true;
+      // ...or on a video or a big picture (the owner's videos and photos stay uncovered; small logos do not count)
+      var media = Array.prototype.filter.call(document.querySelectorAll('video,iframe,main img,main picture'), function (m) { return m.getBoundingClientRect().width >= window.innerWidth * .4; });
+      return waHits(box, media, 4);
+    };
     var waCheck = function () {
       waTick = 0;
       var w = window.innerWidth, h = window.innerHeight;
-      var box = { l: w - 14 - 58, t: h - 14 - 58, r: w, b: h }, away = false;
-      for (var i = 0; i < blocks.length && !away; i++) {
-        var r = blocks[i].getBoundingClientRect();
-        away = r.width > 0 && r.right > box.l && r.left < box.r && r.bottom > box.t + 6 && r.top < box.b - 6;
-      }
+      var away = waHits({ l: w - 14 - 58, t: h - 14 - 58, r: w, b: h }, blocks, 6);
       waf.classList.toggle('is-away', away);
-      if (tip) {   // the bubble also steps aside while it would sit on a plan card, a chart, a form or the geo banner
-        var tb = tip.getBoundingClientRect(), hit = false, list = blocks.concat(Array.prototype.slice.call(document.querySelectorAll('.geo')));
-        for (var j = 0; j < list.length && !hit; j++) {
-          var q = list[j].getBoundingClientRect();
-          hit = q.width > 0 && q.right > tb.left && q.left < tb.right && q.bottom > tb.top + 4 && q.top < tb.bottom - 4;
-        }
-        hit = hit || away || document.body.classList.contains('app-open');
-        tip.classList.toggle('is-away', hit);
-        if (!hit && tip._go) tip._go();   // first moment it can really be seen: start its 8 seconds
-      }
+      if (waOpen && pillBlocked()) pillClose();   // scrolled onto something: fold back at once
     };
     var waQueue = function () { if (!waTick) waTick = requestAnimationFrame(waCheck); };
     var waInit = function () { blocks = Array.prototype.slice.call(document.querySelectorAll(blockSel)); waCheck(); };
@@ -146,56 +151,68 @@
     window.addEventListener('scroll', waQueue, { passive: true });
     window.addEventListener('resize', waQueue);
 
-    // ---- A small speech bubble beside it, about 3 seconds after the page has loaded (never earlier, so it costs
-    // the first paint nothing). It hides itself after 8 seconds, has a close button, and once seen it rests for
-    // 7 days on every page. Tapping it is the same as tapping the button (same link and message, same tracking).
-    // Fixed position, added by script: no layout shift, and without JS there is simply no bubble.
-    var TIP_KEY = 'tcm-wa-tip', TIP_DAYS = 7;
-    var tipGet = function () { try { return +localStorage.getItem(TIP_KEY) || 0; } catch (e) { return Date.now() + 1; } };   // no storage: stay quiet
-    var tipRest = function () { try { localStorage.setItem(TIP_KEY, String(Date.now() + TIP_DAYS * 864e5)); } catch (e) {} };
-    waf.addEventListener('click', tipRest);   // they have found the button: no need to point at it
-    var tipShow = function () {
-      if (tipGet() > Date.now() || document.querySelector('.wa-tip') || !waf.getClientRects().length) return;
-      if (document.body.classList.contains('app-open')) return;   // the "add to home screen" card is up
-      var lang = ((waf.closest('[lang]') || root).getAttribute('lang') || 'en').toLowerCase();
-      var L = lang.indexOf('zh') === 0 ? { t: '有疑问？联系我们！', x: '关闭' }
-            : lang.indexOf('ms') === 0 ? { t: 'Ada soalan? Hubungi kami!', x: 'Tutup' }
-            : { t: 'Got questions? Chat with us!', x: 'Close' };
-      tip = document.createElement('div');
-      tip.className = 'wa-tip';
-      tip.setAttribute('role', 'status');
-      var a = document.createElement('a'), x = document.createElement('button');
-      a.className = 'wa-tip-msg'; a.href = waf.href; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = L.t;
-      x.className = 'wa-tip-x'; x.type = 'button'; x.setAttribute('aria-label', L.x);
-      x.innerHTML = '<span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></span>';
-      tip.appendChild(a); tip.appendChild(x);
-      waf.insertAdjacentElement('afterend', tip);
-      var timer = 0, gone = false;
-      var hide = function () {
-        if (gone) return;
-        gone = true; clearTimeout(timer);
-        var el = tip; tip = null;
-        el.classList.remove('on');
-        setTimeout(function () { el.remove(); }, reduce ? 0 : 350);
-      };
-      var later = function (ms) { clearTimeout(timer); timer = setTimeout(hide, ms); };
-      a.addEventListener('click', function (e) {
-        a.href = waf.href;   // whatever the button links to right now
-        if (typeof waf.onclick === 'function') waf.onclick.call(waf, e);
-        hide();
-      });
-      x.addEventListener('click', function () { if (document.activeElement === x) waf.focus(); hide(); });   // keyboard focus lands on the button, not lost
-      tip.addEventListener('mouseenter', function () { clearTimeout(timer); });   // reading it: wait
-      tip.addEventListener('mouseleave', function () { later(3000); });
-      tip.addEventListener('focusin', function () { clearTimeout(timer); });
-      tip.addEventListener('focusout', function () { later(3000); });
-      // It waits, unseen, while it would cover a plan, a form or a banner; the week of rest starts only once it is shown.
-      tip._go = function () { tip._go = null; tipRest(); later(8000); };
-      requestAnimationFrame(function () { requestAnimationFrame(function () { if (!tip) return; tip.classList.add('on'); waCheck(); }); });
+    // ---- The button now and then grows leftwards into a green pill with a short line beside the logo, holds it
+    // about 4 seconds and folds back: first about 3 s after the page has loaded (never earlier, so the first paint
+    // pays nothing), then every ~28 s, at most 4 times a page, and never once the visitor has used WhatsApp in this
+    // visit. It also opens on hover / keyboard focus. The whole pill is the same link (same message, same tracking);
+    // it is fixed and only as tall as the button, so nothing moves and it covers no more than the button's own row.
+    // Reduced motion: no automatic opening and no sliding; hover / focus shows the line in place. No JS: plain button.
+    try { localStorage.removeItem('tcm-wa-tip'); } catch (e) {}   // the old bubble's "rest for a week" note
+    var waLang = ((waf.closest('[lang]') || root).getAttribute('lang') || 'en').toLowerCase();
+    var pillText = waLang.indexOf('zh') === 0 ? '有疑问？联系我们！' : waLang.indexOf('ms') === 0 ? 'Ada soalan? Hubungi kami!' : 'Got questions? Chat with us!';
+    var USED = 'tcm-wa-used', waUsed = false;
+    try { waUsed = !!sessionStorage.getItem(USED); } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+      if (!a) return;
+      waUsed = true; clearTimeout(autoT);
+      try { sessionStorage.setItem(USED, '1'); } catch (er) {}
+    });
+    var pillMake = function () {
+      if (pill) return;
+      pill = document.createElement('span');
+      pill.className = 'wa-pill';
+      pill.setAttribute('aria-hidden', 'true');   // the link's aria-label already says it, in the page language
+      pill.innerHTML = '<span></span>';
+      pill.firstChild.textContent = pillText;
+      waf.insertBefore(pill, waf.firstChild);
     };
-    var tipStart = function () { setTimeout(tipShow, 3000); };
-    if (document.readyState === 'complete') tipStart(); else window.addEventListener('load', tipStart);
+    var pillOpen = function () {
+      pillMake();
+      pillW = Math.min(pill.firstChild.offsetWidth + waf.offsetHeight, window.innerWidth - 28);
+      if (pillBlocked()) return false;
+      waOpen = true;
+      waf.style.width = pillW + 'px';
+      waf.classList.add('is-open');
+      return true;
+    };
+    var pillClose = function () {
+      waOpen = false;
+      waf.classList.remove('is-open');
+      waf.style.width = '';
+    };
+    var autoT = 0, holdT = 0, waShown = 0, hovering = false;
+    var autoTry = function () {
+      clearTimeout(autoT);
+      if (waUsed || waShown >= 4) return;
+      if (document.hidden || hovering || !pillOpen()) { autoT = setTimeout(autoTry, 3000); return; }   // in the way right now: try again shortly
+      waShown++;
+      holdT = setTimeout(function () {
+        if (!hovering) pillClose();
+        autoT = setTimeout(autoTry, 28000);
+      }, 4000);
+    };
+    if (!reduce) {
+      var autoStart = function () { autoT = setTimeout(autoTry, 3000); };
+      if (document.readyState === 'complete') autoStart(); else window.addEventListener('load', autoStart);
+    }
+    var hoverable = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (hoverable) {
+      waf.addEventListener('mouseenter', function () { hovering = true; if (!waOpen) pillOpen(); });
+      waf.addEventListener('mouseleave', function () { hovering = false; pillClose(); });
+    }
+    waf.addEventListener('focus', function () { var kb = true; try { kb = waf.matches(':focus-visible'); } catch (e) {} if (kb && !waOpen) pillOpen(); });
+    waf.addEventListener('blur', function () { if (!hovering) pillClose(); });
   }
 
   // ---- Tabs: <div role="tablist"> buttons[role=tab][aria-controls] + [role=tabpanel]

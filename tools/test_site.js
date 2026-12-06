@@ -484,20 +484,33 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const wa = await page.locator('a[href*="wa.me/60127816121"]').count();
   check(wa > 0, 'no WhatsApp link on the home page');
 
-  // WhatsApp speech bubble: none before ~3 s, then in the page language with the button's own link; once seen it rests
-  for (const [p, txt] of [['/zh/', '有疑问？联系我们！'], ['/ms/scan-buddy', 'Ada soalan? Hubungi kami!']]) {
-    const bc = await browser.newContext(devices['iPhone 13']), bp = await bc.newPage();
+  // WhatsApp pill: the round button grows into a pill with a short line in the page language (~3 s after load,
+  // never before), is the same link, as tall as the button, folds back after ~4 s; reduced motion: no automatic opening
+  for (const [p, txt, aria, y] of [['/zh/', '有疑问？联系我们！', '在 WhatsApp 和我们聊天', 0], ['/ms/scan-buddy', 'Ada soalan? Hubungi kami!', 'Chat dengan kami di WhatsApp', 400]]) {
+    const bc = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }), bp = await bc.newPage();
     await bp.goto(BASE + p, { waitUntil: 'load' });
+    if (y) await bp.evaluate(y => scrollTo(0, y), y);
+    const href0 = await bp.evaluate(() => document.querySelector('.wa-float').href);
     await bp.waitForTimeout(2000);
-    check(await bp.locator('.wa-tip').count() === 0, `${p}: WhatsApp bubble shown before ~3 s`);
-    await bp.locator('.wa-tip').waitFor({ state: 'attached', timeout: 4000 }).catch(() => {});
-    const tb = await bp.evaluate(() => { const t = document.querySelector('.wa-tip'); return t && { txt: t.textContent, same: t.querySelector('a').href === document.querySelector('.wa-float').href, role: t.getAttribute('role'), x: t.querySelector('.wa-tip-x').getBoundingClientRect().width }; });
-    check(tb && tb.txt === txt && tb.same && tb.role === 'status' && tb.x >= 44, `${p}: WhatsApp bubble wrong (${JSON.stringify(tb)})`);
-    await bp.locator('.wa-tip-x').click({ force: true }).catch(() => {});
-    await bp.reload({ waitUntil: 'load' });
-    await bp.waitForTimeout(3800);
-    check(await bp.locator('.wa-tip').count() === 0, `${p}: WhatsApp bubble came back after it was closed`);
+    check(await bp.locator('.wa-float.is-open').count() === 0, `${p}: WhatsApp pill opened before ~3 s`);
+    check(await bp.locator('.wa-tip').count() === 0, `${p}: the old WhatsApp speech bubble is back`);
+    await bp.waitForFunction(() => document.querySelector('.wa-float.is-open'), null, { timeout: 4000 }).catch(() => {});
+    await bp.waitForTimeout(700);
+    const pb = await bp.evaluate(() => { const w = document.querySelector('.wa-float'), r = w.getBoundingClientRect();
+      return { open: w.classList.contains('is-open'), txt: w.querySelector('.wa-pill') && w.querySelector('.wa-pill').textContent, hidden: w.querySelector('.wa-pill') && w.querySelector('.wa-pill').getAttribute('aria-hidden'), aria: w.getAttribute('aria-label'), href: w.href, w: r.width, h: r.height, l: r.left, sx: document.documentElement.scrollWidth }; });
+    check(pb.open && pb.txt === txt && pb.hidden === 'true' && pb.aria === aria && pb.href === href0 && pb.h === 52 && pb.w > 150 && pb.l >= 8 && pb.sx <= 390, `${p}: WhatsApp pill wrong (${JSON.stringify(pb)})`);
+    await bp.waitForTimeout(4200);
+    check(await bp.locator('.wa-float.is-open').count() === 0, `${p}: WhatsApp pill did not fold back after ~4 s`);
     await bc.close();
+  }
+  {
+    const rc = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }), rp = await rc.newPage();
+    await rp.goto(BASE + '/', { waitUntil: 'load' });
+    await rp.waitForTimeout(4000);
+    check(await rp.locator('.wa-float.is-open').count() === 0, 'reduced motion: WhatsApp pill opened by itself');
+    await rp.hover('.wa-float');
+    check(await rp.locator('.wa-float.is-open').count() === 1, 'desktop: WhatsApp pill does not open on hover');
+    await rc.close();
   }
 
   // Thank-you page: the Scan Buddy invitation code from scan.topcreationmedia.com/stripe/claim (mocked here).
@@ -574,5 +587,5 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp (and its speech bubble), reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (direct tool links, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp (and its pill), reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), Course + Live (payment links, switch, savings, RM250 and S$100 only on that plan)`);
 })();
