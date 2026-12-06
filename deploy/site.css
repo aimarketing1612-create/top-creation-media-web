@@ -2765,6 +2765,7 @@ html[lang^="zh"] .sbp-sg p{font-size:18px;line-height:1.65}
 .sbx-launch-sg .flag{width:18px;height:12px}
 @media (max-width:560px){.sbp-sg{padding:14px 16px}.sbp-sg p{flex-basis:calc(100% - 50px)}}
 
+/* =====================================================================
    Scan Buddy design pass: one "sticker" style for every icon tile on the page, a neon price, a page map.
    - The price card's tiles were knocked out of shape by a rule written for the text beside them
      (.sbv-list span also matched the tile, itself a span); that rule now names the text only (see above).
@@ -2828,7 +2829,7 @@ html[lang^="zh"] .sbj a{font-size:16.5px;letter-spacing:.02em}
   .sbx-feats .card-t{margin-top:0}
 }
 .sbr-loop li em{text-wrap:balance}
-=======
+
 /* ---- Floating WhatsApp button: now and then it grows leftwards into a green pill with a short line beside the
    logo, then folds back (site.js adds .wa-pill and sets the width; no JS, plain round button). Fixed and only as
    tall as the button, so nothing moves; the line is clipped inside the pill, so it seems to slide out of the logo. */
@@ -2848,5 +2849,3 @@ html[lang^="zh"] .wa-pill span{font-size:17px;letter-spacing:.03em}
   html[lang^="zh"] .wa-pill span{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.wa-float,.wa-pill span,.wa-float.is-open .wa-pill span{transition:none;transform:none}}
-
-/* ==============================================================

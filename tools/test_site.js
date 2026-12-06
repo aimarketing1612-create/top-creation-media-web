@@ -484,6 +484,9 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const wa = await page.locator('a[href*="wa.me/60127816121"]').count();
   check(wa > 0, 'no WhatsApp link on the home page');
 
+  // a merge must never leave conflict markers in the hand-edited CSS / JS (one did once and dropped the rules after it)
+  for (const f of ['site.css', 'site.js']) check(!/^(<{7}|={7}|>{7})( |$)/m.test(fs.readFileSync(path.join(root, f), 'utf8')), `deploy/${f}: leftover merge conflict marker`);
+
   // WhatsApp pill: the round button grows into a pill with a short line in the page language (~3 s after load,
   // never before), is the same link, as tall as the button, folds back after ~4 s; reduced motion: no automatic opening
   for (const [p, txt, aria, y] of [['/zh/', '有疑问？联系我们！', '在 WhatsApp 和我们聊天', 0], ['/ms/scan-buddy', 'Ada soalan? Hubungi kami!', 'Chat dengan kami di WhatsApp', 400]]) {
@@ -497,8 +500,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     await bp.waitForFunction(() => document.querySelector('.wa-float.is-open'), null, { timeout: 4000 }).catch(() => {});
     await bp.waitForTimeout(700);
     const pb = await bp.evaluate(() => { const w = document.querySelector('.wa-float'), r = w.getBoundingClientRect();
-      return { open: w.classList.contains('is-open'), txt: w.querySelector('.wa-pill') && w.querySelector('.wa-pill').textContent, hidden: w.querySelector('.wa-pill') && w.querySelector('.wa-pill').getAttribute('aria-hidden'), aria: w.getAttribute('aria-label'), href: w.href, w: r.width, h: r.height, l: r.left, sx: document.documentElement.scrollWidth }; });
-    check(pb.open && pb.txt === txt && pb.hidden === 'true' && pb.aria === aria && pb.href === href0 && pb.h === 52 && pb.w > 150 && pb.l >= 8 && pb.sx <= 390, `${p}: WhatsApp pill wrong (${JSON.stringify(pb)})`);
+      const sv = w.querySelector('svg').getBoundingClientRect(), tx = w.querySelector('.wa-pill span').getBoundingClientRect(); return { logoRight: Math.round(r.right - sv.right), textLeftOfLogo: tx.right <= sv.left + 1, open: w.classList.contains('is-open'), txt: w.querySelector('.wa-pill') && w.querySelector('.wa-pill').textContent, hidden: w.querySelector('.wa-pill') && w.querySelector('.wa-pill').getAttribute('aria-hidden'), aria: w.getAttribute('aria-label'), href: w.href, w: r.width, h: r.height, l: r.left, sx: document.documentElement.scrollWidth }; });
+    check(pb.open && pb.txt === txt && pb.hidden === 'true' && pb.aria === aria && pb.href === href0 && pb.h === 52 && pb.w > 150 && pb.logoRight >= 8 && pb.logoRight <= 16 && pb.textLeftOfLogo && pb.l >= 8 && pb.sx <= 390, `${p}: WhatsApp pill wrong (${JSON.stringify(pb)})`);
     await bp.waitForTimeout(4200);
     check(await bp.locator('.wa-float.is-open').count() === 0, `${p}: WhatsApp pill did not fold back after ~4 s`);
     await bc.close();
