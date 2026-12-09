@@ -99,6 +99,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Terms & Payment Policy](https://www.topcreationmedia.com/terms): Terms for TCM Membership, Course + Live, Live Class, Scan Buddy and marketing services: prices, subscriptions, how to cancel anytime, and the Live Class learning promise.
 - [Privacy Policy](https://www.topcreationmedia.com/privacy): How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian PDPA, and how to ask for access or deletion.
 - [Insights: AI & Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia: Google reviews, Claude AI, Meta Ads, marketing costs, ChatGPT vs Gemini, AEO and GEO.
+- [What is Perplexity AI? Free vs Pro & How to Use It](https://www.topcreationmedia.com/insights/what-is-perplexity-ai): Perplexity AI explained for business owners: how it differs from ChatGPT, free vs Pro, 5 marketing research tasks to try, and how to get your business cited.
 - [AI Course Singapore: How to Choose One (2026 Guide)](https://www.topcreationmedia.com/insights/ai-course-singapore): Choosing an AI course in Singapore? A plain checklist: who it is for, hands-on practice, tools taught, class format, support after class, price and funding checks.
 - [How to Get More Google Reviews in Malaysia (2026 Guide)](https://www.topcreationmedia.com/insights/get-more-google-reviews-malaysia): How Malaysian shops get more Google reviews: what Google allows and bans, 7 practical steps, a staff script, and why you must never reward reviews.
 - [Google Review QR Code for Shops: How to Set It Up](https://www.topcreationmedia.com/insights/google-review-qr-code): How a Google review QR code works, how to make one in 4 steps, QR vs NFC cards vs review tools, where to place it, and the mistakes that get reviews removed.
@@ -125,6 +126,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Terms & Payment Policy (中文)](https://www.topcreationmedia.com/zh/terms)
 - [Privacy Policy (中文)](https://www.topcreationmedia.com/zh/privacy)
 - [Insights: AI & Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [What is Perplexity AI? Free vs Pro & How to Use It (中文)](https://www.topcreationmedia.com/zh/insights/what-is-perplexity-ai)
 - [AI Course Singapore: How to Choose One (2026 Guide) (中文)](https://www.topcreationmedia.com/zh/insights/ai-course-singapore)
 - [How to Get More Google Reviews in Malaysia (2026 Guide) (中文)](https://www.topcreationmedia.com/zh/insights/get-more-google-reviews-malaysia)
 - [Google Review QR Code for Shops: How to Set It Up (中文)](https://www.topcreationmedia.com/zh/insights/google-review-qr-code)
