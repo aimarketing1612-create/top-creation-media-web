@@ -130,6 +130,12 @@
           <li><span class="ty-dot">3</span><b>Get your invite code</b><span lang="zh-Hans">领取邀请码，开始学习</span></li>
         </ol>
 
+        <ol class="ty-steps ty-steps-sb rise" id="ty-steps-sb" hidden>
+          <li class="done"><span class="ty-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Payment received</b><span lang="zh-Hans">已收到付款</span></li>
+          <li class="now"><span class="ty-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16M5 10l1.5-5h11L19 10M5 10v9h14v-9M10 19v-5h4v5"/></svg></span><b id="ty-step2">Set up your shop</b><span lang="zh-Hans" id="ty-step2-zh">开通你的店</span></li>
+          <li><span class="ty-dot">3</span><b>Start collecting reviews</b><span lang="zh-Hans">开始收集好评</span></li>
+        </ol>
+
         <div class="ty-card rise" id="ty-card" style="animation-delay:.3s">
           <div class="ty-claim" id="ty-claim" hidden aria-live="polite">
             <div class="ty-wait" data-s="wait">
@@ -141,24 +147,24 @@
               <p class="ty-plan" id="ty-plan" hidden></p>
               <div class="ty-code" id="ty-code" translate="no"></div>
               <button type="button" class="ty-copy" id="ty-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copy code · <span lang="zh-Hans">复制邀请码</span></span></button>
-              <a class="ty-go" id="ty-go" href="#">
-                <span><b>Set up my shop now</b><small lang="zh-Hans">立即开通</small></span>
+              <p class="ty-shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Screenshot this code to keep it · <span lang="zh-Hans" class="nb">请截图保存邀请码</span></span></p>
+              <p class="ty-next"><b>Next: create your shop login</b><span lang="zh-Hans">下一步：开通你的商家账号</span></p>
+              <a class="ty-go ty-go-main" id="ty-go" href="#">
+                <span><b>Set up my shop now</b><small lang="zh-Hans">立即开通我的店</small></span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <p class="ty-shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Screenshot this code to keep it · <span lang="zh-Hans" class="nb">请截图保存邀请码</span></span></p>
-              <a class="ty-wa2" id="ty-wa2" href="https://wa.me/60127816121?text=Hi%2C%20I%20have%20just%20paid.%20Please%20send%20me%20my%20invite%20code." target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg>
-                <span><b>Send my code to TCM</b><small lang="zh-Hans">WhatsApp 发给我们备份</small></span>
-              </a>
+              <p class="ty-hint">Your code is already filled in · <span lang="zh-Hans" class="nb">邀请码已自动填好</span></p>
+              <a class="ty-help" id="ty-wa2" href="https://wa.me/60127816121?text=Hi%2C%20I%20have%20just%20paid.%20Please%20send%20me%20my%20invite%20code." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span>Need help? WhatsApp us · <span lang="zh-Hans" class="nb">需要帮忙？WhatsApp 我们</span></span></a>
             </div>
             <div data-s="active" hidden>
               <p class="ty-code-h"><b>Already active, log in</b><span lang="zh-Hans">已开通，直接登入</span></p>
               <p class="ty-lead">Your Scan Buddy is ready. Log in with your email and password.</p>
               <p class="ty-lead ty-lead-zh" lang="zh-Hans">你的 Scan Buddy 已开通，<span class="nb">用你的邮箱和密码登入。</span></p>
-              <a class="ty-go" id="ty-login" href="#">
-                <span><b>Log in</b><small lang="zh-Hans">直接登入</small></span>
+              <a class="ty-go ty-go-main" id="ty-login" href="#">
+                <span><b>Log in to my shop</b><small lang="zh-Hans">登入我的店</small></span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
+              <a class="ty-help" id="ty-wa3" href="https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid%20for%20Scan%20Buddy.%20My%20shop%20is%20already%20active%20and%20I%20need%20help%20logging%20in." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span>Need help? WhatsApp us · <span lang="zh-Hans" class="nb">需要帮忙？WhatsApp 我们</span></span></a>
             </div>
           </div>
           <div id="ty-manual">
@@ -170,6 +176,11 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <p class="ty-later" id="ty-later" hidden>We'll send your code within 1 working day · <span lang="zh-Hans" class="nb">我们会在一个工作日内发邀请码</span></p>
+          <div class="ty-have" id="ty-have">
+            <p><b>Already have your code?</b><span lang="zh-Hans">已经有邀请码了？</span></p>
+            <a class="ty-setup" id="ty-setup" href="https://scan.topcreationmedia.com/merchant/register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16M5 10l1.5-5h11L19 10M5 10v9h14v-9M10 19v-5h4v5"/></svg><span>Set up your shop · <span lang="zh-Hans" class="nb">开通我的店</span></span></a>
+            <p class="ty-login-l">Already registered? <a href="https://scan.topcreationmedia.com/merchant/login">Log in · 登入</a></p>
+          </div>
           </div>
           <p class="ty-ref" id="ty-ref" hidden>Order ref · 订单编号：<code></code></p>
           <ul class="ty-trust">
@@ -210,23 +221,33 @@
     // /thank-you?plan=course&session_id=..., which keeps the WhatsApp step and hides the Scan Buddy tile.
     (function () {
       var q = new URLSearchParams(location.search), id = q.get('session_id');
-      if (q.get('plan') === 'course') { var t = document.getElementById('ty-get-sb'); if (t) t.hidden = true; document.getElementById('ty-later').hidden = false; return; }
+      if (q.get('plan') === 'course') { var t = document.getElementById('ty-get-sb'); if (t) t.hidden = true; document.getElementById('ty-later').hidden = false; document.getElementById('ty-have').hidden = true; return; }
       if (!id || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(id) || !window.fetch) return;
-      var API = 'https://scan.topcreationmedia.com/stripe/claim?session_id=', SB = 'https://scan.topcreationmedia.com/', WA = 'https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid.%20My%20Scan%20Buddy%20code%20is%20';
+      var API = 'https://scan.topcreationmedia.com/stripe/claim?session_id=', SB = 'https://scan.topcreationmedia.com/', WA = 'https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid.%20My%20Scan%20Buddy%20code%20is%20', WA_ACTIVE = 'https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid%20for%20Scan%20Buddy.%20My%20shop%20is%20already%20active%20and%20I%20need%20help%20logging%20in.';
       var PLANS = {"sb_monthly": ["Scan Buddy monthly", "Scan Buddy 月付"], "sb_yearly": ["Scan Buddy yearly", "Scan Buddy 年付"], "mem_monthly": ["TCM Membership monthly", "TCM 会员月付"], "mem_yearly": ["TCM Membership yearly", "TCM 会员年付"], "live_6m": ["TCM Live Class", "TCM 线下实战班"], "course_monthly": ["TCM Course + Live monthly", "TCM 课程＋直播月付"], "course_yearly": ["TCM Course + Live yearly", "TCM 课程＋直播年付"]};
       var $ = function (x) { return document.getElementById(x); };
-      var claim = $('ty-claim'), manual = $('ty-manual'), steps = $('ty-steps'), card = $('ty-card');
+      var claim = $('ty-claim'), manual = $('ty-manual'), steps = $('ty-steps'), sbSteps = $('ty-steps-sb'), card = $('ty-card');
       if (!claim || !manual) return;
       var ref = id.slice(-10), tries = 0, MAX = 20;
       function show(s) {
         [].forEach.call(claim.querySelectorAll('[data-s]'), function (el) { el.hidden = el.getAttribute('data-s') !== s; });
         claim.hidden = false; manual.hidden = true;
         if (steps) steps.hidden = true;
+        if (sbSteps) sbSteps.hidden = s === 'wait';
         if (card) card.classList.add('ty-card-sb');
+      }
+      // Bring the one button into view on a phone (no automatic redirect: the owner taps it).
+      function focusBtn(b) {
+        try {
+          var r = b.getBoundingClientRect(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (r.bottom > innerHeight - 16 || r.top < 0) b.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+          b.focus({ preventScroll: true });
+        } catch (e) {}
       }
       function fallback() {
         claim.hidden = true; manual.hidden = false;
         if (steps) steps.hidden = false;
+        if (sbSteps) sbSteps.hidden = true;
         if (card) card.classList.remove('ty-card-sb');
         $('ty-later').hidden = false;
       }
@@ -236,17 +257,22 @@
         if (!/^[A-Z0-9]{6}$/.test(code) || !go) return fallback();
         $('ty-code').textContent = code;
         $('ty-go').href = go;
-        $('ty-wa2').href = WA + encodeURIComponent(code + '. Order ref: ' + ref);
+        $('ty-wa2').href = WA + encodeURIComponent(code + '. Order ref: ' + ref + '. My setup link: ' + go);
         var p = PLANS[d.plan];
         if (/^course/.test(d.plan || '')) return fallback();   // Course + Live: no Scan Buddy account
         if (p) { $('ty-plan').textContent = p[0] + ' · ' + p[1]; $('ty-plan').hidden = false; }
         show('ready');
+        setTimeout(function () { focusBtn($('ty-go')); }, 400);
       }
       function active(d) {
         var go = safe(d.login_url);
         if (!go) return fallback();
         $('ty-login').href = go;
+        $('ty-wa3').href = WA_ACTIVE + encodeURIComponent(' Order ref: ' + ref + '. Login: ' + go);
+        $('ty-step2').textContent = 'Log in to your shop';
+        $('ty-step2-zh').textContent = '登入你的店';
         show('active');
+        setTimeout(function () { focusBtn($('ty-login')); }, 400);
       }
       function poll() {
         tries++;
