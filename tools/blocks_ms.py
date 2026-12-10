@@ -73,13 +73,20 @@ MS_BONUS = dict(
     all='Semua dalam pelan Bulanan', best='Paling berbaloi', h='Bonus pelan tahunan',
     items=[('chat', 'Komuniti WhatsApp ahli tahunan', 'Tahu ciri baharu lebih awal dan dijemput ke siaran langsung kami.'),
            ('live', 'Sesi latihan secara langsung', 'Panduan siaran langsung untuk guna Scan Buddy dengan lebih berkesan.'),
-           ('stand', '5 stand QR meja, percuma', 'Sedia diletakkan di meja dan kaunter kedai anda.'),
+           ('stand', '5 stand QR meja, percuma', 'Direka untuk industri anda, sedia diletakkan di meja dan kaunter.'),
            ('video', 'Penggambaran video kedai profesional, percuma', 'Video menegak 30–60 saat, dirakam dalam masa 1 bulan selepas pembayaran. Percuma di lokasi untuk KL dan Selangor; kawasan lain mengikut perbincangan.'),
            ('megaphone', 'Promosi video percuma', 'TCM siarkan dan boost video kedai anda di Facebook, Instagram dan TikTok TCM.')],
     note='Untuk pelan tahunan sahaja. Promosi membantu lebih ramai orang nampak kedai anda; tontonan dan jualan tidak dijamin.',
-    pk='Pelan tahunan sahaja', ph='Bayar tahunan, dapat 5 bonus percuma',
-    tiles=[('stand', '5 stand QR'), ('video', 'Rakaman video kedai'), ('chat', 'Komuniti ahli'), ('live', 'Latihan langsung')],
-    pf='Dan lagi: kami promosikan video anda')
+    pk='Pelan tahunan sahaja', sh='Percuma dengan pelan tahunan: 5 stand QR meja',
+    ss='Direka untuk industri anda: kecantikan, F&B, servis kereta, urut atau runcit.',
+    stands=[('food', 'F&B', 'Sampel stand QR meja Scan Buddy untuk restoran, di atas meja makan di sebelah semangkuk mi dan teh ais'),
+            ('beauty', 'Kecantikan', 'Sampel stand QR meja Scan Buddy untuk salun kecantikan, di atas kaunter marmar di sebelah bunga merah jambu'),
+            ('auto', 'Servis kereta', 'Sampel stand QR meja Scan Buddy untuk bengkel kereta, di atas kaunter servis di sebelah kunci kereta'),
+            ('spa', 'Urut', 'Sampel stand QR meja Scan Buddy untuk kedai urut dan spa, di atas kaunter kayu di sebelah tuala bergulung'),
+            ('retail', 'Runcit', 'Sampel stand QR meja Scan Buddy untuk kedai runcit, di atas kaunter juruwang di sebelah beg kertas')],
+    gal='Sampel stand untuk lima industri',
+    cap='Sampel memaparkan logo Scan Buddy. Stand sebenar membawa kod QR kedai anda sendiri.',
+    sv=('12 bulan pelan Bulanan', 'Tahunan', lambda amt: 'Anda jimat ' + amt + ' setiap tahun'))
 
 MS_FAQ = [
     ('Apa itu Scan Buddy?',
@@ -165,10 +172,10 @@ def _ms_plan(name, price, unit, note, label, pay, flag='', best=False, rg=None, 
     feats = ticks([MS_BONUS['all']]) + sb_bonus_html(MS_BONUS) if yearly else ticks(MS_PLAN_FEATS)
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
     sec = 'Pembayaran selamat melalui Stripe' + ('' if rg is MY else ', dalam S$')
-    return f'''<div class="plan{' plan-best' if best else ''}{' plan-y' if yearly else ''}" data-rv>{rib}
+    return f'''<div class="plan{' plan-best' if best else ''}{' plan-y' if yearly else ' plan-m'}" data-rv>{rib}
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
             <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
-            <p class="plan-note">{note}</p>
+            <p class="plan-note">{note}</p>{sb_save_html(MS_BONUS, rg) if yearly else ''}
             {feats}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">{sec}</p>
           </div>'''
@@ -196,13 +203,12 @@ def ms_plans_inner(rg=MY):
     SB, M = rg.sb, rg.mem
     h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
     cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
-             + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True))
+             + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True))
     return f'''
         {h}
         {ms_value(rg)}
         <div class="plans plans-y">
           {cards}
-          {sb_promo_html(MS_BONUS)}
         </div>
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>

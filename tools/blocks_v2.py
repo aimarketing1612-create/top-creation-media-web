@@ -279,13 +279,21 @@ ICON_PATHS.update({
     'chat': 'M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5zM8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01',
     'stand': 'M5 21h14M8.5 21l1.5-3.5h4l1.5 3.5M7 3h10a1 1 0 0 1 1 1v12.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9.5 6.5h2v2h-2zM13.5 6.5h1v1h-1zM9.5 11h1v1h-1zM13 10.5h1.5V12H13zM9.5 14.5h5',
 })
-# The four promo tiles: small line drawings, drawn here so no image is downloaded. .yp-a is the gold fill, .yp-r the red "live" dot.
+# The drawings beside each yearly bonus: small line drawings, drawn here so no image is downloaded. .yp-a is the gold fill, .yp-r the red "live" dot.
 YP_ART = {
     'stand': '<path d="M16 54h32M22 54l4-8h12l4 8"/><rect x="16" y="8" width="32" height="38" rx="5"/><rect class="yp-a" x="23" y="15" width="7" height="7" rx="1.5"/><rect class="yp-a" x="34" y="15" width="7" height="7" rx="1.5"/><rect class="yp-a" x="23" y="26" width="7" height="7" rx="1.5"/><path d="M35 27h2M39 31h2M35 32h1M24 39h16"/>',
     'video': '<rect x="7" y="24" width="36" height="26" rx="6"/><path d="M43 33l14-8v24l-14-8"/><circle class="yp-a" cx="17" cy="14" r="6"/><circle class="yp-a" cx="33" cy="13" r="7"/><circle class="yp-r" cx="16" cy="33" r="3"/><path d="M24 42h11"/>',
     'chat': '<path d="M12 10h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H24l-9 8v-8h-3a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z"/><path class="yp-a" d="M34 40h-4l4-4h4a8 8 0 0 0 8-8v-4h6a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-1v7l-8-7h-5z"/><path d="M16 22h.01M25 22h.01M34 22h.01"/>',
     'live': '<rect x="8" y="18" width="48" height="30" rx="6"/><path class="yp-a" d="M27 26l13 7-13 7z"/><path d="M22 56h20M32 48v8"/><circle class="yp-r" cx="49" cy="9" r="3.5"/><path d="M41 4a11 11 0 0 0 0 10M57 4a11 11 0 0 1 0 10"/>',
+    'megaphone': '<path d="M9 28v9a3 3 0 0 0 3 3h8l20 11V14L20 25h-8a3 3 0 0 0-3 3z"/><path class="yp-a" d="M19 40l3 13h8l-3-9z"/><path d="M47 25a9 9 0 0 1 0 15M53 18a18 18 0 0 1 0 29"/>',
 }
+# The stand samples in the showcase (deploy/assets/sb/sb-stand-*.webp, 640x802). They are mockups: the middle of each
+# stand shows the Scan Buddy logo, not a working QR, and the caption under the gallery says so. First = the big one.
+SB_STANDS = [('food', Z('F&B', '餐饮'), Z('Sample Scan Buddy table QR stand for a restaurant, on a dining table beside a bowl of noodles and an iced tea', '餐饮店的 Scan Buddy 桌面二维码立牌样品，摆在餐桌上，旁边是一碗面和一杯冰茶')),
+             ('beauty', Z('Beauty', '美容'), Z('Sample Scan Buddy table QR stand for a beauty salon, on a marble counter beside pink flowers', '美容院的 Scan Buddy 桌面二维码立牌样品，摆在大理石柜台上，旁边是粉色鲜花')),
+             ('auto', Z('Auto service', '汽车服务'), Z('Sample Scan Buddy table QR stand for a car workshop, on the service counter beside a car key', '汽车维修店的 Scan Buddy 桌面二维码立牌样品，摆在服务柜台上，旁边是车钥匙')),
+             ('spa', Z('Massage', '按摩'), Z('Sample Scan Buddy table QR stand for a massage and spa shop, on a wooden counter beside rolled towels', '按摩与水疗店的 Scan Buddy 桌面二维码立牌样品，摆在木柜台上，旁边是卷好的毛巾')),
+             ('retail', Z('Retail', '零售'), Z('Sample Scan Buddy table QR stand for a retail shop, on the cashier counter beside a paper bag', '零售店的 Scan Buddy 桌面二维码立牌样品，摆在收银柜台上，旁边是纸袋'))]
 
 
 def sb_bonus_text(rg=None):
@@ -302,20 +310,28 @@ def sb_bonus_text(rg=None):
         h=Z('Yearly bonuses', '年付专属福利'),
         items=[('chat', Z("Yearly members' WhatsApp Community", '年付会员 WhatsApp 社群'), Z('Hear about new features first and get invited to our livestreams.', '新功能抢先知道，直播也会第一时间通知你。')),
                ('live', Z('Live training sessions', '直播教学'), Z('Livestream guides that show you how to get more out of Scan Buddy.', '直播一步步教你，把 Scan Buddy 用得更好。')),
-               ('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Ready to place on your tables and counter.', '摆在桌上和柜台，顾客一扫就行。')),
+               (('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。')) if rg is MY else
+                ('stand', Z('5 table QR stands, included', '附送 5 个桌面二维码立牌'), Z('Designed for your industry. Delivery in Singapore is by arrangement.', '按你的行业设计。新加坡的送货由我们和你另行安排。'))),
                ('video', Z('Free professional shop video shoot', '免费专业拍摄店铺视频') if rg is MY else Z('Professional shop video shoot', '专业拍摄店铺视频'), shoot),
                ('megaphone', Z('Free video promotion', '免费帮你推广视频'), Z("TCM posts and boosts your shop video on TCM's Facebook, Instagram and TikTok.", 'TCM 把你的店铺视频发到 TCM 的 Facebook、Instagram 和 TikTok，并投放推广。'))],
         note=Z('For the yearly plan only. Promotion helps more people see your shop; views and sales are not guaranteed.', '只限年付配套。推广能让更多人看到你的店，但不保证观看量或营业额。'),
         pk=Z('Yearly plan only', '年付专属'),
-        ph=Z('Pay yearly and get 5 bonuses, free', '年付再送 5 项福利') if rg is MY else Z('Pay yearly and get 5 bonuses', '年付再送 5 项福利'),
-        tiles=[('stand', Z('5 QR stands', '5 个二维码立牌')), ('video', Z('Shop video shoot', '到店拍视频')),
-               ('chat', Z("Members' community", '会员社群')), ('live', Z('Live training', '直播教学'))],
-        pf=Z('Plus: we promote your video', '再加：帮你推广视频'))
+        sh=Z('Free with yearly: 5 table QR stands', '年付免费送 5 个桌面二维码立牌') if rg is MY else Z('Included with yearly: 5 table QR stands', '年付附送 5 个桌面二维码立牌'),
+        ss=(Z('Designed for your industry: beauty, F&B, auto service, massage or retail.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。') if rg is MY else
+            Z('Designed for your industry: beauty, F&B, auto service, massage or retail. Delivery in Singapore is by arrangement.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。新加坡的送货由我们和你另行安排。')),
+        stands=SB_STANDS,
+        gal=Z('Sample stands for five industries', '五个行业的立牌样品'),
+        cap=Z("Samples show the Scan Buddy logo. Your stands carry your shop's own QR code.", '样品上显示的是 Scan Buddy 标志，实际立牌会印上你店铺专属的二维码。'),
+        sv=(Z('12 months on Monthly', '月付 12 个月'), Z('Yearly', '年付'), lambda amt: Z('You keep ' + amt + ' every year', '每年省下 ' + amt)))
+
+
+def _yp(k):
+    return f'<svg class="yp" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{YP_ART[k]}</svg>'
 
 
 def sb_bonus_html(t):
     """The gold bonus block inside the yearly plan card."""
-    li = ''.join(f'<li>{icon(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['items'])
+    li = ''.join(f'<li>{_yp(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['items'])
     return f'''<div class="ybonus">
               <p class="ybonus-h">{icon('gift')}<span>{esc(t['h'])}</span></p>
               <ul class="ybonus-list">{li}</ul>
@@ -323,22 +339,35 @@ def sb_bonus_html(t):
             </div>'''
 
 
-def sb_promo_html(t):
-    """The small promo beside the yearly card: the bonuses as four drawn tiles. It repeats what the card lists,
-    so it is hidden from screen readers."""
-    tiles = ''.join(f'<li><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">{YP_ART[k]}</svg><span>{esc(l)}</span></li>' for k, l in t['tiles'])
-    return f'''<div class="ypromo" aria-hidden="true" data-rv>
-            <div class="ypromo-top"><p class="ypromo-k">{esc(t['pk'])}</p>
-            <p class="ypromo-h">{esc(t['ph'])}</p></div>
-            <ul class="ypromo-tiles">{tiles}</ul>
-            <p class="ypromo-f">{icon('megaphone')}<span>{esc(t['pf'])}</span></p>
+def sb_save_html(t, rg):
+    """The two bars in the yearly card: twelve monthly payments against one yearly payment, and what is saved."""
+    SB, c = rg.sb, rg.cur
+    full = 12 * SB['m']
+    pct = round(100 * SB['y'] / full)
+    return f'''<div class="ysave">
+              <p class="ysave-r"><span>{esc(t['sv'][0])}</span><b>{c}{full:,}</b><i></i></p>
+              <p class="ysave-r ysave-y"><span>{esc(t['sv'][1])}</span><b>{c}{SB['yf']}</b><i style="width:{pct}%"></i></p>
+              <p class="ysave-f">{esc(t['sv'][2](c + str(SB['save'])))}</p>
+            </div>'''
+
+
+def sb_stands_html(t):
+    """The stand showcase that sits under the monthly card (between the two cards on a phone): what a yearly member
+    gets, shown as photos."""
+    gal = ''.join(f'<li><img src="/assets/sb/sb-stand-{k}.webp" alt="{esc(alt)}" width="640" height="802" loading="lazy" decoding="async"><span aria-hidden="true">{esc(l)}</span></li>' for k, l, alt in t['stands'])
+    return f'''<div class="ystand" data-rv>
+            <div class="ystand-top"><p class="ystand-k">{STAR}{esc(t['pk'])}</p>
+            <h3 class="ystand-h">{esc(t['sh'])}</h3>
+            <p class="ystand-s">{esc(t['ss'])}</p></div>
+            <ul class="ystand-gal" aria-label="{esc(t['gal'])}">{gal}</ul>
+            <p class="ystand-cap">{esc(t['cap'])}</p>
           </div>'''
 
 
 STAR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
 
 
-def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None, lead='', extra='', ribbon=''):
+def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None, lead='', extra='', ribbon='', pre=''):
     rg = rg or MY
     href = rg.link(pay, msg)
     track = rg.track(pay)
@@ -348,7 +377,7 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
     return f'''<div class="plan{' plan-best' if best else ''}{' ' + cls if cls else ''}" data-rv>{rib}
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>{f'<p class="pc-for">{esc(lead)}</p>' if lead else ''}
             <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
-            <p class="plan-note">{note}</p>
+            <p class="plan-note">{note}</p>{pre}
             {ticks(feats)}{extra}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
           </div>'''
@@ -410,16 +439,17 @@ def sb_plans_inner(rg, swap=False):
              Z('Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu', '一键关注：Facebook、Instagram、TikTok、小红书'), Z('Membership stamp card and birthday offers', '会员集章卡与生日优惠'),
              Z('AI writes reviews in 4 languages', 'AI 用 4 种语言写评价'), Z('Scan tracking', '扫码数据追踪')]
     bt = sb_bonus_text(rg)
-    yearly = dict(extra=sb_bonus_html(bt), ribbon=bt['best'], cls='plan-y')
+    yearly = dict(extra=sb_bonus_html(bt), pre='\n            ' + sb_save_html(bt, rg), ribbon=bt['best'], cls='plan-y')
     per = round(SB['y'] / 12)
+    mid = '\n          ' + sb_stands_html(bt) + '\n          '   # the stand showcase goes between the two cards (CSS puts it under Monthly on a desktop)
     if rg is MY:
         sec_head = head(esc(Z('Launch price.', '开业价。')) + ' <span class="accent">' + esc(Z('Locked for the first ' + str(SB['launch']) + ' shops.', '前 ' + str(SB['launch']) + ' 家店锁定。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('The first ' + str(SB['launch']) + ' shops that subscribe keep this price for as long as their subscription stays active.', '前 ' + str(SB['launch']) + ' 家订阅的店，只要订阅不中断，就一直保持这个价格。')))
-        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), flag=Z('Launch price', '开业价'), pay='sb_m')
-                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', [bt['all']], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y', **yearly))
+        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), flag=Z('Launch price', '开业价'), pay='sb_m', cls='plan-m')
+                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', [bt['all']], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y', **yearly))
     else:
         sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay yearly to pay less and get the yearly bonuses.', '两个配套都包含全部功能。年付更省，还有年付专属福利。')))
-        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', rg=rg)
-                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', **yearly, rg=rg))
+        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', rg=rg)
+                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', **yearly, rg=rg))
     inc = (Z('Scan Buddy is included in the TCM Membership: RM' + str(MEM['m']) + ' a month, or RM' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 RM' + str(MEM['m']) + '，或每年 RM' + MEM['ytotal'] + '。') if rg is MY else
            Z('Scan Buddy is included in the TCM Membership: S$' + str(MEM['m']) + ' a month, or S$' + MEM['ytotal'] + ' a year.', 'TCM 会员已包含 Scan Buddy：每月 S$' + str(MEM['m']) + '，或每年 S$' + MEM['ytotal'] + '。'))
     return f'''{sb_sg_note() if swap else ''}
@@ -427,7 +457,6 @@ def sb_plans_inner(rg, swap=False):
         {sb_value(rg, count=not swap)}
         <div class="plans plans-y">
           {cards}
-          {sb_promo_html(bt)}
         </div>
         {plans_terms(rg)}
         <div class="apply"{'' if swap else ' data-rv'}>
