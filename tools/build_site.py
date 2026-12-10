@@ -1013,6 +1013,7 @@ ACADEMY_FAQ = [
     ('Are the courses included in the TCM Membership?', Z('Yes. The Membership includes the full video course library, a live class every month, our marketing resources and every TCM AI tool. It is RM350 a month, or RM3,000 a year. For the courses without the AI tools, TCM Course + Live is RM250 a month, or RM2,288 a year.',
        '包含。会员包含完整视频课程库、每月一堂直播课、营销资料和所有 TCM AI 工具。每月 RM350，或每年 RM3,000。只要课程、不需要 AI 工具的话，TCM 课程＋直播每月 RM250，或每年 RM2,288。')),
 ]
+ACADEMY_FAQ.append(refer_faq())   # the plan cards on this page carry the referral offer
 academy_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': 'Marketing Academy: Facebook, Instagram, TikTok, Google & Xiaohongshu',
      'description': 'Hands-on marketing classes in Malaysia, from account setup and tracking to creative, optimisation and scaling, for Facebook, Instagram, TikTok, Google and Xiaohongshu.',
@@ -1075,6 +1076,7 @@ AI_FAQ = [
     ('Are the AI classes included in the TCM Membership?', Z('Yes. The Membership includes the AI class videos, a live class every month, the marketing course library, our resources and every TCM AI tool. It is RM350 a month, or RM3,000 a year. For the courses without the AI tools, TCM Course + Live is RM250 a month, or RM2,288 a year.',
        '包含。会员包含 AI 课程视频、每月一堂直播课、营销课程库、我们的资料和所有 TCM AI 工具。每月 RM350，或每年 RM3,000。只要课程、不需要 AI 工具的话，TCM 课程＋直播每月 RM250，或每年 RM2,288。')),
 ]
+AI_FAQ.append(refer_faq())
 ai_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': 'AI Classes: AI Video, Graphics, Captions, Websites & Automation',
      'description': 'Hands-on AI classes in Malaysia, no coding needed: ChatGPT, Claude and Gemini, AI video, AI graphics, AI websites and SEO, AI captions, AI automation and AI marketing.',
@@ -1308,7 +1310,7 @@ MEM_FAQ = [
     ('How does the RM2,500 Live Class work?', 'One payment of RM2,500 covers 6 months of offline classes and includes 6 months of the Membership. After 6 months you can continue with the Membership.'),
     ('What if I cannot learn it?', 'On the Live Class, attend the classes and do the practice tasks. If you still cannot do it, we arrange a free retake or one-to-one coaching until you can. The Membership has no lock-in: cancel anytime.'),
 ]
-MEM_PAGE_FAQ = MEM_FAQ[:2] + course_faq() + MEM_FAQ[2:]   # the Malaysian page; Singapore builds its own list from MEM_FAQ
+MEM_PAGE_FAQ = MEM_FAQ[:2] + course_faq() + MEM_FAQ[2:] + [refer_faq()]   # the Malaysian page; Singapore builds its own list from MEM_FAQ
 mem_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Product', 'name': 'TCM Membership', 'description': 'Membership with every TCM AI tool, our marketing resources and the full AI and marketing video course library.',
      'brand': PROVIDER, 'offers': [
@@ -1394,6 +1396,7 @@ mem_body = f'''    <section class="hero">
       <div class="wrap">
         {head(esc(Z('Choose your plan', '选择你的配套')), 'Pricing', esc(Z('Course + Live is the courses. The Membership is the courses plus the AI tools.', '课程＋直播是课程。会员是课程加上 AI 工具。')))}
         {plan_cards(MY, price_plan(Z('Live Class · Offline', '线下实战班'), LIVE['price'], Z('/6 months', '/6 个月'), esc(Z('One payment. Includes 6 months of the Membership (worth RM' + LIVE['worth'] + ').', '一次付清，已包含 6 个月会员（价值 RM' + LIVE['worth'] + '）。')), LIVE_FEATS, LIVE_MSG, Z('Join the Live Class', '报名线下实战班'), flag=Z('In person', '线下上课'), pay='live', cls='plan-live pc', lead=Z('A trainer teaches you in person.', '导师现场教你。')))}
+        {refer_box(MY)}
         {plans_terms(MY, privacy=True)}
         {compare_table()}
         <p class="cmp-note" data-rv>{esc(Z('After the 6 months of the Live Class, continue learning online with the Membership (RM350 a month) or Course + Live (RM250 a month).', '线下实战班的 6 个月结束后，可以续订会员（每月 RM350）或课程＋直播（每月 RM250），继续线上学习。'))}</p>
@@ -1940,10 +1943,7 @@ ty_body = f'''    <section class="hero ty">
               <button type="button" class="ty-copy" id="ty-copy">{TY_ICON('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>')}<span>Copy code · <span lang="zh-Hans">复制邀请码</span></span></button>
               <p class="ty-shot">{TY_ICON('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}<span>Screenshot this code to keep it · <span lang="zh-Hans" class="nb">请截图保存邀请码</span></span></p>
               <p class="ty-next"><b>Next: create your shop login</b><span lang="zh-Hans">下一步：开通你的商家账号</span></p>
-              <a class="ty-go ty-go-main" id="ty-go" href="#">
-                <span><b>Set up my shop now</b><small lang="zh-Hans">立即开通我的店</small></span>
-                {ARROW}
-              </a>
+              <a class="btn btn-primary ty-go" id="ty-go" href="#"><span class="ty-go-t"><span>Set up my shop</span><span class="ty-go-zh" lang="zh-Hans">立即开通我的店</span></span>{ARROW}</a>
               <p class="ty-hint">Your code is already filled in · <span lang="zh-Hans" class="nb">邀请码已自动填好</span></p>
               <a class="ty-help" id="ty-wa2" href="{wa(TY_MSG)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span>Need help? WhatsApp us · <span lang="zh-Hans" class="nb">需要帮忙？WhatsApp 我们</span></span></a>
             </div>
@@ -1951,10 +1951,7 @@ ty_body = f'''    <section class="hero ty">
               <p class="ty-code-h"><b>Already active, log in</b><span lang="zh-Hans">已开通，直接登入</span></p>
               <p class="ty-lead">Your Scan Buddy is ready. Log in with your email and password.</p>
               <p class="ty-lead ty-lead-zh" lang="zh-Hans">你的 Scan Buddy 已开通，<span class="nb">用你的邮箱和密码登入。</span></p>
-              <a class="ty-go ty-go-main" id="ty-login" href="#">
-                <span><b>Log in to my shop</b><small lang="zh-Hans">登入我的店</small></span>
-                {ARROW}
-              </a>
+              <a class="btn btn-primary ty-go" id="ty-login" href="#"><span class="ty-go-t"><span>Log in to my shop</span><span class="ty-go-zh" lang="zh-Hans">登入我的店</span></span>{ARROW}</a>
               <a class="ty-help" id="ty-wa3" href="{wa(TY_MSG_ACTIVE)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span>Need help? WhatsApp us · <span lang="zh-Hans" class="nb">需要帮忙？WhatsApp 我们</span></span></a>
             </div>
           </div>
@@ -1969,7 +1966,7 @@ ty_body = f'''    <section class="hero ty">
           <p class="ty-later" id="ty-later" hidden>We'll send your code within 1 working day · <span lang="zh-Hans" class="nb">我们会在一个工作日内发邀请码</span></p>
           <div class="ty-have" id="ty-have">
             <p><b>Already have your code?</b><span lang="zh-Hans">已经有邀请码了？</span></p>
-            <a class="ty-setup" id="ty-setup" href="{SB_REGISTER}">{TY_ICON(TY_SHOP)}<span>Set up your shop · <span lang="zh-Hans" class="nb">开通我的店</span></span></a>
+            <a class="btn ty-setup" id="ty-setup" href="{SB_REGISTER}">{TY_ICON(TY_SHOP)}<span class="ty-go-t"><span>Set up your shop</span><span class="ty-go-zh" lang="zh-Hans">开通我的店</span></span></a>
             <p class="ty-login-l">Already registered? <a href="{SB_LOGIN}">Log in · 登入</a></p>
           </div>
           </div>

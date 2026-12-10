@@ -556,6 +556,7 @@ def learn_ways(rg=None):
           {cards[1]}
           {cards[2]}
         </div>
+        {refer_box(rg)}
         {plans_terms(rg, course=True)}
       </div>
     </section>'''
@@ -588,6 +589,42 @@ def course_faq(rg=None):
          Z('Choose Course + Live if you want the lessons only and like to learn online at your own pace. Choose the Membership (' + mem_price(rg) + ') if you also want the AI tools: it has the course library, replays, monthly livestream and templates, plus Scan Buddy, and AI Video when it launches.',
            '只想上课、喜欢在线上按自己的步调学，选课程＋直播。也想用 AI 工具，就选会员（' + mem_price(rg, True) + '）：会员有课程库、回放、每月直播和模板资料，再加上 Scan Buddy，AI Video 推出后也包含在内。')),
     ]
+
+
+# Referral offer under the plan cards (owner's rule, no cash): 3 friends on the same plan make yours free.
+REFER_COND_ZH = '朋友必须成功付款：月付在朋友付完第一个月后才计算，线下实战班在开课后才计算。退款的不计算。不能推荐自己。不能与其他优惠同时使用。每推荐 3 位朋友送一次，可以累积。奖励不能换成现金。'
+REFER_COND = Z('Your friends must pay successfully: a monthly plan counts after their first month is paid, and the Live Class counts once the class starts. Refunded payments do not count. You cannot refer yourself. It cannot be combined with other offers. Rewards add up for every 3 friends. Rewards cannot be exchanged for cash.', REFER_COND_ZH)
+REFER_RULES = [(Z('3 yearly sign-ups', '3 位朋友年付'), Z('1 free year', '送你 1 年')),
+               (Z('3 monthly sign-ups', '3 位朋友月付'), Z('3 free months', '送你 3 个月')),
+               (Z('3 Live Class sign-ups', '3 位朋友报名线下实战班'), Z('Your Live Class is free', '你的线下实战班免费'))]
+
+
+def refer_msg(rg):
+    return Z("Hi, I'm in Singapore. I want to refer friends to TCM classes.", '你好，我在新加坡，想推荐朋友报名 TCM 课程。') if rg is SG else Z('Hi, I want to refer friends to TCM classes', '你好，我想推荐朋友报名 TCM 课程。')
+
+
+def refer_box(rg=None):
+    """One tidy box under the plan cards: the referral offer, a WhatsApp link and the conditions (tap to open)."""
+    rg = rg or MY
+    gift = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>'
+    rules = ''.join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in REFER_RULES)
+    return f'''<div class="refer" data-rv>
+          <div class="refer-ic">{gift}</div>
+          <div class="refer-body">
+            <p class="refer-t">{esc(Z('Learn with friends: refer 3, yours is free', '推荐朋友一起学：推荐 3 位，你的配套免费'))}</p>
+            <p class="refer-d">{esc(Z('Refer 3 friends who pay for the same plan as you, and you get it free.', '推荐 3 位朋友报名同一配套，你就可以免费学。'))}</p>
+            <ul class="refer-l">{rules}</ul>
+            <p class="refer-how">{esc(Z('Your friends just tell us your name on WhatsApp when they sign up.', '朋友报名时，WhatsApp 告诉我们推荐人名字即可。'))} <a class="refer-wa" href="{wa(refer_msg(rg))}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a></p>
+            <details class="refer-c"><summary>{esc(Z('Conditions', '条件'))}</summary><p>{esc(REFER_COND)}</p></details>
+          </div>
+        </div>'''
+
+
+def refer_faq():
+    """The same offer as an FAQ entry, for the pages with the plan cards."""
+    return (Z('Do you have a referral offer?', '推荐朋友有优惠吗？'),
+            Z('Yes, and it is free learning, not cash. Refer 3 friends who pay for the same plan as you and you get that plan free: 3 yearly sign-ups give you 1 free year, 3 monthly sign-ups give you 3 free months, and 3 Live Class sign-ups make your Live Class free. Your friends just tell us your name on WhatsApp when they sign up. Conditions: ' + REFER_COND,
+              '有，送的是免费课程，不是现金。推荐 3 位朋友报名同一配套，你的配套就免费：3 位朋友年付，送你 1 年；3 位朋友月付，送你 3 个月；3 位朋友报名线下实战班，你的线下实战班免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。条件：' + REFER_COND_ZH))
 
 
 def course_ld(rg=None):
