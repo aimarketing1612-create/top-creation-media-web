@@ -2976,13 +2976,15 @@ html[lang^="zh"] .refer-c summary,html[lang^="zh"] .refer-c p{font-size:16px}
 
 /* =====================================================================
    Scan Buddy plans: the yearly plan is the recommended one.
-   .plans-y  = monthly card, yearly card and the bonus promo (.ypromo) in one grid.
+   .plans-y  = two columns: the monthly card with the stand showcase (.ystand) under it, and the yearly card.
    .plan-rib = the gold "Best value" ribbon on the yearly card.
    .ybonus   = the gold block inside the yearly card: what yearly adds on top of monthly.
    Gold (#FFD66B, already the Scan Buddy price accent) is used so the bonuses stand out against the purple.
    ===================================================================== */
-.plans-y{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.76fr);max-width:1240px;align-items:start}
-.plans-y>.plan-y{align-self:stretch}
+.plans-y{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:22px;max-width:1160px}
+.plans-y>.plan:first-child{grid-column:1;grid-row:1}
+.plans-y>.ystand{grid-column:1;grid-row:2}
+.plans-y>.plan-y{grid-column:2;grid-row:1/3}
 .plan-rib{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:7px 18px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);color:#2B1500;font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(255,176,40,.85),inset 0 1px 0 rgba(255,255,255,.6)}
 .plan-rib svg{flex:none}
 .plan-y{padding-top:40px}
@@ -2993,9 +2995,8 @@ html[lang^="zh"] .refer-c summary,html[lang^="zh"] .refer-c p{font-size:16px}
 .ybonus-h .ico{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#3A1D00}
 .ybonus-h .ico svg{width:17px;height:17px}
 .ybonus-list{list-style:none;display:grid;gap:14px;margin-top:16px}
-.ybonus-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
-.ybonus-list .ico{width:40px;height:40px;border-radius:12px;background:rgba(255,214,107,.15);box-shadow:inset 0 0 0 1px rgba(255,214,107,.55);color:#FFD66B}
-.ybonus-list .ico svg{width:21px;height:21px}
+.ybonus-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.ybonus-list .yp{box-sizing:border-box;width:52px;height:52px;padding:8px;border-radius:14px;background:rgba(255,214,107,.13);box-shadow:inset 0 0 0 1px rgba(255,214,107,.5);color:#fff;filter:drop-shadow(0 0 7px rgba(255,196,70,.45))}
 .ybonus-list b{display:block;font-size:16.5px;line-height:1.35;color:#fff}
 .ybonus-list div>span{display:block;margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .ybonus-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,214,107,.28);font-size:13.5px;line-height:1.5;color:var(--ink-3)}
@@ -3005,66 +3006,84 @@ html[lang^="zh"] .ybonus-list b{font-size:18.5px}
 html[lang^="zh"] .ybonus-list div>span{font-size:16.5px;line-height:1.7}
 html[lang^="zh"] .ybonus-note{font-size:15px;line-height:1.7}
 
-.ypromo{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:16px;min-width:0;padding:24px 20px 20px;border-radius:24px;border:1px solid rgba(255,214,107,.45);background:radial-gradient(130% 70% at 100% 0%,rgba(255,190,60,.24),transparent 62%),linear-gradient(165deg,rgba(255,170,60,.10),rgba(124,77,255,.14))}
-.ypromo-k{display:inline-block;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);color:#2B1500;font-size:12.5px;font-weight:800;line-height:1.2}
-.ypromo-h{margin-top:12px;font-size:22px;font-weight:800;line-height:1.25;color:#fff;text-wrap:balance}
-.ypromo-tiles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ypromo-tiles li{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:14px 8px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);text-align:center}
-.ypromo-tiles svg{flex:none;width:52px;height:52px;color:#fff;filter:drop-shadow(0 0 8px rgba(255,196,70,.6))}
+/* .ysave = two bars in the yearly card: twelve monthly payments against one yearly payment. */
+.ysave{display:grid;gap:10px;margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.ysave-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;font-size:14.5px;line-height:1.3;color:var(--ink-2)}
+.ysave-r b{font-size:15.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ysave-r i{grid-column:1/-1;display:block;width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.22)}
+.ysave-y{color:#fff;font-weight:700}
+.ysave-y b{font-size:17px;font-weight:800;color:#FFD66B}
+.ysave-y i{background:linear-gradient(90deg,#FFEFB5,#FFC533 55%,#FF9C2E);box-shadow:0 0 14px rgba(255,190,60,.6)}
+.ysave-f{justify-self:start;margin-top:2px;padding:5px 12px;border-radius:10px;background:rgba(255,214,107,.14);border:1px solid rgba(255,214,107,.5);font-size:14px;font-weight:800;line-height:1.3;color:#FFE7A0}
+html[lang^="zh"] .ysave-r{font-size:16.5px}
+html[lang^="zh"] .ysave-r b{font-size:17px}
+html[lang^="zh"] .ysave-y b{font-size:18.5px}
+html[lang^="zh"] .ysave-f{font-size:16px}
+/* Wide screens: the monthly feature list in two columns, so the monthly card stays compact above the stand showcase. */
+@media (min-width:1180px){
+  .plan-m .ticks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  html:not([lang^="zh"]) .plan-m .ticks li{word-break:keep-all}
+}
+
+/* .ystand = the stand showcase: what a yearly member gets, as photos. It fills the column under the monthly card
+   (the gallery stretches, so both columns end on the same line) and sits between the two cards on a phone. */
+.ystand{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:16px;min-width:0;padding:26px 26px 22px;border-radius:24px;border:1px solid rgba(255,214,107,.45);background:radial-gradient(120% 60% at 100% 0%,rgba(255,190,60,.22),transparent 62%),linear-gradient(165deg,rgba(255,170,60,.10),rgba(124,77,255,.14))}
+.ystand-k{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);color:#2B1500;font-size:12.5px;font-weight:800;line-height:1.2}
+.ystand-k svg{flex:none;width:12px;height:12px}
+.ystand-h{margin-top:12px;font-size:24px;font-weight:800;line-height:1.22;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.ystand-s{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.ystand-gal{list-style:none;flex:1 1 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;min-height:224px;max-height:440px}
+.ystand-gal li{position:relative;overflow:hidden;min-width:0;min-height:0;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#1B1236}
+.ystand-gal li:first-child{grid-column:1/3;grid-row:1/3;border-color:rgba(255,214,107,.6);box-shadow:0 18px 40px -22px rgba(255,170,40,.75)}
+.ystand-gal img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.ystand-gal span{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;background:linear-gradient(180deg,transparent,rgba(12,6,30,.88) 62%);font-size:13px;font-weight:700;line-height:1.25;color:#fff;text-align:center}
+.ystand-gal li:first-child span{padding:30px 12px 10px;font-size:15px}
+.ystand-cap{font-size:13.5px;line-height:1.5;color:var(--ink-3)}
 .yp-a{fill:#FFC53D;stroke:#FFE7A0}
 .yp-r{fill:#FF4D5E;stroke:none}
-.ypromo-tiles span{font-size:14.5px;font-weight:700;line-height:1.3;color:#fff}
-.ypromo-f{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,107,.12);border:1px dashed rgba(255,214,107,.55);font-size:14.5px;font-weight:700;line-height:1.35;color:#FFE7A0}
-.ypromo-f .ico{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#3A1D00}
-.ypromo-f .ico svg{width:17px;height:17px}
-html[lang^="zh"] .ypromo-k{font-size:14.5px}
-html[lang^="zh"] .ypromo-h{font-size:25px;line-height:1.35}
-html[lang^="zh"] .ypromo-tiles span{font-size:16.5px;line-height:1.4}
-html[lang^="zh"] .ypromo-f{font-size:16.5px}
-html:not([lang^="zh"]) .ypromo-h{font-family:'Outfit',var(--font)}
+.ystand .nb{white-space:normal}
+html[lang^="zh"] .ystand-k{font-size:14.5px}
+html[lang^="zh"] .ystand-h{font-size:26px;line-height:1.35;letter-spacing:0}
+html[lang^="zh"] .ystand-s{font-size:17px;line-height:1.7}
+html[lang^="zh"] .ystand-gal span{font-size:15px}
+html[lang^="zh"] .ystand-gal li:first-child span{font-size:17px}
+html[lang^="zh"] .ystand-cap{font-size:15px;line-height:1.7}
+html:not([lang^="zh"]) .ystand-h{font-family:'Outfit',var(--font)}
 
 .sbr-price .sbr-bonus{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,107,.12);border:1px solid rgba(255,214,107,.45);font-size:15px;line-height:1.45;color:#FFE7A0}
 .sbr-bonus .ico{flex:none;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#3A1D00}
 .sbr-bonus .ico svg{width:16px;height:16px}
 html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
 
-/* Tablet: the two cards side by side, the promo as a strip under them. Phone: monthly, promo, then the yearly card. */
-@media (max-width:1179px){
-  .plans-y{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);max-width:980px}
-  .ypromo{grid-column:1/-1;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);align-items:center;gap:14px 24px;padding:22px 24px}
-  .ypromo-top{grid-column:1}
-  .ypromo-f{grid-column:1;grid-row:2}
-  .ypromo-tiles{grid-column:2;grid-row:1/3;grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media (max-width:768px){
-  .plans-y{grid-template-columns:minmax(0,1fr);gap:20px}
-  .plans-y>.plan:first-child{order:1}
-  .plans-y>.ypromo{order:2;margin-top:8px}
-  .plans-y>.plan-y{order:3;margin-top:10px}
-  .ypromo{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 16px 16px}
-  .ypromo-top,.ypromo-f,.ypromo-tiles{grid-column:auto;grid-row:auto}
-  .ypromo-tiles{grid-template-columns:1fr 1fr}
-  .ypromo-tiles li{flex-direction:row;gap:10px;padding:10px;text-align:left}
-  .ypromo-tiles svg{width:40px;height:40px}
+/* Phone and small tablet: one column. Monthly, then the stand showcase (a sideways photo strip), then the yearly card. */
+@media (max-width:899px){
+  .plans-y{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px;max-width:560px}
+  .plans-y>.plan:first-child,.plans-y>.ystand,.plans-y>.plan-y{grid-column:auto;grid-row:auto}
+  .plans-y>.ystand{margin-top:8px}
+  .plans-y>.plan-y{margin-top:10px}
+  .ystand{padding:22px 18px 18px;gap:14px}
+  .ystand-gal{flex:none;display:flex;grid-template-columns:none;grid-template-rows:none;gap:10px;min-height:0;max-height:none;margin:0 -18px;padding:0 18px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ystand-gal::-webkit-scrollbar{display:none}
+  .ystand-gal li,.ystand-gal li:first-child{flex:0 0 min(64%,250px);aspect-ratio:4/5;scroll-snap-align:start}
+  .ystand-gal span,.ystand-gal li:first-child span{padding:28px 10px 9px;font-size:14.5px}
+  html[lang^="zh"] .ystand-gal span,html[lang^="zh"] .ystand-gal li:first-child span{font-size:16.5px}
   .ybonus{padding:16px 14px 14px}
 }
+@media (max-width:400px){
+  .ystand{padding:20px 16px 16px}
+  .ystand-gal{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}
+  .ystand-h{font-size:22px}
+  html[lang^="zh"] .ystand-h{font-size:24px}
+}
 @media (prefers-reduced-motion:no-preference){
-  .ypromo-tiles svg{animation:yp-float 5.2s ease-in-out infinite}
-  .ypromo-tiles li:nth-child(2) svg{animation-delay:-1.3s}
-  .ypromo-tiles li:nth-child(3) svg{animation-delay:-2.6s}
-  .ypromo-tiles li:nth-child(4) svg{animation-delay:-3.9s}
+  .ybonus-list .yp{animation:yp-float 5.2s ease-in-out infinite}
+  .ybonus-list li:nth-child(2) .yp{animation-delay:-1s}
+  .ybonus-list li:nth-child(3) .yp{animation-delay:-2s}
+  .ybonus-list li:nth-child(4) .yp{animation-delay:-3s}
+  .ybonus-list li:nth-child(5) .yp{animation-delay:-4s}
   .yp-r{animation:yp-blink 1.6s ease-in-out infinite}
   .plan-rib::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:yp-shine 4.8s ease-in-out infinite;pointer-events:none}
 }
 @keyframes yp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes yp-blink{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes yp-shine{0%,55%{background-position:-150% 0}85%,100%{background-position:250% 0}}
-.ypromo .nb{white-space:normal}
-.ypromo-tiles span{min-width:0}
-@media (max-width:400px){
-  .ypromo-tiles{gap:8px}
-  .ypromo-tiles li{gap:8px;padding:10px 8px}
-  .ypromo-tiles svg{width:32px;height:32px}
-  html:not([lang^="zh"]) .ypromo-tiles span{font-size:13.5px}
-  html[lang^="zh"] .ypromo-tiles span{font-size:15.5px}
-}
