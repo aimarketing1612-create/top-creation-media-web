@@ -2973,3 +2973,98 @@ html[lang^="zh"] .refer-c summary,html[lang^="zh"] .refer-c p{font-size:16px}
   .refer-l li{flex-wrap:wrap;column-gap:8px;row-gap:2px;border-radius:14px;padding:9px 14px}
   .refer-l .nb{white-space:normal}
 }
+
+/* =====================================================================
+   Scan Buddy plans: the yearly plan is the recommended one.
+   .plans-y  = monthly card, yearly card and the bonus promo (.ypromo) in one grid.
+   .plan-rib = the gold "Best value" ribbon on the yearly card.
+   .ybonus   = the gold block inside the yearly card: what yearly adds on top of monthly.
+   Gold (#FFD66B, already the Scan Buddy price accent) is used so the bonuses stand out against the purple.
+   ===================================================================== */
+.plans-y{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.76fr);max-width:1240px;align-items:start}
+.plans-y>.plan-y{align-self:stretch}
+.plan-rib{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:7px 18px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);color:#2B1500;font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(255,176,40,.85),inset 0 1px 0 rgba(255,255,255,.6)}
+.plan-rib svg{flex:none}
+.plan-y{padding-top:40px}
+.plan-y .ticks{margin:22px 0 16px}
+.plan-y .ticks li{font-weight:700;color:#fff}
+.ybonus{margin:0 0 28px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,200,70,.18),rgba(255,122,48,.07) 72%);border:1px solid rgba(255,214,107,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 44px -26px rgba(255,170,40,.7)}
+.ybonus-h{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;color:#FFD66B}
+.ybonus-h .ico{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#3A1D00}
+.ybonus-h .ico svg{width:17px;height:17px}
+.ybonus-list{list-style:none;display:grid;gap:14px;margin-top:16px}
+.ybonus-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.ybonus-list .ico{width:40px;height:40px;border-radius:12px;background:rgba(255,214,107,.15);box-shadow:inset 0 0 0 1px rgba(255,214,107,.55);color:#FFD66B}
+.ybonus-list .ico svg{width:21px;height:21px}
+.ybonus-list b{display:block;font-size:16.5px;line-height:1.35;color:#fff}
+.ybonus-list div>span{display:block;margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.ybonus-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,214,107,.28);font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+html[lang^="zh"] .plan-rib{font-size:16px}
+html[lang^="zh"] .ybonus-h{font-size:18px;letter-spacing:.04em}
+html[lang^="zh"] .ybonus-list b{font-size:18.5px}
+html[lang^="zh"] .ybonus-list div>span{font-size:16.5px;line-height:1.7}
+html[lang^="zh"] .ybonus-note{font-size:15px;line-height:1.7}
+
+.ypromo{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:16px;min-width:0;padding:24px 20px 20px;border-radius:24px;border:1px solid rgba(255,214,107,.45);background:radial-gradient(130% 70% at 100% 0%,rgba(255,190,60,.24),transparent 62%),linear-gradient(165deg,rgba(255,170,60,.10),rgba(124,77,255,.14))}
+.ypromo-k{display:inline-block;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);color:#2B1500;font-size:12.5px;font-weight:800;line-height:1.2}
+.ypromo-h{margin-top:12px;font-size:22px;font-weight:800;line-height:1.25;color:#fff;text-wrap:balance}
+.ypromo-tiles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ypromo-tiles li{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:14px 8px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);text-align:center}
+.ypromo-tiles svg{flex:none;width:52px;height:52px;color:#fff;filter:drop-shadow(0 0 8px rgba(255,196,70,.6))}
+.yp-a{fill:#FFC53D;stroke:#FFE7A0}
+.yp-r{fill:#FF4D5E;stroke:none}
+.ypromo-tiles span{font-size:14.5px;font-weight:700;line-height:1.3;color:#fff}
+.ypromo-f{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,107,.12);border:1px dashed rgba(255,214,107,.55);font-size:14.5px;font-weight:700;line-height:1.35;color:#FFE7A0}
+.ypromo-f .ico{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#3A1D00}
+.ypromo-f .ico svg{width:17px;height:17px}
+html[lang^="zh"] .ypromo-k{font-size:14.5px}
+html[lang^="zh"] .ypromo-h{font-size:25px;line-height:1.35}
+html[lang^="zh"] .ypromo-tiles span{font-size:16.5px;line-height:1.4}
+html[lang^="zh"] .ypromo-f{font-size:16.5px}
+html:not([lang^="zh"]) .ypromo-h{font-family:'Outfit',var(--font)}
+
+.sbr-price .sbr-bonus{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,107,.12);border:1px solid rgba(255,214,107,.45);font-size:15px;line-height:1.45;color:#FFE7A0}
+.sbr-bonus .ico{flex:none;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#3A1D00}
+.sbr-bonus .ico svg{width:16px;height:16px}
+html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
+
+/* Tablet: the two cards side by side, the promo as a strip under them. Phone: monthly, promo, then the yearly card. */
+@media (max-width:1179px){
+  .plans-y{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);max-width:980px}
+  .ypromo{grid-column:1/-1;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);align-items:center;gap:14px 24px;padding:22px 24px}
+  .ypromo-top{grid-column:1}
+  .ypromo-f{grid-column:1;grid-row:2}
+  .ypromo-tiles{grid-column:2;grid-row:1/3;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .plans-y{grid-template-columns:minmax(0,1fr);gap:20px}
+  .plans-y>.plan:first-child{order:1}
+  .plans-y>.ypromo{order:2;margin-top:8px}
+  .plans-y>.plan-y{order:3;margin-top:10px}
+  .ypromo{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 16px 16px}
+  .ypromo-top,.ypromo-f,.ypromo-tiles{grid-column:auto;grid-row:auto}
+  .ypromo-tiles{grid-template-columns:1fr 1fr}
+  .ypromo-tiles li{flex-direction:row;gap:10px;padding:10px;text-align:left}
+  .ypromo-tiles svg{width:40px;height:40px}
+  .ybonus{padding:16px 14px 14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ypromo-tiles svg{animation:yp-float 5.2s ease-in-out infinite}
+  .ypromo-tiles li:nth-child(2) svg{animation-delay:-1.3s}
+  .ypromo-tiles li:nth-child(3) svg{animation-delay:-2.6s}
+  .ypromo-tiles li:nth-child(4) svg{animation-delay:-3.9s}
+  .yp-r{animation:yp-blink 1.6s ease-in-out infinite}
+  .plan-rib::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:yp-shine 4.8s ease-in-out infinite;pointer-events:none}
+}
+@keyframes yp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes yp-blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes yp-shine{0%,55%{background-position:-150% 0}85%,100%{background-position:250% 0}}
+.ypromo .nb{white-space:normal}
+.ypromo-tiles span{min-width:0}
+@media (max-width:400px){
+  .ypromo-tiles{gap:8px}
+  .ypromo-tiles li{gap:8px;padding:10px 8px}
+  .ypromo-tiles svg{width:32px;height:32px}
+  html:not([lang^="zh"]) .ypromo-tiles span{font-size:13.5px}
+  html[lang^="zh"] .ypromo-tiles span{font-size:15.5px}
+}
