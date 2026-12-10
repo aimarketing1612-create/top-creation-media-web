@@ -309,7 +309,7 @@ SG_MEM_FAQ = [
     (Z('Can I join the Live Class from Singapore?', '我在新加坡，可以报名线下实战班吗？'),
      Z('The Singapore edition of the Live Class is 3 months of in-person classes followed by 3 months of online classes. We share the in-person venue and the dates on WhatsApp and confirm them with you before you pay. It is S$' + SGL['price'] + ', one payment, and includes 6 months of the Membership.',
        '新加坡版的线下实战班是 3 个月线下课程，接着 3 个月线上课程。线下上课的地点和日期，我们会通过 WhatsApp 告诉你，并在你付款前和你确认。价格是 S$' + SGL['price'] + '，一次付清，并包含 6 个月会员。')),
-]
+] + [refer_faq()]
 sg_mem_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Product', 'name': 'TCM Membership', 'description': 'Membership with every TCM AI tool, our marketing resources and the full AI and marketing video course library.',
      'brand': {'@id': ORG_ID}, 'url': SITE + 'sg/membership', 'offers': [
@@ -350,6 +350,7 @@ def sg_mem_body():
       <div class="wrap">
         {head(esc(Z('Choose your plan,', '选择你的配套，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', 'Pricing', esc(Z('Course + Live is the courses. The Membership is the courses plus the AI tools.', '课程＋直播是课程。会员是课程加上 AI 工具。')))}
         {plan_cards(SG, price_plan(Z('Live Class', '线下实战班'), SGL['price'], Z('/6 months', '/6 个月'), esc(Z('One payment. Includes 6 months of the Membership.', '一次付清，已包含 6 个月会员。')), SG_LIVE_FEATS, SG.msg['live'], Z('Join the Live Class', '报名线下实战班'), flag=Z('3 + 3 months', '3 + 3 个月'), pay='live', cls='plan-live pc', rg=SG, lead=Z('3 months in a classroom, then 3 months online.', '3 个月课堂，接着 3 个月线上。')))}
+        {refer_box(SG)}
         {plans_terms(SG, privacy=True, course=True)}
         {compare_table(SG)}
         <p class="cmp-note" data-rv>{esc(Z('After the 6 months of the Live Class, continue learning online with the Membership (S$' + str(SGM['m']) + ' a month) or Course + Live (S$' + str(SGC['m']) + ' a month).', '线下实战班的 6 个月结束后，可以续订会员（每月 S$' + str(SGM['m']) + '）或课程＋直播（每月 S$' + str(SGC['m']) + '），继续线上学习。'))}</p>
@@ -389,6 +390,7 @@ SG_AI_FAQ = [
      Z('The Live Class is a single payment, not a subscription, so there is nothing to cancel later. Once your first class has started, the payment is final. If you continue with the Membership afterwards, you can cancel that anytime. See our Terms for the full payment policy.',
        '线下实战班是一次付清，不是订阅，所以之后没有需要取消的项目。第一堂课开始后，付款即为最终。之后如果续订会员，可以随时取消。完整的付款说明请看条款。')),
 ]
+SG_AI_FAQ.append(refer_faq())
 SG_AI_TEACHES = ['ChatGPT, Claude and Gemini for business', 'AI video', 'AI graphics', 'AI captions and copywriting', 'AI websites and SEO', 'AI automation', 'AI marketing']
 sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': Z('AI Course for Singapore Businesses: TCM Live Class', '给新加坡企业的 AI 课程：TCM 线下实战班'),

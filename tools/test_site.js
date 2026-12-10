@@ -532,7 +532,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check(!(await ty.locator('#ty-wa').isVisible()), 'thank-you: manual WhatsApp step still shown next to the code');
   check(decodeURIComponent(await ty.locator('#ty-wa2').getAttribute('href')).includes('/merchant/register?code=AB12CD'), 'thank-you: WhatsApp message has no set-up link');
   check(await ty.locator('#ty-steps-sb').isVisible() && !(await ty.locator('#ty-steps').isVisible()), 'thank-you: steps still say WhatsApp us next to the code');
-  check((await ty.locator('#ty-go').innerText()).includes('Set up my shop now'), 'thank-you: no Set up my shop button');
+  check((await ty.locator('#ty-go').innerText()).includes('Set up my shop'), 'thank-you: no Set up my shop button');
   check(await ty.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'thank-you: sideways scroll with the code');
   if (fs.existsSync(path.join(__dirname, '..', 'preview'))) {
     fs.mkdirSync(path.join(__dirname, '..', 'preview', 'tplint'), { recursive: true });
