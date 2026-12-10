@@ -1455,6 +1455,32 @@ body:has(.ty) .wa-float{display:none}
 .ty-wa2{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0;max-width:420px;min-height:58px;padding:10px 22px;border-radius:999px;border:1.5px solid rgba(37,211,102,.6);color:#fff;text-decoration:none}
 .ty-wa2:hover{background:rgba(37,211,102,.12);color:#fff}
 .ty-wa2 svg{width:26px;height:26px;color:#25D366;flex:none}
+/* Scan Buddy ready: one big set-up button; WhatsApp is only a small help link */
+.ty-steps-sb::before{background:linear-gradient(90deg,#35C4F0 0%,#35C4F0 50%,rgba(255,255,255,.14) 50%)}
+.ty-steps-sb .now .ty-dot{background:linear-gradient(135deg,#4F7DF0,#2FB3E3);animation:tygo 1.8s ease-out infinite}
+.ty-next{display:grid;gap:4px;margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.ty-next b{font-size:clamp(20px,2.6vw,23px);font-weight:800;color:var(--ink)}
+.ty-next span{font-size:18px;font-weight:700;color:#7FE3F7}
+.ty-go-main{margin-top:16px;min-height:84px;max-width:560px;animation:tygoglow 2.4s ease-in-out infinite}
+.ty-go-main b{font-size:clamp(23px,3vw,27px)}
+.ty-go-main small{font-size:19px}
+.ty-go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ty-hint{margin:12px 0 0;font-size:16px;color:var(--ink-2)}
+.ty-help{display:inline-block;max-width:100%;margin:22px auto 0;padding:8px 6px;line-height:1.5;font-size:16px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.ty-help:hover{color:#fff}
+.ty-help svg{width:18px;height:18px;color:#25D366;vertical-align:-3px;margin-right:6px}
+.ty-have{margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line);display:grid;justify-items:center;gap:12px}
+.ty-have>p:first-child{display:grid;gap:2px;margin:0}
+.ty-have>p:first-child b{font-size:19px;color:var(--ink)}
+.ty-have>p:first-child span{font-size:17px;font-weight:700;color:var(--ink-2)}
+.ty-setup{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 26px;border-radius:999px;border:2px solid #35C4F0;background:rgba(53,196,240,.1);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+.ty-setup:hover{background:rgba(53,196,240,.2);color:#fff}
+.ty-setup svg{width:22px;height:22px;color:#7FE3F7;flex:none}
+.ty-login-l{margin:0;font-size:16px;color:var(--ink-3)}
+.ty-login-l a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@keyframes tygo{0%{box-shadow:0 0 0 0 rgba(53,196,240,.55)}100%{box-shadow:0 0 0 16px rgba(53,196,240,0)}}
+@keyframes tygoglow{0%,100%{box-shadow:0 18px 40px -14px rgba(53,196,240,.8)}50%{box-shadow:0 18px 50px -8px rgba(53,196,240,1)}}
+@media (prefers-reduced-motion:reduce){.ty-go-main,.ty-steps-sb .now .ty-dot{animation:none}}
 .ty-wa2 span{display:grid;text-align:left;line-height:1.25}
 .ty-wa2 b{font-size:17px;font-weight:700}
 .ty-wa2 small{font-size:15px;opacity:.9}
