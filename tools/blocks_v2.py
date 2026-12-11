@@ -310,15 +310,13 @@ def sb_bonus_text(rg=None):
         h=Z('Yearly bonuses', '年付专属福利'),
         items=[('chat', Z("Yearly members' WhatsApp Community", '年付会员 WhatsApp 社群'), Z('Hear about new features first and get invited to our livestreams.', '新功能抢先知道，直播也会第一时间通知你。')),
                ('live', Z('Live training sessions', '直播教学'), Z('Livestream guides that show you how to get more out of Scan Buddy.', '直播一步步教你，把 Scan Buddy 用得更好。')),
-               (('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。')) if rg is MY else
-                ('stand', Z('5 table QR stands, included', '附送 5 个桌面二维码立牌'), Z('Designed for your industry. Delivery in Singapore is by arrangement.', '按你的行业设计。新加坡的送货由我们和你另行安排。'))),
+               ('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。')),
                ('video', Z('Free professional shop video shoot', '免费专业拍摄店铺视频') if rg is MY else Z('Professional shop video shoot', '专业拍摄店铺视频'), shoot),
                ('megaphone', Z('Free video promotion', '免费帮你推广视频'), Z("TCM posts and boosts your shop video on TCM's Facebook, Instagram and TikTok.", 'TCM 把你的店铺视频发到 TCM 的 Facebook、Instagram 和 TikTok，并投放推广。'))],
         note=Z('For the yearly plan only. Promotion helps more people see your shop; views and sales are not guaranteed.', '只限年付配套。推广能让更多人看到你的店，但不保证观看量或营业额。'),
         pk=Z('Yearly plan only', '年付专属'),
-        sh=Z('Free with yearly: 5 table QR stands', '年付免费送 5 个桌面二维码立牌') if rg is MY else Z('Included with yearly: 5 table QR stands', '年付附送 5 个桌面二维码立牌'),
-        ss=(Z('Designed for your industry: beauty, F&B, auto service, massage or retail.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。') if rg is MY else
-            Z('Designed for your industry: beauty, F&B, auto service, massage or retail. Delivery in Singapore is by arrangement.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。新加坡的送货由我们和你另行安排。')),
+        sh=Z('Free with yearly: 5 table QR stands', '年付免费送 5 个桌面二维码立牌'),
+        ss=Z('Designed for your industry: beauty, F&B, auto service, massage or retail.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。'),
         stands=SB_STANDS,
         gal=Z('Sample stands for five industries', '五个行业的立牌样品'),
         cap=Z("Samples show the Scan Buddy logo. Your stands carry your shop's own QR code.", '样品上显示的是 Scan Buddy 标志，实际立牌会印上你店铺专属的二维码。'),
