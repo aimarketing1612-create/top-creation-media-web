@@ -456,10 +456,10 @@ def sb_refer_html(t):
 
 def sb_refer_text(rg):
     c, y = rg.cur, rg.sb['yf']
-    return dict(title=Z('Refer a shop to Yearly, get 1 more year free', '推荐朋友订阅年付，你再免费多用一年'),
-                body=Z(f'Already using Scan Buddy? When a shop owner you refer subscribes to the {c}{y} yearly plan, your Scan Buddy gets 1 more year, free. Your referral link is in your Scan Buddy portal.',
-                       f'已经在用 Scan Buddy？你推荐的老板订阅 {c}{y} 年付配套，你的 Scan Buddy 就免费多用一年。推荐链接在你的 Scan Buddy 商家后台。'),
-                eg=Z('Example: Shop A refers Shop B. Shop B subscribes for a year, Shop A gets a year free.', '例子：A 店推荐 B 店，B 店订阅一年，A 店就免费多用一年。'),
+    return dict(title=Z('Refer a shop to Yearly, get 2 months free', '推荐朋友订阅年付，你免费多用 2 个月'),
+                body=Z(f'Already using Scan Buddy? Every shop owner you refer who subscribes to the {c}{y} yearly plan gives you 2 more months of Scan Buddy, free. Refer more shops, get more months. Your referral link is in your Scan Buddy portal.',
+                       f'已经在用 Scan Buddy？你推荐的老板每订阅一个 {c}{y} 年付配套，你的 Scan Buddy 就免费多用 2 个月。推荐越多，送越多。推荐链接在你的 Scan Buddy 商家后台。'),
+                eg=Z('Example: Shop A refers Shops B and C. Both subscribe yearly, Shop A gets 4 months free.', '例子：A 店推荐了 B 店和 C 店，两家都订阅年付，A 店就免费多用 4 个月。'),
                 btn=Z('Get my referral link', '拿我的推荐链接'))
 
 
