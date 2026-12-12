@@ -78,7 +78,7 @@ TERMS = [
           '推荐 3 位朋友报名和你一样的配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月；3 位朋友报名大师班，你的大师班免费。'),
         REFER_COND,
         Z('Your friends tell us your name on WhatsApp when they sign up. Our records decide whether a referral counts.', '朋友报名时，通过 WhatsApp 告诉我们推荐人的名字。推荐是否计算，以我们的记录为准。'),
-        Z('Scan Buddy has its own referral reward for shop owners (one free month for each shop referred), described on the Scan Buddy page.', 'Scan Buddy 另有给商家的推荐奖励（每推荐一家店多 1 个月免费），详情见 Scan Buddy 页面。'),
+        Z('Scan Buddy has its own referral reward for shop owners (one free month for each shop referred, two when that shop pays yearly), described on the Scan Buddy page.', 'Scan Buddy 另有给商家的推荐奖励（每推荐一家店多 1 个月免费，对方选年付就多 2 个月），详情见 Scan Buddy 页面。'),
     ]),
     ('promise', Z('Masterclass learning promise', '大师班学会保证'), [
         Z('This learning promise applies to the Masterclass, in Malaysia and in Singapore. It is not part of AI Academy Monthly or AI Academy Yearly.', '本学会保证适用于马来西亚和新加坡的大师班，不属于 AI 学院月付或年付的内容。'),
