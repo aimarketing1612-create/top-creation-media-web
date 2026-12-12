@@ -60,7 +60,7 @@ WB_FOR = [Z('Business owners who want more customers without hiring more staff',
           Z('Marketing teams that want to work faster with AI', '想用 AI 提高效率的营销团队'),
           Z('Beginners: no coding or design skills needed', '零基础：不需要会写程序或设计')]
 WB_FAQ = [
-    (Z('Is the class really free?', '分享会真的免费吗？'), Z('Yes. There is no fee and no card needed. At the end we share how our Live Class and Membership work, for those who want to go further.', '是的，完全免费，也不需要信用卡。最后我们会介绍线下实战班和会员，给想继续深入的人参考。')),
+    (Z('Is the class really free?', '分享会真的免费吗？'), Z('Yes. There is no fee and no card needed. At the end we share how our academy plans and the Masterclass work, for those who want to go further.', '是的，完全免费，也不需要信用卡。最后我们会介绍学院配套和大师班，给想继续深入的人参考。')),
     (Z('Where does the class happen?', '分享会在哪里进行？'), Z('Online. After you sign up, we send the link to your WhatsApp before the class starts.', '线上进行。报名后，我们会在开课前把链接发到你的 WhatsApp。')),
     (Z('Is it live?', '是现场直播吗？'), Z('The lesson is a prepared class so every session covers everything. Our trainers then join live to answer your questions.', '课程部分是预先准备好的完整内容，确保每一场都讲到重点；之后导师会真人上线回答你的问题。')),
     (Z('What if I cannot make it?', '如果那天没空怎么办？'), Z('Pick another session, or WhatsApp us and we will move you to the next one.', '选择其他场次，或 WhatsApp 我们，帮你改到下一场。')),

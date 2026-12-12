@@ -1099,7 +1099,7 @@ html:not([lang^="zh"]) .result .h3{font-size:clamp(34px,3.6vw,60px)}
 html:not([lang^="zh"]) .result .ticks li{font-size:clamp(20px,1.95vw,30px);padding-left:46px}
 html:not([lang^="zh"]) .result .ticks li::before{width:31px;height:31px}
 
-/* =================== Membership: three plans and the Membership vs Live Class comparison =================== */
+/* =================== Academy plans: three plan cards and the comparison table =================== */
 .plans.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1240px}
 .plan-live{border:1.5px solid transparent;background:radial-gradient(90% 60% at 50% 0%,rgba(53,196,240,.16),transparent 70%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#FF7AF0,#8A6BFF 50%,#35C4F0) border-box;box-shadow:0 0 0 1px rgba(53,196,240,.15),0 30px 60px -30px rgba(53,196,240,.45)}
 .plan-live .plan-flag{background:linear-gradient(90deg,#8A6BFF,#35C4F0)}
@@ -1119,7 +1119,7 @@ html:not([lang^="zh"]) .result .ticks li::before{width:31px;height:31px}
 .cmp-note{max-width:980px;margin:16px auto 0;text-align:center;font-size:15.5px;color:var(--ink-2)}
 html[lang^="zh"] .cmp thead th{font-family:var(--zh-sans)}
 
-/* =================== Membership vs Live Class: premium comparison =================== */
+/* =================== Academy plans: premium comparison (the right-hand column is highlighted) =================== */
 .cmp{display:none}
 .soon{display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(138,107,255,.3),rgba(53,196,240,.3));border:1px solid rgba(127,227,255,.4);font:700 11.5px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;color:#CFEFFF}
 .cx{--lc:rgba(53,196,240,.10);position:relative;max-width:1040px;margin:48px auto 0;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#1A1240,#120B2E);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 90px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -1908,7 +1908,7 @@ html[lang^="zh"] .sgx-name{font-family:var(--zh-sans);letter-spacing:.01em}
 .sgx-why-row dd{margin-top:6px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:58ch}
 html[lang^="zh"] .sgx-why-row dt{font-family:var(--zh-sans)}
 
-/* ---------- /sg/ai-classes: the Live Class and its price ---------- */
+/* ---------- /sg/ai-classes: the Masterclass and its price ---------- */
 .sgx-live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);max-width:1120px;margin:0 auto;border-radius:28px;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#FF7AF0,#8A6BFF 50%,#35C4F0) border-box;box-shadow:var(--glow);overflow:hidden}
 .sgx-live-body{padding:clamp(28px,4vw,52px)}
 .sgx-live-body .h2{font-size:clamp(28px,3.4vw,44px)}
@@ -1958,7 +1958,7 @@ html[lang^="zh"] .sgx-why-row dt{font-family:var(--zh-sans)}
 @media (max-width:380px){.sgx-rail span{font-size:11.5px}.sgx-rail a{padding:15px 16px}}
 @media (prefers-reduced-motion:reduce){.sgx-offer,.sgx-offer:hover,.geo{transition:none;transform:none;animation:none}}
 
-/* =================== Course + Live next to the Membership =================== */
+/* =================== Plan cards: lead line, "not included" line, monthly / yearly switch =================== */
 /* Monthly / Yearly switch above the plan cards: two radio buttons and CSS, so it works without JavaScript. */
 .bill{display:flex;flex-direction:column;align-items:center}
 .bill .plans{width:100%}
@@ -3087,3 +3087,10 @@ html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
 @keyframes yp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes yp-blink{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes yp-shine{0%,55%{background-position:-150% 0}85%,100%{background-position:250% 0}}
+/* academy plans: text cells in the comparison table */
+.cx-t{display:block;max-width:16ch;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ink-2);text-align:center}
+.cx-livecell .cx-t{color:#fff}
+@media (max-width:760px){.cx3 .cx-t{font-size:12px}}
+/* thank-you page: sign in to the academy */
+.ty-acad{margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line)}
+.ty-acad-solo{margin-top:0;padding-top:0;border-top:0}

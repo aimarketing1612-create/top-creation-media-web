@@ -210,7 +210,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const v2 = fs.readFileSync(path.join(__dirname, 'blocks_v2.py'), 'utf8');
   const PAY_SG = {};   // payment-link slots; an empty slot must fall back to WhatsApp
   for (const m of v2.slice(v2.indexOf('PAY_SG = {'), v2.indexOf('}', v2.indexOf('PAY_SG = {'))).matchAll(/'(\w+)':\s*'([^']*)'/g)) PAY_SG[m[1]] = m[2];
-  check(Object.keys(PAY_SG).join() === 'mem_m,mem_y,live,sb_m,sb_y,course_m,course_y', `PAY_SG slots are "${Object.keys(PAY_SG).join()}"`);
+  check(Object.keys(PAY_SG).join() === 'ac_m,ac_y,mc,sb_m,sb_y', `PAY_SG slots are "${Object.keys(PAY_SG).join()}"`);
   const myLinks = [...v2.slice(v2.indexOf('PAY = {'), v2.indexOf('}', v2.indexOf('PAY = {'))).matchAll(/'(https:[^']+)'/g)].map(m => m[1]);
   const RM = /(^|[^A-Za-z])RM(?![A-Za-z])|MYR|ringgit|Ringgit|马币|令吉|Launch price|launch price|开业价/;
   const alts = {};
@@ -226,7 +226,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const hit = seen.match(new RegExp('.{0,40}(' + RM.source + ').{0,20}'));
     check(!hit, `${p} shows a Malaysian price or offer: "${hit && hit[0].replace(/\s+/g, ' ')}"`);
     check(seen.includes('S$'), `${p} shows no S$ price`);
-    // the learning promise (free retake / one-to-one coaching) is for the Malaysian Live Class only
+    // the learning promise (free retake / one-to-one coaching) is for the Malaysian Masterclass only
     const promise = seen.match(/.{0,40}(retake|one-to-one|1-to-1|learning promise|learn it,? guaranteed|免费重上|一对一|学会保证|保证学会).{0,20}/i);
     check(!promise, `${p} mentions the learning promise: "${promise && promise[0].replace(/\s+/g, ' ')}"`);
     // Singapore shops join Scan Buddy with just their business name
@@ -276,7 +276,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(await page.getAttribute('.region a[aria-current]', 'data-edition') === 'my', `${p} region switch does not mark Malaysia`);
   }
   // plan buttons: Stripe link when the slot is filled, otherwise a WhatsApp message that names the S$ plan
-  for (const [p, sel, keys] of [['/sg/membership', '.plans .plan .btn', ['course_m', 'course_y', 'mem_m', 'mem_y', 'live']], ['/sg/scan-buddy', '#plans .plan .btn', ['sb_m', 'sb_y']], ['/sg/ai-classes', '.sgx-live-pay .btn', ['live']], ['/zh/sg/membership', '.plans .plan .btn', ['course_m', 'course_y', 'mem_m', 'mem_y', 'live']]]) {
+  for (const [p, sel, keys] of [['/sg/membership', '.plans .plan .btn', ['ac_m', 'ac_y', 'mc']], ['/sg/scan-buddy', '#plans .plan .btn', ['sb_m', 'sb_y']], ['/sg/ai-classes', '.sgx-live-pay .btn', ['mc']], ['/zh/sg/membership', '.plans .plan .btn', ['ac_m', 'ac_y', 'mc']]]) {
     await page.goto(BASE + p);
     const btns = await page.$$eval(sel, as => as.map(a => a.href));
     check(btns.length === keys.length, `${p} has ${btns.length} plan buttons, expected ${keys.length}`);
@@ -385,33 +385,31 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   GEO = '';
 
 
-  // ---- TCM Course + Live: the cheaper courses-only plan, next to the Membership (which adds the AI tools)
-  const COURSE = { my: ['https://buy.stripe.com/5kQ6oI3j20r8fIncfmabK0c', 'https://buy.stripe.com/fZueVe3j2fm2dAf93aabK0d'],
-                   sg: ['https://buy.stripe.com/9B628sg5Oc9QfIn6V2abK0e', PAY_SG.course_y] };   // Singapore yearly (S$988): WhatsApp until its link exists
+  // ---- TCM Academy plans: Monthly (progressive course unlock), Annual (best value), Masterclass (one payment)
+  const AC = { my: { m: 'https://buy.stripe.com/5kQ6oI3j20r8fIncfmabK0c', price: ['RM250/', 'RM2,500/', 'RM1,500'], ld: ['250MYR', '2500MYR', '1500MYR'], save: /(Save|省) ?RM500/, where: /Malaysia|马来西亚/ },
+               sg: { m: 'https://buy.stripe.com/9B628sg5Oc9QfIn6V2abK0e', price: ['S$100/', 'S$1,000/', 'S$900'], ld: ['100SGD', '1000SGD', '900SGD'], save: /(Save|省) ?S\$200/, where: /Singapore|新加坡/ } };
+  check(PAY_SG.ac_m === AC.sg.m, 'PAY_SG: the Monthly slot is not the former Course + Live monthly link');
   const OLD_SG_YEARLY = '28E3cwg5O3Dkao36V2abK0f';   // the withdrawn S$1,188 link
-  check(PAY_SG.course_m === COURSE.sg[0] && !PAY_SG.course_y.includes(OLD_SG_YEARLY), 'PAY_SG: Course + Live slots are wrong');
   const isWa = (h, amount) => /^https:\/\/wa\.me\/60127816121\?text=/.test(h) && decodeURIComponent(h).includes(amount);
-  const NAME = /Course \+ Live|课程＋直播/;
-  // everything a visitor or a crawler reads, without the blocks that are marked as the Course + Live plan itself
+  // the removed plans (Membership, Course + Live yearly, Live Class) and the private Masterclass Extension never show
+  const GONE = /RM350|RM3,000 a year|RM2,288|S\$150|S\$1,500|S\$988|S\$800|Live Class|实战班|Course \+ Live|课程＋直播|TCM Membership|TCM 会员|Masterclass Extension|大师班延长|RM1,250/;
+  // everything a visitor or a crawler reads
   const readPage = () => page.evaluate(() => {
     const b = document.body.cloneNode(true);
-    b.querySelectorAll('[data-plan="course"], script, style').forEach(e => e.remove());
+    b.querySelectorAll('script, style').forEach(e => e.remove());
     return [document.title, b.textContent]
       .concat([...document.querySelectorAll('meta[content]')].map(m => m.content))
       .concat([...document.querySelectorAll('script[type="application/ld+json"]')].map(x => x.textContent))
       .concat([...document.querySelectorAll('a[href*="wa.me"]')].map(a => decodeURIComponent(a.href))).join('\n').replace(/[ \t]+/g, ' ');
   });
-  // RM250 and S$100 are Course + Live prices: wherever they are written, the plan is named right beside them
-  const onlyCourse = (p, text, re) => {
-    for (const m of text.matchAll(re)) {
-      const near = text.slice(Math.max(0, m.index - 130), m.index + 90);
-      check(NAME.test(near), `${p} shows ${m[0]} away from the Course + Live plan: "${text.slice(Math.max(0, m.index - 60), m.index + 30).replace(/\s+/g, ' ')}"`);
-    }
-  };
   for (const p of PAGES) {
     await page.goto(BASE + p);
     const sg = /^(\/zh)?\/sg(\/|$)/.test(p), text = await readPage();
-    onlyCourse(p, text, sg ? /S\$100(?![\d,])/g : /RM250(?![\d,])/g);
+    const gone = text.match(new RegExp('.{0,40}(' + GONE.source + ').{0,20}'));
+    check(!gone, `${p} still shows a removed plan: "${gone && gone[0].replace(/\s+/g, ' ')}"`);
+    // Monthly unlocks course stages month by month: never unlimited or full access
+    const monthly = (await page.$$eval('.pc-m, [data-plan="m"]', es => es.map(e => e.textContent))).join(' ');
+    check(!/unlimited|full course access|instant|全部课程开放|马上开放/i.test(monthly), `${p} describes the Monthly plan as full or unlimited access`);
     const html = await page.content();
     if (sg) {   // Singapore Scan Buddy yearly is S$488 (S$600 - S$488 = S$112 saved, about S$41 a month); the earlier S$449 is gone
       const flat = html.replace(/<svg[\s\S]*?<\/svg>/g, '');
@@ -424,10 +422,6 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       }
     }
     check(!html.includes(OLD_SG_YEARLY) && !/S\$\s*1,188|1188/.test(sg ? html.replace(/<svg[\s\S]*?<\/svg>/g, '') : ''), `${p} still carries the withdrawn S$1,188 plan or its payment link`);
-    check(!/RM250[–-]350|from RM250|RM250 起|S\$125\b/.test(text), `${p} still uses a per-month shorthand for the yearly Membership`);
-    // the plan card and the JSON-LD product of the Membership never carry the Course + Live price
-    const memCards = (await page.$$eval('[data-plan="mem"]', es => es.map(e => e.textContent))).join(' ');
-    check(!/RM\s*250(?![\d,])|S\$\s*100(?![\d,])/.test(memCards), `${p} Membership card shows the Course + Live price`);
     // Malaysian price pages are in ringgit only (Terms, the Singapore article and the edition switch name S$ on purpose)
     if (!sg && /^(\/zh)?\/(membership|ai-classes|marketing-classes|ai-tools|ai-video|scan-buddy)?$/.test(p)) {
       const vis = await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll('.region, .geo, script, style').forEach(e => e.remove()); return b.textContent + [...document.querySelectorAll('meta[content], script[type="application/ld+json"]')].map(e => e.content || e.textContent).join(' '); });
@@ -435,49 +429,47 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(!s$, `${p} shows a Singapore price: "${s$ && s$[0].replace(/\s+/g, ' ')}"`);
     }
   }
-  for (const f of ['llms.txt']) onlyCourse(f, fs.readFileSync(path.join(root, f), 'utf8'), /RM250(?![\d,])|S\$100(?![\d,])/g);
-  for (const [p, rg, iso, cur] of [['/membership', 'my', 'MYR', 'RM'], ['/zh/membership', 'my', 'MYR', 'RM'], ['/sg/membership', 'sg', 'SGD', 'S$'], ['/zh/sg/membership', 'sg', 'SGD', 'S$']]) {
+  const llmsGone = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').match(new RegExp('.{0,40}(' + GONE.source + ').{0,20}'));
+  check(!llmsGone, `llms.txt still shows a removed plan: "${llmsGone && llmsGone[0]}"`);
+  for (const [p, rg, iso] of [['/membership', 'my', 'MYR'], ['/zh/membership', 'my', 'MYR'], ['/sg/membership', 'sg', 'SGD'], ['/zh/sg/membership', 'sg', 'SGD']]) {
     await page.goto(BASE + p);
-    const btns = await page.$$eval('.pc-course a.btn', as => as.map(a => [a.href, a.getAttribute('onclick'), a.target]));
-    check(btns.length === 2 && btns[0][0] === COURSE[rg][0] && (COURSE[rg][1] ? btns[1][0] === COURSE[rg][1] : isWa(btns[1][0], 'S$988')), `${p} Course + Live buttons do not link to the ${iso} payment links (${btns.map(b => b[0])})`);
-    check(btns.every(b => !b[0].startsWith('https://buy.stripe.com/') || (/begin_checkout/.test(b[1]) && b[1].includes("'" + iso + "'") && /InitiateCheckout/.test(b[1]) && b[2] === '_blank')), `${p} Course + Live buttons have no ${iso} checkout tracking`);
-    check((await page.$$eval('.cx-cta a', as => as.map(a => a.href)))[0] === COURSE[rg][0], `${p} comparison table does not link Course + Live to its monthly payment link`);
-    // Monthly / Yearly switch: one price and one button per card at a time
-    const vis = async () => page.$$eval('.pc-course a.btn', as => as.map(a => a.offsetParent !== null));
-    check((await vis()).join() === 'true,false', `${p} monthly view does not show only the monthly button`);
-    check((await page.locator('.pc-course .plan-price:visible').innerText()).replace(/\s+/g, '') === (rg === 'my' ? 'RM250/' : 'S$100/') + (p.startsWith('/zh') ? '月' : 'month'), `${p} Course + Live monthly price is wrong`);
-    await page.locator('label[for="bill-y"]').click();
-    check((await vis()).join() === 'false,true', `${p} yearly view does not show only the yearly button`);
-    const course = await page.locator('.pc-course').innerText(), mem = await page.locator('.pc-mem').innerText();
-    check(course.replace(/\s+/g, '').includes(rg === 'my' ? 'RM2,288' : 'S$988'), `${p} Course + Live yearly price is wrong`);
-    // savings come from the prices: RM3,000 - RM2,288 = RM712, RM4,200 - RM3,000 = RM1,200, S$1,200 - S$988 = S$212, S$1,800 - S$1,500 = S$300
-    if (rg === 'my') check(/(Save|省) ?RM712/.test(course) && /(Save|省) ?RM1,200/.test(mem), `${p} yearly savings are not RM712 and RM1,200`);
-    else check(/(Save|省) ?S\$212/.test(course) && /S\$82/.test(course) && /S\$1,200/.test(course) && /(Save|省) ?S\$300/.test(mem), `${p} Singapore yearly savings are not S$212 (about S$82 a month) and S$300`);
-    check(await page.locator('.pc s').count() === 0, `${p} a plan card has a struck-through price`);
-    check(/Scan Buddy/.test(mem) && !(await page.$$eval('.pc-course .ticks li', ls => ls.map(l => l.textContent).join(' '))).includes('Scan Buddy'), `${p} AI tools are not exclusive to the Membership`);
+    const cards = await page.$$eval('.plans .pc', es => es.map(e => [e.className, e.querySelector('.plan-price').innerText.replace(/\s+/g, ''), e.querySelector('a.btn').href, e.querySelector('a.btn').getAttribute('onclick') || '', e.innerText]));
+    check(cards.length === 3 && /pc-m/.test(cards[0][0]) && /pc-y/.test(cards[1][0]) && /plan-best/.test(cards[1][0]) && /pc-mc/.test(cards[2][0]), `${p} plan cards are not Monthly, Annual (best value) and Masterclass`);
+    if (cards.length !== 3) continue;
+    AC[rg].price.forEach((x, i) => check(cards[i][1].startsWith(x), `${p} card ${i + 1} price is ${cards[i][1]}, expected ${x}`));
+    check(cards[0][2] === AC[rg].m && /begin_checkout/.test(cards[0][3]) && cards[0][3].includes("'" + iso + "'"), `${p} Monthly does not use its ${iso} payment link`);
+    [1, 2].forEach(i => check(cards[i][2].startsWith('https://buy.stripe.com/') || isWa(cards[i][2], AC[rg].price[i].replace('/', '')), `${p} card ${i + 1} has no payment link and no WhatsApp message with its price (${cards[i][2]})`));
+    check(!/Scan Buddy/.test(cards[0][4].replace(/No Scan Buddy|不含 Scan Buddy/, '')) && /12/.test(cards[1][4]) && /Scan Buddy/.test(cards[1][4]) && /Scan Buddy/.test(cards[2][4]), `${p} Scan Buddy is not on the Annual plan and the Masterclass only`);
+    check(AC[rg].save.test(cards[1][4]), `${p} the Annual card does not show its saving`);
+    check(AC[rg].where.test(cards[2][4]), `${p} the Masterclass card does not say where the offline classes are held`);
+    check((await page.$$eval('.cx-cta a', as => as.map(a => a.href)))[0] === AC[rg].m, `${p} comparison table does not link Monthly to its payment link`);
     const ld = (await page.$$eval('script[type="application/ld+json"]', x => x.map(y => y.textContent))).join('');
-    const prod = JSON.parse(ld)['@graph'].find(g => g['@type'] === 'Product' && NAME.test(g.name));
-    const offers = prod ? prod.offers : [{}, {}];
-    check(offers[0].price + offers[0].priceCurrency + offers[0].url === (rg === 'my' ? '250MYR' : '100SGD') + COURSE[rg][0], `${p} JSON-LD has no monthly Course + Live offer in ${iso}`);
-    check(offers[1].price + offers[1].priceCurrency === (rg === 'my' ? '2288MYR' : '988SGD') && (COURSE[rg][1] ? offers[1].url === COURSE[rg][1] : /^https:\/\/www\.topcreationmedia\.com\/(zh\/)?sg\/membership/.test(offers[1].url)), `${p} JSON-LD has no yearly Course + Live offer in ${iso}`);
+    const prod = JSON.parse(ld)['@graph'].find(g => g['@type'] === 'Product' && /^TCM (Academy|学院)$/.test(g.name));
+    check(prod && prod.offers.map(o => o.price + o.priceCurrency).join() === AC[rg].ld.join(), `${p} JSON-LD has no Monthly, Annual and Masterclass offers in ${iso}`);
   }
-  // the academy pages offer Course + Live as the entry plan, next to the Live Class and the Membership
+  // the academy pages: the three ways to learn, Annual flagged as the best value
   for (const [p, rg] of [['/ai-classes', 'my'], ['/marketing-classes', 'my'], ['/zh/ai-classes', 'my'], ['/sg/ai-classes', 'sg'], ['/zh/sg/ai-classes', 'sg']]) {
     await page.goto(BASE + p);
     check(await page.locator('#ways .plan').count() === 3, `${p} does not show the three ways to learn`);
-    check(await page.locator('#ways [data-plan="course"] a.btn').getAttribute('href') === COURSE[rg][0], `${p} Course + Live does not link to its monthly payment link`);
-    const more = await page.locator('#ways [data-plan="mem"] a.btn').getAttribute('href');
-    check(more === (p.startsWith('/zh') ? '/zh' : '') + (rg === 'sg' ? '/sg' : '') + '/membership#plans', `${p} Membership card leads to ${more}`);
-    const promise = await page.locator('#ways [data-plan="course"]').innerText();
-    check(!/retake|one-to-one|免费重上|一对一/.test(promise), `${p} attaches the learning promise to Course + Live`);
+    check(await page.locator('#ways [data-plan="m"] a.btn').getAttribute('href') === AC[rg].m, `${p} Monthly does not link to its payment link`);
+    check(/Best value|最划算/.test(await page.locator('#ways [data-plan="y"]').innerText()), `${p} the Annual plan is not flagged as the best value`);
+    const promise = await page.locator('#ways [data-plan="m"]').innerText();
+    check(!/retake|one-to-one|免费重上|一对一/.test(promise), `${p} attaches the learning promise to the Monthly plan`);
   }
-  // thank-you for Course + Live (?plan=course): no Scan Buddy lookup, the WhatsApp step stays
+  // thank-you for the Monthly plan (?plan=course): no Scan Buddy lookup, the academy sign-in instead
   let claimed = 0;
   await page.route('https://scan.topcreationmedia.com/stripe/claim**', r => { claimed++; r.fulfill({ json: { status: 'waiting' } }); });
   await page.goto(BASE + '/thank-you?plan=course&session_id=cs_test_a1B2c3D4e5F6g7');
   await page.waitForTimeout(500);
-  check(claimed === 0 && await page.locator('#ty-wa').isVisible() && !(await page.locator('#ty-claim').isVisible()), 'thank-you: Course + Live looks for a Scan Buddy account');
-  check(!(await page.locator('#ty-get-sb').isVisible()), 'thank-you: Course + Live still lists the Scan Buddy tool');
+  check(claimed === 0 && await page.locator('#ty-academy').isVisible() && !(await page.locator('#ty-claim').isVisible()), 'thank-you: the Monthly plan looks for a Scan Buddy account');
+  check(await page.locator('#ty-academy a.btn').getAttribute('href') === 'https://scan.topcreationmedia.com/academy', 'thank-you: the academy sign-in does not lead to /academy');
+  check(!(await page.locator('#ty-get-sb').isVisible()), 'thank-you: the Monthly plan still lists the Scan Buddy tool');
+  await page.unroute('https://scan.topcreationmedia.com/stripe/claim**');
+  // thank-you for the Annual plan: the Scan Buddy invitation with its plan label, and the academy sign-in
+  await page.route('https://scan.topcreationmedia.com/stripe/claim**', r => r.fulfill({ json: { status: 'ready', code: 'AB12CD', register_url: 'https://scan.topcreationmedia.com/merchant/register?code=AB12CD', plan: 'ac_yearly' } }));
+  await page.goto(BASE + '/thank-you?session_id=cs_test_a1B2c3D4e5F6g8');
+  await page.waitForTimeout(800);
+  check(/TCM Academy Annual/.test(await page.locator('#ty-plan').innerText().catch(() => '')) && await page.locator('#ty-academy').isVisible(), 'thank-you: an Annual buyer does not see the plan label and the academy sign-in');
   await page.unroute('https://scan.topcreationmedia.com/stripe/claim**');
 
   await page.goto(BASE + '/');
