@@ -11,6 +11,7 @@
 RSL_SLUG = 'scan-buddy/reseller'
 RSL_TIERS = [('0–49', 20), ('50–99', 25), ('100+', 30)]
 RSL_RENEW, RSL_MONTHS, RSL_DAYS, RSL_ADS_DAYS, RSL_LEAD_HOURS = 15, 12, 60, 30, 24
+assert (RSL_TIERS[0][1], RSL_TIERS[-1][1], RSL_RENEW, RSL_MONTHS) == (SB_RSL['lo'], SB_RSL['hi'], SB_RSL['renew'], SB_RSL['months']), 'the Offers box on the Scan Buddy page (SB_RSL in blocks_sb.py) no longer matches the reseller programme'
 RSL_CODE = 'R7K2QH'   # an example code (the real ones come from the admin console)
 RSL_EXAMPLE_SHOPS = 10
 RSL_UPDATED = ('Last updated: 5 December 2026', '最后更新：2026 年 12 月 5 日', 'Kemas kini terakhir: 5 Disember 2026')

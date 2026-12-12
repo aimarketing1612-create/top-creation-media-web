@@ -3106,8 +3106,7 @@ html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
 .sb-refer .btn{flex:none}
 @media (max-width:760px){.sb-refer{flex-direction:column;align-items:flex-start;padding:20px;max-width:560px}.sb-refer .btn{width:100%}}
 
-/* =====================================================================
-   Scroll story (Scan Buddy and AI Academy pages): one idea per section,
+/* ==============================================================   Scroll story (Scan Buddy and AI Academy pages): one idea per section,
    key words in brand colour, and the cards of a section arriving one
    after another. Only opacity and transform move, so nothing shifts;
    without JS, or with reduced motion, everything simply shows.
@@ -3293,3 +3292,38 @@ html[lang^="zh"] .aib-eb{letter-spacing:.08em}
   html[lang^="zh"] .aib-h .accent{display:block}
   html[lang^="zh"] .aib-h .zh-p{display:none}
 }
+=======
+
+/* ---- Scan Buddy offers (#offers): every offer in one place, right after the plans.
+   .sbo-gold = pay yearly (same gold as .ybonus), .sbo-red = refer a shop, .sbo-neon = reseller programme.
+   One column on a phone, three on a desktop; the button always sits at the bottom of its card. */
+.sbo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1280px;margin:0 auto;text-align:left}
+.sbo-card{--c:#C9B8FF;--rim:rgba(190,110,255,.7);position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;padding:28px 26px 26px;border-radius:26px;border:1.5px solid var(--rim);background:radial-gradient(110% 70% at 0% 0%,rgba(155,90,255,.22),transparent 62%),linear-gradient(180deg,#231752,#180F3C);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 60px -36px rgba(124,77,255,.9)}
+.sbo-gold{--c:#FFD66B;--rim:rgba(255,214,107,.75);background:radial-gradient(120% 70% at 0% 0%,rgba(255,200,70,.26),transparent 62%),linear-gradient(180deg,#2A1B4A,#1A1038);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 60px -34px rgba(255,180,50,.75)}
+.sbo-red{--c:#FF9CAB;--rim:rgba(255,112,134,.8);background:radial-gradient(120% 70% at 0% 0%,rgba(255,70,105,.3),transparent 62%),linear-gradient(180deg,#2C164A,#1A1038);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 60px -34px rgba(255,70,105,.75)}
+.sbo-neon{--c:#8FE3FF;--rim:rgba(96,200,255,.65)}
+.sbo-k{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin:0;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--rim);font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:var(--c)}
+.sbo-k svg{flex:none;width:17px;height:17px}
+.sbo-k .ico{display:inline-grid;place-items:center;flex:none;width:17px;height:17px;background:none;box-shadow:none}
+.sbo-h{margin:18px 0 0;font-size:inherit;font-weight:inherit}
+.sbo-h>b{display:block;font-size:clamp(34px,3.2vw,46px);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:var(--c);text-wrap:balance}
+.sbo-h>span{display:block;margin-top:8px;font-size:19px;font-weight:700;line-height:1.35;color:#fff}
+.sbo-list{list-style:none;display:grid;gap:11px;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.sbo-list li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:var(--ink)}
+.sbo-list li::before{content:"";position:absolute;left:2px;top:.36em;width:16px;height:9px;border-left:2.5px solid var(--c);border-bottom:2.5px solid var(--c);border-radius:1px;transform:rotate(-45deg) scale(.8);transform-origin:left bottom}
+.sbo-steps{counter-reset:sbo}
+.sbo-steps li{padding-left:38px}
+.sbo-steps li::before{counter-increment:sbo;content:counter(sbo);left:0;top:-1px;display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:var(--c);font-size:14px;font-weight:800;line-height:1;color:#2A0A1E;transform:none}
+.sbo-more{margin:16px 0 0;padding:11px 14px;border-radius:14px;background:rgba(255,112,134,.16);box-shadow:inset 0 0 0 1px rgba(255,112,134,.5);font-size:16px;font-weight:800;line-height:1.4;color:#fff}
+.sbo-note{margin:16px 0 22px;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.sbo-card .btn{margin-top:auto;justify-content:center;text-align:center}
+.sbo-card .btn svg{margin-left:6px;flex:none}
+html[lang^="zh"] .sbo-k{font-size:16px;letter-spacing:.04em}
+html[lang^="zh"] .sbo-h>span{font-size:21px}
+html[lang^="zh"] .sbo-list li{font-size:18px;line-height:1.65}
+html[lang^="zh"] .sbo-list li::before{top:.5em}
+html[lang^="zh"] .sbo-steps li::before{top:2px}
+html[lang^="zh"] .sbo-more{font-size:18px}
+html[lang^="zh"] .sbo-note{font-size:15.5px;line-height:1.7}
+@media (max-width:1100px){.sbo-grid{grid-template-columns:minmax(0,1fr);max-width:640px}}
+@media (max-width:480px){.sbo-card{padding:24px 18px 20px;border-radius:22px}.sbo-h>b{font-size:34px}.sbo-h>span{font-size:18px}}

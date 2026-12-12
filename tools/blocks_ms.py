@@ -20,11 +20,6 @@ MS_GROW = dict(
     new=[('share', 'Kongsi ke Lemon8, Threads, TikTok dan Shopee'), ('story', 'Pembuat IG Story'), ('image', 'Templat foto'), ('cake', 'Keahlian dengan hadiah hari jadi'),
          ('ticket', 'Baucar kunjungan semula'), ('megaphone', 'Kempen kedai'), ('userplus', 'Sertai keahlian dengan Gmail atau telefon, tanpa kod'),
          ('globe', 'Papan pemuka peniaga dalam Bahasa Melayu'), ('pin', 'Edisi Singapura')],
-    ref_t='Rujuk sebuah kedai, dapat 1 bulan percuma',
-    ref_d='Beri kod rujukan anda kepada pemilik kedai lain. Bila kedai mereka dibuka di Scan Buddy, anda dapat 1 bulan percuma lagi, ditambah secara automatik.',
-    ref_btn='Tanya kami di WhatsApp',
-    ref_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat 1 bulan percuma).',
-    ref_steps=[('share', 'Kongsi kod anda'), ('shop', 'Kedai mereka dibuka'), ('gift', 'Anda dapat 1 bulan percuma')],
 )
 MS_PER_DAY = f"{SB['m'] / 30:.2f}"
 MS_PER_MONTH_Y = round(SB['y'] / 12)
@@ -218,6 +213,36 @@ def ms_plans_inner(rg=MY):
         </div>'''
 
 
+def ms_offers_text():
+    """The Offers section in Malay (ringgit). Same facts as sb_offers_text (blocks_sb.py)."""
+    lo, hi, RSL_RENEW, RSL_MONTHS = SB_RSL['lo'], SB_RSL['hi'], SB_RSL['renew'], SB_RSL['months']
+    return dict(
+        eyebrow='Tawaran', h1='Semua tawaran Scan Buddy,', h2='di satu tempat.',
+        lede='Apa yang anda dapat bila bayar tahunan, bila rujuk kedai lain, dan bila jadi penjual semula Scan Buddy.',
+        y_k='Bayar tahunan', y_big=f"Jimat RM{SB['save']}", y_sub='dan dapat 5 bonus tahunan',
+        y_list=[f"RM{SB['yf']} setahun, berbanding RM{SB['full']} untuk 12 bayaran bulanan",
+                MS_BONUS['items'][2][1], MS_BONUS['items'][3][1], MS_BONUS['items'][4][1], 'Komuniti WhatsApp ahli tahunan dan latihan secara langsung'],
+        y_note=MS_BONUS['note'], y_btn='Lihat pelan tahunan',
+        r_k='Rujuk sebuah kedai', r_big='Sehingga 2 bulan percuma', r_sub='untuk setiap kedai yang anda rujuk',
+        r_steps=['Kongsi pautan atau kod rujukan anda. Ia ada di papan pemuka peniaga anda.', 'Kedai itu membayar dan dibuka di Scan Buddy.', 'Kedai anda dapat 1 bulan percuma lagi secara automatik, atau 2 bulan jika kedai itu bayar tahunan.'],
+        r_more='Tiada had: rujuk 5 kedai yang bayar tahunan, dapat 10 bulan percuma.',
+        r_note='Satu bulan percuma bagi setiap kedai baharu yang membayar, dua bulan jika ia bayar tahunan. Kedai yang menyertai melalui penjual semula tidak dikira. Ganjaran ini untuk merujuk pemilik kedai, bukan untuk ulasan.',
+        r_btn='Tanya kami di WhatsApp', r_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat sehingga 2 bulan percuma).',
+        p_k='Jadi penjual semula', p_big=f'Komisen {lo}–{hi}%', p_sub='bagi setiap kedai yang anda bawa masuk',
+        p_list=[f'{lo}% hingga {hi}% daripada setiap bayaran dalam {RSL_MONTHS} bulan pertama kedai', f'{RSL_RENEW}% bagi setiap pembaharuan selepas itu', 'Dibayar pada bulan yang sama kedai membayar'],
+        p_note='Melalui permohonan: TCM meluluskan setiap penjual semula. Sesebuah kedai dikira untuk program penjual semula atau rujukan peniaga, bukan kedua-duanya.',
+        p_btn='Lihat program penjual semula')
+
+
+def ms_offers():
+    tpl = sb_sg_tpl('sb-offers-in', f'<div class="wrap" id="sb-offers-in">{sb_offers_inner(sb_offers_text(SG), CONV, "/scan-buddy/reseller", swap=True)}\n      </div>', lang='en')
+    return f'''    <section class="tile sbo" id="offers">
+      <div class="wrap" id="sb-offers-in">
+        {sb_offers_inner(ms_offers_text(), CONV, '/ms/scan-buddy/reseller')}
+      </div>{tpl}
+    </section>'''
+
+
 def ms_hero_cta(rg=MY):
     SB = rg.sb
     btn = f'<a class="btn btn-primary btn-lg" id="sb-cta" href="{rg.link("sb_m", rg.msg["sb_m"])}" onclick="{rg.track("sb_m")}" target="_blank" rel="noopener">Mula dengan {rg.cur}{SB["m"]} sebulan</a>'
@@ -266,7 +291,7 @@ def _ms_fcard():
           </div>'''
 
 
-MS_JUMP = ('Di halaman ini', [('cara', 'Cara ia berfungsi'), ('ciri', 'Apa yang termasuk'), ('apa', 'Apa itu'), ('plans', 'Harga'), ('soalan', 'Soalan lazim')])
+MS_JUMP = ('Di halaman ini', [('cara', 'Cara ia berfungsi'), ('ciri', 'Apa yang termasuk'), ('apa', 'Apa itu'), ('plans', 'Harga'), ('offers', 'Tawaran'), ('soalan', 'Soalan lazim')])
 
 # The story under the hero, in Malay: the same markup and order as the English page (sb_problem_html, sb_steps3_html).
 MS_PROBLEM = dict(
@@ -393,6 +418,8 @@ def ms_body():
         {ms_plans_inner(MY)}
       </div>{sb_sg_tpl('sb-plans-in', '<div class="wrap sbp-in sbp-in-sg" id="sb-plans-in">' + sb_plans_inner(SG, swap=True) + '\n      </div>', lang='en')}
     </section>
+
+{ms_offers()}
 
 {sb_grow_html(MS_GROW, CONV)}
 

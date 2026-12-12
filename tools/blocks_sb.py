@@ -858,13 +858,6 @@ SB_GROW = dict(
          ('image', Z('Photo templates', '照片模板')), ('cake', Z('Membership with a birthday treat', '会员与生日礼')), ('ticket', Z('Return-visit voucher', '回头客优惠券')),
          ('megaphone', Z('Shop campaigns', '店铺活动')), ('userplus', Z('Join as a member with Gmail or phone, no code to type', '用 Gmail 或电话加入会员，不用验证码')),
          ('globe', Z('Merchant dashboard in Bahasa Melayu', '马来文商家后台')), ('pin', Z('Singapore edition', '新加坡版'))],
-    ref_t=Z('Refer a shop, get 1 month free', '推荐一位商家开店，你多 1 个月免费'),
-    ref_d=Z('Give your referral code to another shop owner. When their shop opens on Scan Buddy, you get 1 more month free, added for you automatically.',
-            '把你的推荐码给其他老板。对方在 Scan Buddy 开店后，你自动多 1 个月免费。'),
-    ref_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
-    ref_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get 1 month free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，多 1 个月免费）。'),
-    # the same three facts as ref_d, as a step line (no new promise; the reward has nothing to do with reviews)
-    ref_steps=[('share', Z('Share your code', '分享推荐码')), ('shop', Z('Their shop opens', '对方开店')), ('gift', Z('You get 1 month free', '多 1 个月免费'))],
 )
 # Line icons only used in this section (same stroke style as ICON_PATHS)
 _GROW_ICONS = dict(ICON_PATHS,
@@ -883,11 +876,10 @@ def _gico(name):
 
 
 def sb_grow_html(t, conv=''):
-    """Big closing statement near the end of the Scan Buddy page (EN, 中文, BM, SG): feedback, recent updates, referral.
-    Recent updates: a grid of equal rows, each with its own sticker. Referral: the offer, a three-step line and one button."""
+    """Big closing statement near the end of the Scan Buddy page (EN, 中文, BM, SG): feedback and recent updates.
+    Recent updates: a grid of equal rows, each with its own sticker. The referral offer lives in the Offers section (sb_offers_html)."""
     oc = f' onclick="{conv}"' if conv else ''
     items = ''.join(f'<li>{_gico(i)}<span class="sbg-x">{esc(x)}</span></li>' for i, x in t['new'])
-    steps = ''.join(f'<li>{_gico(i)}<span class="sbg-x">{esc(x)}</span></li>' for i, x in t['ref_steps'])
     return f'''    <section class="tile sbg" id="grow">
       <div class="sbg-glow" aria-hidden="true"></div>
       <div class="wrap sbg-wrap">
@@ -897,11 +889,99 @@ def sb_grow_html(t, conv=''):
         <div class="btn-row sbg-cta" data-rv><a class="btn btn-primary btn-lg" href="{wa(t['ask'])}"{oc} target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg>{esc(t['btn'])}</a></div>
         <div class="sbg-grid">
           <div class="sbg-card sbg-new" data-rv><div class="sbg-top">{_gico('sparkles')}<h3 class="sbg-t">{esc(t['new_t'])}</h3></div><ul class="sbg-list">{items}</ul></div>
-          <div class="sbg-card sbg-ref" data-rv><div class="sbg-ref-main"><div class="sbg-top">{_gico('gift')}<h3 class="sbg-t">{esc(t['ref_t'])}</h3></div><p>{esc(t['ref_d'])}</p></div>
-            <ol class="sbg-steps">{steps}</ol>
-            <a class="btn btn-ghost" href="{wa(t['ref_ask'])}"{oc} target="_blank" rel="noopener">{esc(t['ref_btn'])} {ARROW}</a></div>
         </div>
       </div>
+    </section>'''
+
+
+# ------------------------------------------------ offers: every Scan Buddy offer in one place, right after the plans
+# Three boxes: pay yearly (gold, a short summary that points back to the yearly card), refer a shop (red), reseller
+# programme (neon glass). The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
+# one free month per referred shop once that shop has paid and opened (two when it pays yearly, PR #1's referralMonths), added automatically, no limit on the number of
+# shops, and no reward when the shop belongs to a reseller. The reward is for referring a shop owner, never for a review.
+# The reseller numbers shown in the Offers box. blocks_reseller.py (exec'd later) asserts they match the programme.
+SB_RSL = dict(lo=20, hi=30, renew=15, months=12)
+
+
+def sb_offers_text(rg=None):
+    rg = rg or MY
+    SB, c, bt = rg.sb, rg.cur, sb_bonus_text(rg)
+    lo, hi, RSL_RENEW, RSL_MONTHS = SB_RSL['lo'], SB_RSL['hi'], SB_RSL['renew'], SB_RSL['months']
+    return dict(
+        eyebrow=Z('Offers', '优惠'),
+        h1=Z('Every Scan Buddy offer,', 'Scan Buddy 的全部优惠，'), h2=Z('in one place.', '一次看清楚。'),
+        lede=Z('What you get for paying yearly, for referring another shop, and for selling Scan Buddy as a reseller.',
+               '年付有什么、推荐其他商家有什么、当代理有什么，都写在这里。'),
+        y_k=Z('Pay yearly', '年付'),
+        y_big=Z(f"Save {c}{SB['save']}", f"省 {c}{SB['save']}"),
+        y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利'),
+        y_list=[Z(f"{c}{SB['yf']} a year, instead of {c}{SB['full']} for 12 monthly payments", f"每年 {c}{SB['yf']}，月付 12 个月要 {c}{SB['full']}"),
+                bt['items'][2][1], bt['items'][3][1], bt['items'][4][1],
+                Z("Yearly members' WhatsApp Community and live training", '年付会员 WhatsApp 社群与直播教学')],
+        y_note=bt['note'],
+        y_btn=Z('See the yearly plan', '查看年付配套'),
+        r_k=Z('Refer a shop', '推荐商家'),
+        r_big=Z('Up to 2 months free', '最多多 2 个月免费'),
+        r_sub=Z('for every shop you refer', '每推荐 1 家店开通'),
+        r_steps=[Z('Share your referral link or code. You find it in your merchant dashboard.', '分享你的推荐链接或推荐码，在商家后台就能找到。'),
+                 Z('That shop pays and opens on Scan Buddy.', '对方付款，并在 Scan Buddy 开店。'),
+                 Z('Your shop gets 1 more month free automatically, or 2 months when that shop pays yearly.', '你的店自动多 1 个月免费；对方选年付，就多 2 个月。')],
+        r_more=Z('No limit: refer 5 shops that pay yearly, get 10 free months.', '没有上限：推荐 5 家店选年付，就多 10 个月免费。'),
+        r_note=Z('One free month for each new paying shop, two when it pays yearly. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
+                 '每一家新付费商家算 1 个月，年付算 2 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。'),
+        r_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
+        r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get up to 2 months free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，最多多 2 个月免费）。'),
+        p_k=Z('Become a reseller', '成为代理'),
+        p_big=Z(f'Earn {lo}–{hi}%', f'赚 {lo}–{hi}% 佣金'),
+        p_sub=Z('commission on every shop you bring in', '你带来的每一家店都有'),
+        p_list=[Z(f'{lo}% to {hi}% of every payment in a shop\'s first {RSL_MONTHS} months', f'商家头 {RSL_MONTHS} 个月的每一次付款，佣金 {lo}% 至 {hi}%'),
+                Z(f'{RSL_RENEW}% on every renewal after that', f'之后每一次续费，佣金 {RSL_RENEW}%'),
+                Z('Paid out in the same month the shop pays', '商家哪个月付款，佣金就在哪个月结算')],
+        p_note=Z('By application: TCM approves every reseller. A shop counts for the reseller programme or for the merchant referral, never both.',
+                 '需要申请，由 TCM 批准。同一家店只能算代理计划或商家推荐其中一项，不会重复奖励。'),
+        p_btn=Z('See the reseller programme', '看代理计划'),
+    )
+
+
+def sb_offers_inner(t, conv='', reseller='/scan-buddy/reseller', swap=False):
+    """The inside of the Offers section. swap: the Singapore version carried (inert) on a Malaysian page."""
+    oc = f' onclick="{conv}"' if conv else ''
+    rv = '' if swap else ' data-rv'
+    li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
+    return f'''{head(esc(t['h1']) + ' <span class="accent">' + esc(t['h2']) + '</span>', esc(t['eyebrow']), esc(t['lede']))}
+        <div class="sbo-grid">
+          <article class="sbo-card sbo-gold"{rv}>
+            <p class="sbo-k">{STAR}<span>{esc(t['y_k'])}</span></p>
+            <h3 class="sbo-h"><b>{esc(t['y_big'])}</b><span>{esc(t['y_sub'])}</span></h3>
+            <ul class="sbo-list">{li(t['y_list'])}</ul>
+            <p class="sbo-note">{esc(t['y_note'])}</p>
+            <a class="btn btn-primary" href="#plans">{esc(t['y_btn'])}</a>
+          </article>
+          <article class="sbo-card sbo-red"{rv}>
+            <p class="sbo-k">{icon('gift')}<span>{esc(t['r_k'])}</span></p>
+            <h3 class="sbo-h"><b>{esc(t['r_big'])}</b><span>{esc(t['r_sub'])}</span></h3>
+            <ol class="sbo-list sbo-steps">{li(t['r_steps'])}</ol>
+            <p class="sbo-more">{esc(t['r_more'])}</p>
+            <p class="sbo-note">{esc(t['r_note'])}</p>
+            <a class="btn btn-ghost" href="{wa(t['r_ask'])}"{oc} target="_blank" rel="noopener">{esc(t['r_btn'])} {ARROW}</a>
+          </article>
+          <article class="sbo-card sbo-neon"{rv}>
+            <p class="sbo-k">{icon('sparkles')}<span>{esc(t['p_k'])}</span></p>
+            <h3 class="sbo-h"><b>{esc(t['p_big'])}</b><span>{esc(t['p_sub'])}</span></h3>
+            <ul class="sbo-list">{li(t['p_list'])}</ul>
+            <p class="sbo-note">{esc(t['p_note'])}</p>
+            <a class="btn btn-ghost" href="{reseller}">{esc(t['p_btn'])} {ARROW}</a>
+          </article>
+        </div>'''
+
+
+def sb_offers(rg=None):
+    rg = rg or MY
+    tpl = sb_sg_tpl('sb-offers-in', f'<div class="wrap" id="sb-offers-in">{sb_offers_inner(sb_offers_text(SG), CONV, "/scan-buddy/reseller", swap=True)}\n      </div>') if rg is MY else ''
+    return f'''    <section class="tile sbo" id="offers">
+      <div class="wrap" id="sb-offers-in">
+        {sb_offers_inner(sb_offers_text(rg), CONV, '/scan-buddy/reseller')}
+      </div>{tpl}
     </section>'''
 
 
@@ -914,7 +994,7 @@ def sb_jump_html(t):
 
 SB_JUMP = (Z('On this page', '本页内容'), [
     ('how', Z('How it works', '怎么用')), ('why', Z('What you get', '带来什么')), ('features', Z('What is included', '包含什么')),
-    ('plans', Z('Price', '价格')), ('faq', Z('FAQ', '常见问题'))])
+    ('plans', Z('Price', '价格')), ('offers', Z('Offers', '优惠')), ('faq', Z('FAQ', '常见问题'))])
 
 
 # ------------------------------------------------ the story under the hero: the problem, then the product in 3 steps.
@@ -1000,6 +1080,8 @@ def sb_page(rg=None):
 {sb_staff()}
 
 {sb_plans(rg)}
+
+{sb_offers(rg)}
 
 {sb_grow_html(SB_GROW, CONV)}
 
