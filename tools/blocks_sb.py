@@ -896,7 +896,8 @@ def sb_grow_html(t, conv=''):
 
 # ------------------------------------------------ offers: every Scan Buddy offer in one place, right after the plans
 # Three boxes: pay yearly (gold, a short summary that points back to the yearly card), refer a shop (red), reseller
-# programme (neon glass). They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
+# programme (neon glass). Singapore has no reseller programme for now: its Offers (the /sg pages and the S$ templates
+# on the Malaysian pages) show the first two boxes only, and no reseller wording. They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
 # gold or red tag with an icon, an outlined and tinted box, and a gift row for every free item. The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
 # one free month per referred shop once that shop has paid and opened (two when it pays yearly, PR #1's referralMonths), added automatically, no limit on the number of
 # shops, and no reward when the shop belongs to a reseller. The reward is for referring a shop owner, never for a review.
@@ -912,7 +913,8 @@ def sb_offers_text(rg=None):
         eyebrow=Z('Offers', '优惠'),
         h1=Z('Every Scan Buddy offer,', 'Scan Buddy 的全部优惠，'), h2=Z('in one place.', '一次看清楚。'),
         lede=Z('What you get for paying yearly, for referring another shop, and for selling Scan Buddy as a reseller.',
-               '年付有什么、推荐其他商家有什么、当代理有什么，都写在这里。'),
+               '年付有什么、推荐其他商家有什么、当代理有什么，都写在这里。') if rg is MY else
+             Z('What you get for paying yearly, and for referring another shop.', '年付有什么、推荐其他商家有什么，都写在这里。'),
         y_k=Z('Pay yearly', '年付'),
         y_big=Z(f"Save {c}{SB['save']}", f"省 {c}{SB['save']}"),
         y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利'),
@@ -929,9 +931,12 @@ def sb_offers_text(rg=None):
                  Z('Your shop gets 1 more month free automatically, or 2 months when that shop pays yearly.', '你的店自动多 1 个月免费；对方选年付，就多 2 个月。')],
         r_more=Z('No limit: refer 5 shops that pay yearly, get 10 free months.', '没有上限：推荐 5 家店选年付，就多 10 个月免费。'),
         r_note=Z('One free month for each new paying shop, two when it pays yearly. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月，年付算 2 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。'),
+                 '每一家新付费商家算 1 个月，年付算 2 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。') if rg is MY else
+               Z('One free month for each new paying shop, two when it pays yearly. The reward is for referring a shop owner, never for a review.',
+                 '每一家新付费商家算 1 个月，年付算 2 个月。奖励只给推荐商家老板，和评价完全无关。'),
         r_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
         r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get up to 2 months free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，最多多 2 个月免费）。'),
+    ) | (dict(
         p_k=Z('Become a reseller', '成为代理'),
         p_big=Z(f'Earn {lo}–{hi}%', f'赚 {lo}–{hi}% 佣金'),
         p_sub=Z('commission on every shop you bring in', '你带来的每一家店都有'),
@@ -941,16 +946,25 @@ def sb_offers_text(rg=None):
         p_note=Z('By application: TCM approves every reseller. A shop counts for the reseller programme or for the merchant referral, never both.',
                  '需要申请，由 TCM 批准。同一家店只能算代理计划或商家推荐其中一项，不会重复奖励。'),
         p_btn=Z('See the reseller programme', '看代理计划'),
-    )
+    ) if rg is MY else {})   # Singapore has no reseller programme (for now): its Offers show two boxes, never a reseller card
 
 
-def sb_offers_inner(t, conv='', reseller='/scan-buddy/reseller', swap=False):
-    """The inside of the Offers section. swap: the Singapore version carried (inert) on a Malaysian page."""
+def sb_offers_inner(t, conv='', reseller=None, swap=False):
+    """The inside of the Offers section. swap: the Singapore version carried (inert) on a Malaysian page.
+    reseller: the reseller programme page (Malaysia only). Without it (Singapore) the section has two boxes (.sbo-grid-2)."""
     oc = f' onclick="{conv}"' if conv else ''
     rv = '' if swap else ' data-rv'
     li = lambda xs: ''.join(f'<li>{esc(x)}</li>' for x in xs)
+    rsl = f'''
+          <article class="sbo-card sbo-neon"{rv}>
+            <p class="sbo-k">{icon('sparkles')}<span>{esc(t['p_k'])}</span></p>
+            <h3 class="sbo-h"><b>{esc(t['p_big'])}</b><span>{esc(t['p_sub'])}</span></h3>
+            <ul class="sbo-list">{li(t['p_list'])}</ul>
+            <p class="sbo-note">{esc(t['p_note'])}</p>
+            <a class="btn btn-ghost" href="{reseller}">{esc(t['p_btn'])} {ARROW}</a>
+          </article>''' if reseller and 'p_k' in t else ''
     return f'''{head(esc(t['h1']) + ' <span class="accent">' + esc(t['h2']) + '</span>', esc(t['eyebrow']), esc(t['lede']))}
-        <div class="sbo-grid">
+        <div class="sbo-grid{'' if rsl else ' sbo-grid-2'}">
           <article class="sbo-card sbo-gold"{rv}>
             <p class="sbo-k">{STAR}<span>{esc(t['y_k'])}</span></p>
             <h3 class="sbo-h"><b>{esc(t['y_big'])}</b><span>{esc(t['y_sub'])}</span></h3>
@@ -966,23 +980,16 @@ def sb_offers_inner(t, conv='', reseller='/scan-buddy/reseller', swap=False):
             <p class="sbo-more">{esc(t['r_more'])}</p>
             <p class="sbo-note">{esc(t['r_note'])}</p>
             <a class="btn btn-ghost" href="{wa(t['r_ask'])}"{oc} target="_blank" rel="noopener">{esc(t['r_btn'])} {ARROW}</a>
-          </article>
-          <article class="sbo-card sbo-neon"{rv}>
-            <p class="sbo-k">{icon('sparkles')}<span>{esc(t['p_k'])}</span></p>
-            <h3 class="sbo-h"><b>{esc(t['p_big'])}</b><span>{esc(t['p_sub'])}</span></h3>
-            <ul class="sbo-list">{li(t['p_list'])}</ul>
-            <p class="sbo-note">{esc(t['p_note'])}</p>
-            <a class="btn btn-ghost" href="{reseller}">{esc(t['p_btn'])} {ARROW}</a>
-          </article>
+          </article>{rsl}
         </div>'''
 
 
 def sb_offers(rg=None):
     rg = rg or MY
-    tpl = sb_sg_tpl('sb-offers-in', f'<div class="wrap" id="sb-offers-in">{sb_offers_inner(sb_offers_text(SG), CONV, "/scan-buddy/reseller", swap=True)}\n      </div>') if rg is MY else ''
+    tpl = sb_sg_tpl('sb-offers-in', f'<div class="wrap" id="sb-offers-in">{sb_offers_inner(sb_offers_text(SG), CONV, swap=True)}\n      </div>') if rg is MY else ''
     return f'''    <section class="tile sbo" id="offers">
       <div class="wrap" id="sb-offers-in">
-        {sb_offers_inner(sb_offers_text(rg), CONV, '/scan-buddy/reseller')}
+        {sb_offers_inner(sb_offers_text(rg), CONV, '/scan-buddy/reseller' if rg is MY else None)}
       </div>{tpl}
     </section>'''
 

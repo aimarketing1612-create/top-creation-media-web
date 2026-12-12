@@ -235,7 +235,7 @@ def ms_offers_text():
 
 
 def ms_offers():
-    tpl = sb_sg_tpl('sb-offers-in', f'<div class="wrap" id="sb-offers-in">{sb_offers_inner(sb_offers_text(SG), CONV, "/scan-buddy/reseller", swap=True)}\n      </div>', lang='en')
+    tpl = sb_sg_tpl('sb-offers-in', f'<div class="wrap" id="sb-offers-in">{sb_offers_inner(sb_offers_text(SG), CONV, swap=True)}\n      </div>', lang='en')
     return f'''    <section class="tile sbo" id="offers">
       <div class="wrap" id="sb-offers-in">
         {sb_offers_inner(ms_offers_text(), CONV, '/ms/scan-buddy/reseller')}
