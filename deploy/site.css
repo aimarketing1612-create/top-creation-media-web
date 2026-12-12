@@ -3186,3 +3186,110 @@ html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
 @media (prefers-reduced-motion:reduce){
   .js .st3[data-rv]:not(:last-child)::after,.js .ul-step[data-rv] .ul-bar{transform:none;transition:none}
 }
+
+/* ---------- AI Academy top banner (.aib): five slanted brand slides, swiped with CSS scroll-snap ----------
+   Built by ai_banner() in tools/build_site.py for /ai-classes, /sg/ai-classes and their /zh twins; site.js adds the
+   arrows, dots, keys and the gentle auto-play. Without JS the slides still scroll sideways (scrollbar shown, controls hidden). */
+.aib-hero{padding-bottom:64px}
+.aib{position:relative;max-width:1280px;margin:0 auto;border-radius:28px;overflow:hidden;isolation:isolate;text-align:left;background:#07051A;border:1px solid rgba(157,123,255,.22);box-shadow:var(--shadow-lg)}
+.aib-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.aib-track::-webkit-scrollbar{display:none}
+.aib-track:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:24px}
+html:not(.js) .aib-track{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}
+html:not(.js) .aib-track::-webkit-scrollbar{display:block;height:8px}
+html:not(.js) .aib-track::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:8px}
+html:not(.js) .aib-ctrls{display:none}
+.aib-slide{position:relative;flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:clamp(540px,48vw,600px);overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+/* the double slash of the TCM logo, repeated across each slide's gradient panel */
+.aib-panel{--slash:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.16) 46px 50px,transparent 50px 58px,rgba(255,255,255,.16) 58px 62px,transparent 62px 150px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px 48px;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);background:var(--slash),var(--neon)}
+.aib-s2 .aib-panel{background:var(--slash),linear-gradient(135deg,#6C63F5,#3F8EF0 60%,#2DB9DB)}
+.aib-s3 .aib-panel{background:var(--slash),linear-gradient(135deg,#3F8EF0,#2DB9DB)}
+.aib-s4 .aib-panel{background:var(--slash),linear-gradient(135deg,#9B3BE8,#C04FD8 50%,#F472B6)}
+.aib-s5 .aib-panel{background:var(--slash),linear-gradient(135deg,#2DB9DB,#6C63F5 55%,#9B3BE8)}
+.aib-num{position:absolute;top:36px;left:48px;font:800 15px Unbounded,var(--font);letter-spacing:.06em;color:#fff}
+.aib-key{font:800 clamp(60px,7.4vw,112px)/.9 Unbounded,var(--font);letter-spacing:-.05em;color:#fff;text-shadow:0 10px 40px rgba(7,5,26,.35);white-space:nowrap}
+.aib-s4 .aib-key{font-size:clamp(46px,5.4vw,80px)}
+.aib-copy{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:48px 56px 48px 16px}
+.aib-eb{margin-bottom:12px;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+html[lang^="zh"] .aib-eb{letter-spacing:.08em}
+.aib-h{font-weight:800;font-size:clamp(30px,4.2vw,54px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance;color:var(--ink);text-shadow:0 0 40px rgba(124,77,255,.25)}
+.aib-h .accent{display:inline-block}
+.aib-p{margin-top:12px;max-width:52ch;color:var(--ink-2);font-size:clamp(15.5px,1.4vw,18px);line-height:1.55;text-wrap:pretty}
+.aib-body{margin-top:18px}
+.aib-body:empty{display:none}
+.aib-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.aib .btn{min-height:48px;max-width:100%;padding:10px 22px;font-size:15.5px;line-height:1.25;white-space:normal;text-align:center}
+.aib-link{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.aib-mini{margin-top:8px;font-size:13.5px;color:var(--ink-3)}
+.aib-mini:first-child{margin-top:0}
+.aib-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;list-style:none}
+.aib-chips li{padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:14.5px}
+.aib-mods{display:grid;grid-template-columns:1fr;gap:6px 22px;list-style:none}
+.aib-mods li{display:flex;gap:10px;align-items:baseline;min-width:0;font-weight:600;font-size:15px;line-height:1.35}
+.aib-mods b{flex:0 0 auto;font:800 12px Unbounded,var(--font);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aib-plans{display:grid;grid-template-columns:1fr;gap:10px;list-style:none}
+.aib-plan{min-width:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.aib-best{background:linear-gradient(135deg,rgba(155,59,232,.32),rgba(47,179,227,.22));border-color:rgba(53,196,240,.6)}
+.aib-plan-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.aib-badge{padding:3px 9px;border-radius:8px;background:var(--cyan);color:#07051A;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.aib-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:2px}
+.aib-price strong{font:800 22px Outfit,var(--font);letter-spacing:-.01em}
+.aib-price small{font-size:13px;color:var(--ink-3)}
+.aib-note{margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+/* controls: slanted dots and arrow buttons, echoing the panels */
+.aib-ctrls{display:flex;align-items:center;gap:14px;min-width:0;padding:14px 28px 18px;border-top:1px solid rgba(157,123,255,.2);background:linear-gradient(100deg,rgba(155,59,232,.18),rgba(47,179,227,.1))}
+.aib-dots{display:flex;flex-wrap:wrap;gap:2px}
+.aib-dot{position:relative;width:30px;height:36px}
+.aib-dot::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:6px;margin:-3px 0 0 -8px;border-radius:2px;background:rgba(255,255,255,.5);transform:skewX(-24deg);transition:width .3s var(--ease),margin .3s var(--ease),background .3s var(--ease)}
+.aib-dot[aria-current="true"]::before{width:30px;margin-left:-15px;background:var(--grad)}
+.aib-count{font:700 13px Unbounded,var(--font);color:var(--ink-3);white-space:nowrap}
+.aib-count b{color:#fff}
+.aib-arrows{display:flex;gap:8px;margin-left:auto}
+.aib-ctl{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#fff;transform:skewX(-12deg);transition:background .25s var(--ease),color .25s var(--ease)}
+.aib-ctl svg{transform:skewX(12deg)}
+.aib-ctl:hover{background:#fff;color:#0B0820}
+.aib-ctl[hidden]{display:none}
+.aib-pause .i-play,.aib-pause.is-paused .i-pause{display:none}
+.aib-pause.is-paused .i-play{display:inline}
+@media (min-width:761px){
+  .aib-mods{grid-template-columns:1fr 1fr}
+  .aib-plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* the active slide's words glide in from the side (motion allowed, JS running); slide 1 is marked active in the HTML */
+@media (prefers-reduced-motion:no-preference){
+  .js .aib-copy > *{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .js .aib-slide:not(.is-active) .aib-copy > *{opacity:0;transform:translateX(40px)}
+  .js .aib-slide.is-active .aib-copy > :nth-child(2){transition-delay:.06s}
+  .js .aib-slide.is-active .aib-copy > :nth-child(3){transition-delay:.12s}
+  .js .aib-slide.is-active .aib-copy > :nth-child(n+4){transition-delay:.18s}
+  .js .aib-key{transition:transform .8s var(--ease)}
+  .js .aib-slide:not(.is-active) .aib-key{transform:translateX(-30px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .aib .btn,.aib-ctl,.aib-dot::before{transition:none}
+}
+@media (max-width:760px){
+  .aib-hero{padding:56px 14px 44px}
+  .aib{border-radius:22px}
+  .aib-slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
+  .aib-panel{flex-direction:row;align-items:flex-end;justify-content:space-between;min-height:132px;padding:18px 22px 40px;clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
+  .aib-num{position:static;align-self:flex-start}
+  .aib-key{font-size:64px}
+  .aib-s4 .aib-key{font-size:52px}
+  .aib-copy{justify-content:flex-start;padding:12px 22px 28px}
+  .aib-ctrls{gap:10px;padding:10px 14px 12px}
+  .aib-count{display:none}
+  .aib-dot{width:26px}
+  .aib-arrows{gap:6px}
+}
+@media (max-width:420px){
+  .aib .btn{border-radius:16px}   /* a label that wraps onto two lines keeps tidy corners */
+}
+@media (max-width:380px){
+  .aib-copy{padding-left:18px;padding-right:18px}
+  .aib .btn{padding:10px 18px;font-size:15px}
+}
+@media (max-width:560px){
+  html[lang^="zh"] .aib-h .accent{display:block}
+  html[lang^="zh"] .aib-h .zh-p{display:none}
+}

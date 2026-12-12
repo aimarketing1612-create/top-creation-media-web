@@ -1166,10 +1166,108 @@ def ai_live():
     </section>'''
 
 
-ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Academy", "")], 'Let AI do the work. <span class="accent">You run the show.</span>',
-       'AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
-       btns(('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')),
-       switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow='AI Academy · No coding needed')}
+AIB_CHEV = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>')
+AIB_WA = f'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg>'
+
+
+def ai_banner(rg, crumbs, h1, eyebrow, buttons, top='', below=''):
+    """Top of the AI Academy page (/ai-classes, /sg/ai-classes and their /zh twins), in place of the intro video:
+    five slanted brand slides (gradient panel with the logo's double slash) that swipe sideways with CSS scroll-snap.
+    site.js adds arrows, dots, arrow keys and a gentle auto-play (paused on hover, focus and touch, off with reduced motion).
+    Without JS the slides still scroll sideways. Slide 1 carries the page's one H1 and its primary buttons.
+    Every price and fact comes from this edition's region (rg), so Singapore shows S$ and Malaysia RM."""
+    A, c, sg = rg.ac, rg.cur, rg is SG
+    for p in (c + str(A['m']), c + A['ytotal'], c + A['mc'], 'AI'):
+        Z(p, p)   # a price (and the panel word AI) is the same in Chinese
+
+    def cta(label, href, primary=False):
+        ext = ' target="_blank" rel="noopener"' if href.startswith('https://wa.me') else ''
+        ic = AIB_WA if ext else ''
+        return f'<a class="btn {"btn-primary" if primary else "btn-ghost"}" href="{href}"{ext}>{ic}{esc(label)}</a>'
+
+    def row(*links):
+        return '<div class="aib-cta">' + ''.join(links) + '</div>'
+
+    def chips(items):
+        return '<ul class="aib-chips">' + ''.join(f'<li>{esc(t)}</li>' for t in items) + '</ul>'
+
+    first_btns = row(*(cta(t, h, i == 0) for i, (t, h) in enumerate(buttons)))
+    langs = [Z('华文', '华文'), Z('English', 'English'), Z('Bahasa Melayu', 'Bahasa Melayu')]
+    mods = ''.join(f'<li><b>{i:02d}</b><span>{esc(m[0])}</span></li>' for i, m in enumerate(AI_MODS, 1))
+    assert len(AI_MODS) == 7, 'the banner says 7 modules'
+    where_en, where_zh = rg.where
+
+    def plan(name, price, unit, note, best=False):
+        badge = f'<em class="aib-badge">{esc(Z("Best value", "最划算"))}</em>' if best else ''
+        return (f'<li class="aib-plan{" aib-best" if best else ""}"><div class="aib-plan-top"><b>{esc(name)}</b>{badge}</div>'
+                f'<p class="aib-price"><strong>{c}{price}</strong><small>{esc(unit)}</small></p><p class="aib-note">{esc(note)}</p></li>')
+    plans = ('<ul class="aib-plans">'
+             + plan(Z('Monthly', '月付'), A['m'], Z('/month', '/月'), Z('Courses unlock month by month', '课程逐月解锁'))
+             + plan(Z('Annual', '年付'), A['ytotal'], Z('/year', '/年'), Z('Every course instantly, plus 12 months of Scan Buddy', '马上开放全部课程，加上 12 个月 Scan Buddy'), best=True)
+             + plan(Z('Masterclass', '大师班'), A['mc'], Z('one-time', '一次付清'),
+                    Z('2 offline classes in ' + where_en + ' within one month, then 6 months of full course access and Scan Buddy',
+                      '一个月内在' + where_zh + '上 2 堂线下课，接着 6 个月全部课程开放和 Scan Buddy'))
+             + '</ul>')
+    live_msg = (Z("Hi, I'm in Singapore. I'd like to know more about the Monthly Live & Q&A.", '你好，我在新加坡，想了解每月直播与问答。') if sg
+                else Z("Hi, I'd like to know more about the Monthly Live & Q&A.", '你好，我想了解每月直播与问答。'))
+    # (panel word, label for the dot, eyebrow, heading, paragraph, body, buttons); slide 1's heading is the page's H1
+    slides = [
+        ('AI', Z('AI Academy', 'AI 学院'), eyebrow, h1,
+         Z('Video, graphics, captions, websites and automation, taught step by step.', '视频、设计、文案、网站和自动化，一步一步教你。'),
+         f'<p class="aib-mini">{esc(Z("Courses in", "课程语言"))}</p>' + chips(langs), first_btns),
+        ('7', Z('7 modules', '7 个单元'), esc(Z('What you will learn', '你会学到什么')), esc(Z('7 AI modules for your business', '7 个 AI 单元，为你的生意而学')),
+         Z('Each one ends with something you made yourself.', '每个单元都以你亲手做出的作品结束。'),
+         f'<ol class="aib-mods">{mods}</ol>', row(cta(Z('See the 7 modules', '查看 7 个单元'), '#curriculum', True))),
+        (c, Z('Plans', '配套'), esc(Z('Plans', '配套')), esc(Z('Pick how you want to learn', '选择你的学习方式')), '',
+         plans, row(cta(Z('Compare the plans', '比较三个配套'), '#ways', True))),
+        (Z('LIVE', '直播'), AC_LIVE, esc(Z('Live every month', '每月直播')), esc(AC_LIVE),
+         Z('Join us live every month: what works in AI right now, and your questions answered.', '每个月和我们一起直播：现在最有效的 AI 做法，现场回答你的问题。'),
+         f'<p class="aib-mini">{esc(Z("Included in every plan", "每个配套都包含"))}</p>' + chips([Z('Monthly', '月付'), Z('Annual', '年付'), Z('Masterclass', '大师班')]),
+         row(cta(Z('More about the live', '了解每月直播'), '#live', True), cta(Z('Ask on WhatsApp', 'WhatsApp 咨询'), wa(live_msg)))),
+        ('3', Z('Refer friends', '推荐朋友'), esc(Z('Learn with friends', '推荐朋友一起学')), esc(Z('Refer 3. Your Masterclass is free.', '推荐 3 位，你的大师班免费。')),
+         Z('Refer 3 friends who pay for the Masterclass, and yours is free. Your friends just tell us your name on WhatsApp when they sign up.',
+           '推荐 3 位朋友付款报名大师班，你的大师班就免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。'),
+         f'<p class="aib-mini"><a class="aib-link" href="#ways">{esc(Z("Monthly and Annual count too: see the conditions", "月付和年付也算：看看条件"))}</a></p>',
+         row(cta(Z('Refer friends on WhatsApp', 'WhatsApp 推荐朋友'), wa(refer_msg(rg)), True))),
+    ]
+    n = len(slides)
+    out = []
+    for i, (key, label, eb, head_html, para, body, links) in enumerate(slides, 1):
+        tag = 'h1' if i == 1 else 'h2'
+        p = f'<p class="aib-p">{esc(para)}</p>' if para else ''
+        out.append(f'''<div class="aib-slide aib-s{i}{" is-active" if i == 1 else ""}" id="aib-{i}" role="group" aria-roledescription="slide" aria-label="{esc(Z(f"{i} of {n}", f"第 {i} 张，共 {n} 张"))}">
+          <div class="aib-panel" aria-hidden="true"><span class="aib-num">0{i}</span><span class="aib-key">{esc(key)}</span></div>
+          <div class="aib-copy"><p class="aib-eb">{eb}</p><{tag} class="aib-h">{head_html}</{tag}>{p}<div class="aib-body">{body}</div>{links}</div>
+        </div>''')
+    dots = ''.join(f'<button type="button" class="aib-dot" data-go="{i}" aria-label="{esc(Z(f"Show slide {i + 1}: " + s[1], f"显示第 {i + 1} 张：" + zh_of(s[1])))}"></button>'
+                   for i, s in enumerate(slides))
+    crumb = ' / '.join(f'<a href="{h}">{esc(t)}</a>' if h else esc(t) for t, h in crumbs)
+    pause, play = Z('Pause auto-play', '暂停自动播放'), Z('Start auto-play', '开始自动播放')
+    return f'''    <section class="page-hero aib-hero">
+      <div class="crumbs rise">{crumb}</div>
+      {top}
+      <div class="aib rise" data-aib style="animation-delay:.05s">
+        <div class="aib-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="{esc(Z('AI Academy highlights', 'AI 学院重点'))}" aria-live="polite">
+        {"".join(out)}
+        </div>
+        <div class="aib-ctrls">
+          <div class="aib-dots">{dots}</div>
+          <span class="aib-count" aria-hidden="true"><b data-n>01</b> / 0{n}</span>
+          <div class="aib-arrows">
+            <button type="button" class="aib-ctl aib-pause" data-pause hidden aria-label="{esc(pause)}" data-l-pause="{esc(pause)}" data-l-play="{esc(play)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="i-pause" x="6" y="5" width="4" height="14" rx="1"/><rect class="i-pause" x="14" y="5" width="4" height="14" rx="1"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+            <button type="button" class="aib-ctl" data-prev aria-label="{esc(Z('Previous slide', '上一张'))}">{AIB_CHEV.format('M15 5l-7 7 7 7')}</button>
+            <button type="button" class="aib-ctl" data-next aria-label="{esc(Z('Next slide', '下一张'))}">{AIB_CHEV.format('M9 5l7 7-7 7')}</button>
+          </div>
+        </div>
+      </div>
+      {below}
+    </section>'''
+
+
+ai_body = f'''{ai_banner(MY, [("Home", "/"), ("Academy", "/marketing-classes"), ("AI Academy", "")], 'Let AI do the work. <span class="accent">You run the show.</span>',
+       esc('AI Academy · No coding needed'), [('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')],
+       below=switch('ai'))}
 
 {ai_who()}
 

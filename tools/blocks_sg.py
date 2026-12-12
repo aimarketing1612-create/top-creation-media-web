@@ -400,12 +400,11 @@ def sg_mc_section():
 
 
 def sg_ai_body():
-    top = hero([("Singapore", "/sg"), ("AI Classes", "")], esc(Z('A practical AI course', '动手实战的 AI 课程，')) + ' <span class="accent">' + esc(Z('for Singapore businesses.', '为新加坡企业而设。')) + '</span>',
-               esc(Z('Learn to use AI for video, graphics, captions, websites and automation. No coding, no tech background. The TCM Masterclass is S$' + SGA['mc'] + ': 2 offline classes in Singapore within one month, then 6 months of full course access.',
-                     '学会用 AI 做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。TCM 大师班 S$' + SGA['mc'] + '：一个月内在新加坡上 2 堂线下课，接着 6 个月全部课程开放。')),
-               btns((Z('See the Masterclass price', '查看大师班价格'), '#masterclass'), ('See the 7 modules', '#curriculum')),
-               f'<p class="sgx-when rise" style="animation-delay:.42s">{esc(SG_VENUE)}</p>')
-    top = top.replace('<h1 class="h1 rise"', edition_bar('sg/ai-classes') + '\n      <h1 class="h1 rise"', 1)
+    top = ai_banner(SG, [("Singapore", "/sg"), ("AI Classes", "")],
+                    esc(Z('A practical AI course', '动手实战的 AI 课程，')) + ' <span class="accent">' + esc(Z('for Singapore businesses.', '为新加坡企业而设。')) + '</span>',
+                    esc(Z('AI Academy · Singapore', 'AI 学院 · 新加坡')),
+                    [(Z('See the Masterclass price', '查看大师班价格'), '#masterclass'), ('See the 7 modules', '#curriculum')],
+                    top=edition_bar('sg/ai-classes'), below=f'<p class="sgx-when rise" style="animation-delay:.3s">{esc(SG_VENUE)}</p>')
     return f'''{top}
 
 {ai_who(banner('mem-class', Z('Marketing trainer teaching a full class of students how to use AI', '营销导师在教一整班学员使用 AI')))}
