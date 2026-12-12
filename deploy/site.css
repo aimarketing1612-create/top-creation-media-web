@@ -3106,7 +3106,8 @@ html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
 .sb-refer .btn{flex:none}
 @media (max-width:760px){.sb-refer{flex-direction:column;align-items:flex-start;padding:20px;max-width:560px}.sb-refer .btn{width:100%}}
 
-/* ==============================================================   Scroll story (Scan Buddy and AI Academy pages): one idea per section,
+/* =====================================================================
+   Scroll story (Scan Buddy and AI Academy pages): one idea per section,
    key words in brand colour, and the cards of a section arriving one
    after another. Only opacity and transform move, so nothing shifts;
    without JS, or with reduced motion, everything simply shows.
@@ -3292,7 +3293,6 @@ html[lang^="zh"] .aib-eb{letter-spacing:.08em}
   html[lang^="zh"] .aib-h .accent{display:block}
   html[lang^="zh"] .aib-h .zh-p{display:none}
 }
-=======
 
 /* ---- Scan Buddy offers (#offers): every offer in one place, right after the plans.
    .sbo-gold = pay yearly (same gold as .ybonus), .sbo-red = refer a shop, .sbo-neon = reseller programme.
