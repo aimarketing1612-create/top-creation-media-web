@@ -434,12 +434,14 @@ def _sb_price_card(rg, swap=False):
     note = Z(f"That is the yearly plan: {c}{SB['yf']} billed once a year, divided by 12 months. Or pay {c}{SB['m']} a month and cancel anytime.",
              f"这是年付配套：{c}{SB['yf']} 一年付一次，除以 12 个月。也可以每月付 {c}{SB['m']}，随时取消。")
     fl = FLAGS['sg'] if swap else ''
+    bonus = (Z('Yearly also comes with 5 bonuses: a professional shop video shoot, 5 table QR stands and more.', '年付还送 5 项福利：专业拍摄店铺视频、5 个桌面二维码立牌等。') if rg is MY else
+             Z("Yearly also comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training.", '年付还免费送 5 个桌面二维码立牌，另有年付会员 WhatsApp 社群和直播教学。'))
     return f'''<div class="sbr-price{' sbr-price-sg' if swap else ''}" id="sb-price-card"{'' if swap else ' data-rv'}>
             <small>{fl}{esc(small)}</small>
             <strong><span class="sbr-cur">{c}</span>{per}<span>{esc(Z('/month', '/月'))}</span></strong>
             <p class="sbr-meal">{esc(Z('About the price of one meal.', '大约一餐饭的钱。'))}</p>
             <p>{esc(note)}</p>
-            <p class="sbr-bonus">{icon('gift')}<span>{esc(Z('Yearly also comes with 5 bonuses: a professional shop video shoot, 5 table QR stands and more.', '年付还送 5 项福利：专业拍摄店铺视频、5 个桌面二维码立牌等。'))}</span></p>{vs}
+            <p class="sbr-bonus">{icon('gift')}<span>{esc(bonus)}</span></p>{vs}
             <a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a>
           </div>'''
 
@@ -666,8 +668,9 @@ SB_PER_DAY_Y = f"{SB['y'] / 365:.1f}"
 # What the yearly plan adds (the plan card lists the same: sb_bonus_text in blocks_v2.py). No boost budget is named.
 SB_FAQ_BONUS = ("The yearly plan also comes with bonuses: the yearly members' WhatsApp Community, live training sessions, 5 table QR stands, a free professional shop video shoot (free on-site in KL and Selangor, other areas by arrangement) and promotion of that video on TCM's Facebook, Instagram and TikTok.",
                 '年付配套还有专属福利：年付会员 WhatsApp 社群、直播教学、5 个桌面二维码立牌、免费专业拍摄店铺视频（吉隆坡和雪兰莪免费上门，其他地区另行安排），以及在 TCM 的 Facebook、Instagram 和 TikTok 推广这支视频。')
-SB_FAQ_BONUS_SG = ("The yearly plan also comes with bonuses: the yearly members' WhatsApp Community, live training sessions, 5 table QR stands, a professional shop video shoot (in Singapore, by arrangement) and promotion of that video on TCM's Facebook, Instagram and TikTok.",
-                   '年付配套还有专属福利：年付会员 WhatsApp 社群、直播教学、5 个桌面二维码立牌、专业拍摄店铺视频（新加坡另行安排），以及在 TCM 的 Facebook、Instagram 和 TikTok 推广这支视频。')
+# Singapore has no shop video shoot service: its yearly bonuses never mention a shoot or video promotion.
+SB_FAQ_BONUS_SG = ("The yearly plan also comes with bonuses: 5 free table QR stands designed for your industry, the yearly members' WhatsApp Community and live training sessions.",
+                   '年付配套还有专属福利：免费送 5 个按你的行业设计的桌面二维码立牌、年付会员 WhatsApp 社群和直播教学。')
 SB_PRIVACY_LINK = Z('Read the privacy policy for the details.', '详情请看隐私政策。')
 SB_FAQ = [
     (Z('What is Scan Buddy?', '什么是 Scan Buddy？'),
@@ -716,8 +719,8 @@ SB_FAQ = [
      Z('Your invite code appears on screen right after payment, and most shops are collecting reviews within a day or two. You register your shop and upload your business registration, which we usually approve within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
        '付款后邀请码马上显示在画面上，大部分店家一两天内就能开始收集评价。你登记店铺并上传营业执照，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。')),
     (Z('How much does Scan Buddy cost per day, and can I cancel?', 'Scan Buddy 每天多少钱？可以取消吗？'),
-     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS[0] + ' Scan Buddy is also included in the TCM Membership.',
-       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS[1] + 'TCM 会员也已包含 Scan Buddy。')),
+     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
+       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。')),
     (Z('Is customer data safe, and does Scan Buddy follow the PDPA?', '顾客资料安全吗？Scan Buddy 符合 PDPA 吗？'),
      Z('Yes. Scan Buddy is run by Top Creation Media under Malaysia\'s Personal Data Protection Act 2010 (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
        '是的。Scan Buddy 由 Top Creation Media 依据马来西亚《2010 年个人资料保护法》（PDPA）营运。顾客写贴文不需要填名字，每家店只看得到自己的会员和私下意见，我们也不会出售个人资料。'),
@@ -754,8 +757,8 @@ def sb_faq(rg=None):
             pay_en = 'Payment is by card through Stripe, in Singapore dollars' if rg.paid else 'You pay in Singapore dollars, and we arrange payment with you on WhatsApp'
             pay_zh = '通过 Stripe 刷卡付款，以新加坡元计算' if rg.paid else '以新加坡元付款，我们通过 WhatsApp 和你安排'
             f = (Z('How much does Scan Buddy cost in Singapore, and can I cancel?', 'Scan Buddy 在新加坡多少钱？可以取消吗？'),
-                 Z('About S$' + day + ' a day: S$' + str(SB['m']) + ' a month, or S$' + SB['yf'] + ' a year (about S$' + str(SB['per']) + ' a month, save S$' + str(SB['save']) + '). ' + pay_en + '. You can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS_SG[0] + ' Scan Buddy is also included in the TCM Membership.',
-                   '大约每天 S$' + day + '：每月 S$' + str(SB['m']) + '，或每年 S$' + SB['yf'] + '（约每月 S$' + str(SB['per']) + '，省 S$' + str(SB['save']) + '）。' + pay_zh + '。随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS_SG[1] + 'TCM 会员也已包含 Scan Buddy。'))
+                 Z('About S$' + day + ' a day: S$' + str(SB['m']) + ' a month, or S$' + SB['yf'] + ' a year (about S$' + str(SB['per']) + ' a month, save S$' + str(SB['save']) + '). ' + pay_en + '. You can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS_SG[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
+                   '大约每天 S$' + day + '：每月 S$' + str(SB['m']) + '，或每年 S$' + SB['yf'] + '（约每月 S$' + str(SB['per']) + '，省 S$' + str(SB['save']) + '）。' + pay_zh + '。随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS_SG[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。'))
         elif 'PDPA' in q:
             f = (Z('Is customer data safe, and which data protection law applies?', '顾客资料安全吗？适用哪一项资料保护法？'),
                  Z('Yes. Scan Buddy is run by Top Creation Media, a company registered in Malaysia, under Malaysia\'s Personal Data Protection Act 2010. For customers in Singapore, we also handle personal data in line with Singapore\'s Personal Data Protection Act (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
@@ -909,10 +912,10 @@ def sb_offers_text(rg=None):
              Z('What you get for paying yearly, and for referring another shop.', '年付有什么、推荐其他商家有什么，都写在这里。'),
         y_k=Z('Pay yearly', '年付'),
         y_big=Z(f"Save {c}{SB['save']}", f"省 {c}{SB['save']}"),
-        y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利'),
-        y_list=[Z(f"{c}{SB['yf']} a year, instead of {c}{SB['full']} for 12 monthly payments", f"每年 {c}{SB['yf']}，月付 12 个月要 {c}{SB['full']}"),
-                bt['items'][2][1], bt['items'][3][1], bt['items'][4][1],
-                Z("Yearly members' WhatsApp Community and live training", '年付会员 WhatsApp 社群与直播教学')],
+        y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利') if rg is MY else Z('plus 3 yearly bonuses', '再送 3 项年付福利'),
+        y_list=[Z(f"{c}{SB['yf']} a year, instead of {c}{SB['full']} for 12 monthly payments", f"每年 {c}{SB['yf']}，月付 12 个月要 {c}{SB['full']}")]
+               + [h for ic, h, d in bt['items'] if ic not in ('chat', 'live')]
+               + [Z("Yearly members' WhatsApp Community and live training", '年付会员 WhatsApp 社群与直播教学')],
         y_note=bt['note'],
         y_btn=Z('See the yearly plan', '查看年付配套'),
         r_k=Z('Refer a shop', '推荐商家'),

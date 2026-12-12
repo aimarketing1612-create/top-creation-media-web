@@ -1,10 +1,29 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
-# dicts (MEM, LIVE, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 4 December 2026', '最后更新：2026 年 12 月 4 日')
+# dicts (ACAD, MC, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
+TERMS_UPDATED = Z('Last updated: 12 December 2026', '最后更新：2026 年 12 月 12 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
-TERMS_DESC = Z('Terms for TCM Membership, Course + Live, Live Class, Scan Buddy and marketing services: prices, subscriptions, '
-               'how to cancel anytime, and the Live Class learning promise.',
-               'TCM 会员、课程＋直播、线下实战班、Scan Buddy 与营销服务的条款：价格、订阅、如何随时取消，以及线下实战班的学会保证。')
+TERMS_DESC = Z('Terms for the TCM AI Academy (Monthly, Yearly and the Masterclass), Scan Buddy and marketing services: prices, subscriptions, '
+               'how to cancel anytime, the referral offer and the Masterclass learning promise.',
+               'TCM AI 学院（月付、年付与大师班）、Scan Buddy 与营销服务的条款：价格、订阅、如何随时取消、推荐优惠，以及大师班的学会保证。')
+
+
+def _terms_acad(rg):
+    """The three AI Academy plans as terms, in this edition's currency."""
+    A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
+    n = A['stages']
+    return [
+        Z(f"AI Academy Monthly: {c}{A['m']} a month. Courses are unlocked in stages. Each successfully paid month unlocks the next stage: one stage a month for months 1 to {n}. From month {n + 1}, every course is open. It includes the monthly live class and free previews of the stages not yet unlocked. It does not include Scan Buddy.",
+          f"AI 学院月付：每月 {c}{A['m']}。课程分阶段解锁，每成功付款 1 个月解锁下一阶段：第 1 至第 {n} 个月，每月解锁一个阶段；第 {n + 1} 个月起，全部课程开放。包含每月直播课，未解锁的阶段可以免费试看。不包含 Scan Buddy。"),
+        Z('A month counts once its payment has succeeded. If a monthly payment fails or the subscription is cancelled, no further stage is unlocked.',
+          '付款成功后，该月份才计算。如果月付扣款失败或订阅已取消，就不会再解锁新的阶段。'),
+        Z(f"AI Academy Yearly: {c}{A['ytotal']} a year. Every course is unlocked from the first day, including new courses released during your year. It includes the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is {sby} a year), for the same 12 months as your yearly plan.",
+          f"AI 学院年付：每年 {c}{A['ytotal']}。第一天就解锁全部课程，包括你订阅期间推出的新课程。包含每月直播课，以及 12 个月 Scan Buddy（Scan Buddy 单独订阅是每年 {sby}），使用期与你的年付配套相同。"),
+        Z(f"Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. The {M['months']} months start from your first class. The class dates and venue are confirmed with you on WhatsApp before you pay.",
+          f"大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月从第一堂课起算。上课日期和地点会在你付款前通过 WhatsApp 和你确认。"),
+        Z(f"After the {M['months']} months, Masterclass members may renew with a {M['months']}-month extension. Ask us for the renewal price.",
+          f"{M['months']} 个月结束后，大师班学员可以续期，延长 {M['months']} 个月。续期价格请询问我们。"),
+    ]
+
 
 TERMS = [
     ('who', Z('Who we are', '关于我们'), [
@@ -13,13 +32,9 @@ TERMS = [
         Z('By paying for any TCM product you agree to these terms. Questions? WhatsApp us at +60 12-781 6121.',
           '付款购买任何 TCM 产品，即表示你同意本条款。有疑问请 WhatsApp：+60 12-781 6121。'),
     ]),
-    ('prices', Z('Products and prices', '产品与价格'), [
-        Z(f'TCM Membership: RM{MEM["m"]} a month, or RM{MEM["ytotal"]} a year. Includes our AI tools (Scan Buddy; AI Video when it launches), the course library and replays, a monthly online livestream, and templates.',
-          f'TCM 会员：每月 RM{MEM["m"]}，或每年 RM{MEM["ytotal"]}。包含我们的 AI 工具（Scan Buddy；AI Video 推出后加入）、课程库与回放、每月一场线上直播，以及模板资料。'),
-        Z(f'TCM Course + Live: RM{COURSE["m"]} a month, or RM{COURSE["ytotal"]} a year. Includes the course library and replays, a monthly online livestream with Q&A, and templates. It does not include our AI tools (Scan Buddy, AI Video); those are part of the TCM Membership.',
-          f'TCM 课程＋直播：每月 RM{COURSE["m"]}，或每年 RM{COURSE["ytotal"]}。包含课程库与回放、每月一场线上直播与问答，以及模板资料。不包含我们的 AI 工具（Scan Buddy、AI Video），这些工具属于 TCM 会员。'),
-        Z(f'Live Class: RM{LIVE["price"]}, one payment, for 6 months of in-person classes. It includes 6 months of the Membership, starting from your first class.',
-          f'线下实战班：RM{LIVE["price"]}，一次付清，包含半年线下课程，以及从第一堂课起算的 6 个月会员。'),
+    ('prices', Z('Products and prices', '产品与价格'), _terms_acad(MY) + [
+        Z('The Scan Buddy access that comes with AI Academy Yearly and the Masterclass is the Scan Buddy subscription itself. The bonuses of the Scan Buddy yearly plan (table QR stands, shop video shoot and promotion) belong to shops that buy the Scan Buddy yearly plan.',
+          'AI 学院年付和大师班所包含的 Scan Buddy，是 Scan Buddy 订阅本身。Scan Buddy 年付配套的福利（桌面二维码立牌、店铺视频拍摄与推广）只属于购买 Scan Buddy 年付配套的商家。'),
         Z(f'Scan Buddy: RM{SB["m"]} a month, or RM{SB["yf"]} a year.', f'Scan Buddy：每月 RM{SB["m"]}，或每年 RM{SB["yf"]}。'),
         Z(f'Scan Buddy launch price: the first {SB["launch"]} shops that subscribe keep RM{SB["m"]} a month (or RM{SB["yf"]} a year) for as long as their subscription stays active. If a subscription is cancelled, the price at the time of re-subscribing applies.',
           f'Scan Buddy 开业价：前 {SB["launch"]} 家订阅的店，只要订阅不中断，就一直保持每月 RM{SB["m"]}（或每年 RM{SB["yf"]}）。如果取消订阅后再重新订阅，以当时的价格为准。'),
@@ -29,24 +44,19 @@ TERMS = [
     ]),
     ('singapore', Z('Singapore pricing (paid in SGD)', '新加坡价格（以新币付款）'), [
         Z(f'These prices are for customers in Singapore, are shown on our Singapore pages (topcreationmedia.com/sg) and are paid in Singapore dollars (SGD).',
-          f'以下价格适用于新加坡的客户，显示在我们的新加坡版页面（topcreationmedia.com/sg），并以新加坡元（SGD）付款。'),
-        Z(f'TCM Membership: S${SG.mem["m"]} a month, or S${SG.mem["ytotal"]} a year. It includes the same tools, course library, replays, monthly livestream and templates as above.',
-          f'TCM 会员：每月 S${SG.mem["m"]}，或每年 S${SG.mem["ytotal"]}。包含与上述相同的工具、课程库、回放、每月直播和模板资料。'),
-        Z(f'TCM Course + Live: S${SG.course["m"]} a month, or S${SG.course["ytotal"]} a year. It includes the same course library, replays, monthly livestream and templates as above, and does not include the AI tools.',
-          f'TCM 课程＋直播：每月 S${SG.course["m"]}，或每年 S${SG.course["ytotal"]}。包含与上述相同的课程库、回放、每月直播和模板资料，不包含 AI 工具。'),
-        Z(f'Live Class: S${SG.live["price"]}, one payment, for 6 months of classes: in-person classes for the first 3 months, then online classes for the next 3. It includes 6 months of the Membership, starting from your first class. The in-person venue and the class dates are confirmed with you on WhatsApp before you pay.',
-          f'线下＋线上实战班：S${SG.live["price"]}，一次付清，包含 6 个月课程：前 3 个月线下上课，接下来 3 个月线上上课，以及从第一堂课起算的 6 个月会员。线下上课的地点和上课日期会在你付款前通过 WhatsApp 和你确认。'),
+          f'以下价格适用于新加坡的客户，显示在我们的新加坡版页面（topcreationmedia.com/sg），并以新加坡元（SGD）付款。')] + _terms_acad(SG) + [
         Z(f'Scan Buddy: S${SG.sb["m"]} a month, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，或每年 S${SG.sb["yf"]}。'),
-        Z('The Singapore Live Class does not include the Live Class learning promise described further down this page. That promise is for the Malaysian Live Class only.', '新加坡的线下＋线上实战班不包含本页下方说明的线下实战班学会保证。该保证只适用于马来西亚的线下实战班。'),
         Z('Everything else in these terms applies in the same way to customers in Singapore.', '本条款的其他内容，同样适用于新加坡的客户。'),
     ]),
     ('payment', Z('Payment and access', '付款与开通'), [
         Z('Online payments are processed securely by Stripe. We never see or store your full card number.',
           '线上付款由 Stripe 安全处理，我们不会看到或保存你的完整卡号。'),
-        Z('After you pay, WhatsApp us and we send your personal invite code, normally within one working day.',
-          '付款后请 WhatsApp 我们，我们一般会在一个工作日内发出你的专属邀请码。'),
-        Z('Membership, Course + Live and Scan Buddy are subscriptions. They renew automatically at the end of each month or year, and charge the same payment method, until you cancel.',
-          '会员、课程＋直播和 Scan Buddy 属于订阅，每月或每年到期时会自动续订，并从同一个付款方式扣款，直到你取消为止。'),
+        Z('After you pay, we send your Academy login, normally within one working day. Scan Buddy buyers see their invite code on screen right after payment; AI Academy Yearly and Masterclass members receive their Scan Buddy invite code with their login.',
+          '付款后，我们一般会在一个工作日内发出你的学院登入资料。购买 Scan Buddy 的商家付款后马上在画面上看到邀请码；AI 学院年付和大师班学员会连同登入资料一起收到 Scan Buddy 邀请码。'),
+        Z('AI Academy Monthly, AI Academy Yearly and Scan Buddy are subscriptions. They renew automatically at the end of each month or year, and charge the same payment method, until you cancel. The Masterclass is a single payment and does not renew by itself.',
+          'AI 学院月付、AI 学院年付和 Scan Buddy 属于订阅，每月或每年到期时会自动续订，并从同一个付款方式扣款，直到你取消为止。大师班是一次付清，不会自动续订。'),
+        Z('Earlier plans (TCM Membership, TCM Course + Live and the Live Class) are no longer sold. If you already have one, it continues on the terms you joined under until it ends or you cancel it.',
+          '之前的配套（TCM 会员、TCM 课程＋直播、线下实战班）已停止销售。如果你已经拥有其中一项，会按你当时加入的条款继续，直到期满或你取消为止。'),
     ]),
     ('cancel', Z('Cancel anytime', '随时取消'), [
         Z('You can cancel a subscription at any time. WhatsApp us, or log in to the customer portal (button below) with the email you paid with.',
@@ -63,12 +73,19 @@ TERMS = [
         Z('Nothing in these terms takes away any right you have under Malaysian consumer law.',
           '本条款不影响你在马来西亚消费者法律下享有的任何权利。'),
     ]),
-    ('promise', Z('Live Class learning promise', '线下实战班学会保证'), [
-        Z('This learning promise applies to the Malaysian Live Class. It is not part of the Singapore Live Class.', '本学会保证适用于马来西亚的线下实战班，不属于新加坡线下＋线上实战班的内容。'),
-        Z('We want you to be able to do the work yourself. If you attend every class, complete every practice task on time, and still cannot do what the classes teach, we keep teaching you at no extra cost.',
-          '我们要你真正学会、自己做得出来。如果你出席每一堂课、按时完成所有练习，仍然学不会课程教的内容，我们会继续免费教你。'),
-        Z('Ask within 14 days after your last class. We will arrange, at our choice, a free retake of the next Live Class intake, or dedicated one-to-one coaching with a trainer on the parts you are stuck on, until you can do them.',
-          '请在最后一堂课后 14 天内提出。我们会安排（由我们决定方式）免费重上下一期线下实战班，或由导师针对你卡住的部分进行专属一对一辅导，直到你学会为止。'),
+    ('referral', Z('Referral offer', '推荐优惠'), [
+        Z('Refer 3 friends who pay for the same plan as you, and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, 3 friends on AI Academy Monthly give you 3 free months, and 3 friends on the Masterclass make your Masterclass free.',
+          '推荐 3 位朋友报名和你一样的配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月；3 位朋友报名大师班，你的大师班免费。'),
+        REFER_COND,
+        Z('Your friends tell us your name on WhatsApp when they sign up. Our records decide whether a referral counts.', '朋友报名时，通过 WhatsApp 告诉我们推荐人的名字。推荐是否计算，以我们的记录为准。'),
+        Z('Scan Buddy has its own referral reward for shop owners (one free month for each shop referred), described on the Scan Buddy page.', 'Scan Buddy 另有给商家的推荐奖励（每推荐一家店多 1 个月免费），详情见 Scan Buddy 页面。'),
+    ]),
+    ('promise', Z('Masterclass learning promise', '大师班学会保证'), [
+        Z('This learning promise applies to the Masterclass, in Malaysia and in Singapore. It is not part of AI Academy Monthly or AI Academy Yearly.', '本学会保证适用于马来西亚和新加坡的大师班，不属于 AI 学院月付或年付的内容。'),
+        Z('We want you to be able to do the work yourself. If you attend both in-person classes, complete every practice task on time, and still cannot do what the classes teach, we keep teaching you at no extra cost.',
+          '我们要你真正学会、自己做得出来。如果你两堂线下课都出席、按时完成所有练习，仍然学不会课程教的内容，我们会继续免费教你。'),
+        Z('Ask within 14 days after your last in-person class. We will arrange, at our choice, a free retake of the next Masterclass intake, or dedicated one-to-one coaching with a trainer on the parts you are stuck on, until you can do them.',
+          '请在最后一堂线下课后 14 天内提出。我们会安排（由我们决定方式）免费重上下一期大师班，或由导师针对你卡住的部分进行专属一对一辅导，直到你学会为止。'),
         Z('The promise is given as extra classes or coaching. Attendance and practice tasks are checked against our class records.',
           '此保证以额外上课或辅导的方式提供。出席与练习记录以我们的上课记录为准。'),
     ]),
@@ -108,11 +125,11 @@ def terms_body():
       <div class="wrap">
         <div class="crumbs rise"><a href="/">{esc(Z('Home', '首页'))}</a> / {esc(Z('Terms', '条款'))}</div>
         <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('Terms &', '条款与'))} <span class="accent">{esc(Z('payment policy', '付款政策'))}</span></h1>
-        <p class="lede rise" style="animation-delay:.15s">{esc(Z('What you pay, how to cancel anytime, and our Live Class learning promise.', '你付什么、怎么随时取消，以及线下实战班的学会保证。'))}</p>
+        <p class="lede rise" style="animation-delay:.15s">{esc(Z('What you pay, how to cancel anytime, and our Masterclass learning promise.', '你付什么、怎么随时取消，以及大师班的学会保证。'))}</p>
         <div class="terms-key rise" style="animation-delay:.25s">
           <div><b>{esc(Z('Cancel anytime', '随时取消'))}</b><span>{esc(Z('No lock-in, no fee', '没有绑约，没有取消费'))}</span></div>
           <div><b>{esc(Z('Secure payment', '安全付款'))}</b><span>{esc(Z('Processed by Stripe', '由 Stripe 处理'))}</span></div>
-          <div><b>{esc(Z('Learn it, guaranteed', '保证学会'))}</b><span>{esc(Z('Malaysian Live Class: free retake or 1-to-1', '马来西亚线下实战班：免费重上或一对一'))}</span></div>
+          <div><b>{esc(Z('Learn it, guaranteed', '保证学会'))}</b><span>{esc(Z('Masterclass: free retake or 1-to-1', '大师班：免费重上或一对一'))}</span></div>
         </div>
       </div>
     </section>
