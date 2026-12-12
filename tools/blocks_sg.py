@@ -134,7 +134,7 @@ SG_OFFERS = [
     dict(key='mc', href='/sg/ai-classes#live', big=False,
          kick=Z('In person + 6 months online', '线下 + 6 个月线上'), name=Z('TCM Masterclass', 'TCM 大师班'), price=SGK['price'], unit=Z('one payment', '一次付清'),
          sub=Z('Includes 6 months of Scan Buddy', '已包含 6 个月 Scan Buddy'),
-         desc=Z('Two in-person classes of 3 hours each within one month, then 6 months of online Academy access: all courses, new courses and replays.', '1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上学院使用期：全部课程、新课程和回放。'),
+         desc=Z('Two in-person classes of 3 hours each within one month, then 6 months of online Academy access: all courses, new courses, replays and a monthly Masterclass livestream.', '1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上学院使用期：全部课程、新课程、回放，以及每月一场大师班专属直播。'),
          ticks=[], btn=Z('See the Masterclass', '了解大师班')),
     dict(key='sb', href='/sg/scan-buddy', big=False,
          kick=Z('AI tool for shops', '给店家的 AI 工具'), name='Scan Buddy', price=str(SGS['m']), unit=Z('a month', '每月'),
@@ -159,8 +159,8 @@ SG_Q_CANCEL = (Z('Can I cancel anytime?', '可以随时取消吗？'),
                Z('Yes, for subscriptions. AI Academy Monthly, AI Academy Yearly and Scan Buddy have no lock-in and no cancellation fee, and you keep access until the end of the period you paid for. The Masterclass is a single payment, not a subscription.',
                  '订阅可以随时取消。AI 学院月付、AI 学院年付和 Scan Buddy 没有绑约，也没有取消费用，已付款的期间结束前仍可使用。大师班是一次付清，不是订阅。'))
 SG_Q_ATTEND = (Z('Can I attend the Masterclass from Singapore?', '我在新加坡，可以参加大师班吗？'),
-               Z('Yes. The Masterclass is two in-person classes of 3 hours each within one month, followed by 6 months of online Academy access. We share the venue and the dates on WhatsApp and confirm them with you before you pay. If in-person classes do not suit you, AI Academy Monthly and Yearly are fully online.',
-                 '可以。大师班是 1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上学院使用期。上课地点和日期，我们会通过 WhatsApp 告诉你，并在你付款前和你确认。如果线下上课不方便，AI 学院月付和年付是完全线上的。'))
+               Z('Yes. The Masterclass is two in-person classes of 3 hours each within one month, followed by 6 months of online Academy access with a monthly livestream just for Masterclass students. We share the venue and the dates on WhatsApp and confirm them with you before you pay. If in-person classes do not suit you, AI Academy Monthly and Yearly are fully online.',
+                 '可以。大师班是 1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上学院使用期，每月还有一场大师班学员专属直播。上课地点和日期，我们会通过 WhatsApp 告诉你，并在你付款前和你确认。如果线下上课不方便，AI 学院月付和年付是完全线上的。'))
 SG_AFAQ = acad_faq(SG)
 SG_FAQ = [
     (SG_Q_PAY, sg_pay_answer()),
@@ -351,7 +351,7 @@ sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
                 dict(sg_offer_ld(Z('AI Academy Monthly', 'AI 学院月付'), SGA['m'], 'sg/membership', '#plans'), category='Subscription'),
                 dict(sg_offer_ld(Z('AI Academy Yearly, with 12 months of Scan Buddy', 'AI 学院年付，含 12 个月 Scan Buddy'), SGA['y'], 'sg/membership', '#plans'), category='Subscription')],
      'hasCourseInstance': [{'@type': 'CourseInstance', 'courseMode': 'Blended',
-                            'description': Z('Masterclass: two in-person classes of 3 hours each within one month, then 6 months of online access. The venue and dates are confirmed on WhatsApp.', '大师班：1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上使用期。地点和日期通过 WhatsApp 确认。')}]},
+                            'description': Z('Masterclass: two in-person classes of 3 hours each within one month, then 6 months of online access with a monthly Masterclass livestream. The venue and dates are confirmed on WhatsApp.', '大师班：1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上使用期，每月一场大师班专属直播。地点和日期通过 WhatsApp 确认。')}]},
     faq_ld(SG_AI_FAQ)]}
 
 
@@ -363,7 +363,7 @@ def sg_live_section():
           <div class="sgx-live-body">
             <div class="eyebrow">{esc(Z('TCM Masterclass · Singapore pricing', 'TCM 大师班 · 新加坡价格'))}</div>
             <h2 class="h2">{esc(Z('Two classes with a trainer, six months online.', '两堂课和导师面对面，6 个月线上学习，'))} <span class="accent">{esc(Z('One payment.', '一次付清。'))}</span></h2>
-            <p class="lede">{esc(Z('In one month you attend two in-person classes of 3 hours each, practising on your own business with our trainers. Then you keep learning online for 6 months: all courses, new courses and replays, with Scan Buddy for your shop.', '在 1 个月内到现场上 2 堂课，每堂 3 小时，由导师带着你用自己的生意练习。接着 6 个月在线上继续学：全部课程、新课程和回放，还有给店铺用的 Scan Buddy。'))}</p>
+            <p class="lede">{esc(Z('In one month you attend two in-person classes of 3 hours each, practising on your own business with our trainers. Then you keep learning online for 6 months: all courses, new courses and replays, a monthly livestream just for Masterclass students, and Scan Buddy for your shop.', '在 1 个月内到现场上 2 堂课，每堂 3 小时，由导师带着你用自己的生意练习。接着 6 个月在线上继续学：全部课程、新课程和回放，每月一场大师班学员专属直播，还有给店铺用的 Scan Buddy。'))}</p>
             {ticks(SG_T['c_feats'])}
             {sb_bonus_html(SG_T['c_bonus'])}
             <p class="sgx-live-when">{icon('calendar')}<span>{esc(SG_VENUE)}</span></p>

@@ -241,6 +241,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const rsl = seen.match(/.{0,40}(reseller|代理|penjual semula).{0,20}/i);
     check(!rsl, `${p} mentions the reseller programme: "${rsl && rsl[0].replace(/\s+/g, ' ')}"`);
     check(await page.locator('a[href*="/reseller"]').count() === 0, `${p} links to the reseller programme`);
+    // Singapore has no shop video shoot service: no shoot, shop video or video promotion anywhere on a Singapore page
+    const shoot = seen.match(/.{0,40}(video shoot|shop video|video promotion|by arrangement|店铺视频|推广视频|拍摄店铺|另行安排).{0,20}/i);
+    check(!shoot, `${p} mentions the shop video shoot: "${shoot && shoot[0].replace(/\s+/g, ' ')}"`);
+    if (/scan-buddy$/.test(p0)) {
+      const yb = await page.$$eval('#plans .plan-y .ybonus-list li b', bs => bs.map(b => b.textContent));
+      check(yb.length === 3 && /QR|立牌/.test(yb[0]) && /WhatsApp/.test(yb[1]) && /Live|直播/.test(yb[2]), `${p} yearly bonuses are not stands, WhatsApp Community and live training (${yb})`);
+    }
     if (/scan-buddy$/.test(p0)) check(await page.locator('#offers .sbo-grid-2 > .sbo-card').count() === 2 && await page.locator('#offers .sbo-neon').count() === 0, `${p} Offers is not the two-box Singapore version`);
     if (pre) check(!/(^|[^＋线上])线下实战班/.test(seen.replace(/线下＋线上实战班/g, '')), `${p} still calls the Singapore class 线下实战班`);
     check(await page.getAttribute('html', 'lang') === (pre ? 'zh-Hans' : 'en-SG'), `${p} has the wrong lang`);
@@ -342,6 +349,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         btns: document.querySelectorAll('.sbp-sg button, [data-sb-my]').length,
         lang: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => { const e = document.getElementById(id); return e ? (e.closest('[lang]') || document.documentElement).lang : ''; }),
         swapped: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
+        sgText: ['sb-plans-in', 'sb-price-card', 'offers'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
+        yb: document.querySelectorAll('#sb-plans-in .plan-y .ybonus-list li').length,
         rs: (document.querySelector('#plans .rs-note') || {}).textContent || '',
         geo: document.querySelectorAll('.geo').length,
         bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]:not([aria-current])').length,
@@ -361,6 +370,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(st.bm === 0, `${tag}: the language row still offers the Malay page to a visitor in Singapore`);
       check(st.cards === 2 && !/reseller|代理|penjual semula/i.test(st.offers), `${tag}: the Offers still show the reseller programme (${st.cards} boxes)`);
       check(st.rslLinks === 0, `${tag}: a link to the reseller programme is still shown (${st.rslLinks})`);
+      const shoot = st.sgText.match(/.{0,40}(video shoot|shop video|video promotion|by arrangement|店铺视频|推广视频|拍摄|另行安排|penggambaran|promosi video).{0,20}/i);
+      check(!shoot && st.yb === 3, `${tag}: the S$ plans, price card or Offers still offer the shop video shoot (${st.yb} bonuses): "${shoot && shoot[0].replace(/\s+/g, ' ')}"`);
       if (lang === 'zh') check(st.note.includes('你在新加坡') && st.lang.every(l => /^zh/.test(l)), `${tag}: the Singapore note or prices are not in Chinese`);
       else check(st.note.includes('You are in Singapore') && st.lang.every(l => l === 'en'), `${tag}: the Singapore note or prices are not in English (lang ${st.lang})`);
       check(!/Anda di Singapura|Harga Singapura|Bulanan|Tahunan|sebulan|Buka halaman|Tunjuk harga/.test(st.note + st.swapped), `${tag}: Malay text in the Singapore note or prices`);
@@ -469,6 +480,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(await page.locator(box + ' .ap-acad_m .stg-l li').count() === 7, `${p} Monthly does not picture the 6 stages and "month 7 onwards"`);
     check(/12 months of Scan Buddy|12 个月 Scan Buddy/.test(y.t) && y.t.includes(w.sb) && y.t.includes(w.save) && await page.locator(box + ' .ap-acad_y .ybonus').count() === 1 && await page.locator(box + ' .ap-acad_y .plan-rib').count() === 1,
       `${p} Yearly has no gold bonus box with 12 months of Scan Buddy (${w.sb}) and ${w.save} saved`);
+    check(/livestream just for Masterclass students|大师班学员专属直播/.test(c.t), `${p} Masterclass card does not include the monthly Masterclass livestream`);
     check(/3 hours|3 小时/.test(c.t) && /6 months of Scan Buddy|6 个月 Scan Buddy/.test(c.t) && /retake|免费重上/.test(c.t) && /Ask us|询问我们/.test(c.t), `${p} Masterclass card misses the classes, Scan Buddy, the learning promise or the renewal line`);
     check(!/retake|one-to-one|免费重上|一对一/.test(m.t + y.t), `${p} attaches the learning promise to a subscription plan`);
     check(await page.locator(box + ' .plan s').count() === 0, `${p} a plan card has a struck-through price`);
@@ -476,12 +488,15 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     if (box === '#plans') {
       const cta = await page.$$eval('.acx .cx-cta a', as => as.map(a => [a.href, a.getAttribute('onclick') || '', a.target]));
       check(cta.length === 3, `${p} comparison table has ${cta.length} buttons`);
+      const live = await page.$$eval('.acx .cx-row', rs => rs.map(r => r.innerText).find(t => /Monthly live class|每月直播课/.test(t)) || '');
+      check(/Monthly Masterclass live \+ replays|每月大师班专属直播 \+ 回放/.test(live), `${p} comparison table does not show the monthly Masterclass live (${live.replace(/\s+/g, ' ')})`);
       ['acad_m', 'acad_y', 'mc'].forEach((k, i) => cta[i] && planBtn(p + ' comparison', k, ...cta[i], w, [w.m, w.y, w.mc][i]));
       const ld = (await page.$$eval('script[type="application/ld+json"]', x => x.map(z => z.textContent))).join('');
       const prod = JSON.parse(ld)['@graph'].find(g => g['@type'] === 'Product' && /^TCM AI (Academy|学院)$/.test(g.name));
       const offers = prod ? prod.offers : [];
       check(offers.map(o => o.price + o.priceCurrency).join() === [w.m, w.y, w.mc].map(x => x.replace(',', '') + w.iso).join(), `${p} JSON-LD offers are ${offers.map(o => o.price + o.priceCurrency)}`);
       check(offers.every(o => /^https:\/\/(buy\.stripe\.com|www\.topcreationmedia\.com)\//.test(o.url)), `${p} JSON-LD offer has no usable url`);
+      check(offers[2] && /livestream|专属直播/.test(offers[2].description), `${p} JSON-LD Masterclass offer does not mention the monthly livestream`);
     }
   }
   // thank-you for AI Academy Monthly (?plan=acad_m): no Scan Buddy lookup, the WhatsApp step stays

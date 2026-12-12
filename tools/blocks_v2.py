@@ -13,7 +13,8 @@ from insights import T as Z
 #   AI Academy Yearly    every course open from day one (new ones included), the monthly live class, and 12 months of
 #                        Scan Buddy (its own yearly price is quoted beside it as the value).
 #   Masterclass          one payment: one month with MC['classes'] in-person classes of MC['hours'] hours each, plus
-#                        MC['months'] months of online Academy access (all courses, new courses and replays) and
+#                        MC['months'] months of online Academy access (all courses, new courses and replays), a dedicated
+#                        monthly livestream for Masterclass students during those months, and
 #                        MC['months'] months of Scan Buddy. Renewal (a 6-month extension) is for Masterclass members and
 #                        is not priced on the site: "ask us". The learning promise (terms#promise) belongs to the Masterclass.
 _A_M, _A_Y = 250, 2500
@@ -307,23 +308,29 @@ SB_STANDS = [('food', Z('F&B', '餐饮'), Z('Sample Scan Buddy table QR stand fo
 
 
 def sb_bonus_text(rg=None):
-    """English/Chinese strings for the yearly bonuses, for this edition. Singapore: the shoot is by arrangement
-    (no free on-site promise there), and no ringgit or Malaysian place names."""
+    """English/Chinese strings for the yearly bonuses, for this edition. Malaysia: five bonuses, including the shop
+    video shoot and its promotion. Singapore has no shop video shoot service, so it never mentions a shoot or video
+    promotion: its three bonuses are the 5 table QR stands, the WhatsApp Community and the live training."""
     rg = rg or MY
-    shoot = (Z('A 30–60 second vertical video, filmed within 1 month of payment. Free on-site in KL and Selangor; other areas by arrangement.',
-               '30–60 秒竖版短视频，付款后 1 个月内拍摄。吉隆坡和雪兰莪免费上门，其他地区另行安排。') if rg is MY else
-             Z('A 30–60 second vertical video. Shoots in Singapore are by arrangement with our team.',
-               '30–60 秒竖版短视频。新加坡的拍摄由我们的团队和你另行安排。'))
+    chat = ('chat', Z("Yearly members' WhatsApp Community", '年付会员 WhatsApp 社群'), Z('Hear about new features first and get invited to our livestreams.', '新功能抢先知道，直播也会第一时间通知你。'))
+    live = ('live', Z('Live training sessions', '直播教学'), Z('Livestream guides that show you how to get more out of Scan Buddy.', '直播一步步教你，把 Scan Buddy 用得更好。'))
+    stand = ('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。'))
+    if rg is MY:
+        items = [chat, live, stand,
+                 ('video', Z('Free professional shop video shoot', '免费专业拍摄店铺视频'),
+                  Z('A 30–60 second vertical video, filmed within 1 month of payment. Free on-site in KL and Selangor; other areas by arrangement.',
+                    '30–60 秒竖版短视频，付款后 1 个月内拍摄。吉隆坡和雪兰莪免费上门，其他地区另行安排。')),
+                 ('megaphone', Z('Free video promotion', '免费帮你推广视频'), Z("TCM posts and boosts your shop video on TCM's Facebook, Instagram and TikTok.", 'TCM 把你的店铺视频发到 TCM 的 Facebook、Instagram 和 TikTok，并投放推广。'))]
+        note = Z('For the yearly plan only. Promotion helps more people see your shop; views and sales are not guaranteed.', '只限年付配套。推广能让更多人看到你的店，但不保证观看量或营业额。')
+    else:
+        items = [stand, chat, live]
+        note = Z('For the yearly plan only, on top of every Scan Buddy feature.', '只限年付配套，在 Scan Buddy 全部功能之外另外送。')
     return dict(
         all=Z('Everything in Monthly', '包含月付配套的全部功能'),
         best=Z('Best value', '最划算'),
         h=Z('Yearly bonuses', '年付专属福利'),
-        items=[('chat', Z("Yearly members' WhatsApp Community", '年付会员 WhatsApp 社群'), Z('Hear about new features first and get invited to our livestreams.', '新功能抢先知道，直播也会第一时间通知你。')),
-               ('live', Z('Live training sessions', '直播教学'), Z('Livestream guides that show you how to get more out of Scan Buddy.', '直播一步步教你，把 Scan Buddy 用得更好。')),
-               ('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。')),
-               ('video', Z('Free professional shop video shoot', '免费专业拍摄店铺视频') if rg is MY else Z('Professional shop video shoot', '专业拍摄店铺视频'), shoot),
-               ('megaphone', Z('Free video promotion', '免费帮你推广视频'), Z("TCM posts and boosts your shop video on TCM's Facebook, Instagram and TikTok.", 'TCM 把你的店铺视频发到 TCM 的 Facebook、Instagram 和 TikTok，并投放推广。'))],
-        note=Z('For the yearly plan only. Promotion helps more people see your shop; views and sales are not guaranteed.', '只限年付配套。推广能让更多人看到你的店，但不保证观看量或营业额。'),
+        items=items,
+        note=note,
         pk=Z('Yearly plan only', '年付专属'),
         sh=Z('Free with yearly: 5 table QR stands', '年付免费送 5 个桌面二维码立牌'),
         ss=Z('Designed for your industry: beauty, F&B, auto service, massage or retail.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。'),
@@ -531,7 +538,7 @@ def acad_text(rg):
         c_flag=Z('In person', '线下上课'),
         c_feats=[Z(f"{M['classes']} in-person classes of {M['hours']} hours each, within one month", f"1 个月内 {M['classes']} 堂线下课，每堂 {M['hours']} 小时"),
                  Z(f"{M['months']} months of online Academy access: all courses, new courses and replays", f"{M['months']} 个月线上学院使用期：全部课程、新课程和回放"),
-                 ],
+                 Z(f"A monthly livestream just for Masterclass students, during your {M['months']} months", f"{M['months']} 个月内，每月一场大师班学员专属直播")],
         c_bonus=dict(h=Z('Included with the Masterclass', '大师班已包含'),
                      items=[('stand', Z(f"{M['months']} months of Scan Buddy included", f"已包含 {M['months']} 个月 Scan Buddy"), Z(f"Scan Buddy alone is {c}{rg.sb['m']} a month. With the Masterclass you do not pay for it.", f"Scan Buddy 单独订阅是每月 {c}{rg.sb['m']}，报名大师班就不用另外付。")),
                             ('shield', Z('Learning promise', '学会保证'), Z('Attended both classes, did the practice tasks and still cannot do it? Free retake or 1-to-1 coaching.', '两堂课都出席、练习也做了，还是不会？免费重上或一对一辅导。'))],
@@ -592,7 +599,7 @@ def compare_table(rg=None):
     rows = [
         ('play', Z('Courses', '课程'), Z('One new stage each paid month', '每付款 1 个月解锁一个阶段'), Z('All, from day one', '第一天全部开放'), Z(f"All, for {M['months']} months", f"全部开放，{M['months']} 个月")),
         ('doc', Z('New courses', '新课程'), Z(f"From month {A['stages'] + 1}", f"第 {A['stages'] + 1} 个月起"), True, True),
-        ('live', Z('Monthly live class', '每月直播课'), True, True, Z('Replays', '回放')),
+        ('live', Z('Monthly live class', '每月直播课'), True, True, Z('Monthly Masterclass live + replays', '每月大师班专属直播 + 回放')),
         ('tool', 'Scan Buddy', False, Z('12 months', '12 个月'), Z(f"{M['months']} months", f"{M['months']} 个月")),
         ('class', Z('In-person classes', '线下课'), False, False, Z(f"{M['classes']} classes, {M['hours']} hours each", f"{M['classes']} 堂，每堂 {M['hours']} 小时")),
         ('guide', Z('Learning promise', '学会保证'), False, False, True),
@@ -677,8 +684,8 @@ def acad_faq(rg=None):
          Z(f"Every course is unlocked from day one, including new courses as they are released, plus the monthly live class and 12 months of Scan Buddy. Scan Buddy alone is {sby} a year, so it is included at no extra cost. AI Academy Yearly is {c}{A['ytotal']} a year.",
            f"第一天就解锁全部课程，之后推出的新课程也包含在内，另外还有每月直播课和 12 个月 Scan Buddy。Scan Buddy 单独订阅是每年 {sby}，报名年付就不用另外付。AI 学院年付每年 {c}{A['ytotal']}。")),
         (Z('What is the Masterclass?', '大师班是什么？'),
-         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of online Academy access (all courses, new courses and replays) and {M['months']} months of Scan Buddy. After {M['months']} months, renewal with a {M['months']}-month extension is available for Masterclass members: ask us.",
-           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月线上学院使用期（全部课程、新课程和回放）以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月后，大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。")),
+         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. After {M['months']} months, renewal with a {M['months']}-month extension is available for Masterclass members: ask us.",
+           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月后，大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。")),
         (Z('Which plan should I choose?', '我该选哪一个配套？'),
          Z('Choose Monthly to start small and learn stage by stage. Choose Yearly if you want every course at once and Scan Buddy for your shop: it is the best value. Choose the Masterclass if you learn best with a trainer in the room.',
            '想轻松开始、一个阶段一个阶段学，选月付。想一次看全部课程，店铺也要用 Scan Buddy，选年付，最划算。喜欢导师面对面教，选大师班。')),
@@ -741,4 +748,4 @@ def acad_ld(rg=None):
             'brand': {'@id': ORG_ID}, 'url': url,
             'offers': [offer('AI Academy Monthly', A['m'], 'acad_m', Z('Each paid month unlocks the next stage of courses. Monthly live class. Scan Buddy is not included.', '每成功付款 1 个月解锁下一阶段课程。每月直播课。不包含 Scan Buddy。')),
                        offer('AI Academy Yearly', A['y'], 'acad_y', Z('Every course from day one, new courses included, monthly live class and 12 months of Scan Buddy.', '第一天开放全部课程，包含新课程、每月直播课和 12 个月 Scan Buddy。')),
-                       offer('Masterclass', M['price'], 'mc', Z(f"{M['classes']} in-person classes of {M['hours']} hours each in one month, plus {M['months']} months of online Academy access and {M['months']} months of Scan Buddy.", f"1 个月内 {M['classes']} 堂线下课，每堂 {M['hours']} 小时，另加 {M['months']} 个月线上学院使用期和 {M['months']} 个月 Scan Buddy。"))]}
+                       offer('Masterclass', M['price'], 'mc', Z(f"{M['classes']} in-person classes of {M['hours']} hours each in one month, plus {M['months']} months of online Academy access, a monthly livestream for Masterclass students during those months and {M['months']} months of Scan Buddy.", f"1 个月内 {M['classes']} 堂线下课，每堂 {M['hours']} 小时，另加 {M['months']} 个月线上学院使用期、这段期间每月一场大师班学员专属直播和 {M['months']} 个月 Scan Buddy。"))]}

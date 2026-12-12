@@ -18,8 +18,8 @@ def _terms_acad(rg):
           '付款成功后，该月份才计算。如果月付扣款失败或订阅已取消，就不会再解锁新的阶段。'),
         Z(f"AI Academy Yearly: {c}{A['ytotal']} a year. Every course is unlocked from the first day, including new courses released during your year. It includes the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is {sby} a year), for the same 12 months as your yearly plan.",
           f"AI 学院年付：每年 {c}{A['ytotal']}。第一天就解锁全部课程，包括你订阅期间推出的新课程。包含每月直播课，以及 12 个月 Scan Buddy（Scan Buddy 单独订阅是每年 {sby}），使用期与你的年付配套相同。"),
-        Z(f"Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online Academy access (all courses, new courses and replays) and {M['months']} months of Scan Buddy. The {M['months']} months start from your first class. The class dates and venue are confirmed with you on WhatsApp before you pay.",
-          f"大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上学院使用期（全部课程、新课程和回放），以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月从第一堂课起算。上课日期和地点会在你付款前通过 WhatsApp 和你确认。"),
+        Z(f"Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. The {M['months']} months start from your first class. The class dates and venue are confirmed with you on WhatsApp before you pay.",
+          f"大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月从第一堂课起算。上课日期和地点会在你付款前通过 WhatsApp 和你确认。"),
         Z(f"After the {M['months']} months, Masterclass members may renew with a {M['months']}-month extension. Ask us for the renewal price.",
           f"{M['months']} 个月结束后，大师班学员可以续期，延长 {M['months']} 个月。续期价格请询问我们。"),
     ]
