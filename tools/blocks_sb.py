@@ -896,7 +896,8 @@ def sb_grow_html(t, conv=''):
 
 # ------------------------------------------------ offers: every Scan Buddy offer in one place, right after the plans
 # Three boxes: pay yearly (gold, a short summary that points back to the yearly card), refer a shop (red), reseller
-# programme (neon glass). The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
+# programme (neon glass). They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
+# gold or red tag with an icon, an outlined and tinted box, and a gift row for every free item. The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
 # one free month per referred shop once that shop has paid and opened (two when it pays yearly, PR #1's referralMonths), added automatically, no limit on the number of
 # shops, and no reward when the shop belongs to a reseller. The reward is for referring a shop owner, never for a review.
 # The reseller numbers shown in the Offers box. blocks_reseller.py (exec'd later) asserts they match the programme.
@@ -953,7 +954,8 @@ def sb_offers_inner(t, conv='', reseller='/scan-buddy/reseller', swap=False):
           <article class="sbo-card sbo-gold"{rv}>
             <p class="sbo-k">{STAR}<span>{esc(t['y_k'])}</span></p>
             <h3 class="sbo-h"><b>{esc(t['y_big'])}</b><span>{esc(t['y_sub'])}</span></h3>
-            <ul class="sbo-list">{li(t['y_list'])}</ul>
+            <ul class="sbo-list">{li(t['y_list'][:1])}</ul>
+            <ul class="sbo-gifts">{li(t['y_list'][1:])}</ul>
             <p class="sbo-note">{esc(t['y_note'])}</p>
             <a class="btn btn-primary" href="#plans">{esc(t['y_btn'])}</a>
           </article>
