@@ -5,69 +5,52 @@
 # This file is exec'd inside build_site.py (it uses its helpers: esc, head, ticks, tabs, wa…).
 from insights import T as Z
 
-# ---------------------------------------------------------------- key words in brand colour (.kw in site.css)
-# KW('Most happy customers *never leave a review.*', '大部分满意的顾客*从来不留评价。*') marks key words with asterisks
-# and kwh() turns them into <span class="kw">. The Chinese build translates text node by text node, so each piece
-# between asterisks is registered as its own pair: write both languages with the same pieces in the same order, and
-# keep closing punctuation inside a piece that has letters. The Malay page passes plain strings to kwh().
-KW_PAIRS = []
-
-
-def KW(en, zh):
-    a, b = en.split('*'), zh.split('*')
-    assert len(a) == len(b) and len(a) % 2, f'KW: pieces do not match: {en!r}'
-    for x, y in zip(a, b):
-        if not x.strip() and not y.strip():
-            continue
-        assert any(c.isascii() and c.isalpha() for c in x) or x.strip() == y.strip(), f'KW: piece without letters: {x!r}'
-        Z(x, y)
-        KW_PAIRS.append((' '.join(x.split()), y))
-    return en
-
-
-def kwh(s):
-    """Escaped text with the *key words* wrapped in span.kw."""
-    return ''.join(f'<span class="kw">{esc(p)}</span>' if i % 2 else esc(p) for i, p in enumerate(s.split('*')))
-
-
-# ---------------------------------------------------------------- TCM Academy plans (owner-approved lineup, December 2026)
-# Monthly: progressive course unlock. New course stages open as the student keeps paying, month by month: it is NOT the
-#   full library on day one, so never describe Monthly as unlimited or as full course access. No Scan Buddy.
-# Annual: instant full course access, all replays and 12 months of complimentary Scan Buddy. The best-value plan.
-# Masterclass: one payment. 2 offline classes within one month (held in Malaysia for Malaysian students, in Singapore for
-#   Singapore students), 6 months of full course access and 6 months of complimentary Scan Buddy. The learning promise
-#   (free retake or one-to-one coaching) belongs to the Malaysian Masterclass.
-# Masterclass Extension (ext below): one time, only for Masterclass students, +6 months of full access and +6 months of
-#   Scan Buddy, no extra offline classes. It is offered privately: NEVER show it on a public page, card, FAQ or JSON-LD.
-#   Its price lives here for reference only (and as a label on the thank-you page, which buyers of it reach).
-AC = dict(m=250, y=2500, ytotal='2,500', full='3,000', save='500', mc='1,500', ext='1,250')
-ACADEMY_URL = 'https://scan.topcreationmedia.com/academy'   # where students sign in after paying (6-digit code sent to their payment email)
-ACADEMY_HOST = ACADEMY_URL.split('://', 1)[1]               # the same address, as written in a sentence
+# ---------------------------------------------------------------- AI Academy offer (replaces Membership, Course + Live and Live Class)
+# Three ways to join, the same in Malaysia (RM) and Singapore (S$):
+#   AI Academy Monthly   progressive unlock: every successfully paid month opens the next stage of courses
+#                        (months 1 to ACAD['stages'] one stage each; from the month after that, everything is open),
+#                        the monthly live class and free previews. No Scan Buddy. Never call it "full library" or "unlimited".
+#   AI Academy Yearly    every course open from day one (new ones included), the monthly live class, and 12 months of
+#                        Scan Buddy (its own yearly price is quoted beside it as the value).
+#   Masterclass          one payment: one month with MC['classes'] in-person classes of MC['hours'] hours each, plus
+#                        MC['months'] months of online Academy access (all courses, new courses and replays), a dedicated
+#                        monthly livestream for Masterclass students during those months, and
+#                        MC['months'] months of Scan Buddy. Renewal (a 6-month extension) is for Masterclass members and
+#                        is not priced on the site: "ask us". The learning promise (terms#promise) belongs to the Masterclass.
+_A_M, _A_Y = 250, 2500
+ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', full=f'{_A_M * 12:,}', save=_A_M * 12 - _A_Y, per=round(_A_Y / 12), stages=6)
+MC = dict(price='1,500', months=6, classes=2, hours=3)
 SB = dict(m=99, y=888, yf='888', full='1,188', save=300, pct=25, launch=100)   # launch price, locked for the first `launch` shops
 SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan Buddy merchant sign-up
-# Stripe Payment Links. While a value is empty, that plan's button opens WhatsApp with a ready message instead.
+# Stripe Payment Links. While a value is empty or PENDING, that plan's button opens WhatsApp instead.
 # In Stripe, set each link's "after payment" redirect to https://www.topcreationmedia.com/thank-you
-# For the Monthly links (here and in PAY_SG) use https://www.topcreationmedia.com/thank-you?plan=course&session_id={CHECKOUT_SESSION_ID}
-# so the thank-you page does not look for a Scan Buddy account: the Monthly plan has no Scan Buddy.
-PAY = {'ac_m': 'https://buy.stripe.com/5kQ6oI3j20r8fIncfmabK0c',   # TCM Academy Monthly RM250 / month (the former Course + Live monthly link, price_1Uin6LJ0GzGgth7bqVXyb7ur)
-       # >>> Paste the new Stripe link for TCM Academy Annual (RM2,500 / year) between the quotes. Empty = WhatsApp button.
-       'ac_y': '',
-       # >>> Paste the new Stripe link for TCM Masterclass (RM1,500, one payment) between the quotes. Empty = WhatsApp button.
-       'mc': '',
-       'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month (launch price)
-       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02'}    # Scan Buddy RM888 / year (launch price)
+#   AI Academy Yearly and Masterclass (both include Scan Buddy): https://www.topcreationmedia.com/thank-you?session_id={CHECKOUT_SESSION_ID}
+#   AI Academy Monthly (no Scan Buddy): https://www.topcreationmedia.com/thank-you?plan=acad_m&session_id={CHECKOUT_SESSION_ID}
+#   so the thank-you page does not look for a Scan Buddy account.
+PENDING = 'STRIPE_LINK_PENDING'   # >>> replace each PENDING below with the real Stripe Payment Link <<<
+PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month (launch price)
+       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year (launch price)
+       'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
+       'acad_y': 'https://buy.stripe.com/8x25kEg5OehY9jZbbiabK0j',   # AI Academy Yearly RM2,500 / year (price_1Ulya4J0GzGgth7b8p0JOIvv)
+       'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l'}       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
+# Unlisted (not on the site): Masterclass 6-month extension RM1,250 https://buy.stripe.com/8x2fZidXG8XE0NtenuabK0n
 PORTAL = 'https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00'   # Stripe customer portal: change card, receipts, switch plan, cancel
 CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
+ACAD_NAME_M, ACAD_NAME_Y, MC_NAME = Z('AI Academy Monthly', 'AI 学院月付'), Z('AI Academy Yearly', 'AI 学院年付'), Z('Masterclass', '大师班')
 SB_M = f"Hi, I'd like to subscribe to Scan Buddy, monthly plan (RM{SB['m']}/month)."
 SB_Y = f"Hi, I'd like to subscribe to Scan Buddy, yearly plan (RM{SB['yf']}/year)."
 for _en, _zh in [(SB_M, f"你好，我想订阅 Scan Buddy 月付配套（每月 RM{SB['m']}）。"), (SB_Y, f"你好，我想订阅 Scan Buddy 年付配套（每年 RM{SB['yf']}）。")]:
     Z(_en, _zh)
-AC_MSG = dict(
-    ac_m=Z(f"Hi, I'd like to join the TCM Academy Monthly plan (RM{AC['m']}/month).", f"你好，我想报名 TCM 学院月付配套（每月 RM{AC['m']}）。"),
-    ac_y=Z(f"Hi, I'd like to join the TCM Academy Annual plan (RM{AC['ytotal']}/year) and unlock all courses.", f"你好，我想报名 TCM 学院年付配套（每年 RM{AC['ytotal']}），马上解锁全部课程。"),
-    mc=Z(f"Hi, I'd like to join the TCM Masterclass (RM{AC['mc']}). Please share the next class dates.", f"你好，我想报名 TCM 大师班（RM{AC['mc']}），请告诉我下一期的上课日期。"))
-for _en, _zh in [('TCM Academy', 'TCM 学院'), ('Plans', '配套'), ('Academy plans', '学院配套'), ('TCM Academy plans', 'TCM 学院配套'), ('Monthly, Annual or Masterclass', '月付、年付或大师班')]:
-    Z(_en, _zh)   # nav, footer and breadcrumb labels of the plans page (/membership)
+
+
+def _acad_msgs(cur, A, M, sg=False):
+    """The WhatsApp messages a plan button opens while its payment link is pending."""
+    hi, nh = ("Hi, I'm in Singapore. ", '你好，我在新加坡，') if sg else ('Hi, ', '你好，')
+    I = "I'd like to join "
+    return dict(
+        acad_m=Z(f"{hi}{I}AI Academy Monthly ({cur}{A['m']}/month).", f"{nh}我想报名 AI 学院月付配套（每月 {cur}{A['m']}）。"),
+        acad_y=Z(f"{hi}{I}AI Academy Yearly ({cur}{A['ytotal']}/year, with 12 months of Scan Buddy).", f"{nh}我想报名 AI 学院年付配套（每年 {cur}{A['ytotal']}，含 12 个月 Scan Buddy）。"),
+        mc=Z(f"{hi}{I}the TCM Masterclass ({cur}{M['price']}). Please share the class dates and venue.", f"{nh}我想报名 TCM 大师班（{cur}{M['price']}）。请告诉我上课日期和地点。"))
 
 
 # ---------------------------------------------------------------- regions
@@ -75,20 +58,26 @@ for _en, _zh in [('TCM Academy', 'TCM 学院'), ('Plans', '配套'), ('Academy p
 # Every price block, plan card, FAQ, JSON-LD offer and meta text takes its numbers from one of these.
 #
 # >>> SINGAPORE PAYMENT LINKS <<<
-# Paste each Stripe Payment Link (charged in SGD) between the quotes. While a value is empty, that
+# Paste each Stripe Payment Link (charged in SGD) in place of PENDING. While a value is empty or PENDING, that
 # plan's button opens WhatsApp with a ready message instead. Never put the Malaysian (MYR) links here.
-# In Stripe, set each link's "after payment" redirect as described above PAY (Monthly: ?plan=course).
-PAY_SG = {'ac_m': 'https://buy.stripe.com/9B628sg5Oc9QfIn6V2abK0e',   # TCM Academy Monthly S$100 / month (the former Course + Live monthly link, price_1Uin7KJ0GzGgth7bFEZl8Qcr)
-          # >>> Paste the new Stripe link for TCM Academy Annual (S$1,000 / year) between the quotes. Empty = WhatsApp button.
-          'ac_y': '',
-          # >>> Paste the new Stripe link for TCM Masterclass (S$900, one payment) between the quotes. Empty = WhatsApp button.
-          'mc': '',
-          'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan Buddy S$50 / month
-          'sb_y': 'https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08'}     # Scan Buddy S$488 / year
+# Redirects after payment: the same as the Malaysian links above.
+PAY_SG = {'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan Buddy S$50 / month
+          'sb_y': 'https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08',     # Scan Buddy S$488 / year
+          'acad_m': 'https://buy.stripe.com/cNieVe3j2a1I2VB1AIabK0i',   # AI Academy Monthly S$98 / month (price_1Ulya3J0GzGgth7bNrnTvo3L)
+          'acad_y': 'https://buy.stripe.com/eVq4gAaLu8XE0Nt1AIabK0k',   # AI Academy Yearly S$888 / year (price_1Ulya5J0GzGgth7bxIFKZQhj)
+          'mc': 'https://buy.stripe.com/eVqdRadXG5Lsbs7a7eabK0m'}       # Masterclass S$588 one-off (price_1Ulya6J0GzGgth7bqDGvRJ7b)
+# Unlisted (not on the site): Masterclass 6-month extension S$488 https://buy.stripe.com/dRm5kE06Q6Pw1Rx4MUabK0o
 
-AC_SG = dict(m=100, y=1000, ytotal='1,000', full='1,200', save='200', mc='900', ext='600')   # owner-confirmed Singapore academy prices (SGD); ext: see AC
-_SG_SB_M, _SG_SB_Y = 50, 488   # owner-confirmed Singapore Scan Buddy prices (SGD)
+_SG_SB_M, _SG_SB_Y = 50, 488   # owner-confirmed Singapore prices (SGD)
 SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}', save=_SG_SB_M * 12 - _SG_SB_Y, per=round(_SG_SB_Y / 12))
+_SG_A_M, _SG_A_Y = 98, 888   # AI Academy in Singapore (SGD), owner-confirmed
+ACAD_SG = dict(m=_SG_A_M, y=_SG_A_Y, ytotal=f'{_SG_A_Y:,}', full=f'{_SG_A_M * 12:,}', save=_SG_A_M * 12 - _SG_A_Y, per=round(_SG_A_Y / 12), stages=6)
+MC_SG = dict(price='588', months=6, classes=2, hours=3)
+
+
+def _links(pay):
+    """The payment links that really exist: a PENDING slot counts as empty, so its button opens WhatsApp."""
+    return {k: ('' if v == PENDING else v) for k, v in pay.items()}
 
 
 class Region:
@@ -105,41 +94,42 @@ class Region:
 
     @property
     def paid(self):
-        """True once both Scan Buddy plans in this region have a payment link (the Scan Buddy copy then describes card checkout).
-        The academy plans are checked one by one: see ac_pay()."""
-        return all(self.pay.get(k) for k in ('sb_m', 'sb_y'))
+        """True once every plan in this region has a payment link (the copy then describes card checkout)."""
+        return all(self.pay.values())
+
+    @property
+    def acad_paid(self):
+        """True once the three AI Academy plans have payment links."""
+        return all(self.pay.get(k) for k in ('acad_m', 'acad_y', 'mc'))
 
 
-MY = Region(key='my', cur='RM', iso='MYR', pre='', lang='en', ac=AC, sb=SB, pay=PAY, checkout=CHECKOUT,
-            where=('Malaysia', '马来西亚'), msg=dict(sb_m=SB_M, sb_y=SB_Y, **AC_MSG))
-SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', ac=AC_SG, sb=SB_SG, pay=PAY_SG,
-            checkout=CHECKOUT.replace("'MYR'", "'SGD'"), where=('Singapore', '新加坡'),
-            msg=dict(
-                ac_m=Z(f"Hi, I'm in Singapore. I'd like to join the TCM Academy Monthly plan (S${AC_SG['m']}/month).", f"你好，我在新加坡，想报名 TCM 学院月付配套（每月 S${AC_SG['m']}）。"),
-                ac_y=Z(f"Hi, I'm in Singapore. I'd like to join the TCM Academy Annual plan (S${AC_SG['ytotal']}/year) and unlock all courses.", f"你好，我在新加坡，想报名 TCM 学院年付配套（每年 S${AC_SG['ytotal']}），马上解锁全部课程。"),
-                mc=Z(f"Hi, I'm in Singapore. I'd like to join the TCM Masterclass (S${AC_SG['mc']}). Please share the class dates and venue in Singapore.", f"你好，我在新加坡，想报名 TCM 大师班（S${AC_SG['mc']}），请告诉我在新加坡的上课日期和地点。"),
-                sb_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, monthly plan (S${SB_SG['m']}/month).", f"你好，我在新加坡，想订阅 Scan Buddy 月付配套（每月 S${SB_SG['m']}）。"),
-                sb_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, yearly plan (S${SB_SG['yf']}/year).", f"你好，我在新加坡，想订阅 Scan Buddy 年付配套（每年 S${SB_SG['yf']}）。")))
+MY = Region(key='my', cur='RM', iso='MYR', pre='', lang='en', acad=ACAD, mc=MC, sb=SB, pay=_links(PAY), checkout=CHECKOUT,
+            msg=dict(_acad_msgs('RM', ACAD, MC), sb_m=SB_M, sb_y=SB_Y))
+SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', acad=ACAD_SG, mc=MC_SG, sb=SB_SG, pay=_links(PAY_SG),
+            checkout=CHECKOUT.replace("'MYR'", "'SGD'"),
+            msg=dict(_acad_msgs('S$', ACAD_SG, MC_SG, sg=True),
+                     sb_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, monthly plan (S${SB_SG['m']}/month).", f"你好，我在新加坡，想订阅 Scan Buddy 月付配套（每月 S${SB_SG['m']}）。"),
+                     sb_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, yearly plan (S${SB_SG['yf']}/year).", f"你好，我在新加坡，想订阅 Scan Buddy 年付配套（每年 S${SB_SG['yf']}）。")))
 
 
 def guarantee(subject=''):
-    steps = [Z('Join every session', '每堂课都参与'), Z('Do the practice tasks', '完成练习任务'), Z('Still stuck? Free retake or 1-to-1 coaching', '还是不会？免费重上或一对一辅导')]
+    steps = [Z('Join both Masterclass classes', '大师班两堂课都出席'), Z('Do the practice tasks', '完成练习任务'), Z('Still stuck? Free retake or 1-to-1 coaching', '还是不会？免费重上或一对一辅导')]
     li = ''.join(f'<li><b>{i}</b><span>{esc(t)}</span></li>' for i, t in enumerate(steps, 1))
-    if subject == 'lessons':   # plans page: the promise belongs to the Masterclass; Monthly and Annual are cancel-anytime
-        lede = Z('Choose the Masterclass and we stay with you until you can do it. Attend both offline classes and do the practice tasks; if you still cannot do it yourself, we arrange a free retake or one-to-one coaching with a trainer. The Monthly and Annual plans have no lock-in: cancel anytime.',
-                 '选择大师班，我们陪你到学会为止。出席两堂线下课、完成练习，如果还是没办法自己做出来，我们会安排免费重上，或由导师一对一辅导。月付和年付配套没有绑约，随时可以取消。')
+    if subject == 'lessons':   # the plans page: the promise belongs to the Masterclass; the monthly plan is cancel-anytime
+        lede = Z('Choose the Masterclass and we stay with you until you can do it. Attend both classes and do the practice tasks; if you still cannot do it yourself, we arrange a free retake or one-to-one coaching with a trainer. AI Academy Monthly has no lock-in: cancel anytime.',
+                 '选择大师班，我们陪你到学会为止。两堂课都出席、完成练习，如果还是没办法自己做出来，我们会安排免费重上，或由导师一对一辅导。AI 学院月付没有绑约，随时可以取消。')
     else:
-        lede = Z('We are confident in how we teach. Join the Masterclass, attend both offline classes and do the practice tasks. If you still cannot do it yourself, we arrange a free retake or one-to-one coaching with a trainer, until you can.',
-                 '我们对自己的教学有信心。报名大师班，出席两堂线下课、完成练习，如果你还是没办法自己做出来，我们会安排免费重上，或由导师一对一辅导，直到你学会为止。')
+        lede = Z('We are confident in how we teach. Join the Masterclass, attend both classes and do the practice tasks. If you still cannot do it yourself, we arrange a free retake or one-to-one coaching with a trainer, until you can.',
+                 '我们对自己的教学有信心。报名大师班，两堂课都出席、完成练习，如果你还是没办法自己做出来，我们会安排免费重上，或由导师一对一辅导，直到你学会为止。')
     return f'''    <section class="tile tile-dark" id="guarantee">
       <div class="promise" data-rv>
         <div class="promise-seal" aria-hidden="true"><b>100%</b><span>{esc(Z('Learn it', '保证学会'))}</span></div>
         <div class="promise-body">
-          <div class="eyebrow">{esc(Z('Our promise', '我们的承诺'))}</div>
+          <div class="eyebrow">{esc(Z('Masterclass promise', '大师班的承诺'))}</div>
           <h2 class="h2">{esc(Z('Cannot learn it?', '学不会？'))} <span class="accent">{esc(Z('We teach you again.', '我们再教到你会。'))}</span></h2>
           <p class="lede">{esc(lede)}</p>
           <ol class="promise-steps">{li}</ol>
-          <p class="promise-terms">{esc(Z('Terms apply.', '须符合条款。'))} <a href="/terms#promise">{esc(Z('See the terms', '查看条款'))}</a></p>
+          <p class="promise-terms">{esc(Z('For Masterclass students. Terms apply.', '适用于大师班学员，须符合条款。'))} <a href="/terms#promise">{esc(Z('See the terms', '查看条款'))}</a></p>
         </div>
       </div>
     </section>'''
@@ -305,6 +295,7 @@ YP_ART = {
     'video': '<rect x="7" y="24" width="36" height="26" rx="6"/><path d="M43 33l14-8v24l-14-8"/><circle class="yp-a" cx="17" cy="14" r="6"/><circle class="yp-a" cx="33" cy="13" r="7"/><circle class="yp-r" cx="16" cy="33" r="3"/><path d="M24 42h11"/>',
     'chat': '<path d="M12 10h26a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H24l-9 8v-8h-3a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z"/><path class="yp-a" d="M34 40h-4l4-4h4a8 8 0 0 0 8-8v-4h6a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-1v7l-8-7h-5z"/><path d="M16 22h.01M25 22h.01M34 22h.01"/>',
     'live': '<rect x="8" y="18" width="48" height="30" rx="6"/><path class="yp-a" d="M27 26l13 7-13 7z"/><path d="M22 56h20M32 48v8"/><circle class="yp-r" cx="49" cy="9" r="3.5"/><path d="M41 4a11 11 0 0 0 0 10M57 4a11 11 0 0 1 0 10"/>',
+    'shield': '<path d="M32 6l20 8v15c0 14-9 23-20 29C21 52 12 43 12 29V14z"/><path class="yp-a" d="M22 31l8 8 13-15"/>',
     'megaphone': '<path d="M9 28v9a3 3 0 0 0 3 3h8l20 11V14L20 25h-8a3 3 0 0 0-3 3z"/><path class="yp-a" d="M19 40l3 13h8l-3-9z"/><path d="M47 25a9 9 0 0 1 0 15M53 18a18 18 0 0 1 0 29"/>',
 }
 # The stand samples in the showcase (deploy/assets/sb/sb-stand-*.webp, 640x802). They are mockups: the middle of each
@@ -317,23 +308,29 @@ SB_STANDS = [('food', Z('F&B', '餐饮'), Z('Sample Scan Buddy table QR stand fo
 
 
 def sb_bonus_text(rg=None):
-    """English/Chinese strings for the yearly bonuses, for this edition. Singapore: the shoot is by arrangement
-    (no free on-site promise there), and no ringgit or Malaysian place names."""
+    """English/Chinese strings for the yearly bonuses, for this edition. Malaysia: five bonuses, including the shop
+    video shoot and its promotion. Singapore has no shop video shoot service, so it never mentions a shoot or video
+    promotion: its three bonuses are the 5 table QR stands, the WhatsApp Community and the live training."""
     rg = rg or MY
-    shoot = (Z('A 30–60 second vertical video, filmed within 1 month of payment. Free on-site in KL and Selangor; other areas by arrangement.',
-               '30–60 秒竖版短视频，付款后 1 个月内拍摄。吉隆坡和雪兰莪免费上门，其他地区另行安排。') if rg is MY else
-             Z('A 30–60 second vertical video. Shoots in Singapore are by arrangement with our team.',
-               '30–60 秒竖版短视频。新加坡的拍摄由我们的团队和你另行安排。'))
+    chat = ('chat', Z("Yearly members' WhatsApp Community", '年付会员 WhatsApp 社群'), Z('Hear about new features first and get invited to our livestreams.', '新功能抢先知道，直播也会第一时间通知你。'))
+    live = ('live', Z('Live training sessions', '直播教学'), Z('Livestream guides that show you how to get more out of Scan Buddy.', '直播一步步教你，把 Scan Buddy 用得更好。'))
+    stand = ('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。'))
+    if rg is MY:
+        items = [chat, live, stand,
+                 ('video', Z('Free professional shop video shoot', '免费专业拍摄店铺视频'),
+                  Z('A 30–60 second vertical video, filmed within 1 month of payment. Free on-site in KL and Selangor; other areas by arrangement.',
+                    '30–60 秒竖版短视频，付款后 1 个月内拍摄。吉隆坡和雪兰莪免费上门，其他地区另行安排。')),
+                 ('megaphone', Z('Free video promotion', '免费帮你推广视频'), Z("TCM posts and boosts your shop video on TCM's Facebook, Instagram and TikTok.", 'TCM 把你的店铺视频发到 TCM 的 Facebook、Instagram 和 TikTok，并投放推广。'))]
+        note = Z('For the yearly plan only. Promotion helps more people see your shop; views and sales are not guaranteed.', '只限年付配套。推广能让更多人看到你的店，但不保证观看量或营业额。')
+    else:
+        items = [stand, chat, live]
+        note = Z('For the yearly plan only, on top of every Scan Buddy feature.', '只限年付配套，在 Scan Buddy 全部功能之外另外送。')
     return dict(
         all=Z('Everything in Monthly', '包含月付配套的全部功能'),
         best=Z('Best value', '最划算'),
         h=Z('Yearly bonuses', '年付专属福利'),
-        items=[('chat', Z("Yearly members' WhatsApp Community", '年付会员 WhatsApp 社群'), Z('Hear about new features first and get invited to our livestreams.', '新功能抢先知道，直播也会第一时间通知你。')),
-               ('live', Z('Live training sessions', '直播教学'), Z('Livestream guides that show you how to get more out of Scan Buddy.', '直播一步步教你，把 Scan Buddy 用得更好。')),
-               ('stand', Z('5 table QR stands, free', '免费送 5 个桌面二维码立牌'), Z('Designed for your industry, ready for your tables and counter.', '按你的行业设计，摆在桌上和柜台，顾客一扫就行。')),
-               ('video', Z('Free professional shop video shoot', '免费专业拍摄店铺视频') if rg is MY else Z('Professional shop video shoot', '专业拍摄店铺视频'), shoot),
-               ('megaphone', Z('Free video promotion', '免费帮你推广视频'), Z("TCM posts and boosts your shop video on TCM's Facebook, Instagram and TikTok.", 'TCM 把你的店铺视频发到 TCM 的 Facebook、Instagram 和 TikTok，并投放推广。'))],
-        note=Z('For the yearly plan only. Promotion helps more people see your shop; views and sales are not guaranteed.', '只限年付配套。推广能让更多人看到你的店，但不保证观看量或营业额。'),
+        items=items,
+        note=note,
         pk=Z('Yearly plan only', '年付专属'),
         sh=Z('Free with yearly: 5 table QR stands', '年付免费送 5 个桌面二维码立牌'),
         ss=Z('Designed for your industry: beauty, F&B, auto service, massage or retail.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。'),
@@ -389,7 +386,7 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
     rg = rg or MY
     href = rg.link(pay, msg)
     track = rg.track(pay)
-    secure = _secure(rg, pay) if rg.pay.get(pay) or rg is not MY or pay in AC_KEYS else ''
+    secure = _secure(rg, pay) if rg.pay.get(pay) or rg is not MY else ''
     fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
     rib = f'<span class="plan-rib">{STAR}{esc(ribbon)}</span>' if ribbon else ''
     return f'''<div class="plan{' plan-best' if best else ''}{' ' + cls if cls else ''}" data-rv>{rib}
@@ -401,97 +398,40 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
           </div>'''
 
 
-AC_KEYS = ('ac_m', 'ac_y', 'mc')   # payment keys of the three public academy plans, in card order
-AC_PAY_NAMES = {'ac_m': ('the Monthly plan', '月付配套'), 'ac_y': ('the Annual plan', '年付配套'), 'mc': ('the Masterclass', '大师班')}
-
-
-def ac_pay(rg):
-    """How the academy plans are paid in this edition: (English, Chinese) sentence parts naming the plans with card checkout,
-    or None when every academy plan has a Stripe link (all card) or none has (all WhatsApp)."""
-    card = [k for k in AC_KEYS if rg.pay.get(k)]
-    if not card or len(card) == len(AC_KEYS):
-        return None
-    def join(names, sep, last):
-        return names[0] if len(names) == 1 else sep.join(names[:-1]) + last + names[-1]
-    en = join([AC_PAY_NAMES[k][0] for k in card], ', ', ' and ')
-    zh = join([AC_PAY_NAMES[k][1] for k in card], '、', '和')
-    return en[0].upper() + en[1:] + (' is' if len(card) == 1 else ' are'), zh
-
-
-def ac_all_card(rg):
-    return all(rg.pay.get(k) for k in AC_KEYS)
-
-
-def join_steps(rg=None):
-    """The three steps under the academy plan cards: choose, pay, sign in to the academy."""
+def join_steps(product, rg=None):
     rg = rg or MY
-    s_en, s_zh = (', in S$', '，以新币计算') if rg is SG else ('', '')
-    if ac_all_card(rg):
-        pay = (Z('Pay by card', '刷卡付款'), Z('Credit or debit card, processed securely by Stripe' + s_en + '.', '信用卡或扣账卡，由 Stripe 安全处理' + s_zh + '。'))
-    elif ac_pay(rg):
-        en, zh = ac_pay(rg)
-        pay = (Z('Pay by card or on WhatsApp', '刷卡或通过 WhatsApp 付款'),
-               Z(en + ' paid by card through Stripe' + s_en + '. For the other plans, the button opens WhatsApp and our team arranges payment with you.',
-                 zh + '通过 Stripe 刷卡付款' + s_zh + '。其他配套的按钮会打开 WhatsApp，由我们的团队和你安排付款。'))
-    else:
-        pay = (Z('Pay on WhatsApp', '通过 WhatsApp 付款'), Z('The button opens WhatsApp with your plan already written, and our team arranges payment with you' + s_en + '.', '按钮会打开 WhatsApp，配套内容已经帮你写好，由我们的团队和你安排付款' + s_zh + '。'))
-    rows = [(Z('Choose your plan', '选择配套'), Z('Monthly, Annual or Masterclass. Tap the button on the plan you want.', '月付、年付或大师班，点击你要的配套按钮。')),
-            pay,
-            (Z('Sign in to the academy', '登入学院'),
-             Z('Go to ' + ACADEMY_HOST + ' and sign in with the email you paid with (paid on WhatsApp? use the email you gave our team). We email you a 6-digit sign-in code, so there is no password to remember. Annual and Masterclass students also get their Scan Buddy invitation.',
-               '前往 ' + ACADEMY_HOST + '，用你付款时的电邮登入（通过 WhatsApp 付款的，请用你给我们团队的电邮）。我们会把 6 位数登入码发到你的电邮，不用记密码。年付和大师班学员还会收到 Scan Buddy 邀请。'))]
+    rows = [(Z('Choose your plan', '选择配套'), Z('Monthly or yearly. Tap the button on the plan you want.', '月付或年付，点击你要的配套按钮。')),
+            (Z('Pay by card', '刷卡付款'), Z('Credit or debit card, processed securely by Stripe.', '信用卡或扣账卡，由 Stripe 安全处理。')),
+            (Z('Get your invite code', '领取邀请码'), Z('Your Scan Buddy invite code appears on screen right after payment. We also WhatsApp you within one working day to get you started.', '付款后，Scan Buddy 邀请码马上显示在画面上。我们也会在一个工作日内 WhatsApp 你，帮你开始。'))]
+    if rg is SG and rg.pay.get('sb_m') and rg.pay.get('sb_y'):
+        rows[1] = (Z('Pay by card, in S$', '用新币刷卡付款'), Z('Credit or debit card, charged in Singapore dollars and processed securely by Stripe.', '信用卡或扣账卡，以新加坡元扣款，由 Stripe 安全处理。'))
     li = ''.join(f'<li data-rv><b>{i}</b><div><strong>{esc(t)}</strong><span>{esc(d)}</span></div></li>' for i, (t, d) in enumerate(rows, 1))
     return f'<ol class="join">{li}</ol>'
 
 
-def plans_terms(rg, privacy=False, academy=False):
-    """The small line under the plan cards: how payment works, Terms, and the customer portal.
-    academy: the line sits under the academy plans (Monthly, Annual, Masterclass), where some plans may still be paid on WhatsApp."""
+def plans_terms(rg, privacy=False, keys=('sb_m', 'sb_y')):
+    """The small line under the plan cards: how payment works, Terms, and the customer portal once Stripe is live.
+    keys: the plans on those cards. While one of them has no payment link, the line says its button opens WhatsApp."""
     pv = f' · <a href="/privacy">{esc(Z("Privacy", "隐私"))}</a>' if privacy else ''
-    terms = f'<a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}'
+    sg = rg is SG
+    live = [k for k in keys if rg.pay.get(k)]
     portal = f' · <a href="{PORTAL}" target="_blank" rel="noopener">{esc(Z("Manage my subscription", "管理我的订阅"))}</a>'
-    cur_en, cur_zh = ('Prices in Singapore dollars · ', '价格以新加坡元计算 · ') if rg is SG else ('', '')
-    if academy and not ac_all_card(rg):
-        if ac_pay(rg):
-            en, zh = ac_pay(rg)
-            lead = Z(cur_en + en + ' paid by card through Stripe · The other buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·',
-                     cur_zh + zh + '通过 Stripe 刷卡付款 · 其他按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·')
-            return f'<p class="plans-terms" data-rv>{esc(lead)} {terms}{portal}</p>'
-        lead = Z(cur_en + 'The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', cur_zh + '按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·')
-        return f'<p class="plans-terms" data-rv>{esc(lead)} {terms}</p>'
-    if rg is MY or rg.paid:
-        lead = Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·') if rg is MY else Z('Secure payment by Stripe, in Singapore dollars · Cancel subscriptions anytime ·', '由 Stripe 安全付款，以新加坡元计算 · 订阅随时可取消 ·')
-        return f'<p class="plans-terms" data-rv>{esc(lead)} {terms}{portal}</p>'
-    lead = Z('Prices in Singapore dollars · The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·')
-    return f'<p class="plans-terms" data-rv>{esc(lead)} {terms}</p>'
-
-
-SB_REFERRAL_URL = 'https://scan.topcreationmedia.com/merchant/referral'   # the merchant's own referral link (sign-in first)
-
-
-def sb_refer_html(t):
-    """Wide referral banner under the Scan Buddy plan cards: refer a shop to the yearly plan, get one more year free.
-    TCM gradient with a red outline. t: title, body, eg, btn (already in the page language)."""
-    return f'''<div class="sb-refer" data-rv data-testid="sb-refer">
-          <span class="sb-refer-ic" aria-hidden="true">{icon('gift')}</span>
-          <div class="sb-refer-tx"><b>{esc(t['title'])}</b><span>{esc(t['body'])}</span><small>{esc(t['eg'])}</small></div>
-          <a class="btn btn-sm" href="{SB_REFERRAL_URL}" target="_blank" rel="noopener">{esc(t['btn'])}</a>
-        </div>'''
-
-
-def sb_refer_text(rg):
-    c, y = rg.cur, rg.sb['yf']
-    return dict(title=Z('Refer a shop to Yearly, get 2 months free', '推荐朋友订阅年付，你免费多用 2 个月'),
-                body=Z(f'Already using Scan Buddy? Every shop owner you refer who subscribes to the {c}{y} yearly plan gives you 2 more months of Scan Buddy, free. Refer more shops, get more months. Your referral link is in your Scan Buddy portal.',
-                       f'已经在用 Scan Buddy？你推荐的老板每订阅一个 {c}{y} 年付配套，你的 Scan Buddy 就免费多用 2 个月。推荐越多，送越多。推荐链接在你的 Scan Buddy 商家后台。'),
-                eg=Z('Example: Shop A refers Shops B and C. Both subscribe yearly, Shop A gets 4 months free.', '例子：A 店推荐了 B 店和 C 店，两家都订阅年付，A 店就免费多用 4 个月。'),
-                btn=Z('Get my referral link', '拿我的推荐链接'))
+    if len(live) == len(keys):
+        lead = Z('Secure payment by Stripe, in Singapore dollars · Cancel subscriptions anytime ·', '由 Stripe 安全付款，以新加坡元计算 · 订阅随时可取消 ·') if sg else Z('Secure payment by Stripe · Cancel subscriptions anytime ·', '由 Stripe 安全付款 · 订阅随时可取消 ·')
+    elif live:
+        lead = (Z('Prices in Singapore dollars · Some buttons pay by card through Stripe · The others open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 部分按钮通过 Stripe 刷卡付款 · 其他按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·') if sg else
+                Z('Some buttons pay by card through Stripe · The others open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '部分按钮通过 Stripe 刷卡付款 · 其他按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·'))
+    else:
+        portal = ''
+        lead = (Z('Prices in Singapore dollars · The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·') if sg else
+                Z('The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·'))
+    return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}{portal}</p>'
 
 
 def sb_plans_inner(rg, swap=False):
     """Everything inside the Scan Buddy plans section: heading, the big per-month price, the plan cards and the
     lines under them. swap: the Singapore version carried (inert) on a Malaysian page, for site.js to swap in."""
-    SB = rg.sb
+    SB, A = rg.sb, rg.acad
     # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens SB_REGISTER_URL; regenerate it if the link changes.
     qr = '<img src="/assets/scanbuddy-qr.svg" alt="' + esc(Z('QR code that opens Scan Buddy', '打开 Scan Buddy 的二维码')) + '" width="132" height="132" loading="lazy">'
     feats = [Z('Google and Facebook reviews', 'Google 和 Facebook 评价'), Z('Dianping (大众点评) reviews', '大众点评评价'), Z('Xiaohongshu posts', '小红书笔记'),
@@ -510,14 +450,13 @@ def sb_plans_inner(rg, swap=False):
         sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay yearly to pay less and get the yearly bonuses.', '两个配套都包含全部功能。年付更省，还有年付专属福利。')))
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', rg=rg)
                  + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', **yearly, rg=rg))
-    inc = ac_sb_line(rg)
+    inc = Z('AI Academy Yearly includes 12 months of Scan Buddy and every course: ' + rg.cur + A['ytotal'] + ' a year.', 'AI 学院年付已包含 12 个月 Scan Buddy 和全部课程：每年 ' + rg.cur + A['ytotal'] + '。')
     return f'''{sb_sg_note() if swap else ''}
         {sec_head}
         {sb_value(rg, count=not swap)}
-        <div class="plans plans-y seq">
+        <div class="plans plans-y">
           {cards}
         </div>
-        {sb_refer_html(sb_refer_text(rg))}
         {plans_terms(rg)}
         <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>
@@ -525,8 +464,8 @@ def sb_plans_inner(rg, swap=False):
           <a class="btn btn-ghost btn-sm" href="{SB_REGISTER_URL}" target="_blank" rel="noopener">{esc(Z('Register your shop', '登记你的店'))}</a>
         </div>
         <div class="offer"{'' if swap else ' data-rv'}>
-          <div><b>{esc(Z('Want the courses too?', '也想学课程？'))}</b><span>{esc(inc)}</span></div>
-          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership#plans">{esc(Z('See academy plans', '查看学院配套'))}</a>
+          <div><b>{esc(Z('Want the courses too?', '也想上课？'))}</b><span>{esc(inc)}</span></div>
+          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">{esc(Z('See the AI Academy plans', '了解 AI 学院配套'))}</a>
         </div>'''
 
 
@@ -545,43 +484,15 @@ def tool_extra(key):
     return sb_plans() if key == 'scan-buddy' else av_samples()
 
 
-# ------------------------------------------------ TCM Academy plans: Monthly, Annual, Masterclass
-AC_NAMES = dict(ac_m=Z('TCM Academy Monthly', 'TCM 学院月付'), ac_y=Z('TCM Academy Annual', 'TCM 学院年付'), mc=Z('TCM Masterclass', 'TCM 大师班'))
-AC_LIVE = Z('Monthly Live & Q&A', '每月直播与问答')
-AC_LANG = Z('Multilingual courses: 华文 · English · Bahasa Melayu', '多语言课程：华文 · English · Bahasa Melayu')
-AC_M_FEATS = [Z('Progressive course unlock: new stages open month by month', '课程逐步解锁：每月开放新的课程阶段'), AC_LIVE, AC_LANG, Z('Learning materials', '学习资料')]
-AC_Y_FEATS = [Z('Instant full course access', '马上开放全部课程'), Z('All course replays', '全部课程回放'), AC_LIVE, AC_LANG,
-              Z('All eligible learning materials', '所有适用的学习资料'), Z('12 months complimentary Scan Buddy', '免费使用 Scan Buddy 12 个月')]
-AC_NO_SB = Z('No Scan Buddy', '不含 Scan Buddy')
-
-
-def mc_where(rg):
-    """'2 offline classes within one month, held in Malaysia' (or Singapore): each edition's students are taught in their own country."""
-    en, zh = rg.where
-    return Z('2 offline classes within one month, held in ' + en, '一个月内 2 堂线下课，在' + zh + '上课')
-
-
-def mc_feats(rg):
-    return [mc_where(rg), Z('6 months full course access', '6 个月全部课程开放'), AC_LIVE, Z('All eligible course materials', '所有适用的课程资料'),
-            Z('6 months complimentary Scan Buddy', '免费使用 Scan Buddy 6 个月')]
-
-
-def ac_save(rg):
-    """'Save RM500': the Annual plan against 12 monthly payments."""
-    return Z('Save ' + rg.cur + rg.ac['save'], '省 ' + rg.cur + rg.ac['save'])
-
-
-def zh_of(en):
-    """The Chinese registered with Z() for an English text, to build a longer Chinese sentence from it."""
-    from insights import PAIRS
-    return PAIRS[' '.join(en.split())]
-
-
-def ac_sb_line(rg):
-    """One sentence for the Scan Buddy pages: which academy plans include Scan Buddy, and for how long."""
-    A, c = rg.ac, rg.cur
-    return Z('Scan Buddy is included free with the TCM Academy Annual plan (12 months, ' + c + A['ytotal'] + ' a year) and the TCM Masterclass (6 months, ' + c + A['mc'] + ', one payment).',
-             'TCM 学院年付配套（每年 ' + c + A['ytotal'] + '）包含 12 个月免费 Scan Buddy；TCM 大师班（' + c + A['mc'] + '，一次付清）包含 6 个月。')
+# ------------------------------------------------ AI Academy: Monthly, Yearly and the Masterclass
+CMP_IC = {
+    'tool': '<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/>',
+    'play': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+    'live': '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.6 4.6a10.5 10.5 0 000 14.8M19.4 4.6a10.5 10.5 0 010 14.8"/>',
+    'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    'class': '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>',
+    'guide': '<path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><path d="M9.2 11l2 2 3.6-3.8"/>',
+}
 
 
 def _secure(rg, pay, cls=''):
@@ -594,169 +505,220 @@ def _btn(rg, pay, label, cls):
     return f'<a class="btn {cls}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a>'
 
 
-def plan_cards(rg):
-    """Monthly, Annual (the best value, in the middle) and Masterclass side by side."""
-    A = rg.ac
-    no_sb = f'<p class="pc-not">{esc(AC_NO_SB)}</p>'
-    monthly = price_plan(Z('Monthly', '月付'), A['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), AC_M_FEATS, rg.msg['ac_m'],
-                         Z('Start monthly', '开始月付'), pay='ac_m', cls='pc pc-m', rg=rg, extra=no_sb,
-                         lead=Z('Start small: new course stages unlock as you keep paying, month by month.', '轻松开始：持续付款，新的课程阶段就逐月解锁。'))
-    annual = price_plan(Z('Annual', '年付'), A['ytotal'], Z('/year', '/年'), esc(Z('Billed yearly. 12 monthly payments would be ' + rg.cur + A['full'] + '.', '按年付款。12 次月付合计 ' + rg.cur + A['full'] + '。')),
-                        AC_Y_FEATS, rg.msg['ac_y'], Z('Unlock all courses', '马上解锁全部课程'), flag=ac_save(rg), best=True, ribbon=Z('Best value', '最划算'),
-                        pay='ac_y', cls='pc pc-y', rg=rg, lead=Z('Unlock all courses instantly.', '马上解锁全部课程。'))
-    master = price_plan(Z('Masterclass', '大师班'), A['mc'], Z('one-time', '一次付清'), esc(Z('One payment. 6 months of full access.', '一次付清，6 个月全部课程开放。')), mc_feats(rg), rg.msg['mc'],
-                        Z('Join the Masterclass', '报名大师班'), flag=Z('In person', '线下上课'), pay='mc', cls='plan-live pc pc-mc', rg=rg,
-                        lead=Z('Learn in person with a trainer, then keep going online.', '跟着导师线下上课，之后继续线上学习。'))
-    return f'''<div class="plans three">
+def acad_text(rg):
+    """Every sentence of the three AI Academy plans, for this edition (currency and numbers from rg)."""
+    A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
+    n, last = A['stages'], A['stages'] + 1
+    return dict(
+        m_lead=Z('Start small. A new stage of courses opens with every month you pay.', '轻松开始。每成功付款 1 个月，就解锁下一阶段的课程。'),
+        m_note=Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。'),
+        m_flag=Z('Cancel anytime', '随时取消'),
+        m_feats=[Z('Each paid month unlocks the next stage of courses', '每成功付款 1 个月，解锁下一阶段课程'),
+                 Z(f'From month {last}, every course is open', f'第 {last} 个月起，全部课程开放'),
+                 Z('Monthly live class with Q&A', '每月一堂直播课与问答'),
+                 Z('Free previews of the stages still locked', '未解锁的阶段可以免费试看')],
+        m_not=Z('Scan Buddy is not included.', '不包含 Scan Buddy。'),
+        m_btn=Z('Join monthly', '报名月付'),
+        stg_h=Z('How the courses unlock', '课程怎么解锁'),
+        stg_m=lambda i: Z(f'Month {i}', f'第 {i} 个月'), stg_s=lambda i: Z(f'Stage {i}', f'第 {i} 阶段'),
+        stg_all=Z(f'Month {last} onwards', f'第 {last} 个月起'), stg_all_s=Z('All', '全部'),
+        y_lead=Z('Every course open from day one, plus Scan Buddy for your shop.', '第一天就开放全部课程，再加上给店铺用的 Scan Buddy。'),
+        y_note=Z(f"About {c}{A['per']} a month. 12 monthly payments would be {c}{A['full']}.", f"约每月 {c}{A['per']}。12 次月付合计 {c}{A['full']}。"),
+        y_flag=Z(f"Save {c}{A['save']}", f"省 {c}{A['save']}"),
+        y_best=Z('Best value', '最划算'),
+        y_feats=[Z('Every course unlocked from day one', '第一天就解锁全部课程'), Z('New courses included as they are released', '新课程推出后也包含在内'), Z('Monthly live class with Q&A', '每月一堂直播课与问答')],
+        y_bonus=dict(h=Z('Yearly bonus', '年付专属福利'),
+                     items=[('stand', Z('12 months of Scan Buddy included', '已包含 12 个月 Scan Buddy'), Z(f'Scan Buddy alone is {sby} a year. With AI Academy Yearly you do not pay for it.', f'Scan Buddy 单独订阅是每年 {sby}，报名 AI 学院年付就不用另外付。')),
+                            ('live', Z('No waiting for stages', '不用等阶段解锁'), Z('Monthly members unlock one stage a month. Yearly members get every course on the day they join.', '月付会员每月解锁一个阶段，年付会员报名当天就能看全部课程。'))],
+                     note=Z('Scan Buddy runs for the same 12 months as your yearly plan.', 'Scan Buddy 的使用期与你的年付配套相同，共 12 个月。')),
+        y_btn=Z('Join yearly', '报名年付'),
+        c_lead=Z(f"{M['classes']} classes in a room with a trainer, then {M['months']} months online.", f"{M['classes']} 堂课和导师面对面，接着 {M['months']} 个月线上学习。"),
+        c_unit=Z('one payment', '一次付清'),
+        c_note=Z(f"One month of in-person classes. {M['months']} months of access.", f"线下上课 1 个月，使用期 {M['months']} 个月。"),
+        c_flag=Z('In person', '线下上课'),
+        c_feats=[Z(f"{M['classes']} in-person classes of {M['hours']} hours each, within one month", f"1 个月内 {M['classes']} 堂线下课，每堂 {M['hours']} 小时"),
+                 Z(f"{M['months']} months of online Academy access: all courses, new courses and replays", f"{M['months']} 个月线上学院使用期：全部课程、新课程和回放"),
+                 Z(f"A monthly livestream just for Masterclass students, during your {M['months']} months", f"{M['months']} 个月内，每月一场大师班学员专属直播")],
+        c_bonus=dict(h=Z('Included with the Masterclass', '大师班已包含'),
+                     items=[('stand', Z(f"{M['months']} months of Scan Buddy included", f"已包含 {M['months']} 个月 Scan Buddy"), Z(f"Scan Buddy alone is {c}{rg.sb['m']} a month. With the Masterclass you do not pay for it.", f"Scan Buddy 单独订阅是每月 {c}{rg.sb['m']}，报名大师班就不用另外付。")),
+                            ('shield', Z('Learning promise', '学会保证'), Z('Attended both classes, did the practice tasks and still cannot do it? Free retake or 1-to-1 coaching.', '两堂课都出席、练习也做了，还是不会？免费重上或一对一辅导。'))],
+                     note=Z('The learning promise has conditions. See the Terms.', '学会保证须符合条件，详情请看条款。')),
+        c_renew=Z(f"After {M['months']} months: renewal is available for Masterclass members (a {M['months']}-month extension). Ask us.", f"{M['months']} 个月后：大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。"),
+        c_when=Z('Class dates and venue are confirmed with you on WhatsApp before you pay.', '上课日期和地点会在你付款前通过 WhatsApp 和你确认。'),
+        c_btn=Z('Join the Masterclass', '报名大师班'),
+    )
+
+
+def stage_strip(rg, t):
+    """Monthly plan: the progressive unlock as a small picture. One stage per paid month, then everything."""
+    n = rg.acad['stages']
+    li = ''.join(f'<li><b>{i}</b><span>{esc(t["stg_s"](i))}</span></li>' for i in range(1, n + 1))
+    last = f'<li class="stg-all"><b>{n + 1}+</b><span>{esc(t["stg_all_s"])}</span></li>'
+    aria = esc(Z(f'Months 1 to {n} unlock one stage each. From month {n + 1}, every course is open.', f'第 1 至第 {n} 个月每月解锁一个阶段。第 {n + 1} 个月起，全部课程开放。'))
+    return f'<div class="stg"><p class="stg-h">{esc(t["stg_h"])}</p><ol class="stg-l" aria-label="{aria}">{li}{last}</ol><p class="stg-k">{esc(Z(f"The number is the paid month. From month {n + 1}, every course is open.", f"数字是已付款的月份。第 {n + 1} 个月起，全部课程开放。"))}</p></div>'
+
+
+def acad_cards(rg=None):
+    """AI Academy Monthly, AI Academy Yearly (best value, with the gold bonus box) and the Masterclass, side by side."""
+    rg = rg or MY
+    A, M, t = rg.acad, rg.mc, acad_text(rg)
+    def card(key, cls, name, flag, lead, price, unit, note, body, pay, label, kind, rib=''):
+        r = f'<span class="plan-rib">{STAR}{esc(rib)}</span>' if rib else ''
+        return f'''<div class="plan ap ap-{key}{' ' + cls if cls else ''}" data-plan="{key}" data-rv>{r}
+            <div class="plan-top"><span class="plan-name">{esc(name)}</span><span class="plan-flag">{esc(flag)}</span></div>
+            <p class="pc-for">{esc(lead)}</p>
+            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <p class="plan-note">{esc(note)}</p>
+            {body}
+            {_btn(rg, pay, label, kind)}{_secure(rg, pay)}
+          </div>'''
+    monthly = card('acad_m', '', ACAD_NAME_M, t['m_flag'], t['m_lead'], A['m'], Z('/month', '/月'), t['m_note'],
+                   stage_strip(rg, t) + ticks(t['m_feats']) + f'<p class="pc-not">{esc(t["m_not"])}</p>', 'acad_m', t['m_btn'], 'btn-ghost')
+    yearly = card('acad_y', 'plan-best plan-y', ACAD_NAME_Y, t['y_flag'], t['y_lead'], A['ytotal'], Z('/year', '/年'), t['y_note'],
+                  ticks(t['y_feats']) + sb_bonus_html(t['y_bonus']), 'acad_y', t['y_btn'], 'btn-primary', rib=t['y_best'])
+    master = card('mc', 'plan-live', MC_NAME, t['c_flag'], t['c_lead'], M['price'], t['c_unit'], t['c_note'],
+                  ticks(t['c_feats']) + sb_bonus_html(t['c_bonus']) + f'<p class="ap-renew">{esc(t["c_renew"])}</p><p class="ap-when">{esc(t["c_when"])}</p>', 'mc', t['c_btn'], 'btn-primary')
+    return f'''<div class="plans three aps">
           {monthly}
-          {annual}
+          {yearly}
           {master}
         </div>'''
 
 
-CMP_IC = {
-    'tool': '<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/>',
-    'play': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
-    'live': '<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.6 4.6a10.5 10.5 0 000 14.8M19.4 4.6a10.5 10.5 0 010 14.8"/>',
-    'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
-    'class': '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/>',
-}
+ACAD_KEYS = ('acad_m', 'acad_y', 'mc')
 
 
 def compare_table(rg=None):
-    """Monthly, Masterclass and Annual compared. Annual sits in the highlighted right-hand column: it is the best value."""
+    """What each of the three plans includes, row by row. A cell is a tick, a dash or a short text."""
     rg = rg or MY
-    A, c = rg.ac, rg.cur
+    A, M, c = rg.acad, rg.mc, rg.cur
     def ic(k):
         return f'<svg viewBox="0 0 24 24" aria-hidden="true">{CMP_IC[k]}</svg>'
     yes = f'<span class="cx-y" role="img" aria-label="{esc(Z("Included", "包含"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
     no = f'<span class="cx-n" role="img" aria-label="{esc(Z("Not included", "不包含"))}"></span>'
-    def val(v):
-        return yes if v is True else no if v is False else f'<span class="cx-t">{esc(v)}</span>'
-    # (icon, label, Monthly, Masterclass, Annual)
     rows = [
-        ('play', Z('Course access', '课程开放'), Z('Unlocks month by month', '逐月解锁'), Z('All courses, 6 months', '全部课程，6 个月'), Z('All courses, instantly', '全部课程，马上开放')),
-        ('live', AC_LIVE, True, True, True),
-        ('doc', Z('Learning materials', '学习资料'), True, True, True),
-        ('tool', Z('Complimentary Scan Buddy', '免费 Scan Buddy'), False, Z('6 months', '6 个月'), Z('12 months', '12 个月')),
-        ('class', Z('Offline classes with a trainer', '导师线下授课'), False, Z('2 within one month', '一个月内 2 堂'), False),
+        ('play', Z('Courses', '课程'), Z('One new stage each paid month', '每付款 1 个月解锁一个阶段'), Z('All, from day one', '第一天全部开放'), Z(f"All, for {M['months']} months", f"全部开放，{M['months']} 个月")),
+        ('doc', Z('New courses', '新课程'), Z(f"From month {A['stages'] + 1}", f"第 {A['stages'] + 1} 个月起"), True, True),
+        ('live', Z('Monthly live class', '每月直播课'), True, True, Z('Monthly Masterclass live + replays', '每月大师班专属直播 + 回放')),
+        ('tool', 'Scan Buddy', False, Z('12 months', '12 个月'), Z(f"{M['months']} months", f"{M['months']} 个月")),
+        ('class', Z('In-person classes', '线下课'), False, False, Z(f"{M['classes']} classes, {M['hours']} hours each", f"{M['classes']} 堂，每堂 {M['hours']} 小时")),
+        ('guide', Z('Learning promise', '学会保证'), False, False, True),
     ]
-    def cells(a, b, d):
-        return ''.join(f'<div class="cx-cell{cl}">{val(v)}</div>' for v, cl in ((a, ''), (b, ' cx-memcell'), (d, ' cx-livecell')))
-    body = ''.join(f'<div class="cx-row{" cx-only" if [a, b, d].count(False) == 2 else ""}"><div class="cx-label"><i>{ic(k)}</i>{esc(t)}</div>{cells(a, b, d)}</div>' for k, t, a, b, d in rows)
-    for _p in (c + str(A['m']), c + A['mc'], c + A['ytotal']):
+    def cell(v, cls):
+        inner = yes if v is True else no if v is False else f'<span class="cx-t">{esc(v)}</span>'
+        return f'<div class="cx-cell{cls}">{inner}</div>'
+    body = ''.join(f'<div class="cx-row"><div class="cx-label"><i>{ic(k)}</i>{esc(l)}</div>{cell(a, "")}{cell(b, " cx-ycell")}{cell(d, " cx-livecell")}</div>' for k, l, a, b, d in rows)
+    for _p in (c + str(A['m']), c + A['ytotal'], c + M['price']):
         Z(_p, _p)   # a price is the same in Chinese
-    intro = Z('All three include the Monthly Live & Q&A. Annual unlocks every course on day one. The Masterclass adds 2 offline classes with a trainer in ' + rg.where[0] + '.',
-              '三个配套都包含每月直播与问答。年付第一天就开放全部课程。大师班多了 2 堂在' + rg.where[1] + '由导师授课的线下课。')
-    return f'''<div class="cx cx3" data-rv>
+    return f'''<div class="cx cx3 acx" data-rv>
           <div class="cx-head">
-            <div class="cx-intro"><b>{esc(Z('What is the difference?', '有什么不同？'))}</b><span>{esc(intro)}</span></div>
-            <div class="cx-col"><small>{esc(Z('Monthly', '月付'))}</small><b>{esc(Z('Step by step', '一步步来'))}</b><span>{esc(Z('Courses unlock month by month', '课程逐月解锁'))}</span></div>
-            <div class="cx-col cx-memhead"><small>{esc(Z('Masterclass', '大师班'))}</small><b>{esc(Z('In person', '线下上课'))}</b><span>{esc(Z('2 offline classes, then 6 months online', '2 堂线下课，接着 6 个月线上'))}</span></div>
-            <div class="cx-col cx-livehead"><em>{esc(Z('Best value', '最划算'))}</em><small>{esc(Z('Annual', '年付'))}</small><b>{esc(Z('Everything, instantly', '全部马上开放'))}</b><span>{esc(Z('Every course from day one, plus Scan Buddy', '第一天就开放全部课程，加上 Scan Buddy'))}</span></div>
+            <div class="cx-intro"><b>{esc(Z('What is the difference?', '有什么不同？'))}</b><span>{esc(Z('Monthly opens the courses stage by stage. Yearly opens everything at once and adds Scan Buddy. The Masterclass adds two classes with a trainer in the room.', '月付一个阶段一个阶段解锁课程。年付一次开放全部课程，还包含 Scan Buddy。大师班多了两堂和导师面对面的课。'))}</span></div>
+            <div class="cx-col"><small>{esc(Z('Monthly', '月付'))}</small><b>{esc(Z('Stage by stage', '逐步解锁'))}</b></div>
+            <div class="cx-col cx-yhead"><em>{esc(Z('Best value', '最划算'))}</em><small>{esc(Z('Yearly', '年付'))}</small><b>{esc(Z('Everything + Scan Buddy', '全部课程 + Scan Buddy'))}</b></div>
+            <div class="cx-col cx-livehead"><small>{esc(MC_NAME)}</small><b>{esc(Z('In person + online', '线下 + 线上'))}</b></div>
           </div>
           {body}
-          <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>{c}{A['m']}</b><span>{esc(Z('a month', '每月'))}</span><small>{esc(Z('cancel anytime', '随时可取消'))}</small></div><div class="cx-cell cx-memcell"><b>{c}{A['mc']}</b><span>{esc(Z('one payment', '一次付清'))}</span><small>{esc(Z('6 months of access', '6 个月课程开放'))}</small></div><div class="cx-cell cx-livecell"><b>{c}{A['ytotal']}</b><span>{esc(Z('a year', '每年'))}</span><small>{esc(ac_save(rg))}</small></div></div>
-          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell">{_btn(rg, 'ac_m', Z('Start monthly', '开始月付'), 'btn-ghost btn-sm')}</div><div class="cx-cell cx-memcell">{_btn(rg, 'mc', Z('Join the Masterclass', '报名大师班'), 'btn-ghost btn-sm')}</div><div class="cx-cell cx-livecell">{_btn(rg, 'ac_y', Z('Unlock all courses', '马上解锁全部课程'), 'btn-primary btn-sm cx-livebtn')}</div></div>
+          <div class="cx-row cx-price"><div class="cx-label">{esc(Z('Price', '价格'))}</div><div class="cx-cell"><b>{c}{A['m']}</b><span>{esc(Z('a month', '每月'))}</span></div><div class="cx-cell cx-ycell"><b>{c}{A['ytotal']}</b><span>{esc(Z('a year', '每年'))}</span></div><div class="cx-cell cx-livecell"><b>{c}{M['price']}</b><span>{esc(Z('one payment', '一次付清'))}</span></div></div>
+          <div class="cx-row cx-cta"><div class="cx-label"></div><div class="cx-cell">{_btn(rg, 'acad_m', Z('Join', '报名'), 'btn-ghost btn-sm')}</div><div class="cx-cell cx-ycell">{_btn(rg, 'acad_y', Z('Join', '报名'), 'btn-primary btn-sm')}</div><div class="cx-cell cx-livecell">{_btn(rg, 'mc', Z('Join', '报名'), 'btn-ghost btn-sm')}</div></div>
         </div>'''
 
 
-def learn_ways(rg=None):
-    """AI Academy and Marketing Academy pages: the three ways to learn, with a one-line answer to "which should I choose?"."""
+def acad_join(rg=None):
+    """Three steps from choosing a plan to getting in. Describes card checkout only for the plans that have it."""
     rg = rg or MY
-    A = rg.ac
-    def card(cls, name, flag, pick, price, unit, note, feats, cta):
-        return f'''<div class="plan pk {cls}" data-plan="{cls.split()[0][3:]}" data-rv>
-            <div class="plan-top"><span class="plan-name">{esc(name)}</span><span class="plan-flag">{esc(flag)}</span></div>
-            <p class="pk-pick">{esc(pick)}</p>
-            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
-            <p class="plan-note">{esc(note)}</p>
-            {ticks(feats)}
-            {cta}
-          </div>'''
-    mf = mc_feats(rg)
-    cards = [
-        card('pk-m', Z('Monthly', '月付'), Z('Start small', '轻松开始'), Z('Choose this to learn step by step, month by month.', '想一个月一个月慢慢学，选这个。'), A['m'], Z('/month', '/月'),
-             Z('New course stages unlock month by month. No Scan Buddy.', '课程每月逐步解锁。不含 Scan Buddy。'), AC_M_FEATS[:3],
-             _btn(rg, 'ac_m', Z('Start monthly', '开始月付'), 'btn-ghost') + _secure(rg, 'ac_m')),
-        card('pk-y plan-best', Z('Annual', '年付'), Z('Best value', '最划算'), Z('Choose this to unlock every course today.', '想今天就解锁全部课程，选这个。'), A['ytotal'], Z('/year', '/年'),
-             Z('Save ' + rg.cur + A['save'] + ' against 12 monthly payments.', '比 12 次月付省 ' + rg.cur + A['save'] + '。'), [AC_Y_FEATS[0], AC_Y_FEATS[1], AC_Y_FEATS[5]],
-             _btn(rg, 'ac_y', Z('Unlock all courses', '马上解锁全部课程'), 'btn-primary') + _secure(rg, 'ac_y')),
-        card('pk-mc plan-live', Z('Masterclass', '大师班'), Z('In person', '线下上课'), Z('Choose this to learn in person with a trainer.', '想跟着导师线下上课，选这个。'), A['mc'], Z('one-time', '一次付清'),
-             Z('One payment. 6 months of full access.', '一次付清，6 个月全部课程开放。'), [mf[0], mf[1], mf[4]],
-             _btn(rg, 'mc', Z('Join the Masterclass', '报名大师班'), 'btn-primary') + _secure(rg, 'mc')),
-    ]
+    if rg.acad_paid:
+        pay = (Z('Pay by card', '刷卡付款') if rg is MY else Z('Pay by card, in S$', '用新币刷卡付款'),
+               Z('Credit or debit card, processed securely by Stripe.', '信用卡或扣账卡，由 Stripe 安全处理。') if rg is MY else Z('Credit or debit card, charged in Singapore dollars and processed securely by Stripe.', '信用卡或扣账卡，以新加坡元扣款，由 Stripe 安全处理。'))
+        first = Z('Tap the button on the plan you want.', '点击你要的配套按钮。')
+    else:
+        pay = (Z('Confirm and pay', '确认并付款') if rg is MY else Z('Pay in Singapore dollars', '用新加坡元付款'),
+               Z('Our team confirms your plan and arranges payment with you.', '我们的团队和你确认配套，并安排付款。') if rg is MY else Z('Our team confirms your plan and arranges payment in S$ with you.', '我们的团队和你确认配套，并安排以新币付款。'))
+        first = Z('Tap the button on the plan you want. It opens WhatsApp with your plan already written.', '点击你要的配套按钮，会打开 WhatsApp，配套内容已经帮你写好。')
+    rows = [(Z('Choose your plan', '选择配套'), first), pay,
+            (Z('Get your access', '开通使用'), Z('We send your Academy login, normally within one working day. Yearly and Masterclass members also get their Scan Buddy invite code.', '我们一般会在一个工作日内发出你的学院登入资料。年付和大师班学员还会收到 Scan Buddy 邀请码。'))]
+    li = ''.join(f'<li data-rv><b>{i}</b><div><strong>{esc(a)}</strong><span>{esc(d)}</span></div></li>' for i, (a, d) in enumerate(rows, 1))
+    return f'<ol class="join">{li}</ol>'
+
+
+def learn_ways(rg=None):
+    """AI Academy and Marketing Academy pages: the three plans, with the referral offer under them."""
+    rg = rg or MY
     return f'''    <section class="tile tile-dark" id="ways">
       <div class="wrap">
-        {head(esc(Z('Which one', '哪一个')) + ' <span class="accent">' + esc(Z('should I choose?', '适合我？')) + '</span>', esc(Z('Three ways to learn', '三种学习方式')), esc(Z('Every plan includes the Monthly Live & Q&A. The Annual plan unlocks every course instantly.', '每个配套都包含每月直播与问答。年付配套马上解锁全部课程。')))}
-        <div class="plans three pks seq">
-          {cards[0]}
-          {cards[1]}
-          {cards[2]}
-        </div>
+        {head(esc(Z('Three ways to join', '三种报名方式')) + ' <span class="accent">' + esc(Z('the AI Academy.', 'AI 学院。')) + '</span>', esc(Z('Plans and prices', '配套与价格')), esc(Z('Monthly opens the courses stage by stage. Yearly opens everything and includes Scan Buddy. The Masterclass adds two classes in person.', '月付逐步解锁课程。年付开放全部课程，并包含 Scan Buddy。大师班多了两堂线下课。')))}
+        {acad_cards(rg)}
         {refer_box(rg)}
-        {plans_terms(rg, academy=True)}
+        {plans_terms(rg, keys=ACAD_KEYS)}
+        <p class="cmp-note" data-rv><a href="{rg.pre}/membership#compare">{esc(Z('Compare the three plans side by side', '把三个配套放在一起比较'))}</a></p>
       </div>
     </section>'''
 
 
-def academy_faq(rg=None):
-    """The academy plan questions, for the plans page of each edition."""
+def acad_price(rg, zh=False):
+    """'RM250 a month, or RM2,500 a year' for the AI Academy, in this edition's currency."""
+    A = rg.acad
+    return (f"每月 {rg.cur}{A['m']}，或每年 {rg.cur}{A['ytotal']}" if zh else f"{rg.cur}{A['m']} a month, or {rg.cur}{A['ytotal']} a year")
+
+
+def acad_line(rg, zh=False):
+    """One sentence with all three prices, for FAQ answers and meta text."""
+    A, M, c = rg.acad, rg.mc, rg.cur
+    if zh:
+        return f"AI 学院月付每月 {c}{A['m']}，AI 学院年付每年 {c}{A['ytotal']}（含 12 个月 Scan Buddy），大师班 {c}{M['price']} 一次付清"
+    return f"AI Academy Monthly is {c}{A['m']} a month, AI Academy Yearly is {c}{A['ytotal']} a year (with 12 months of Scan Buddy), and the Masterclass is {c}{M['price']}, one payment"
+
+
+def acad_faq(rg=None):
+    """The questions every page with the plan cards answers."""
     rg = rg or MY
-    A, c = rg.ac, rg.cur
-    where_en, where_zh = rg.where
+    A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
+    n = A['stages']
     return [
-        (Z('What plans does the TCM Academy have?', 'TCM 学院有哪些配套？'),
-         Z('Three. Monthly (' + c + str(A['m']) + ' a month): new course stages unlock as you keep paying, month by month, with the Monthly Live & Q&A, multilingual courses (华文, English and Bahasa Melayu) and learning materials. Scan Buddy is not included. '
-           'Annual (' + c + A['ytotal'] + ' a year): every course unlocked instantly, all course replays, the Monthly Live & Q&A, multilingual courses, all eligible learning materials and 12 months of complimentary Scan Buddy. '
-           'Masterclass (' + c + A['mc'] + ', one payment): 2 offline classes within one month, held in ' + where_en + ', 6 months of full course access, the Monthly Live & Q&A, all eligible course materials and 6 months of complimentary Scan Buddy.',
-           '三个。月付（每月 ' + c + str(A['m']) + '）：持续付款，新的课程阶段逐月解锁，包含每月直播与问答、多语言课程（华文、English 和 Bahasa Melayu）和学习资料，不含 Scan Buddy。'
-           '年付（每年 ' + c + A['ytotal'] + '）：马上开放全部课程、全部课程回放、每月直播与问答、多语言课程、所有适用的学习资料，以及 12 个月免费 Scan Buddy。'
-           '大师班（' + c + A['mc'] + '，一次付清）：一个月内 2 堂线下课（在' + where_zh + '上课）、6 个月全部课程开放、每月直播与问答、所有适用的课程资料，以及 6 个月免费 Scan Buddy。')),
-        (Z('Does the Monthly plan open every course on day one?', '月付配套第一天就能看全部课程吗？'),
-         Z('No. On the Monthly plan, new course stages unlock month by month as you keep paying. If you want every course from day one, choose the Annual plan: it unlocks all courses instantly, and ' + c + A['ytotal'] + ' a year costs less than 12 monthly payments (' + c + A['full'] + ').',
-           '不能。月付配套是持续付款、逐月解锁新的课程阶段。想第一天就看全部课程，就选年付配套：马上解锁全部课程，而且每年 ' + c + A['ytotal'] + '，比 12 次月付（' + c + A['full'] + '）更省。')),
+        (Z('How much is the TCM AI Academy?', 'TCM AI 学院多少钱？'),
+         Z(f"There are three ways to join. {acad_line(rg)}. Paying yearly saves {c}{A['save']} against 12 monthly payments ({c}{A['full']}).",
+           f"有三种报名方式。{acad_line(rg, True)}。年付比 12 次月付（{c}{A['full']}）省 {c}{A['save']}。")),
+        (Z('How does AI Academy Monthly unlock the courses?', 'AI 学院月付的课程是怎么解锁的？'),
+         Z(f"Stage by stage. Each successfully paid month unlocks the next stage of courses: one stage a month for months 1 to {n}. From month {n + 1}, every course is open. You join the monthly live class from your first month, and you can watch free previews of the stages you have not unlocked yet. Scan Buddy is not included. Cancel anytime.",
+           f"一个阶段一个阶段解锁。每成功付款 1 个月，就解锁下一阶段的课程：第 1 至第 {n} 个月，每月解锁一个阶段。第 {n + 1} 个月起，全部课程开放。从第一个月起就可以参加每月直播课，还没解锁的阶段可以免费试看。不包含 Scan Buddy。随时可以取消。")),
+        (Z('What do I get with AI Academy Yearly?', 'AI 学院年付包含什么？'),
+         Z(f"Every course is unlocked from day one, including new courses as they are released, plus the monthly live class and 12 months of Scan Buddy. Scan Buddy alone is {sby} a year, so it is included at no extra cost. AI Academy Yearly is {c}{A['ytotal']} a year.",
+           f"第一天就解锁全部课程，之后推出的新课程也包含在内，另外还有每月直播课和 12 个月 Scan Buddy。Scan Buddy 单独订阅是每年 {sby}，报名年付就不用另外付。AI 学院年付每年 {c}{A['ytotal']}。")),
+        (Z('What is the Masterclass?', '大师班是什么？'),
+         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. After {M['months']} months, renewal with a {M['months']}-month extension is available for Masterclass members: ask us.",
+           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月后，大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。")),
         (Z('Which plan should I choose?', '我该选哪一个配套？'),
-         Z('Choose Monthly to start small and learn step by step. Choose Annual for the best value: every course unlocked instantly, all replays and 12 months of Scan Buddy for your shop. Choose the Masterclass to learn in person with a trainer: 2 offline classes within one month, then 6 months of full course access.',
-           '想轻松开始、一步步学，选月付。想要最划算的，选年付：马上解锁全部课程、全部回放，还有 12 个月 Scan Buddy 给你的店用。想跟着导师线下上课，选大师班：一个月内 2 堂线下课，接着 6 个月全部课程开放。')),
-        (Z('How do I log in after I pay?', '付款后怎么登入？'),
-         Z('Go to ' + ACADEMY_HOST + ' and sign in with the email you used to pay; if you paid through WhatsApp, use the email you gave our team. We email you a 6-digit sign-in code, so there is no password to remember. Annual and Masterclass students also receive their Scan Buddy invitation. Need help? WhatsApp us and we will help you get in.',
-           '前往 ' + ACADEMY_HOST + '，用你付款时的电邮登入；如果是通过 WhatsApp 付款，请用你给我们团队的电邮。我们会把 6 位数登入码发到你的电邮，不用记密码。年付和大师班学员还会收到 Scan Buddy 邀请。需要帮忙？WhatsApp 我们，我们会协助你登入。')),
-        (Z('Can I cancel anytime?', '可以随时取消吗？'),
-         Z('Yes. The Monthly and Annual plans have no lock-in and no cancellation fee, and you keep access until the end of the month or year you have paid for. The Masterclass is a single payment, not a subscription.',
-           '可以。月付和年付配套都没有绑约，也没有取消费用，已付款的月份或年份结束前仍可继续使用。大师班是一次付清，不是订阅。')),
-        (Z('Where are the Masterclass offline classes held?', '大师班的线下课在哪里上？'),
-         Z('In Singapore, for students in Singapore. The 2 offline classes take place within one month. We share the venue and the dates on WhatsApp and confirm them with you before you pay.',
-           '新加坡的学员在新加坡上课。2 堂线下课在一个月内完成。上课地点和日期会通过 WhatsApp 告诉你，并在你付款前和你确认。') if rg is SG else
-         Z('In Malaysia. The 2 offline classes take place within one month. WhatsApp us for the next class dates.', '在马来西亚上课。2 堂线下课在一个月内完成。下一期的上课日期请 WhatsApp 我们。')),
-        (Z('What happens after the 6 months of the Masterclass?', '大师班的 6 个月结束后呢？'),
-         Z('Your 6 months of full course access and complimentary Scan Buddy come to an end. To keep learning online, continue with the Monthly plan (' + c + str(A['m']) + ' a month) or the Annual plan (' + c + A['ytotal'] + ' a year).',
-           '6 个月的全部课程开放和免费 Scan Buddy 会结束。想继续线上学习，可以选月付配套（每月 ' + c + str(A['m']) + '）或年付配套（每年 ' + c + A['ytotal'] + '）。')),
+         Z('Choose Monthly to start small and learn stage by stage. Choose Yearly if you want every course at once and Scan Buddy for your shop: it is the best value. Choose the Masterclass if you learn best with a trainer in the room.',
+           '想轻松开始、一个阶段一个阶段学，选月付。想一次看全部课程，店铺也要用 Scan Buddy，选年付，最划算。喜欢导师面对面教，选大师班。')),
+        (Z('What if I cannot learn it?', '学不会怎么办？'),
+         Z('The learning promise is for the Masterclass. Attend both classes and do the practice tasks. If you still cannot do it, we arrange a free retake or one-to-one coaching until you can. See our Terms for the conditions. AI Academy Monthly has no lock-in: cancel anytime.',
+           '学会保证适用于大师班。两堂课都出席、完成练习，如果还是不会，我们会安排免费重上或一对一辅导，直到你学会为止。条件请看条款。AI 学院月付没有绑约，随时可以取消。')),
     ]
 
 
 # Referral offer under the plan cards (owner's rule, no cash): 3 friends on the same plan make yours free.
-REFER_COND_ZH = '朋友必须成功付款：月付在朋友付完第一个月后才计算，大师班在第一堂课开始后才计算。退款的不计算。不能推荐自己。不能与其他优惠同时使用。每推荐 3 位朋友送一次，可以累积。奖励不能换成现金。'
-REFER_COND = Z('Your friends must pay successfully: a monthly plan counts after their first month is paid, and the Masterclass counts once its first class starts. Refunded payments do not count. You cannot refer yourself. It cannot be combined with other offers. Rewards add up for every 3 friends. Rewards cannot be exchanged for cash.', REFER_COND_ZH)
-REFER_RULES = [(Z('3 yearly sign-ups', '3 位朋友年付'), Z('1 free year', '送你 1 年')),
-               (Z('3 monthly sign-ups', '3 位朋友月付'), Z('3 free months', '送你 3 个月')),
-               (Z('3 Masterclass sign-ups', '3 位朋友报名大师班'), Z('Your Masterclass is free', '你的大师班免费'))]
+REFER_COND_ZH = '朋友必须成功付款：月付在朋友付完第一个月后才计算，大师班在开课后才计算。退款的不计算。不能推荐自己。不能与其他优惠同时使用。每推荐 3 位朋友送一次，可以累积。奖励不能换成现金。'
+REFER_COND = Z('Your friends must pay successfully: a monthly plan counts after their first month is paid, and the Masterclass counts once the class starts. Refunded payments do not count. You cannot refer yourself. It cannot be combined with other offers. Rewards add up for every 3 friends. Rewards cannot be exchanged for cash.', REFER_COND_ZH)
+REFER_RULES = [(Z('3 friends join Yearly', '3 位朋友报名年付'), Z('1 free year', '送你 1 年')),
+               (Z('3 friends join Monthly', '3 位朋友报名月付'), Z('3 free months', '送你 3 个月')),
+               (Z('3 friends join the Masterclass', '3 位朋友报名大师班'), Z('Your Masterclass is free', '你的大师班免费'))]
 
 
 def refer_msg(rg):
-    return Z("Hi, I'm in Singapore. I want to refer friends to TCM classes.", '你好，我在新加坡，想推荐朋友报名 TCM 课程。') if rg is SG else Z('Hi, I want to refer friends to TCM classes', '你好，我想推荐朋友报名 TCM 课程。')
+    return Z("Hi, I'm in Singapore. I want to refer friends to the TCM AI Academy.", '你好，我在新加坡，想推荐朋友报名 TCM AI 学院。') if rg is SG else Z('Hi, I want to refer friends to the TCM AI Academy.', '你好，我想推荐朋友报名 TCM AI 学院。')
 
 
 def refer_box(rg=None):
-    """One tidy box under the plan cards: the referral offer, a WhatsApp link and the conditions (tap to open)."""
+    """The referral offer under the plan cards, as a red highlight box: the three rules, a WhatsApp link and the
+    conditions (tap to open)."""
     rg = rg or MY
     gift = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>'
     rules = ''.join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in REFER_RULES)
-    return f'''<div class="refer" data-rv>
+    return f'''<div class="refer refer-red" id="refer" data-rv>
           <div class="refer-ic">{gift}</div>
           <div class="refer-body">
-            <p class="refer-t">{esc(Z('Learn with friends: refer 3, yours is free', '推荐朋友一起学：推荐 3 位，你的配套免费'))}</p>
-            <p class="refer-d">{esc(Z('Refer 3 friends who pay for the same plan as you, and you get it free.', '推荐 3 位朋友报名同一配套，你就可以免费学。'))}</p>
+            <p class="otag otag-red">{esc(Z('Referral offer', '推荐优惠'))}</p>
+            <p class="refer-t">{esc(Z('Refer 3 friends, yours is free', '推荐 3 位朋友，你的配套免费'))}</p>
+            <p class="refer-d">{esc(Z('Refer 3 friends who pay for the same plan as you, and you get that plan free.', '推荐 3 位朋友报名和你一样的配套，你的配套就免费。'))}</p>
             <ul class="refer-l">{rules}</ul>
             <p class="refer-how">{esc(Z('Your friends just tell us your name on WhatsApp when they sign up.', '朋友报名时，WhatsApp 告诉我们推荐人名字即可。'))} <a class="refer-wa" href="{wa(refer_msg(rg))}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a></p>
             <details class="refer-c"><summary>{esc(Z('Conditions', '条件'))}</summary><p>{esc(REFER_COND)}</p></details>
@@ -767,22 +729,23 @@ def refer_box(rg=None):
 def refer_faq():
     """The same offer as an FAQ entry, for the pages with the plan cards."""
     return (Z('Do you have a referral offer?', '推荐朋友有优惠吗？'),
-            Z('Yes, and it is free learning, not cash. Refer 3 friends who pay for the same plan as you and you get that plan free: 3 yearly sign-ups give you 1 free year, 3 monthly sign-ups give you 3 free months, and 3 Masterclass sign-ups make your Masterclass free. Your friends just tell us your name on WhatsApp when they sign up. Conditions: ' + REFER_COND,
-              '有，送的是免费课程，不是现金。推荐 3 位朋友报名同一配套，你的配套就免费：3 位朋友年付，送你 1 年；3 位朋友月付，送你 3 个月；3 位朋友报名大师班，你的大师班免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。条件：' + REFER_COND_ZH))
+            Z('Yes, and it is free learning, not cash. Refer 3 friends who pay for the same plan as you and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, 3 friends on AI Academy Monthly give you 3 free months, and 3 friends on the Masterclass make your Masterclass free. Your friends just tell us your name on WhatsApp when they sign up. Conditions: ' + REFER_COND,
+              '有，送的是免费课程，不是现金。推荐 3 位朋友报名和你一样的配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月；3 位朋友报名大师班，你的大师班免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。条件：' + REFER_COND_ZH))
 
 
-def plans_ld(rg=None):
-    """JSON-LD Product for the TCM Academy plans (Monthly, Annual, Masterclass), in this edition's currency.
-    The Masterclass Extension is never listed here: it is offered privately to Masterclass students."""
+def acad_ld(rg=None):
+    """JSON-LD Product for the TCM AI Academy with its three offers, in this edition's currency."""
     rg = rg or MY
-    A, url = rg.ac, SITE + (rg.pre + '/membership').lstrip('/')
-    def offer(name, price, pay):
-        o = {'@type': 'Offer', 'name': name, 'price': str(price).replace(',', ''), 'priceCurrency': rg.iso, 'url': rg.pay.get(pay) or url + '#plans', 'availability': 'https://schema.org/InStock'}
+    A, M, url = rg.acad, rg.mc, SITE + (rg.pre + '/membership').lstrip('/')
+    def offer(name, price, pay, desc):
+        o = {'@type': 'Offer', 'name': name, 'description': desc, 'price': str(price).replace(',', ''), 'priceCurrency': rg.iso, 'url': rg.pay.get(pay) or url + '#plans', 'availability': 'https://schema.org/InStock'}
         if rg is SG:
             o['eligibleRegion'] = {'@type': 'Country', 'name': 'Singapore'}
         return o
-    return {'@type': 'Product', 'name': 'TCM Academy',
-            'description': Z('Hands-on marketing and AI courses in 华文, English and Bahasa Melayu, with a Monthly Live & Q&A. Monthly: course stages unlock month by month. Annual: every course unlocked instantly, with 12 months of Scan Buddy. Masterclass: 2 offline classes within one month, 6 months of full course access and 6 months of Scan Buddy.',
-                             '用华文、English 和 Bahasa Melayu 教的营销与 AI 实战课程，加上每月直播与问答。月付：课程逐月解锁。年付：马上解锁全部课程，加上 12 个月 Scan Buddy。大师班：一个月内 2 堂线下课、6 个月全部课程开放和 6 个月 Scan Buddy。'),
+    return {'@type': 'Product', 'name': 'TCM AI Academy',
+            'description': Z('AI and marketing courses with a monthly live class. Monthly unlocks one stage of courses with each paid month. Yearly opens every course from day one and includes 12 months of Scan Buddy. The Masterclass adds two in-person classes.',
+                             'AI 与营销课程，加上每月直播课。月付每成功付款 1 个月解锁一个阶段的课程。年付第一天开放全部课程，并包含 12 个月 Scan Buddy。大师班多了两堂线下课。'),
             'brand': {'@id': ORG_ID}, 'url': url,
-            'offers': [offer(AC_NAMES['ac_m'], A['m'], 'ac_m'), offer(AC_NAMES['ac_y'], A['y'], 'ac_y'), offer(AC_NAMES['mc'], A['mc'], 'mc')]}
+            'offers': [offer('AI Academy Monthly', A['m'], 'acad_m', Z('Each paid month unlocks the next stage of courses. Monthly live class. Scan Buddy is not included.', '每成功付款 1 个月解锁下一阶段课程。每月直播课。不包含 Scan Buddy。')),
+                       offer('AI Academy Yearly', A['y'], 'acad_y', Z('Every course from day one, new courses included, monthly live class and 12 months of Scan Buddy.', '第一天开放全部课程，包含新课程、每月直播课和 12 个月 Scan Buddy。')),
+                       offer('Masterclass', M['price'], 'mc', Z(f"{M['classes']} in-person classes of {M['hours']} hours each in one month, plus {M['months']} months of online Academy access, a monthly livestream for Masterclass students during those months and {M['months']} months of Scan Buddy.", f"1 个月内 {M['classes']} 堂线下课，每堂 {M['hours']} 小时，另加 {M['months']} 个月线上学院使用期、这段期间每月一场大师班学员专属直播和 {M['months']} 个月 Scan Buddy。"))]}

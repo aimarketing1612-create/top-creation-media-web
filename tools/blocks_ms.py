@@ -131,7 +131,7 @@ MS_MEMBER = dict(
            ('camp', 'calendar', 'Happy hour', 'Hari biasa, 3 hingga 5 petang')],
     eyebrow='Keahlian · Tanpa muat turun app',
     h_a='Buat pelanggan datang lagi dengan', h_b='kad ahli kedai anda sendiri.',
-    lede='Pelanggan sertai dari halaman QR yang sama dalam beberapa saat dan *kumpul satu cop digital* setiap kali datang. Semuanya berjalan di pelayar telefon, jadi tiada apa yang perlu dipasang.',
+    lede='Pelanggan sertai dari halaman QR yang sama dalam beberapa saat dan kumpul satu cop digital setiap kali datang. Semuanya berjalan di pelayar telefon, jadi tiada apa yang perlu dipasang.',
     rows=[('coins', 'Kad cop digital', 'Satu cop setiap kunjungan. Kad baharu bermula dengan satu item percuma pada 5 cop dan ganjaran yang lebih baik pada 10 cop. Anda boleh ubah, atau tetapkan sehingga 3 ganjaran pencapaian sendiri.'),
           ('cake', 'Hadiah hari jadi', 'Tambah hadiah hari jadi untuk ahli anda.'),
           ('ticket', 'Baucar kunjungan semula', 'Baucar yang beri pelanggan sebab untuk datang semula.'),
@@ -144,7 +144,7 @@ MS_SOCIAL = dict(
     id='media-sosial',
     eyebrow='Baharu · Termasuk dalam Scan Buddy',
     h_a='Media sosial kedai anda,', h_b='siap dengan satu tekan setiap bulan.',
-    lede='Scan Buddy kini *tuliskan hantaran* untuk Facebook, Instagram dan Xiaohongshu kedai anda sendiri, dan sediakan poster perayaan. Anda baca, tekan salin, dan siarkan sendiri.',
+    lede='Scan Buddy kini tuliskan hantaran untuk Facebook, Instagram dan Xiaohongshu kedai anda sendiri, dan sediakan poster perayaan. Anda baca, tekan salin, dan siarkan sendiri.',
     rows=[('gift', 'Poster perayaan', 'Tahun Baru Cina, Hari Raya, Deepavali, Krismas, Hari Kebangsaan dan banyak lagi, dengan nama kedai dan kod QR anda. Kongsi dengan satu tekan, atau cetak A4.'),
           ('facebook', 'Hantaran Facebook dan Instagram bulanan', 'Ditulis daripada pilihan yang paling banyak ditekan pelanggan bulan ini, serta item istimewa dan tawaran anda. Tekan salin, buka app dan tampal. Ia tidak pernah siarkan bagi pihak anda.'),
           ('pen', 'Templat nota Xiaohongshu', 'Pengenalan kedai, item istimewa, ucapan perayaan dan lain-lain: tajuk dalam had 20 aksara Xiaohongshu, teks dan hashtag, siap ditulis untuk anda.'),
@@ -195,21 +195,20 @@ def ms_value(rg):
 def ms_plans_inner(rg=MY):
     """The Malay plans (ringgit). A visitor in Singapore gets the English Singapore plans instead (sb_sg_tpl below):
     Singapore is English and Chinese only, never Malay."""
-    SB, A = rg.sb, rg.ac
+    SB, A = rg.sb, rg.acad
     h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
     cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
              + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True))
     return f'''
         {h}
         {ms_value(rg)}
-        <div class="plans plans-y seq">
+        <div class="plans plans-y">
           {cards}
         </div>
-        {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 2 bulan percuma', body=f"Sudah guna Scan Buddy? Setiap pemilik kedai yang anda rujuk dan melanggan pelan tahunan {rg.cur}{rg.sb['yf']} memberi anda 2 bulan Scan Buddy lagi, percuma. Lebih banyak rujukan, lebih banyak bulan. Pautan rujukan anda ada dalam portal Scan Buddy.", eg='Contoh: Kedai A merujuk Kedai B dan C. Kedua-duanya melanggan tahunan, Kedai A dapat 4 bulan percuma.', btn='Dapatkan pautan rujukan saya'))}
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
-          <div><b>Nak belajar kursus juga?</b><span>Scan Buddy percuma disertakan dengan pelan Tahunan Akademi TCM (12 bulan, {rg.cur}{A['ytotal']} setahun) dan Masterclass TCM (6 bulan, {rg.cur}{A['mc']}, bayaran sekali).</span></div>
-          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership#plans">Lihat pelan akademi</a>
+          <div><b>Nak kursus juga?</b><span>AI Academy Tahunan termasuk 12 bulan Scan Buddy dan semua kursus: {rg.cur}{A['ytotal']} setahun.</span></div>
+          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">Lihat Keahlian</a>
         </div>'''
 
 
@@ -223,11 +222,11 @@ def ms_offers_text():
         y_list=[f"RM{SB['yf']} setahun, berbanding RM{SB['full']} untuk 12 bayaran bulanan",
                 MS_BONUS['items'][2][1], MS_BONUS['items'][3][1], MS_BONUS['items'][4][1], 'Komuniti WhatsApp ahli tahunan dan latihan secara langsung'],
         y_note=MS_BONUS['note'], y_btn='Lihat pelan tahunan',
-        r_k='Rujuk sebuah kedai', r_big='Sehingga 2 bulan percuma', r_sub='untuk setiap kedai yang anda rujuk',
-        r_steps=['Kongsi pautan atau kod rujukan anda. Ia ada di papan pemuka peniaga anda.', 'Kedai itu membayar dan dibuka di Scan Buddy.', 'Kedai anda dapat 1 bulan percuma lagi secara automatik, atau 2 bulan jika kedai itu bayar tahunan.'],
-        r_more='Tiada had: rujuk 5 kedai yang bayar tahunan, dapat 10 bulan percuma.',
-        r_note='Satu bulan percuma bagi setiap kedai baharu yang membayar, dua bulan jika ia bayar tahunan. Kedai yang menyertai melalui penjual semula tidak dikira. Ganjaran ini untuk merujuk pemilik kedai, bukan untuk ulasan.',
-        r_btn='Tanya kami di WhatsApp', r_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat sehingga 2 bulan percuma).',
+        r_k='Rujuk sebuah kedai', r_big='1 bulan percuma', r_sub='untuk setiap kedai yang anda rujuk',
+        r_steps=['Kongsi pautan atau kod rujukan anda. Ia ada di papan pemuka peniaga anda.', 'Kedai itu membayar dan dibuka di Scan Buddy.', '1 bulan percuma lagi ditambah ke kedai anda secara automatik.'],
+        r_more='Tiada had: rujuk 5 kedai, dapat 5 bulan percuma.',
+        r_note='Satu bulan percuma bagi setiap kedai baharu yang membayar. Kedai yang menyertai melalui penjual semula tidak dikira. Ganjaran ini untuk merujuk pemilik kedai, bukan untuk ulasan.',
+        r_btn='Tanya kami di WhatsApp', r_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat 1 bulan percuma).',
         p_k='Jadi penjual semula', p_big=f'Komisen {lo}–{hi}%', p_sub='bagi setiap kedai yang anda bawa masuk',
         p_list=[f'{lo}% hingga {hi}% daripada setiap bayaran dalam {RSL_MONTHS} bulan pertama kedai', f'{RSL_RENEW}% bagi setiap pembaharuan selepas itu', 'Dibayar pada bulan yang sama kedai membayar'],
         p_note='Melalui permohonan: TCM meluluskan setiap penjual semula. Sesebuah kedai dikira untuk program penjual semula atau rujukan peniaga, bukan kedua-duanya.',
@@ -291,27 +290,7 @@ def _ms_fcard():
           </div>'''
 
 
-MS_JUMP = ('Di halaman ini', [('cara', 'Cara ia berfungsi'), ('ciri', 'Apa yang termasuk'), ('apa', 'Apa itu'), ('plans', 'Harga'), ('offers', 'Tawaran'), ('soalan', 'Soalan lazim')])
-
-# The story under the hero, in Malay: the same markup and order as the English page (sb_problem_html, sb_steps3_html).
-MS_PROBLEM = dict(
-    id='masalah', eyebrow='Masalahnya',
-    h='Kebanyakan pelanggan yang puas hati *tak pernah tinggalkan ulasan.*',
-    lede='Bukan sebab mereka tak suka. Menulis ulasan *rasa leceh*, jadi mereka bayar, senyum dan terus pergi.',
-    pains=[('pen', 'Kotak ulasan kosong', 'Pautan ulasan biasa hanya buka kotak kosong. Pelanggan perlu fikir sendiri nak tulis apa.'),
-           ('search', 'Nak follow pun kena cari', 'Untuk follow anda, mereka perlu cari sendiri Instagram, TikTok atau Xiaohongshu anda.'),
-           ('ticket', 'Tiada cara mudah untuk kembali', 'Tanpa kad ahli, anda tiada cara mudah untuk jemput mereka datang lagi.')],
-    turn='Scan Buddy jadikan detik di kaunter itu *ulasan, pengikut dan ahli.*')
-MS_STEPS3 = dict(
-    id='cara', next='skrin', eyebrow='Dalam 3 langkah',
-    h='Daripada imbasan kepada hasil, *dalam 3 langkah.*',
-    lede='Pelanggan anda perlukan *lebih kurang seminit*, tanpa app. Anda lihat hasilnya di papan pemuka.',
-    steps=[('qr', 'Pelanggan anda', False, 'Imbas kod QR', 'Kamera telefon apa pun boleh buka halaman kedai anda terus di pelayar. Tak perlu muat turun apa-apa.'),
-           ('star', 'Pelanggan anda', False, 'Ulas, follow, kumpul cop',
-            'Mereka tekan beberapa jawapan, AI sediakan draf ulasan dalam kata-kata mereka sendiri, dan mereka siarkan sendiri. Mereka boleh follow anda dengan satu tekan dan kumpul cop untuk kunjungan hari ini.'),
-           ('chart', 'Anda', True, 'Lihat hasilnya', 'Halaman utama anda menunjukkan imbasan, hantaran, ahli dan cop minggu ini. Maklum balas peribadi ada peti masuk tersendiri.')],
-    rule='Pelanggan sentiasa siarkan sendiri. Ganjaran untuk kunjungan, bukan untuk ulasan.',
-    btn='Lihat setiap skrin')
+MS_JUMP = ('Di halaman ini', [('apa', 'Apa itu'), ('cara', 'Cara ia berfungsi'), ('ciri', 'Apa yang termasuk'), ('plans', 'Harga'), ('offers', 'Tawaran'), ('soalan', 'Soalan lazim')])
 
 
 def ms_body():
@@ -361,31 +340,7 @@ def ms_body():
 
 {sb_jump_html(MS_JUMP)}
 
-{sb_problem_html(MS_PROBLEM)}
-
-{sb_steps3_html(MS_STEPS3)}
-
-    <section class="tile tile-dark" id="skrin">
-      <div class="wrap">
-        {head(kwh('Lihat *apa yang pelanggan anda nampak.*'), '4 langkah, lebih kurang 1 minit', kwh('Pelanggan sentiasa siarkan ulasan *sendiri*, dalam kata-kata mereka sendiri. Scan Buddy tidak pernah siarkan bagi pihak mereka dan tidak mereka-reka butiran yang mereka tidak beri.'))}
-        <ol class="sbx-steps seq">{steps}</ol>
-      </div>
-    </section>
-
-{sb_member_html(MS_MEMBER)}
-
-{sb_social_html(MS_SOCIAL)}
-
-    <section class="tile tile-raise" id="ciri">
-      <div class="wrap">
-        {head(kwh('Semuanya dalam *satu kod QR.*'), 'Apa yang termasuk', kwh('Papan pemuka bimbing anda langkah demi langkah, dengan *skrin yang besar dan mudah.* Sesuai untuk pemilik kedai semua peringkat umur.'))}
-        <div class="grid sbx-feats seq">{feats}</div>
-        <p class="sbx-note sbx-rule">Ganjaran untuk kunjungan, bukan untuk ulasan. Google tidak membenarkan insentif untuk ulasan, jadi Scan Buddy asingkan kedua-duanya sepenuhnya.</p>
-        <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">Lihat pelan</a></div>
-      </div>
-    </section>
-
-    <section class="tile tile-dark" id="apa">
+    <section class="tile tile-raise" id="apa">
       <div class="wrap sbx-define">
         <div data-rv>
           <div class="eyebrow">Dalam satu perenggan</div>
@@ -396,9 +351,29 @@ def ms_body():
       </div>
     </section>
 
-    <section class="tile tile-raise" id="staff">
+    <section class="tile tile-dark" id="cara">
       <div class="wrap">
-        {head(kwh('Latih pasukan anda dalam *5 minit.*'), 'Petua kakitangan', kwh('Kedai yang dapat paling banyak ulasan buat satu perkara mudah. Kakitangan menjemput pelanggan *pada masa yang tepat.*'))}
+        {head('Cara ia berfungsi', '4 langkah, lebih kurang 1 minit', 'Pelanggan sentiasa siarkan ulasan sendiri, dalam kata-kata mereka sendiri. Scan Buddy tidak pernah siarkan bagi pihak mereka dan tidak mereka-reka butiran yang mereka tidak beri.')}
+        <ol class="sbx-steps">{steps}</ol>
+      </div>
+    </section>
+
+{sb_member_html(MS_MEMBER)}
+
+{sb_social_html(MS_SOCIAL)}
+
+    <section class="tile tile-raise" id="ciri">
+      <div class="wrap">
+        {head('Semuanya dalam satu kod QR', 'Apa yang termasuk', 'Papan pemuka peniaga bimbing anda dengan senarai semak langkah demi langkah, dengan skrin yang besar dan mudah, sesuai untuk pemilik kedai semua peringkat umur.')}
+        <div class="grid sbx-feats">{feats}</div>
+        <p class="sbx-note sbx-rule">Ganjaran untuk kunjungan, bukan untuk ulasan. Google tidak membenarkan insentif untuk ulasan, jadi Scan Buddy asingkan kedua-duanya sepenuhnya.</p>
+        <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">Lihat pelan</a></div>
+      </div>
+    </section>
+
+    <section class="tile tile-dark" id="staff">
+      <div class="wrap">
+        {head('Petua kakitangan: latih pasukan dalam 5 minit', 'Petua kakitangan', 'Kedai yang dapat paling banyak ulasan buat satu perkara mudah: kakitangan menjemput pelanggan pada masa yang tepat.')}
         <div class="sbx-staff-photos">
           <figure data-rv>{_photo('staff', 'Kakitangan kafe menunjuk ke arah dirian kod QR di sebelah terminal kad sementara pelanggan melihatnya')}<figcaption>Di kaunter: tunjukkan semasa mereka membayar</figcaption></figure>
           <figure data-rv>{_photo('table', 'Dirian kod QR kecil di atas meja restoran, di sebelah sepinggan nasi lemak dan teh tarik ais')}<figcaption>Di meja: dirian kecil yang boleh diimbas sambil duduk</figcaption></figure>
@@ -457,7 +432,7 @@ def ms_ld():
          'offers': [offer('Scan Buddy bulanan (harga pelancaran)', SB['m'], 'MON', 'P1M', 'sb_m'),
                     offer('Scan Buddy tahunan (harga pelancaran)', SB['y'], 'ANN', 'P1Y', 'sb_y')]},
         {'@type': 'HowTo', 'name': 'Cara pelanggan tinggalkan ulasan dengan Scan Buddy', 'inLanguage': 'ms', 'totalTime': 'PT1M',
-         'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': url + '#skrin'} for i, (_, t, d, _) in enumerate(MS_STEPS[:3], 1)]},
+         'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': url + '#cara'} for i, (_, t, d, _) in enumerate(MS_STEPS[:3], 1)]},
         {'@type': 'FAQPage', 'inLanguage': 'ms', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in MS_FAQ]}]}
 

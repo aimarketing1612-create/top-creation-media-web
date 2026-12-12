@@ -143,9 +143,9 @@ def sb_member_html(t):
           <div data-rv>
             <div class="eyebrow">{esc(t['eyebrow'])}</div>
             <h2 class="h2">{esc(t['h_a'])} <span class="accent">{esc(t['h_b'])}</span></h2>
-            <p class="lede">{kwh(t['lede'])}</p>
+            <p class="lede">{esc(t['lede'])}</p>
           </div>
-          <ul class="sbm-list seq">{rows}</ul>
+          <ul class="sbm-list">{rows}</ul>
           <p class="sbm-rule" data-rv>{esc(t['rule'])}</p>
           <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">{esc(t['cta'])}</a></div>
         </div>
@@ -171,8 +171,8 @@ SB_MEMBER = dict(
            ('camp', 'calendar', Z('Happy hour', '欢乐时光'), Z('Weekdays, 3 to 5pm', '平日下午 3–5 点'))],
     eyebrow=Z('Membership · No app to download', '会员 · 不用下载 App'),
     h_a=Z('Bring customers back with', '用你自己的会员卡，'), h_b=Z('your own member card.', '让顾客一来再来。'),
-    lede=KW('Customers join from the same QR page in seconds and *collect a digital stamp* on each visit. It all runs in the phone browser, so there is nothing to install.',
-            '顾客在同一个扫码页面几秒钟就加入会员，每次到店*集一个电子印章*。全部在手机浏览器里完成，什么都不用安装。'),
+    lede=Z('Customers join from the same QR page in seconds and collect a digital stamp on each visit. It all runs in the phone browser, so there is nothing to install.',
+           '顾客在同一个扫码页面几秒钟就加入会员，每次到店集一个电子印章。全部在手机浏览器里完成，什么都不用安装。'),
     rows=[('coins', Z('Digital stamp card', '电子集章卡'), Z('One stamp per visit. New cards start with a free item at 5 stamps and a better reward at 10. Change them, or set up to 3 milestone rewards of your own.',
                                                         '每次到店盖一个章。新卡默认集满 5 个章送一件免费商品，集满 10 个章送更好的奖励。你可以随意修改，最多设定 3 个里程碑奖励。')),
           ('cake', Z('Birthday treat', '生日礼'), Z('Add a birthday treat for your members.', '为会员加上一份生日礼。')),
@@ -202,9 +202,9 @@ def sb_social_html(t):
           <div data-rv>
             <div class="eyebrow">{esc(t['eyebrow'])}</div>
             <h2 class="h2">{esc(t['h_a'])} <span class="accent">{esc(t['h_b'])}</span></h2>
-            <p class="lede">{kwh(t['lede'])}</p>
+            <p class="lede">{esc(t['lede'])}</p>
           </div>
-          <ul class="sbm-list sbs-list seq">{rows}</ul>
+          <ul class="sbm-list sbs-list">{rows}</ul>
           <p class="sbs-rule" data-rv>{esc(t['rule'])}</p>
         </div>
         <div class="sbs-visual" data-rv>
@@ -234,8 +234,8 @@ def sb_social(rg=None):
         id='social',
         eyebrow=Z('New · Included in Scan Buddy', '新功能 · Scan Buddy 已包含'),
         h_a=Z('Your social media, handled', '你的社交媒体，'), h_b=Z('in one tap each month.', '每个月点一下就搞定。'),
-        lede=KW('Scan Buddy now *writes posts* for your own Facebook, Instagram and Xiaohongshu, and makes your festive greetings. You read it, tap copy, and post it yourself.',
-                'Scan Buddy 现在会*帮你写好*自己 Facebook、Instagram 和小红书的贴文，也帮你做好节日海报。你看一遍，按复制，再自己发布。'),
+        lede=Z('Scan Buddy now writes posts for your own Facebook, Instagram and Xiaohongshu, and makes your festive greetings. You read it, tap copy, and post it yourself.',
+               'Scan Buddy 现在会帮你写好自己 Facebook、Instagram 和小红书的贴文，也帮你做好节日海报。你看一遍，按复制，再自己发布。'),
         rows=[('gift', Z('Festive posters', '节日海报'), fest),
               ('facebook', Z('A monthly Facebook and Instagram post', '每月 Facebook / IG 贴文'),
                Z('Written from what your customers tapped most this month, plus your signature items and deals. Tap copy, open the app and paste. It never posts for you.',
@@ -434,12 +434,14 @@ def _sb_price_card(rg, swap=False):
     note = Z(f"That is the yearly plan: {c}{SB['yf']} billed once a year, divided by 12 months. Or pay {c}{SB['m']} a month and cancel anytime.",
              f"这是年付配套：{c}{SB['yf']} 一年付一次，除以 12 个月。也可以每月付 {c}{SB['m']}，随时取消。")
     fl = FLAGS['sg'] if swap else ''
+    bonus = (Z('Yearly also comes with 5 bonuses: a professional shop video shoot, 5 table QR stands and more.', '年付还送 5 项福利：专业拍摄店铺视频、5 个桌面二维码立牌等。') if rg is MY else
+             Z("Yearly also comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training.", '年付还免费送 5 个桌面二维码立牌，另有年付会员 WhatsApp 社群和直播教学。'))
     return f'''<div class="sbr-price{' sbr-price-sg' if swap else ''}" id="sb-price-card"{'' if swap else ' data-rv'}>
             <small>{fl}{esc(small)}</small>
             <strong><span class="sbr-cur">{c}</span>{per}<span>{esc(Z('/month', '/月'))}</span></strong>
             <p class="sbr-meal">{esc(Z('About the price of one meal.', '大约一餐饭的钱。'))}</p>
             <p>{esc(note)}</p>
-            <p class="sbr-bonus">{icon('gift')}<span>{esc(Z('Yearly also comes with 5 bonuses: a professional shop video shoot, 5 table QR stands and more.', '年付还送 5 项福利：专业拍摄店铺视频、5 个桌面二维码立牌等。'))}</span></p>{vs}
+            <p class="sbr-bonus">{icon('gift')}<span>{esc(bonus)}</span></p>{vs}
             <a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a>
           </div>'''
 
@@ -453,10 +455,8 @@ def sb_results(rg=None):
         card += sb_sg_tpl('sb-price-card', _sb_price_card(SG, swap=True))
     return f'''    <section class="tile tile-raise" id="why">
       <div class="wrap">
-        {head(kwh(KW('More *reviews, followers* and word of mouth.', '更多*好评、粉丝*和口碑。')), esc(Z('What your shop gets', '你的店会得到什么')),
-              kwh(KW('Every scan can become a review, a post or a new follower. *More people see your shop*, and some of them visit.',
-                     '每一次扫码，都可能变成一则评价、一篇笔记或一位新粉丝。*更多人看到你的店*，其中一些人会上门。')))}
-        <div class="sbr-grid seq">{cards}</div>
+        {head(esc(Z('What Scan Buddy does for your shop', 'Scan Buddy 能为你的店带来什么')), esc(Z('Why shops use it', '为什么要用')), esc(Z('Most happy customers never leave a review or follow you, simply because it takes effort. Scan Buddy turns that moment at the counter into reviews, posts, followers and members.', '大部分满意的顾客从来不留评价、也不关注你，只因为太麻烦。Scan Buddy 把柜台前的那一刻，变成评价、笔记、粉丝和会员。')))}
+        <div class="sbr-grid">{cards}</div>
         <p class="sbr-illu-note">{esc(Z('Cards above are illustrations, not real client data.', '以上卡片为示意图，并非真实客户数据。'))}</p>
         <div class="sbr-bottom">
           <div class="sbr-fly" data-rv>
@@ -490,12 +490,10 @@ def sb_customer_flow():
         else:
             media = f'<div class="sbx-step-media">{_phone(_shot(name, alt), "sbx-phone-sm")}</div>'
         items.append(f'<li class="sbx-step" data-rv>{media}<div class="sbx-step-n">{i:02d}</div><h3 class="sbx-step-t">{esc(t)}</h3><p class="sbx-step-d">{esc(d)}</p></li>')
-    return f'''    <section class="tile tile-dark" id="screens">
+    return f'''    <section class="tile tile-dark" id="how">
       <div class="wrap">
-        {head(kwh(KW('See exactly *what your customer sees.*', '看看顾客*实际看到的画面。*')), esc(Z('4 steps, about 1 minute', '4 个步骤，约 1 分钟')),
-              kwh(KW('Customers always post the review *themselves*, in their own words. Scan Buddy never posts for them and never invents details they did not give.',
-                     '评价一定是顾客*自己发布*、用自己的内容。Scan Buddy 不会替顾客发布，也不会编造顾客没提到的细节。')))}
-        <ol class="sbx-steps seq">{''.join(items)}</ol>
+        {head(esc(Z('How it works for your customers', '顾客怎么使用')), esc(Z('4 steps, about 1 minute', '4 个步骤，约 1 分钟')), esc(Z('Customers always post the review themselves, in their own words. Scan Buddy never posts for them and never invents details they did not give.', '评价一定是顾客自己发布、用自己的内容。Scan Buddy 不会替顾客发布，也不会编造顾客没提到的细节。')))}
+        <ol class="sbx-steps">{''.join(items)}</ol>
       </div>
     </section>'''
 
@@ -531,10 +529,9 @@ def sb_merchant_flow(rg=None):
     li = ''.join(f'<li data-rv><span class="sbx-tl-n">{i}</span><div><b>{esc(t)}</b><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(sb_merchant_steps(rg), 1))
     return f'''    <section class="tile tile-raise" id="start">
       <div class="wrap">
-        {head(kwh(KW('From payment to *your first reviews.*', '从付款到*收到第一批评价。*')), esc(Z('For shop owners', '给店主')),
-              kwh(KW('*Seven simple steps.* Most shops are ready to collect reviews within a day or two of signing up.', '*7 个简单步骤。*大部分店家注册后一两天内，就可以开始收集评价。')))}
+        {head(esc(Z('Get started in 7 simple steps', '7 个简单步骤开始使用')), esc(Z('For shop owners', '给店主')), esc(Z('Most shops are ready to collect reviews within a day or two of signing up.', '大部分店家注册后一两天内，就可以开始收集评价。')))}
         <div class="sbx-start">
-          <ol class="sbx-timeline seq">{li}</ol>
+          <ol class="sbx-timeline">{li}</ol>
           <div class="sbx-start-visual" data-rv>
             {_phone(_shot('dash', Z('The Scan Buddy merchant Home: this week’s numbers and the setup checklist', 'Scan Buddy 商家首页：本周数据和设置清单')), 'sbx-phone-dash')}
             <div class="sbx-poster">
@@ -568,8 +565,7 @@ def sb_staff():
     scripts = ''.join(f'<li><span lang="zh-Hans">{esc(_same('“' + z + '”'))}</span><span lang="en">{esc(_same('“' + e + '”'))}</span></li>' for z, e in SB_SCRIPTS)
     return f'''    <section class="tile tile-dark" id="staff">
       <div class="wrap">
-        {head(kwh(KW('Train your team in *5 minutes.*', '教会你的团队，只要* 5 分钟。*')), esc(Z('Staff tips', '员工小贴士')),
-              kwh(KW('Shops with the most reviews do one simple thing. Staff invite customers *at the right moment.*', '评价最多的店都做对一件简单的事：员工*在对的时机邀请顾客。*')))}
+        {head(esc(Z('Staff tips: 5 minutes to train your team', '员工小贴士：5 分钟教会团队')), esc(Z('Staff tips', '员工小贴士')), esc(Z('Shops that get the most reviews do one simple thing: a staff member invites the customer at the right moment.', '评价最多的店家都做了一件简单的事：员工在对的时机邀请顾客。')))}
         <div class="sbx-staff-photos">
           <figure data-rv>{_photo('staff', Z('A café staff member points to the QR stand beside the card terminal while a customer looks at it', '咖啡店员工指着刷卡机旁的二维码立牌，顾客正在看'))}<figcaption>{esc(Z('At the cashier: point to it when they pay', '收银台：结账时顺手指一下'))}</figcaption></figure>
           <figure data-rv>{_photo('table', Z('A small QR stand on a restaurant table next to a plate of nasi lemak and iced teh tarik', '餐厅桌上的小型二维码立牌，旁边是一盘椰浆饭和冰拉茶'))}<figcaption>{esc(Z('On the table: a small stand they can scan while seated', '餐桌上：放个小立牌，坐着就能扫'))}</figcaption></figure>
@@ -629,7 +625,7 @@ def sb_facts(rg):
 def sb_define(rg=None):
     rg = rg or MY
     facts = ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in sb_facts(rg))
-    return f'''    <section class="tile tile-dark" id="what">
+    return f'''    <section class="tile tile-raise" id="what">
       <div class="wrap sbx-define">
         <div data-rv>
           <div class="eyebrow">{esc(Z('In one paragraph', '一段话说明'))}</div>
@@ -658,10 +654,8 @@ def sb_features():
     cards = ''.join(f'<div class="card" data-rv>{icon(ic)}<h3 class="card-t">{esc(t)}</h3><p class="card-d">{esc(d)}</p></div>' for ic, t, d in SB_FEATURES)
     return f'''    <section class="tile tile-raise" id="features">
       <div class="wrap">
-        {head(kwh(KW('Everything in *one QR code.*', '所有功能，都在*一个二维码里。*')), esc(Z('What is included', '包含什么')),
-              kwh(KW('The dashboard walks you through setup step by step, on *large, simple screens.* Any owner can use it.',
-                     '后台一步步带你完成设置，*画面大而简单，*任何年龄的老板都会用。')))}
-        <div class="grid sbx-feats seq">{cards}</div>
+        {head(esc(Z('Everything in one QR code', '一个二维码，全部搞定')), esc(Z('What is included', '包含什么')), esc(Z('The merchant dashboard walks you through setup with a step-by-step checklist, in large, simple screens that any owner can use.', '商家后台用一步步的清单带你完成设置，画面大而简单，任何年龄的老板都会用。')))}
+        <div class="grid sbx-feats">{cards}</div>
         <p class="sbx-note sbx-rule">{esc(Z('Rewards are for visits, never for reviews. Google does not allow incentives for reviews, so Scan Buddy keeps the two completely apart.', '奖励只给到店消费，从不用来换评价。Google 禁止以奖励换评价，所以 Scan Buddy 把两者完全分开。'))}</p>
         <div class="btn-row" data-rv><a class="btn btn-primary" href="#plans">{esc(Z('See plans', '查看配套'))}</a></div>
       </div>
@@ -674,8 +668,9 @@ SB_PER_DAY_Y = f"{SB['y'] / 365:.1f}"
 # What the yearly plan adds (the plan card lists the same: sb_bonus_text in blocks_v2.py). No boost budget is named.
 SB_FAQ_BONUS = ("The yearly plan also comes with bonuses: the yearly members' WhatsApp Community, live training sessions, 5 table QR stands, a free professional shop video shoot (free on-site in KL and Selangor, other areas by arrangement) and promotion of that video on TCM's Facebook, Instagram and TikTok.",
                 '年付配套还有专属福利：年付会员 WhatsApp 社群、直播教学、5 个桌面二维码立牌、免费专业拍摄店铺视频（吉隆坡和雪兰莪免费上门，其他地区另行安排），以及在 TCM 的 Facebook、Instagram 和 TikTok 推广这支视频。')
-SB_FAQ_BONUS_SG = ("The yearly plan also comes with bonuses: the yearly members' WhatsApp Community, live training sessions, 5 table QR stands, a professional shop video shoot (in Singapore, by arrangement) and promotion of that video on TCM's Facebook, Instagram and TikTok.",
-                   '年付配套还有专属福利：年付会员 WhatsApp 社群、直播教学、5 个桌面二维码立牌、专业拍摄店铺视频（新加坡另行安排），以及在 TCM 的 Facebook、Instagram 和 TikTok 推广这支视频。')
+# Singapore has no shop video shoot service: its yearly bonuses never mention a shoot or video promotion.
+SB_FAQ_BONUS_SG = ("The yearly plan also comes with bonuses: 5 free table QR stands designed for your industry, the yearly members' WhatsApp Community and live training sessions.",
+                   '年付配套还有专属福利：免费送 5 个按你的行业设计的桌面二维码立牌、年付会员 WhatsApp 社群和直播教学。')
 SB_PRIVACY_LINK = Z('Read the privacy policy for the details.', '详情请看隐私政策。')
 SB_FAQ = [
     (Z('What is Scan Buddy?', '什么是 Scan Buddy？'),
@@ -724,8 +719,8 @@ SB_FAQ = [
      Z('Your invite code appears on screen right after payment, and most shops are collecting reviews within a day or two. You register your shop and upload your business registration, which we usually approve within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
        '付款后邀请码马上显示在画面上，大部分店家一两天内就能开始收集评价。你登记店铺并上传营业执照，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。')),
     (Z('How much does Scan Buddy cost per day, and can I cancel?', 'Scan Buddy 每天多少钱？可以取消吗？'),
-     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS[0] + ' ' + ac_sb_line(MY),
-       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS[1] + zh_of(ac_sb_line(MY)))),
+     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
+       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。')),
     (Z('Is customer data safe, and does Scan Buddy follow the PDPA?', '顾客资料安全吗？Scan Buddy 符合 PDPA 吗？'),
      Z('Yes. Scan Buddy is run by Top Creation Media under Malaysia\'s Personal Data Protection Act 2010 (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
        '是的。Scan Buddy 由 Top Creation Media 依据马来西亚《2010 年个人资料保护法》（PDPA）营运。顾客写贴文不需要填名字，每家店只看得到自己的会员和私下意见，我们也不会出售个人资料。'),
@@ -762,8 +757,8 @@ def sb_faq(rg=None):
             pay_en = 'Payment is by card through Stripe, in Singapore dollars' if rg.paid else 'You pay in Singapore dollars, and we arrange payment with you on WhatsApp'
             pay_zh = '通过 Stripe 刷卡付款，以新加坡元计算' if rg.paid else '以新加坡元付款，我们通过 WhatsApp 和你安排'
             f = (Z('How much does Scan Buddy cost in Singapore, and can I cancel?', 'Scan Buddy 在新加坡多少钱？可以取消吗？'),
-                 Z('About S$' + day + ' a day: S$' + str(SB['m']) + ' a month, or S$' + SB['yf'] + ' a year (about S$' + str(SB['per']) + ' a month, save S$' + str(SB['save']) + '). ' + pay_en + '. You can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS_SG[0] + ' ' + ac_sb_line(rg),
-                   '大约每天 S$' + day + '：每月 S$' + str(SB['m']) + '，或每年 S$' + SB['yf'] + '（约每月 S$' + str(SB['per']) + '，省 S$' + str(SB['save']) + '）。' + pay_zh + '。随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS_SG[1] + zh_of(ac_sb_line(rg))))
+                 Z('About S$' + day + ' a day: S$' + str(SB['m']) + ' a month, or S$' + SB['yf'] + ' a year (about S$' + str(SB['per']) + ' a month, save S$' + str(SB['save']) + '). ' + pay_en + '. You can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS_SG[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
+                   '大约每天 S$' + day + '：每月 S$' + str(SB['m']) + '，或每年 S$' + SB['yf'] + '（约每月 S$' + str(SB['per']) + '，省 S$' + str(SB['save']) + '）。' + pay_zh + '。随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS_SG[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。'))
         elif 'PDPA' in q:
             f = (Z('Is customer data safe, and which data protection law applies?', '顾客资料安全吗？适用哪一项资料保护法？'),
                  Z('Yes. Scan Buddy is run by Top Creation Media, a company registered in Malaysia, under Malaysia\'s Personal Data Protection Act 2010. For customers in Singapore, we also handle personal data in line with Singapore\'s Personal Data Protection Act (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
@@ -802,7 +797,7 @@ def sb_howto_ld(rg=None):
     return {'@type': 'HowTo', 'name': Z('How a customer leaves a review with Scan Buddy', '顾客怎样用 Scan Buddy 留评价'),
             'description': Z('Four steps, about one minute, on the customer\'s own phone. No app download.', '4 个步骤，大约一分钟，在顾客自己的手机上完成，不用下载 App。'),
             'totalTime': 'PT1M', 'tool': [{'@type': 'HowToTool', 'name': Z('A phone camera', '手机相机')}],
-            'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': page_url + '#screens'}
+            'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': page_url + '#how'}
                      for i, (_, _, t, d, _, _) in enumerate(SB_CUSTOMER_STEPS, 1)]}
 
 
@@ -899,7 +894,7 @@ def sb_grow_html(t, conv=''):
 # programme (neon glass). Singapore has no reseller programme for now: its Offers (the /sg pages and the S$ templates
 # on the Malaysian pages) show the first two boxes only, and no reseller wording. They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
 # gold or red tag with an icon, an outlined and tinted box, and a gift row for every free item. The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
-# one free month per referred shop once that shop has paid and opened (two when it pays yearly, PR #1's referralMonths), added automatically, no limit on the number of
+# one free month per referred shop once that shop has paid and opened, added automatically, no limit on the number of
 # shops, and no reward when the shop belongs to a reseller. The reward is for referring a shop owner, never for a review.
 # The reseller numbers shown in the Offers box. blocks_reseller.py (exec'd later) asserts they match the programme.
 SB_RSL = dict(lo=20, hi=30, renew=15, months=12)
@@ -917,25 +912,25 @@ def sb_offers_text(rg=None):
              Z('What you get for paying yearly, and for referring another shop.', '年付有什么、推荐其他商家有什么，都写在这里。'),
         y_k=Z('Pay yearly', '年付'),
         y_big=Z(f"Save {c}{SB['save']}", f"省 {c}{SB['save']}"),
-        y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利'),
-        y_list=[Z(f"{c}{SB['yf']} a year, instead of {c}{SB['full']} for 12 monthly payments", f"每年 {c}{SB['yf']}，月付 12 个月要 {c}{SB['full']}"),
-                bt['items'][2][1], bt['items'][3][1], bt['items'][4][1],
-                Z("Yearly members' WhatsApp Community and live training", '年付会员 WhatsApp 社群与直播教学')],
+        y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利') if rg is MY else Z('plus 3 yearly bonuses', '再送 3 项年付福利'),
+        y_list=[Z(f"{c}{SB['yf']} a year, instead of {c}{SB['full']} for 12 monthly payments", f"每年 {c}{SB['yf']}，月付 12 个月要 {c}{SB['full']}")]
+               + [h for ic, h, d in bt['items'] if ic not in ('chat', 'live')]
+               + [Z("Yearly members' WhatsApp Community and live training", '年付会员 WhatsApp 社群与直播教学')],
         y_note=bt['note'],
         y_btn=Z('See the yearly plan', '查看年付配套'),
         r_k=Z('Refer a shop', '推荐商家'),
-        r_big=Z('Up to 2 months free', '最多多 2 个月免费'),
+        r_big=Z('1 month free', '多 1 个月免费'),
         r_sub=Z('for every shop you refer', '每推荐 1 家店开通'),
         r_steps=[Z('Share your referral link or code. You find it in your merchant dashboard.', '分享你的推荐链接或推荐码，在商家后台就能找到。'),
                  Z('That shop pays and opens on Scan Buddy.', '对方付款，并在 Scan Buddy 开店。'),
-                 Z('Your shop gets 1 more month free automatically, or 2 months when that shop pays yearly.', '你的店自动多 1 个月免费；对方选年付，就多 2 个月。')],
-        r_more=Z('No limit: refer 5 shops that pay yearly, get 10 free months.', '没有上限：推荐 5 家店选年付，就多 10 个月免费。'),
-        r_note=Z('One free month for each new paying shop, two when it pays yearly. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月，年付算 2 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。') if rg is MY else
-               Z('One free month for each new paying shop, two when it pays yearly. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月，年付算 2 个月。奖励只给推荐商家老板，和评价完全无关。'),
+                 Z('1 more month free is added to your shop automatically.', '你的店自动多 1 个月免费。')],
+        r_more=Z('No limit: refer 5 shops, get 5 free months.', '没有上限：推荐 5 家店，就多 5 个月免费。'),
+        r_note=Z('One free month for each new paying shop. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
+                 '每一家新付费商家算 1 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。') if rg is MY else
+               Z('One free month for each new paying shop. The reward is for referring a shop owner, never for a review.',
+                 '每一家新付费商家算 1 个月。奖励只给推荐商家老板，和评价完全无关。'),
         r_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
-        r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get up to 2 months free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，最多多 2 个月免费）。'),
+        r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get 1 month free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，多 1 个月免费）。'),
     ) | (dict(
         p_k=Z('Become a reseller', '成为代理'),
         p_big=Z(f'Earn {lo}–{hi}%', f'赚 {lo}–{hi}% 佣金'),
@@ -1002,62 +997,8 @@ def sb_jump_html(t):
 
 
 SB_JUMP = (Z('On this page', '本页内容'), [
-    ('how', Z('How it works', '怎么用')), ('why', Z('What you get', '带来什么')), ('features', Z('What is included', '包含什么')),
+    ('what', Z('What it is', '是什么')), ('how', Z('How it works', '怎么用')), ('why', Z('What you get', '带来什么')),
     ('plans', Z('Price', '价格')), ('offers', Z('Offers', '优惠')), ('faq', Z('FAQ', '常见问题'))])
-
-
-# ------------------------------------------------ the story under the hero: the problem, then the product in 3 steps.
-# Each section holds one idea; its cards sit in a .seq list, so on wide screens they arrive one after another
-# (site.css), and on phones each one appears as it scrolls into view. t carries every string: the Malay page passes its own.
-def sb_problem_html(t):
-    pains = ''.join(f'<li class="stp" data-rv>{icon(ic)}<h3 class="stp-t">{esc(h)}</h3><p class="stp-d">{esc(d)}</p></li>' for ic, h, d in t['pains'])
-    return f'''    <section class="tile tile-raise st" id="{t['id']}">
-      <div class="wrap">
-        {head(kwh(t['h']), esc(t['eyebrow']), kwh(t['lede']))}
-        <ul class="stp-list seq">{pains}</ul>
-        <p class="st-turn" data-rv>{kwh(t['turn'])}</p>
-      </div>
-    </section>'''
-
-
-def sb_steps3_html(t):
-    steps = ''.join(f'''<li class="st3" data-rv><div class="st3-top"><span class="st3-n">{i}</span>{icon(ic)}</div>
-            <span class="st3-who{' st3-you' if you else ''}">{esc(who)}</span><h3 class="st3-t">{esc(h)}</h3><p class="st3-d">{esc(d)}</p></li>'''
-                    for i, (ic, who, you, h, d) in enumerate(t['steps'], 1))
-    return f'''    <section class="tile tile-dark st" id="{t['id']}">
-      <div class="wrap">
-        {head(kwh(t['h']), esc(t['eyebrow']), kwh(t['lede']))}
-        <ol class="st3-list seq">{steps}</ol>
-        <p class="st-rule" data-rv>{esc(t['rule'])}</p>
-        <div class="btn-row st-more" data-rv><a class="btn btn-ghost" href="#{t['next']}">{esc(t['btn'])} {ARROW}</a></div>
-      </div>
-    </section>'''
-
-
-SB_PROBLEM = dict(
-    id='problem', eyebrow=Z('The problem', '问题在哪里'),
-    h=KW('Most happy customers *never leave a review.*', '大部分满意的顾客*从来不留评价。*'),
-    lede=KW('Not because they did not enjoy it. Writing one *takes effort*, so they pay, smile and leave.',
-            '不是因为不满意，而是写评价*太麻烦*，所以付完钱、笑一笑就走了。'),
-    pains=[('pen', Z('A blank review box', '空白的评价框'), Z('A plain review link opens an empty box. The customer has to think of what to write.', '普通的评价链接只打开一个空白框，顾客得自己想要写什么。')),
-           ('search', Z('Following you takes a search', '想关注你，还得自己搜'), Z('To follow you, they have to look up your Instagram, TikTok or Xiaohongshu by name.', '想关注你，顾客得自己去搜你的 Instagram、TikTok 或小红书。')),
-           ('ticket', Z('No easy way back', '没有让顾客回来的方法'), Z('Without a member card, you have no simple way to invite them back.', '没有会员卡，你就没有简单的方法请他们再来。'))],
-    turn=KW('Scan Buddy turns that moment at the counter into *reviews, followers and members.*', 'Scan Buddy 把柜台前的那一刻，变成*评价、粉丝和会员。*'))
-
-_CUST = Z('Your customer', '顾客')
-SB_STEPS3 = dict(
-    id='how', next='screens', eyebrow=Z('In 3 steps', '3 个步骤'),
-    h=KW('From scan to results, *in 3 steps.*', '从扫码到成果，*只要 3 步。*'),
-    lede=KW('Your customer needs *about a minute* and no app. You see the results in your dashboard.',
-            '顾客只需要*大约一分钟*，不用下载 App。成果你在后台就看得到。'),
-    steps=[('qr', _CUST, False, Z('Scan the QR code', '扫描二维码'), Z('Any phone camera opens your shop’s page in the browser. Nothing to download.', '用手机相机一扫就打开你店铺的页面，什么都不用下载。')),
-           ('star', _CUST, False, Z('Review, follow, collect a stamp', '写评价、关注、集印章'),
-            Z('They tap a few answers, AI drafts a review in their own words, and they post it themselves. They can follow you in one tap and collect a stamp for today’s visit.',
-              '顾客点选几个答案，AI 用他自己的话写好评价，由他自己发布。还能一键关注你，并为今天的到店集一个印章。')),
-           ('chart', Z('You', '你'), True, Z('See the results', '看到成果'),
-            Z('Your Home screen shows this week’s scans, posts, members and stamps. Private feedback has its own inbox.', '后台首页显示本周的扫码、发帖、会员和盖章数据，私下反馈另有收件箱。'))],
-    rule=Z('Customers always post themselves. Rewards are for visits, never for reviews.', '评价一定由顾客自己发布。奖励只给到店消费，从不用来换评价。'),
-    btn=Z('See every screen', '看看每个画面'))
 
 
 def sb_page(rg=None):
@@ -1068,21 +1009,17 @@ def sb_page(rg=None):
 
 {sb_jump_html(SB_JUMP)}
 
-{sb_problem_html(SB_PROBLEM)}
-
-{sb_steps3_html(SB_STEPS3)}
-
-{sb_results(rg)}
+{sb_define(rg)}
 
 {sb_customer_flow()}
+
+{sb_results(rg)}
 
 {sb_member()}
 
 {sb_social(rg)}
 
 {sb_features()}
-
-{sb_define(rg)}
 
 {sb_merchant_flow(rg)}
 

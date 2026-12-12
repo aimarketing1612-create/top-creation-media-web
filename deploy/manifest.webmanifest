@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Top Creation Media",
   "short_name": "TCM",
-  "description": "AI marketing agency in Malaysia: marketing services, AI classes and academy plans.",
+  "description": "AI marketing agency in Malaysia: marketing services, AI classes and membership.",
   "lang": "en",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "Academy plans",
+      "name": "Academy Plans",
       "url": "/membership?source=pwa",
       "icons": [
         {
