@@ -415,6 +415,10 @@ def sg_ai_body():
 {module_samples(SG)}
 {ai_how()}
 
+{ai_unlock()}
+
+{ai_live()}
+
 {sg_mc_section()}
 
 {learn_ways(SG)}

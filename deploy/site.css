@@ -3105,3 +3105,84 @@ html[lang^="zh"] .sbr-price .sbr-bonus{font-size:16.5px;line-height:1.65}
 .sb-refer-tx small{font-size:13px;color:var(--ink-3)}
 .sb-refer .btn{flex:none}
 @media (max-width:760px){.sb-refer{flex-direction:column;align-items:flex-start;padding:20px;max-width:560px}.sb-refer .btn{width:100%}}
+
+/* =====================================================================
+   Scroll story (Scan Buddy and AI Academy pages): one idea per section,
+   key words in brand colour, and the cards of a section arriving one
+   after another. Only opacity and transform move, so nothing shifts;
+   without JS, or with reduced motion, everything simply shows.
+   ===================================================================== */
+/* Key words: a lighter cut of the logo gradient, so even body-size text keeps WCAG AA on every dark tile and card
+   (its darkest stop is about 5.6:1 on --card-2). Solid colour where gradient text is not supported, and on light surfaces. */
+.kw{color:#B9A7FF}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .kw{background:linear-gradient(90deg,#C78BFF 0%,#A38CFF 35%,#7FA6FF 65%,#5FD3F5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+}
+:is(.lede,.st-turn) .kw{font-weight:700}
+:is(.tile-light,.on-light) .kw{background:none;color:#6D28D9}
+@media (forced-colors:active){.kw{background:none;color:CanvasText}}
+
+/* .seq: the [data-rv] children of a list arrive one by one. site.js gives the cards that come into view together a
+   150ms step each (--rv-d); on phones, where they stack, each one appears as it scrolls in. --i is a card's place in the
+   list, used by the Monthly staircase below for its bar heights. */
+.seq > :nth-child(2){--i:1}.seq > :nth-child(3){--i:2}.seq > :nth-child(4){--i:3}.seq > :nth-child(5){--i:4}
+.seq > :nth-child(6){--i:5}.seq > :nth-child(7){--i:6}.seq > :nth-child(n+8){--i:7}
+
+.st .sec-head{margin-bottom:44px}
+/* the problem: three short cards, then the turn */
+.stp-list,.lv-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1080px;margin:0 auto}
+.stp,.lv{padding:28px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.stp .ico,.lv .ico{margin-bottom:18px}
+.stp .ico{background:rgba(255,255,255,.06);color:var(--ink-3)}
+.stp-t,.lv-t{font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.stp-d,.lv-d{margin-top:8px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.st-turn{max-width:780px;margin:44px auto 0;text-align:center;font-size:clamp(20px,2.3vw,27px);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+
+/* three steps, joined by the logo's line as each one arrives */
+.st3-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1120px;margin:0 auto}
+.st3{position:relative;padding:28px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.st3-top{display:flex;align-items:center;gap:12px}
+.st3-n{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--btn);color:#fff;font-size:18px;font-weight:800}
+.st3-top .ico{width:44px;height:44px;border-radius:14px}
+.st3-top .ico svg{width:22px;height:22px}
+.st3-who{display:inline-block;margin-top:20px;padding:4px 12px;border-radius:999px;background:rgba(157,123,255,.14);color:var(--purple-d);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.st3-you{background:rgba(34,211,238,.12);color:#9BE7F5}
+.st3-t{margin-top:12px;font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.st3-d{margin-top:8px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.st3:not(:last-child)::after{content:"";position:absolute;top:49px;left:100%;width:28px;height:3px;border-radius:3px;background:linear-gradient(90deg,#9327D2,#5271E9 55%,#2DB9DB);transform-origin:0 50%}
+.js .st3[data-rv]:not(:last-child)::after{transform:scaleX(0);transition:transform .5s var(--ease-out) calc(var(--rv-d,0ms) + .5s)}
+.js .st3[data-rv].in:not(:last-child)::after{transform:none}
+.st-rule{max-width:720px;margin:32px auto 0;text-align:center;font-size:15px;line-height:1.55;color:var(--ink-3)}
+.st-more{justify-content:center;margin-top:24px}
+
+/* AI Academy: the Monthly staircase (one stage per paid month), then Annual and Masterclass */
+.ul-box{max-width:1000px;margin:0 auto;padding:28px 28px 24px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ul-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;color:var(--ink-2)}
+.ul-k b{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-d)}
+.ul-steps{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;height:250px;margin-top:22px}
+.ul-step{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;height:100%;text-align:center}
+.ul-bar{display:block;height:calc(14% + var(--i,0) * 10%);border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#B455FF,#5C8DFF 60%,#35C4F0);box-shadow:0 10px 24px -14px rgba(92,141,255,.9);transform-origin:50% 100%}
+.js .ul-step[data-rv] .ul-bar{transform:scaleY(.12);transition:transform .7s var(--ease-out) calc(var(--rv-d,0ms) + .1s)}
+.js .ul-step[data-rv].in .ul-bar{transform:none}
+.ul-step b{margin-top:10px;font-size:14px;font-weight:800;line-height:1.25;color:var(--ink)}
+.ul-step > span:last-child{margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--ink-3)}
+.ul-alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1000px;margin:20px auto 0}
+.ul-card{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.ul-card small{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-d)}
+.ul-card b{font-size:20px;line-height:1.3;color:var(--ink)}
+.ul-card span{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:760px){
+  .stp-list,.lv-grid,.st3-list,.ul-alt{grid-template-columns:1fr}
+  .st3-list{gap:24px}
+  .st3:not(:last-child)::after{top:100%;left:49px;width:3px;height:24px;transform-origin:50% 0}
+  .js .st3[data-rv]:not(:last-child)::after{transform:scaleY(0)}
+  .st-turn{margin-top:32px}
+  .ul-box{padding:22px 16px 18px;border-radius:22px}
+  .ul-steps{gap:6px;height:200px}
+  .ul-step b{font-size:11.5px}
+  .ul-step > span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the line above says it; still read aloud */
+}
+@media (prefers-reduced-motion:reduce){
+  .js .st3[data-rv]:not(:last-child)::after,.js .ul-step[data-rv] .ul-bar{transform:none;transition:none}
+}

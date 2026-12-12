@@ -5,6 +5,31 @@
 # This file is exec'd inside build_site.py (it uses its helpers: esc, head, ticks, tabs, wa…).
 from insights import T as Z
 
+# ---------------------------------------------------------------- key words in brand colour (.kw in site.css)
+# KW('Most happy customers *never leave a review.*', '大部分满意的顾客*从来不留评价。*') marks key words with asterisks
+# and kwh() turns them into <span class="kw">. The Chinese build translates text node by text node, so each piece
+# between asterisks is registered as its own pair: write both languages with the same pieces in the same order, and
+# keep closing punctuation inside a piece that has letters. The Malay page passes plain strings to kwh().
+KW_PAIRS = []
+
+
+def KW(en, zh):
+    a, b = en.split('*'), zh.split('*')
+    assert len(a) == len(b) and len(a) % 2, f'KW: pieces do not match: {en!r}'
+    for x, y in zip(a, b):
+        if not x.strip() and not y.strip():
+            continue
+        assert any(c.isascii() and c.isalpha() for c in x) or x.strip() == y.strip(), f'KW: piece without letters: {x!r}'
+        Z(x, y)
+        KW_PAIRS.append((' '.join(x.split()), y))
+    return en
+
+
+def kwh(s):
+    """Escaped text with the *key words* wrapped in span.kw."""
+    return ''.join(f'<span class="kw">{esc(p)}</span>' if i % 2 else esc(p) for i, p in enumerate(s.split('*')))
+
+
 # ---------------------------------------------------------------- TCM Academy plans (owner-approved lineup, December 2026)
 # Monthly: progressive course unlock. New course stages open as the student keeps paying, month by month: it is NOT the
 #   full library on day one, so never describe Monthly as unlimited or as full course access. No Scan Buddy.
@@ -489,7 +514,7 @@ def sb_plans_inner(rg, swap=False):
     return f'''{sb_sg_note() if swap else ''}
         {sec_head}
         {sb_value(rg, count=not swap)}
-        <div class="plans plans-y">
+        <div class="plans plans-y seq">
           {cards}
         </div>
         {sb_refer_html(sb_refer_text(rg))}
@@ -664,7 +689,7 @@ def learn_ways(rg=None):
     return f'''    <section class="tile tile-dark" id="ways">
       <div class="wrap">
         {head(esc(Z('Which one', '哪一个')) + ' <span class="accent">' + esc(Z('should I choose?', '适合我？')) + '</span>', esc(Z('Three ways to learn', '三种学习方式')), esc(Z('Every plan includes the Monthly Live & Q&A. The Annual plan unlocks every course instantly.', '每个配套都包含每月直播与问答。年付配套马上解锁全部课程。')))}
-        <div class="plans three pks">
+        <div class="plans three pks seq">
           {cards[0]}
           {cards[1]}
           {cards[2]}

@@ -16,7 +16,10 @@
   // Elements that arrive together are staggered; once shown, an element hands its transition back
   // to the quick hover/press one (.rv-done), so cards do not lift at reveal speed.
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
-  var STEP = 70, MAX_STEPS = 6;
+  // Children of a .seq list (the story sections on the Scan Buddy and AI Academy pages) take a longer step, so the
+  // cards of one row clearly arrive one after another; stacked cards on a phone still appear one by one as they scroll in.
+  var STEP = 70, MAX_STEPS = 6, SEQ_STEP = 150, SEQ_MAX = 8;
+  function inSeq(el) { return !!(el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('seq')); }
   function shown(el, delay) {
     if (el.classList.contains('in')) return;
     if (delay) el.style.setProperty('--rv-d', delay + 'ms');
@@ -36,7 +39,7 @@
       });
       batch.forEach(function (el, i) {
         revealIO.unobserve(el);
-        shown(el, reduce ? 0 : Math.min(i, MAX_STEPS) * STEP);
+        shown(el, reduce ? 0 : inSeq(el) ? Math.min(i, SEQ_MAX) * SEQ_STEP : Math.min(i, MAX_STEPS) * STEP);
       });
     }, { threshold: 0, rootMargin: '0px 0px -7% 0px' });
     els.forEach(function (el) { revealIO.observe(el); });
