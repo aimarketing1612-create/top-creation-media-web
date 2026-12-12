@@ -30,6 +30,7 @@ def esc(s):
 
 WA_PATH = 'M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z'
 ICON_PATHS = {
+    'chart': 'M3 3v18h18M7 15l4-4 3 3 6-7',
     'megaphone': 'M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6',
     'video': 'M3 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM16 10l6-4v12l-6-4',
     'live': 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14',
@@ -1086,15 +1087,16 @@ ai_ld = {'@context': 'https://schema.org', '@graph': [
 # Sections shared by the Malaysian AI Academy page and the Singapore one (tools/blocks_sg.py)
 def ai_who(photo=None):
     photo = photo or banner('training', 'Team learning AI and marketing tools in a hands-on workshop')
+    cols = [(Z('Business owners', '企业老板'), Z('Stop paying to outsource what AI can do in a few clicks. One person can run a whole marketing operation.', '别再花钱外包 AI 几下就能完成的工作。一个人就能撑起整个营销部门。')),
+            (Z('Teams & companies', '团队与企业'), Z('Swap repetitive manual work for AI flows. Your people spend their time on what grows the business.', '用 AI 流程取代重复的人手工作，让员工把时间花在推动业务成长的事情上。')),
+            (Z('Working adults & freelancers', '上班族与自由职业者'), Z('Learn skills businesses pay for: AI video, graphics, captions and automation.', '学会企业愿意付费的技能：AI 视频、设计、文案和自动化。'))]
+    li = ''.join(f'<div class="col" data-rv><div class="col-t">{esc(t)}</div><p class="col-d">{esc(d)}</p></div>' for t, d in cols)
     return f'''    <section class="tile tile-raise">
       <div class="wrap">
-        {head('Save costs, or earn from it', 'Who it is for')}
+        {head(kwh(KW('Save costs, or *earn from it.*', '帮你省成本，也能*帮你赚钱。*')), esc(Z('Who it is for', '适合谁')),
+              kwh(KW('No coding and no tech background. *If you can use WhatsApp*, you can follow along.', '不需要写程序，也不需要科技背景。*会用 WhatsApp*，就跟得上。')))}
         {photo}
-        <div class="cols">
-          <div class="col" data-rv><div class="col-t">Business owners</div><p class="col-d">Stop paying thousands to outsource what AI can do in a few clicks. One person can now run a whole marketing operation.</p></div>
-          <div class="col" data-rv><div class="col-t">Teams &amp; companies</div><p class="col-d">Replace repetitive manual work with AI flows, so your people spend time on what grows the business.</p></div>
-          <div class="col" data-rv><div class="col-t">Freelancers &amp; beginners</div><p class="col-d">Build skills businesses pay for: AI video, graphics, captions and automation. A new income stream starts here.</p></div>
-        </div>
+        <div class="cols seq">{li}</div>
       </div>
     </section>'''
 
@@ -1102,21 +1104,70 @@ def ai_who(photo=None):
 def ai_curriculum():
     return f'''    <section class="tile tile-dark" id="curriculum">
       <div class="wrap">
-        {head('Seven modules. Take one, or all', 'Curriculum', 'Every module ends with something you made, for your own business.')}
+        {head(kwh(KW('*7 modules.* Each one ends with something you made.', '*7 个单元*，每一个都以你亲手做出的作品结束。')), esc(Z('What you will learn', '你会学到什么')),
+              kwh(KW('From your first prompt to a 30-day marketing plan, all practised on *your own business.*', '从第一个提示词到 30 天营销计划，全部用*你自己的生意来练习。*')))}
 {modules(AI_MODS)}
       </div>
     </section>'''
 
 
 def ai_how():
+    cols = [(Z('See it done', '先看示范'), Z('Short, focused demos of what works right now, and why. Not a tour of every button.', '简短聚焦的示范：现在什么有效、为什么有效。不是把每个按钮都介绍一遍。')),
+            (Z('Do it yourself', '亲手去做'), Z('Your products, your brand, your customers. You do the work with your own hands, with us beside you.', '你的产品、你的品牌、你的顾客。你亲手完成，我们在旁边指导。')),
+            (Z('Leave with results', '带着成果离开'), Z('A finished video, page or working flow, plus the prompts and templates to do it again.', '一支完成的视频、一个网页或一个运转中的流程，加上可以重复使用的提示词和模板。'))]
+    li = ''.join(f'<div class="col" data-rv><div class="col-n">{i}</div><div class="col-t">{esc(t)}</div><p class="col-d">{esc(d)}</p></div>' for i, (t, d) in enumerate(cols, 1))
     return f'''    <section class="tile tile-raise">
       <div class="wrap">
-        {head('How a class works', 'How it works')}
-        <div class="cols">
-          <div class="col" data-rv><div class="col-n">1</div><div class="col-t">See it done</div><p class="col-d">Short, focused demos of what works right now, and why. Not a tour of every button.</p></div>
-          <div class="col" data-rv><div class="col-n">2</div><div class="col-t">Do it yourself</div><p class="col-d">Your products, your brand, your customers. You do the work with your own hands, with us beside you.</p></div>
-          <div class="col" data-rv><div class="col-n">3</div><div class="col-t">Leave with results</div><p class="col-d">A finished video, page or working flow, plus the prompts and templates to do it again.</p></div>
+        {head(kwh(KW('Watch it, do it, *keep the result.*', '看示范，自己动手，*带走成果。*')), esc(Z('How a class works', '课程怎么上')),
+              kwh(KW('Short demos, then hands-on practice with *your own products.*', '简短示范，接着用*你自己的产品动手练习。*')))}
+        <div class="cols seq">{li}</div>
+      </div>
+    </section>'''
+
+
+def ai_unlock(rg=None):
+    """How the three AI Academy plans open the courses (facts from acad_text in blocks_v2.py): Monthly one stage per
+    paid month for months 1 to stages, then everything; Yearly every course from day one; Masterclass every course for
+    its months of online access. The staircase rises one step at a time as it scrolls into view."""
+    rg = rg or MY
+    n, M = rg.acad['stages'], rg.mc
+    steps = ''.join(f'<li class="ul-step" data-rv><span class="ul-bar" aria-hidden="true"></span><b>{esc(Z(f"Month {i}", f"第 {i} 个月"))}</b><span>{esc(Z(f"Stage {i} opens", f"开放第 {i} 阶段"))}</span></li>' for i in range(1, n + 1))
+    steps += f'<li class="ul-step ul-all" data-rv><span class="ul-bar" aria-hidden="true"></span><b>{esc(Z(f"Month {n + 1}+", f"第 {n + 1} 个月起"))}</b><span>{esc(Z("Every course open", "全部课程开放"))}</span></li>'
+    alt = [(ACAD_NAME_Y, Z('Every course, from day one', '第一天就开放全部课程'),
+            Z('New courses as they are released, the monthly live class and 12 months of Scan Buddy.', '新课程推出后也包含在内，还有每月直播课和 12 个月 Scan Buddy。')),
+           (MC_NAME, Z(f"Every course for {M['months']} months", f"{M['months']} 个月全部课程开放"),
+            Z(f"Starts with {M['classes']} in-person classes of {M['hours']} hours each within one month. New courses and replays included.",
+              f"先在 1 个月内上 {M['classes']} 堂线下课，每堂 {M['hours']} 小时。新课程和回放都包含在内。"))]
+    cards = ''.join(f'<div class="ul-card" data-rv><small>{esc(k)}</small><b>{esc(t)}</b><span>{esc(d)}</span></div>' for k, t, d in alt)
+    return f'''    <section class="tile tile-dark st" id="unlock">
+      <div class="wrap">
+        {head(kwh(KW('On Monthly, courses unlock *step by step.*', '月付配套，课程*一步步解锁。*')), esc(Z('How course access works', '课程怎么开放')),
+              kwh(KW(f'Each paid month *opens the next stage.* From month {n + 1}, every course is open. Want everything on day one? Choose Yearly.',
+                     f'每成功付款 1 个月，*就解锁下一阶段。*第 {n + 1} 个月起，全部课程开放。想第一天就全部开放？选年付。')))}
+        <div class="ul-box">
+          <p class="ul-k" data-rv><b>{esc(ACAD_NAME_M)}</b> {esc(Z(f'One new stage for each paid month, then every course from month {n + 1}', f'每付款 1 个月开放一个新阶段，第 {n + 1} 个月起全部开放'))}</p>
+          <ol class="ul-steps seq">{steps}</ol>
         </div>
+        <div class="ul-alt seq">{cards}</div>
+        <div class="btn-row st-more" data-rv><a class="btn btn-ghost" href="#ways">{esc(Z('Compare the plans', '比较三个配套'))} {ARROW}</a></div>
+      </div>
+    </section>'''
+
+
+def ai_live(rg=None):
+    """The live side of the Academy, as main's offer words it: a monthly live class with Q&A on Monthly and Yearly,
+    a monthly livestream of their own for Masterclass students, and free previews of the stages still locked."""
+    rg = rg or MY
+    M = rg.mc
+    cards = [('live', Z('Monthly live class', '每月直播课'), Z('A live class with Q&A every month, on AI Academy Monthly and AI Academy Yearly.', 'AI 学院月付和年付，每个月都有一堂直播课与问答。')),
+             ('users', Z('Masterclass livestream', '大师班专属直播'), Z(f"Masterclass students get a monthly livestream of their own during their {M['months']} months, with replays.", f"大师班学员在 {M['months']} 个月内，每月有一场专属直播，还有回放。")),
+             ('video', Z('Free previews', '免费试看'), Z('On Monthly, watch free previews of the stages you have not unlocked yet.', '月付会员可以免费试看还没解锁的阶段。'))]
+    li = ''.join(f'<div class="lv" data-rv>{icon(ic)}<h3 class="lv-t">{esc(t)}</h3><p class="lv-d">{esc(d)}</p></div>' for ic, t, d in cards)
+    return f'''    <section class="tile tile-raise st" id="monthly-live">
+      <div class="wrap">
+        {head(kwh(KW('Bring your questions *live, every month.*', '有问题，*每个月直播现场问。*')), esc(Z('Live every month', '每月直播')),
+              kwh(KW('Monthly and Yearly include a monthly live class with Q&A. Masterclass students get *their own monthly livestream.*', '月付和年付都包含每月直播课与问答。大师班学员还有*每月专属直播。*')))}
+        <div class="lv-grid seq">{li}</div>
       </div>
     </section>'''
 
@@ -1132,6 +1183,10 @@ ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Acad
 
 {module_samples()}
 {ai_how()}
+
+{ai_unlock()}
+
+{ai_live()}
 
 {guarantee('AI classes')}
 
@@ -2260,6 +2315,8 @@ if __name__ == '__main__':
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
     build_zh.ZH.update(INS.PAIRS)
+    for _k, _z in KW_PAIRS:   # a key-word piece must keep its own Chinese (a later Z() with the same English would replace it)
+        assert INS.PAIRS[_k] == _z, f'key-word piece {_k!r} is registered twice with different Chinese'
     build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES)
     build_zh.PAGES.update(rsl_slugs)
     for k, (have, mine) in RSL_ZH_KEPT.items():

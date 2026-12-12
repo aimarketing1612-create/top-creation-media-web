@@ -5,6 +5,31 @@
 # This file is exec'd inside build_site.py (it uses its helpers: esc, head, ticks, tabs, wa…).
 from insights import T as Z
 
+# ---------------------------------------------------------------- key words in brand colour (.kw in site.css)
+# KW('Most happy customers *never leave a review.*', '大部分满意的顾客*从来不留评价。*') marks key words with asterisks
+# and kwh() turns them into <span class="kw">. The Chinese build translates text node by text node, so each piece
+# between asterisks is registered as its own pair: write both languages with the same pieces in the same order, and
+# keep closing punctuation inside a piece that has letters. The Malay page passes plain strings to kwh().
+KW_PAIRS = []
+
+
+def KW(en, zh):
+    a, b = en.split('*'), zh.split('*')
+    assert len(a) == len(b) and len(a) % 2, f'KW: pieces do not match: {en!r}'
+    for x, y in zip(a, b):
+        if not x.strip() and not y.strip():
+            continue
+        assert any(c.isascii() and c.isalpha() for c in x) or x.strip() == y.strip(), f'KW: piece without letters: {x!r}'
+        Z(x, y)
+        KW_PAIRS.append((' '.join(x.split()), y))
+    return en
+
+
+def kwh(s):
+    """Escaped text with the *key words* wrapped in span.kw."""
+    return ''.join(f'<span class="kw">{esc(p)}</span>' if i % 2 else esc(p) for i, p in enumerate(s.split('*')))
+
+
 # ---------------------------------------------------------------- AI Academy offer (replaces Membership, Course + Live and Live Class)
 # Three ways to join, the same in Malaysia (RM) and Singapore (S$):
 #   AI Academy Monthly   progressive unlock: every successfully paid month opens the next stage of courses
@@ -454,7 +479,7 @@ def sb_plans_inner(rg, swap=False):
     return f'''{sb_sg_note() if swap else ''}
         {sec_head}
         {sb_value(rg, count=not swap)}
-        <div class="plans plans-y">
+        <div class="plans plans-y seq">
           {cards}
         </div>
         {plans_terms(rg)}
@@ -578,7 +603,7 @@ def acad_cards(rg=None):
                   ticks(t['y_feats']) + sb_bonus_html(t['y_bonus']), 'acad_y', t['y_btn'], 'btn-primary', rib=t['y_best'])
     master = card('mc', 'plan-live', MC_NAME, t['c_flag'], t['c_lead'], M['price'], t['c_unit'], t['c_note'],
                   ticks(t['c_feats']) + sb_bonus_html(t['c_bonus']) + f'<p class="ap-renew">{esc(t["c_renew"])}</p><p class="ap-when">{esc(t["c_when"])}</p>', 'mc', t['c_btn'], 'btn-primary')
-    return f'''<div class="plans three aps">
+    return f'''<div class="plans three aps seq">
           {monthly}
           {yearly}
           {master}
