@@ -487,6 +487,8 @@
         if (s && s.tagName === 'SPAN') s.remove();
         a.remove();
       });
+      // Singapore has no reseller programme (for now): the footer stops pointing to the Malaysian one
+      Array.prototype.forEach.call(document.querySelectorAll('footer a[href*="/scan-buddy/reseller"]'), function (a) { a.remove(); });
       rsApply();   // a reseller code reaches the S$ payment links too
       return true;
     }

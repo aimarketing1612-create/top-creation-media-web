@@ -1888,6 +1888,7 @@ TY_PLANS = json.dumps({
     'acad_monthly': ['AI Academy Monthly', 'AI 学院月付'],
     'acad_yearly': ['AI Academy Yearly', 'AI 学院年付'],
     'masterclass': ['TCM Masterclass', 'TCM 大师班'],
+    'masterclass_ext': ['TCM Masterclass 6-month extension', 'TCM 大师班延长 6 个月'],
     # plans sold before the AI Academy offer: a customer who paid earlier may still open this page
     'mem_monthly': ['TCM Membership monthly', 'TCM 会员月付'],
     'mem_yearly': ['TCM Membership yearly', 'TCM 会员年付'],

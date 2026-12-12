@@ -29,9 +29,10 @@ SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan
 PENDING = 'STRIPE_LINK_PENDING'   # >>> replace each PENDING below with the real Stripe Payment Link <<<
 PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month (launch price)
        'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year (launch price)
-       'acad_m': PENDING,   # AI Academy Monthly RM250 / month
-       'acad_y': PENDING,   # AI Academy Yearly RM2,500 / year
-       'mc': PENDING}       # Masterclass RM1,500 one-off
+       'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
+       'acad_y': 'https://buy.stripe.com/8x25kEg5OehY9jZbbiabK0j',   # AI Academy Yearly RM2,500 / year (price_1Ulya4J0GzGgth7b8p0JOIvv)
+       'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l'}       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
+# Unlisted (not on the site): Masterclass 6-month extension RM1,250 https://buy.stripe.com/8x2fZidXG8XE0NtenuabK0n
 PORTAL = 'https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00'   # Stripe customer portal: change card, receipts, switch plan, cancel
 CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
 ACAD_NAME_M, ACAD_NAME_Y, MC_NAME = Z('AI Academy Monthly', 'AI 学院月付'), Z('AI Academy Yearly', 'AI 学院年付'), Z('Masterclass', '大师班')
@@ -61,9 +62,10 @@ def _acad_msgs(cur, A, M, sg=False):
 # Redirects after payment: the same as the Malaysian links above.
 PAY_SG = {'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan Buddy S$50 / month
           'sb_y': 'https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08',     # Scan Buddy S$488 / year
-          'acad_m': PENDING,   # AI Academy Monthly S$98 / month
-          'acad_y': PENDING,   # AI Academy Yearly S$888 / year
-          'mc': PENDING}       # Masterclass S$588 one-off
+          'acad_m': 'https://buy.stripe.com/cNieVe3j2a1I2VB1AIabK0i',   # AI Academy Monthly S$98 / month (price_1Ulya3J0GzGgth7bNrnTvo3L)
+          'acad_y': 'https://buy.stripe.com/eVq4gAaLu8XE0Nt1AIabK0k',   # AI Academy Yearly S$888 / year (price_1Ulya5J0GzGgth7bxIFKZQhj)
+          'mc': 'https://buy.stripe.com/eVqdRadXG5Lsbs7a7eabK0m'}       # Masterclass S$588 one-off (price_1Ulya6J0GzGgth7bqDGvRJ7b)
+# Unlisted (not on the site): Masterclass 6-month extension S$488 https://buy.stripe.com/dRm5kE06Q6Pw1Rx4MUabK0o
 
 _SG_SB_M, _SG_SB_Y = 50, 488   # owner-confirmed Singapore prices (SGD)
 SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}', save=_SG_SB_M * 12 - _SG_SB_Y, per=round(_SG_SB_Y / 12))

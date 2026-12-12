@@ -237,6 +237,11 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     // Singapore shops join Scan Buddy with just their business name
     const reg = seen.match(/.{0,40}(business registration|registration (number|document)|\bUEN\b|licen[cs]e|营业执照|注册号|商业注册).{0,20}/i);
     check(!reg, `${p} asks for a business registration: "${reg && reg[0].replace(/\s+/g, ' ')}"`);
+    // Singapore has no reseller programme (for now): no reseller box, link or wording on any Singapore page
+    const rsl = seen.match(/.{0,40}(reseller|代理|penjual semula).{0,20}/i);
+    check(!rsl, `${p} mentions the reseller programme: "${rsl && rsl[0].replace(/\s+/g, ' ')}"`);
+    check(await page.locator('a[href*="/reseller"]').count() === 0, `${p} links to the reseller programme`);
+    if (/scan-buddy$/.test(p0)) check(await page.locator('#offers .sbo-grid-2 > .sbo-card').count() === 2 && await page.locator('#offers .sbo-neon').count() === 0, `${p} Offers is not the two-box Singapore version`);
     if (pre) check(!/(^|[^＋线上])线下实战班/.test(seen.replace(/线下＋线上实战班/g, '')), `${p} still calls the Singapore class 线下实战班`);
     check(await page.getAttribute('html', 'lang') === (pre ? 'zh-Hans' : 'en-SG'), `${p} has the wrong lang`);
     const canon = await page.getAttribute('link[rel=canonical]', 'href');
@@ -341,6 +346,9 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         geo: document.querySelectorAll('.geo').length,
         bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]:not([aria-current])').length,
         flag: localStorage.getItem('tcm-sb-my'),
+        offers: (document.getElementById('offers') || {}).innerText || '',
+        cards: document.querySelectorAll('#offers .sbo-grid-2 > .sbo-card').length,
+        rslLinks: document.querySelectorAll('a[href*="/reseller"]').length,
       }));
       check(st.cur === 'sgd', `${tag}: page not marked as S$`);
       check(st.pay.length >= 3 && st.pay.every(([h, cu]) => cu === 'SGD' && h.startsWith('https://buy.stripe.com/')), `${tag}: a Scan Buddy payment link is not an S$ Stripe link (${st.pay.map(x => x[1])})`);
@@ -351,6 +359,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(st.geo === 0, `${tag}: the geo banner is shown on top of the swapped prices`);
       check(st.flag === null, `${tag}: the old tcm-sb-my flag was not cleared`);
       check(st.bm === 0, `${tag}: the language row still offers the Malay page to a visitor in Singapore`);
+      check(st.cards === 2 && !/reseller|代理|penjual semula/i.test(st.offers), `${tag}: the Offers still show the reseller programme (${st.cards} boxes)`);
+      check(st.rslLinks === 0, `${tag}: a link to the reseller programme is still shown (${st.rslLinks})`);
       if (lang === 'zh') check(st.note.includes('你在新加坡') && st.lang.every(l => /^zh/.test(l)), `${tag}: the Singapore note or prices are not in Chinese`);
       else check(st.note.includes('You are in Singapore') && st.lang.every(l => l === 'en'), `${tag}: the Singapore note or prices are not in English (lang ${st.lang})`);
       check(!/Anda di Singapura|Harga Singapura|Bulanan|Tahunan|sebulan|Buka halaman|Tunjuk harga/.test(st.note + st.swapped), `${tag}: Malay text in the Singapore note or prices`);
@@ -382,7 +392,9 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         pay: [...document.querySelectorAll('a[data-sb-pay]')].map(a => a.getAttribute('data-cur')),
         geo: document.querySelectorAll('.geo').length,
         bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]').length,
+        rsl: document.querySelectorAll('#offers .sbo-card').length === 3 && !!document.querySelector('#offers .sbo-neon a[href*="/scan-buddy/reseller"]') && !!document.querySelector('footer a[href*="/scan-buddy/reseller"]'),
       }));
+      check(st.rsl, `${p} (${country || 'no geo'}): the Malaysian Offers lost the reseller box or the footer lost its reseller link`);
       check(st.sg === 0 && st.cur !== 'sgd' && st.bm === 1 && st.pay.length >= 3 && st.pay.every(cu => cu === 'MYR') && st.geo === 0, `${p} (${country || 'no geo'}): not the plain ringgit page (${JSON.stringify(st)})`);
       await c.close();
     }
