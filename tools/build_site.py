@@ -1195,7 +1195,7 @@ def ai_banner(rg, crumbs, h1, lede, eyebrow, buttons, top='', below=''):
         Z(p, p)   # a price (and the panel word AI) is the same in Chinese
 
     def cta(label, href, primary=False):
-        ext = ' target="_blank" rel="noopener"' if href.startswith('https://wa.me') else ''
+        ext = f' onclick="{CONV}" target="_blank" rel="noopener"' if href.startswith('https://wa.me') else ''
         ic = AIB_WA if ext else ''
         return f'<a class="btn {"btn-primary" if primary else "btn-ghost"}" href="{href}"{ext}>{ic}{esc(label)}</a>'
 

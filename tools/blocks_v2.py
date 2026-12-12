@@ -20,8 +20,12 @@ def KW(en, zh):
         if not x.strip() and not y.strip():
             continue
         assert any(c.isascii() and c.isalpha() for c in x) or x.strip() == y.strip(), f'KW: piece without letters: {x!r}'
+        k = ' '.join(x.split())
+        from insights import PAIRS
+        before = PAIRS.get(k)
         Z(x, y)
-        KW_PAIRS.append((' '.join(x.split()), y))
+        assert before in (None, PAIRS[k]), f'KW: piece {k!r} already has other Chinese: {before!r}'
+        KW_PAIRS.append((k, PAIRS[k]))   # as stored (T() turns straight quotes into Chinese ones)
     return en
 
 

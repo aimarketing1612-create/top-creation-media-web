@@ -365,7 +365,7 @@ def ms_body():
 
 {sb_steps3_html(MS_STEPS3)}
 
-    <section class="tile tile-dark" id="skrin">
+    <section class="tile tile-raise" id="skrin">
       <div class="wrap">
         {head(kwh('Lihat *apa yang pelanggan anda nampak.*'), '4 langkah, lebih kurang 1 minit', kwh('Pelanggan sentiasa siarkan ulasan *sendiri*, dalam kata-kata mereka sendiri. Scan Buddy tidak pernah siarkan bagi pihak mereka dan tidak mereka-reka butiran yang mereka tidak beri.'))}
         <ol class="sbx-steps seq">{steps}</ol>

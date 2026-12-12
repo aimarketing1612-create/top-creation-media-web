@@ -37,9 +37,18 @@
         var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
         return Math.abs(ra.top - rb.top) > 8 ? ra.top - rb.top : ra.left - rb.left;
       });
+      // A .seq card counts its place among the cards of its own list in this batch, so a list that arrives together
+      // with headings or other sections still starts at once and steps card by card.
+      var seqN = [];
       batch.forEach(function (el, i) {
         revealIO.unobserve(el);
-        shown(el, reduce ? 0 : inSeq(el) ? Math.min(i, SEQ_MAX) * SEQ_STEP : Math.min(i, MAX_STEPS) * STEP);
+        var d = Math.min(i, MAX_STEPS) * STEP;
+        if (inSeq(el)) {
+          var k = seqN.indexOf(el.parentNode);
+          if (k < 0) { k = seqN.length; seqN.push(el.parentNode, 0); }
+          d = Math.min(seqN[k + 1]++, SEQ_MAX) * SEQ_STEP;
+        }
+        shown(el, reduce ? 0 : d);
       });
     }, { threshold: 0, rootMargin: '0px 0px -7% 0px' });
     els.forEach(function (el) { revealIO.observe(el); });

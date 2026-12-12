@@ -3293,7 +3293,7 @@ html[lang^="zh"] .promise .eyebrow{font-size:15px;letter-spacing:.02em}
 .ul-box{max-width:1000px;margin:0 auto;padding:28px 28px 24px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
 .ul-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;color:var(--ink-2)}
 .ul-k b{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-d)}
-.ul-steps{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;height:250px;margin-top:22px}
+.ul-steps{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;height:250px;margin-top:22px}
 .ul-step{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;height:100%;text-align:center}
 .ul-bar{display:block;height:calc(14% + var(--i,0) * 10%);border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#B455FF,#5C8DFF 60%,#35C4F0);box-shadow:0 10px 24px -14px rgba(92,141,255,.9);transform-origin:50% 100%}
 .js .ul-step[data-rv] .ul-bar{transform:scaleY(.12);transition:transform .7s var(--ease-out) calc(var(--rv-d,0ms) + .1s)}
