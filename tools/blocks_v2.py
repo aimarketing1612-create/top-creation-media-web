@@ -441,6 +441,28 @@ def plans_terms(rg, privacy=False, academy=False):
     return f'<p class="plans-terms" data-rv>{esc(lead)} {terms}</p>'
 
 
+SB_REFERRAL_URL = 'https://scan.topcreationmedia.com/merchant/referral'   # the merchant's own referral link (sign-in first)
+
+
+def sb_refer_html(t):
+    """Wide referral banner under the Scan Buddy plan cards: refer a shop to the yearly plan, get one more year free.
+    TCM gradient with a red outline. t: title, body, eg, btn (already in the page language)."""
+    return f'''<div class="sb-refer" data-rv data-testid="sb-refer">
+          <span class="sb-refer-ic" aria-hidden="true">{icon('gift')}</span>
+          <div class="sb-refer-tx"><b>{esc(t['title'])}</b><span>{esc(t['body'])}</span><small>{esc(t['eg'])}</small></div>
+          <a class="btn btn-sm" href="{SB_REFERRAL_URL}" target="_blank" rel="noopener">{esc(t['btn'])}</a>
+        </div>'''
+
+
+def sb_refer_text(rg):
+    c, y = rg.cur, rg.sb['yf']
+    return dict(title=Z('Refer a shop to Yearly, get 1 more year free', '推荐朋友订阅年付，你再免费多用一年'),
+                body=Z(f'Already using Scan Buddy? When a shop owner you refer subscribes to the {c}{y} yearly plan, your Scan Buddy gets 1 more year, free. Your referral link is in your Scan Buddy portal.',
+                       f'已经在用 Scan Buddy？你推荐的老板订阅 {c}{y} 年付配套，你的 Scan Buddy 就免费多用一年。推荐链接在你的 Scan Buddy 商家后台。'),
+                eg=Z('Example: Shop A refers Shop B. Shop B subscribes for a year, Shop A gets a year free.', '例子：A 店推荐 B 店，B 店订阅一年，A 店就免费多用一年。'),
+                btn=Z('Get my referral link', '拿我的推荐链接'))
+
+
 def sb_plans_inner(rg, swap=False):
     """Everything inside the Scan Buddy plans section: heading, the big per-month price, the plan cards and the
     lines under them. swap: the Singapore version carried (inert) on a Malaysian page, for site.js to swap in."""
@@ -470,6 +492,7 @@ def sb_plans_inner(rg, swap=False):
         <div class="plans plans-y">
           {cards}
         </div>
+        {sb_refer_html(sb_refer_text(rg))}
         {plans_terms(rg)}
         <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>

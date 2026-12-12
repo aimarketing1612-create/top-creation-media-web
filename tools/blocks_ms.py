@@ -210,6 +210,7 @@ def ms_plans_inner(rg=MY):
         <div class="plans plans-y">
           {cards}
         </div>
+        {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 1 tahun lagi percuma', body=f"Sudah guna Scan Buddy? Apabila pemilik kedai yang anda rujuk melanggan pelan tahunan {rg.cur}{rg.sb['yf']}, Scan Buddy anda dapat 1 tahun lagi, percuma. Pautan rujukan anda ada dalam portal Scan Buddy.", eg='Contoh: Kedai A merujuk Kedai B. Kedai B melanggan setahun, Kedai A dapat setahun percuma.', btn='Dapatkan pautan rujukan saya'))}
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
           <div><b>Nak belajar kursus juga?</b><span>Scan Buddy percuma disertakan dengan pelan Tahunan Akademi TCM (12 bulan, {rg.cur}{A['ytotal']} setahun) dan Masterclass TCM (6 bulan, {rg.cur}{A['mc']}, bayaran sekali).</span></div>
