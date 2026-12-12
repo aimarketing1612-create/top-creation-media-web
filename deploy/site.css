@@ -3120,6 +3120,10 @@ html[lang^="zh"] .sbo-steps li::before{top:2px}
 html[lang^="zh"] .sbo-more{font-size:18px}
 html[lang^="zh"] .sbo-note{font-size:15.5px;line-height:1.7}
 @media (max-width:1100px){.sbo-grid{grid-template-columns:minmax(0,1fr);max-width:640px}}
+/* Singapore (no reseller programme for now): two boxes, a wider pair on desktop and tablet, one column on phones */
+.sbo-grid-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;gap:24px}
+@media (max-width:1100px){.sbo-grid-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px}}
+@media (max-width:820px){.sbo-grid-2{grid-template-columns:minmax(0,1fr);max-width:640px}}
 @media (max-width:480px){.sbo-card{padding:24px 18px 20px;border-radius:22px}.sbo-h>b{font-size:34px}.sbo-h>span{font-size:18px}}
 
 /* ---- Offer highlight pattern (Scan Buddy and the Academy pages use the same one, so a customer learns it once):
