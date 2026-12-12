@@ -2,7 +2,7 @@
   "id": "/zh/",
   "name": "Top Creation Media",
   "short_name": "TCM",
-  "description": "马来西亚 AI 营销公司：营销服务、AI 课程与会员。",
+  "description": "马来西亚 AI 营销公司：营销服务、AI 课程与学院配套。",
   "lang": "zh-Hans",
   "start_url": "/zh/?source=pwa",
   "scope": "/",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "会员",
+      "name": "学院配套",
       "url": "/zh/membership?source=pwa",
       "icons": [
         {

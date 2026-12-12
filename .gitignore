@@ -1,2 +1,3 @@
 # Impeccable design-hook cache (regenerated automatically)
 .impeccable/hook.cache.json
+tools/__pycache__/

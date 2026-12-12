@@ -200,7 +200,7 @@ def ms_value(rg):
 def ms_plans_inner(rg=MY):
     """The Malay plans (ringgit). A visitor in Singapore gets the English Singapore plans instead (sb_sg_tpl below):
     Singapore is English and Chinese only, never Malay."""
-    SB, M = rg.sb, rg.mem
+    SB, A = rg.sb, rg.ac
     h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
     cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
              + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True))
@@ -210,10 +210,11 @@ def ms_plans_inner(rg=MY):
         <div class="plans plans-y">
           {cards}
         </div>
+        {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 2 bulan percuma', body=f"Sudah guna Scan Buddy? Setiap pemilik kedai yang anda rujuk dan melanggan pelan tahunan {rg.cur}{rg.sb['yf']} memberi anda 2 bulan Scan Buddy lagi, percuma. Lebih banyak rujukan, lebih banyak bulan. Pautan rujukan anda ada dalam portal Scan Buddy.", eg='Contoh: Kedai A merujuk Kedai B dan C. Kedua-duanya melanggan tahunan, Kedai A dapat 4 bulan percuma.', btn='Dapatkan pautan rujukan saya'))}
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
-          <div><b>Nak semua alat dan semua kursus?</b><span>Scan Buddy turut termasuk dalam Keahlian TCM, {rg.cur}{M['m']} sebulan atau {rg.cur}{M['ytotal']} setahun.</span></div>
-          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">Lihat Keahlian</a>
+          <div><b>Nak belajar kursus juga?</b><span>Scan Buddy percuma disertakan dengan pelan Tahunan Akademi TCM (12 bulan, {rg.cur}{A['ytotal']} setahun) dan Masterclass TCM (6 bulan, {rg.cur}{A['mc']}, bayaran sekali).</span></div>
+          <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership#plans">Lihat pelan akademi</a>
         </div>'''
 
 

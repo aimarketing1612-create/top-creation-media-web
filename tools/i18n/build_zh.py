@@ -22,9 +22,9 @@ TEXT_ATTRS = {'alt', 'aria-label', 'title', 'data-alt'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 PAGES = {'', 'ai-tools', 'marketing-services', 'marketing-classes', 'ai-classes', 'portfolio', 'scan-buddy', 'ai-video', 'membership', 'webinar', 'insights', 'terms', 'privacy'}
 missing = set()
-# On the Singapore pages (/zh/sg...) the Live Class is 3 months in person + 3 months online, so its Chinese name
-# is 线下＋线上实战班. Malaysian pages keep 线下实战班. build_all() switches this on per file.
-SG_NAMES = [('线下实战班', '线下＋线上实战班')]
+# Chinese names that differ on the Singapore pages (/zh/sg...): (Malaysian name, Singapore name). build_all() switches
+# this on per file. None at the moment: the academy plans (月付, 年付, 大师班) have the same names in both editions.
+SG_NAMES = []
 sg_page = False
 # Drop the licensed 字由点字玄真宋 web font here to use it on every Chinese page:
 FONT_FILE = 'tcm-xuanzhen-song.woff2'

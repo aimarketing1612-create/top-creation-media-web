@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Preview: AI Academy banner, 3 options | TCM</title>
+  <meta name="theme-color" content="#07051A">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/app/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    /* Preview page only (deploy/preview/ai-banner.html). Uses the site's own site.css variables and fonts. */
+    html[data-lang="en"] .l-zh, html[data-lang="zh"] .l-en{display:none}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .pv-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(6,4,26,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(157,123,255,.18)}
+    .pv-brand img{height:34px;width:auto}
+    .pv-lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+    .pv-lang button{min-height:36px;min-width:52px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-3)}
+    .pv-lang button[aria-pressed="true"]{background:var(--btn);color:#fff}
+    .pv-intro{max-width:820px;margin:0 auto;padding:48px 20px 8px;text-align:center}
+    .pv-h1{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+    .pv-lede{margin-top:14px;color:var(--ink-2);font-size:16.5px;text-wrap:pretty}
+    .pv-jump{display:flex;justify-content:center;gap:10px;margin-top:22px}
+    .pv-jump a{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--tint);font:800 18px Unbounded,var(--font)}
+    .pv-foot{max-width:760px;margin:0 auto;padding:24px 20px 72px;text-align:center;color:var(--ink-3)}
+    .opt{padding:56px 20px 8px}
+    .opt-head{max-width:1280px;margin:0 auto 18px;display:flex;gap:14px;align-items:flex-start}
+    .opt-tag{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--neon);font:800 20px Unbounded,var(--font);box-shadow:var(--glow)}
+    .opt-head > div{min-width:0}
+    .opt-h{font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.2;letter-spacing:-.02em}
+    .opt-d{margin-top:4px;color:var(--ink-3);font-size:15px;line-height:1.5;max-width:70ch}
+
+    /* ---------- Shared slider parts ---------- */
+    .bnr{position:relative;max-width:1280px;margin:0 auto;border-radius:28px;overflow:hidden;isolation:isolate;border:1px solid rgba(157,123,255,.22);box-shadow:var(--shadow-lg)}
+    .track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .track::-webkit-scrollbar{display:none}
+    .track:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:24px}
+    .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+    .sl-eb{margin-bottom:12px;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+    html[data-lang="zh"] .sl-eb{letter-spacing:.08em}
+    .sl-p{margin-top:12px;color:var(--ink-2);font-size:clamp(15.5px,1.4vw,18px);line-height:1.55;max-width:52ch;text-wrap:pretty}
+    .sl-body{margin-top:18px}
+    .sl-body:empty{display:none}
+    .sl-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .bn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;max-width:100%;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15.5px;line-height:1.25;text-align:center;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+    .bn svg{flex-shrink:0}
+    .bn-p{background:var(--btn);color:#fff;box-shadow:0 10px 24px -10px rgba(124,77,255,.75)}
+    .bn-p:hover{color:#fff;transform:translateY(-2px)}
+    .bn-g{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.28);color:#fff}
+    .bn-g:hover{background:#fff;color:#0B0820;border-color:#fff}
+    .lnk{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+    .mini{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+    .mini:first-child{margin-top:0}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:8px}
+    .chips li{padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:14.5px}
+    .mods{list-style:none;display:grid;grid-template-columns:1fr;gap:6px 22px}
+    .mods li{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:15px;line-height:1.35;min-width:0}
+    .mods b{flex:0 0 auto;font:800 12px Unbounded,var(--font);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .plans{list-style:none;display:grid;grid-template-columns:1fr;gap:10px}
+    .plan{position:relative;min-width:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+    .plan-best{background:linear-gradient(135deg,rgba(155,59,232,.32),rgba(47,179,227,.22));border-color:rgba(53,196,240,.6)}
+    .plan-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .plan-n{font-size:15px}
+    .badge{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:8px;background:var(--cyan);color:#07051A}
+    .plan-p{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
+    .plan-p strong{font:800 22px Outfit,var(--font);letter-spacing:-.01em}
+    .plan-p small{color:var(--ink-3);font-size:13px}
+    .plan-d{margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+    .ctrls{display:flex;align-items:center;gap:14px;min-width:0}
+    .dots{display:flex;gap:2px;flex-wrap:wrap}
+    .dot{position:relative;width:26px;height:32px}
+    .dot::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:999px;background:rgba(255,255,255,.32);transition:width .3s var(--ease),margin .3s var(--ease),background .3s var(--ease)}
+    .dot[aria-current="true"]::before{width:24px;margin-left:-12px;background:var(--grad)}
+    .count{font:700 13px Unbounded,var(--font);color:var(--ink-3);white-space:nowrap}
+    .count b{color:#fff}
+    .arrows{display:flex;gap:8px;margin-left:auto}
+    .ctl{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .25s var(--ease),color .25s var(--ease)}
+    .ctl:hover{background:#fff;color:#0B0820}
+    .ctl[hidden]{display:none}
+    .ctl-pause .i-play{display:none}
+    .ctl-pause.is-paused .i-pause{display:none}
+    .ctl-pause.is-paused .i-play{display:inline}
+
+    /* ---------- Option A: full-width billboard ---------- */
+    .bnr-a{background:#0B0726}
+    .a-slide{position:relative;overflow:hidden;display:flex;align-items:center;min-height:clamp(560px,52vw,620px);padding:56px 64px 112px}
+    .a-s1{background:radial-gradient(60% 80% at 100% 10%,rgba(180,85,255,.55),transparent 65%),radial-gradient(50% 70% at 0% 100%,rgba(53,196,240,.25),transparent 70%),linear-gradient(135deg,#1C0C4A,#0B0726 70%)}
+    .a-s2{background:radial-gradient(60% 80% at 100% 0%,rgba(92,141,255,.55),transparent 65%),radial-gradient(50% 60% at 0% 100%,rgba(180,85,255,.3),transparent 70%),linear-gradient(135deg,#0F1150,#0B0726 70%)}
+    .a-s3{background:radial-gradient(60% 80% at 100% 20%,rgba(53,196,240,.45),transparent 65%),radial-gradient(50% 70% at 0% 0%,rgba(138,107,255,.35),transparent 70%),linear-gradient(135deg,#0A1A4A,#0B0726 70%)}
+    .a-s4{background:radial-gradient(60% 80% at 100% 10%,rgba(244,114,182,.38),transparent 65%),radial-gradient(50% 70% at 0% 100%,rgba(92,141,255,.35),transparent 70%),linear-gradient(135deg,#241046,#0B0726 70%)}
+    .a-s5{background:radial-gradient(60% 80% at 100% 0%,rgba(180,85,255,.5),transparent 60%),radial-gradient(60% 70% at 20% 100%,rgba(53,196,240,.35),transparent 70%),linear-gradient(135deg,#160B3E,#0B0726 70%)}
+    .a-big{position:absolute;right:-1%;top:50%;transform:translateY(-58%);font:800 clamp(150px,24vw,330px)/.9 Unbounded,var(--font);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(196,177,255,.24);pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+    .a-arch{position:absolute;right:4%;bottom:-6px;width:min(44%,520px);height:auto;opacity:.5;z-index:0;pointer-events:none}
+    .a-copy{position:relative;z-index:1;max-width:620px;min-width:0}
+    .a-h{font-weight:800;font-size:clamp(32px,5.2vw,62px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+    .a-s3 .a-copy,.a-s2 .a-copy{max-width:760px}
+    .a-ctrls{position:absolute;left:64px;right:64px;bottom:28px;z-index:2}
+    @media (min-width:760px){
+      .bnr-a .mods{grid-template-columns:1fr 1fr}
+      .bnr-a .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+
+    /* ---------- Option B: fixed headline + swipe cards ---------- */
+    .bnr-b{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:40px;align-items:center;padding:48px 0 40px 52px;background:radial-gradient(50% 70% at 0% 100%,rgba(180,85,255,.35),transparent 70%),radial-gradient(40% 60% at 60% 0%,rgba(53,196,240,.18),transparent 70%),linear-gradient(160deg,#150B3C,#09061F)}
+    .b-arch{position:absolute;left:-40px;bottom:-30px;width:340px;height:auto;opacity:.28;z-index:-1;pointer-events:none}
+    .b-left{min-width:0}
+    .b-title{font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+    .b-hint{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink-3)}
+    .b-hint span{display:inline-block;color:var(--cyan);animation:nudge 1.6s var(--ease) infinite}
+    @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
+    .b-right{min-width:0}
+    .bnr-b .track{gap:16px;padding:8px 52px 8px 0;scroll-padding-left:0}
+    .b-card{flex:0 0 clamp(262px,58%,340px);display:flex;flex-direction:column;padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow)}
+    .b-card .sl-cta{margin-top:auto;padding-top:18px}
+    .b-card .bn{min-height:44px;padding:9px 18px;font-size:14.5px}
+    .b-card.is-active{border-color:rgba(53,196,240,.55);box-shadow:var(--glow)}
+    .b-top{display:flex;align-items:center;justify-content:space-between;margin:-22px -22px 18px;padding:16px 22px;border-radius:21px 21px 0 0;background:var(--neon)}
+    .b-c2 .b-top{background:linear-gradient(135deg,#6C63F5,#3F8EF0)}
+    .b-c3 .b-top{background:linear-gradient(135deg,#3F8EF0,#2DB9DB)}
+    .b-c4 .b-top{background:linear-gradient(135deg,#9B3BE8,#F472B6)}
+    .b-c5 .b-top{background:linear-gradient(135deg,#2DB9DB,#9B3BE8)}
+    .b-n{font:800 14px Unbounded,var(--font)}
+    .b-key{font:800 30px/1 Unbounded,var(--font);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+    .b-h{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+    .b-card .sl-p{font-size:14.5px}
+    .b-card .sl-body{margin-top:14px}
+    .b-card .mods li{font-size:14px}
+    .b-card .plan{padding:10px 12px}
+    .b-card .plan-p strong{font-size:19px}
+    .b-card .plan-d{font-size:12.5px}
+    .b-ctrls{margin-top:14px;padding-right:52px}
+
+    /* ---------- Option C: slash brand style ---------- */
+    .bnr-c{background:#07051A}
+    .c-slide{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:clamp(540px,48vw,600px);overflow:hidden}
+    .c-panel{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px 48px;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.16) 46px 50px,transparent 50px 58px,rgba(255,255,255,.16) 58px 62px,transparent 62px 150px),var(--neon)}
+    .c-s2 .c-panel{background-color:#3F8EF0;background-image:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.16) 46px 50px,transparent 50px 58px,rgba(255,255,255,.16) 58px 62px,transparent 62px 150px),linear-gradient(135deg,#6C63F5,#3F8EF0 60%,#2DB9DB)}
+    .c-s3 .c-panel{background-image:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.16) 46px 50px,transparent 50px 58px,rgba(255,255,255,.16) 58px 62px,transparent 62px 150px),linear-gradient(135deg,#3F8EF0,#2DB9DB)}
+    .c-s4 .c-panel{background-image:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.16) 46px 50px,transparent 50px 58px,rgba(255,255,255,.16) 58px 62px,transparent 62px 150px),linear-gradient(135deg,#9B3BE8,#C04FD8 50%,#F472B6)}
+    .c-s5 .c-panel{background-image:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.16) 46px 50px,transparent 50px 58px,rgba(255,255,255,.16) 58px 62px,transparent 62px 150px),linear-gradient(135deg,#2DB9DB,#6C63F5 55%,#9B3BE8)}
+    .c-num{position:absolute;top:36px;left:48px;font:800 15px Unbounded,var(--font);letter-spacing:.06em}
+    .c-key{font:800 clamp(60px,7.4vw,112px)/.9 Unbounded,var(--font);letter-spacing:-.05em;color:#fff;text-shadow:0 10px 40px rgba(7,5,26,.35);white-space:nowrap}
+    .c-s4 .c-key{font-size:clamp(46px,5.4vw,80px)}
+    .a-s4 .a-big{font-size:clamp(110px,15vw,220px)}
+    .c-copy{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:48px 56px 48px 16px}
+    .c-h{font-weight:800;font-size:clamp(30px,4.2vw,54px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+    .c-ctrls{padding:14px 28px 18px;border-top:1px solid rgba(157,123,255,.2);background:linear-gradient(100deg,rgba(155,59,232,.18),rgba(47,179,227,.1))}
+    .c-ctrls .dot::before{border-radius:2px;width:16px;height:6px;margin:-3px 0 0 -8px;transform:skewX(-24deg)}
+    .c-ctrls .dot[aria-current="true"]::before{width:30px;margin-left:-15px}
+    .c-ctrls .ctl{border-radius:10px;transform:skewX(-12deg)}
+    .c-ctrls .ctl svg{transform:skewX(12deg)}
+    @media (min-width:760px){
+      .bnr-c .mods{grid-template-columns:1fr 1fr}
+      .bnr-c .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    /* Content glides in from the side when a slide becomes active (only with motion allowed). */
+    @media (prefers-reduced-motion:no-preference){
+      .js-on .c-copy > *{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+      .js-on .c-slide:not(.is-active) .c-copy > *{opacity:0;transform:translateX(40px)}
+      .js-on .c-slide.is-active .c-copy > :nth-child(2){transition-delay:.06s}
+      .js-on .c-slide.is-active .c-copy > :nth-child(3){transition-delay:.12s}
+      .js-on .c-slide.is-active .c-copy > :nth-child(n+4){transition-delay:.18s}
+      .js-on .c-key{transition:transform .8s var(--ease)}
+      .js-on .c-slide:not(.is-active) .c-key{transform:translateX(-30px)}
+    }
+
+    /* ---------- Phones and narrow screens ---------- */
+    @media (max-width:900px){
+      .bnr-b{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 0 24px 24px}
+      .bnr-b .track{padding-right:24px}
+      .b-ctrls{padding-right:24px}
+      .b-left{padding-right:24px}
+    }
+    @media (max-width:760px){
+      .opt{padding:44px 14px 4px}
+      .bnr{border-radius:22px}
+      .a-slide{align-items:flex-start;min-height:600px;padding:34px 22px 96px}
+      .a-big{top:8px;right:-6px;transform:none;font-size:150px;-webkit-text-stroke:1.5px rgba(196,177,255,.22)}
+      .a-arch{width:72%;right:-8%;opacity:.28}
+      .a-ctrls{left:16px;right:16px;bottom:18px}
+      .count{display:none}
+      .dot{width:22px}
+      .arrows{gap:6px}
+      .ctrls{gap:10px}
+      .c-slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:620px}
+      .c-panel{flex-direction:row;align-items:flex-end;justify-content:space-between;min-height:160px;padding:20px 22px 52px;clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
+      .c-num{position:static;align-self:flex-start}
+      .c-s4 .c-key{font-size:60px}
+      .a-s4 .a-big{font-size:96px}
+      .c-key{font-size:76px}
+      .c-copy{justify-content:flex-start;margin:0;padding:14px 22px 28px}
+      .c-ctrls{padding:10px 14px 12px}
+      .b-card{flex-basis:clamp(252px,80%,320px)}
+    }
+    @media (max-width:380px){
+      .a-slide{padding-left:18px;padding-right:18px}
+      .c-copy{padding-left:18px;padding-right:18px}
+      .bn{padding:10px 18px;font-size:15px}
+      .pv-brand img{height:28px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .b-hint span{animation:none}
+      .bn,.ctl,.dot::before{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="pv-bar">
+    <a class="pv-brand" href="/" aria-label="Top Creation Media, home"><img src="/assets/tcm-wordmark-400.webp" alt="TCM Top Creation Media" width="400" height="167"></a>
+    <div class="pv-lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" aria-pressed="false">中文</button></div>
+  </header>
+  <main>
+    <section class="pv-intro">
+      <p class="eyebrow"><span class="l-en" lang="en">Design preview · not live</span><span class="l-zh" lang="zh-Hans">设计预览 · 未上线</span></p>
+      <h1 class="pv-h1"><span class="l-en" lang="en">AI Academy banner: 3 options</span><span class="l-zh" lang="zh-Hans">AI 学院横幅：3 个方案</span></h1>
+      <p class="pv-lede"><span class="l-en" lang="en">This banner would replace the video at the top of the AI Classes page. All three show the same 5 slides, so you only compare the design. Swipe on your phone, or use the arrows and dots.</span><span class="l-zh" lang="zh-Hans">这个横幅会取代 AI 课程页面最上面的视频。三个方案都是同样的 5 张内容，只比较设计。手机可以左右滑，电脑可以按箭头或圆点。</span></p>
+      <nav class="pv-jump" aria-label="Jump to option"><a href="#option-a">A</a><a href="#option-b">B</a><a href="#option-c">C</a></nav>
+    </section>
+  <section class="opt" id="option-a" aria-labelledby="opt-a-h">
+    <div class="opt-head"><span class="opt-tag" aria-hidden="true">A</span><div><h2 class="opt-h" id="opt-a-h"><span class="sr">Option A: </span><span class="l-en" lang="en">Full-width billboard</span><span class="l-zh" lang="zh-Hans">整版大海报</span></h2><p class="opt-d"><span class="l-en" lang="en">One big slide fills the banner: bold headline, buttons, dots and arrows. Moves by itself, pauses when touched.</span><span class="l-zh" lang="zh-Hans">一张大图占满整个横幅：大标题、按钮、圆点和箭头。会自动播放，手指一碰就暂停。</span></p></div></div>
+    <div class="bnr bnr-a" data-slider data-autoplay><div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Option A banner"><div class="slide a-slide a-s1" role="group" aria-roledescription="slide" aria-label="1 of 5: AI Academy"><span class="a-big" aria-hidden="true">AI</span><svg class="a-arch" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ga0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455FF"/><stop offset=".5" stop-color="#5C8DFF"/><stop offset="1" stop-color="#35C4F0"/></linearGradient></defs><g stroke="url(#ga0)" stroke-width="16" stroke-linecap="butt"><path d="M40 420V230a130 130 0 0 1 260 0v190"/><path d="M76 420V230a94 94 0 0 1 188 0v190"/><path d="M300 420V230a130 130 0 0 1 260 0v190"/><path d="M336 420V230a94 94 0 0 1 188 0v190"/></g></svg><div class="a-copy"><p class="sl-eb"><span class="l-en" lang="en">TCM AI Academy</span><span class="l-zh" lang="zh-Hans">TCM AI 学院</span></p><h3 class="a-h"><span class="l-en" lang="en">Learn AI for marketing. No coding.</span><span class="l-zh" lang="zh-Hans">用 AI 做营销，零编程基础。</span></h3><p class="sl-p"><span class="l-en" lang="en">Video, graphics, captions, websites and automation, taught step by step.</span><span class="l-zh" lang="zh-Hans">视频、设计、文案、网站和自动化，一步一步教你。</span></p><div class="sl-body"><p class="mini"><span class="l-en" lang="en">Courses in</span><span class="l-zh" lang="zh-Hans">课程语言</span></p><ul class="chips" aria-label="Course languages"><li>华文</li><li>English</li><li>Bahasa Melayu</li></ul></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20join%20the%20AI%20classes%21" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%A5%E5%90%8D%20AI%20%E8%AF%BE%E7%A8%8B%EF%BC%81" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">WhatsApp us</span><span class="l-zh" lang="zh-Hans">WhatsApp 我们</span></a></div></div></div><div class="slide a-slide a-s2" role="group" aria-roledescription="slide" aria-label="2 of 5: What you learn"><span class="a-big" aria-hidden="true">7</span><svg class="a-arch" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ga1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455FF"/><stop offset=".5" stop-color="#5C8DFF"/><stop offset="1" stop-color="#35C4F0"/></linearGradient></defs><g stroke="url(#ga1)" stroke-width="16" stroke-linecap="butt"><path d="M40 420V230a130 130 0 0 1 260 0v190"/><path d="M76 420V230a94 94 0 0 1 188 0v190"/><path d="M300 420V230a130 130 0 0 1 260 0v190"/><path d="M336 420V230a94 94 0 0 1 188 0v190"/></g></svg><div class="a-copy"><p class="sl-eb"><span class="l-en" lang="en">What you learn</span><span class="l-zh" lang="zh-Hans">你会学到</span></p><h3 class="a-h"><span class="l-en" lang="en">7 AI modules for your business</span><span class="l-zh" lang="zh-Hans">7 大 AI 课程模块</span></h3><p class="sl-p"><span class="l-en" lang="en">Every module ends with something you made, for your own business.</span><span class="l-zh" lang="zh-Hans">每个模块结束时，你都会做出一个属于自己生意的成果。</span></p><div class="sl-body"><ol class="mods"><li><b>01</b><span class="l-en" lang="en">Know your AI tools</span><span class="l-zh" lang="zh-Hans">认识 AI 工具</span></li><li><b>02</b><span class="l-en" lang="en">AI video</span><span class="l-zh" lang="zh-Hans">AI 视频</span></li><li><b>03</b><span class="l-en" lang="en">AI graphics</span><span class="l-zh" lang="zh-Hans">AI 设计</span></li><li><b>04</b><span class="l-en" lang="en">AI website builder &amp; AI SEO</span><span class="l-zh" lang="zh-Hans">AI 网站搭建与 AI SEO</span></li><li><b>05</b><span class="l-en" lang="en">AI captions: hook, body, CTA</span><span class="l-zh" lang="zh-Hans">AI 文案：开头钩子、正文、行动呼吁</span></li><li><b>06</b><span class="l-en" lang="en">AI system flow</span><span class="l-zh" lang="zh-Hans">AI 自动化流程</span></li><li><b>07</b><span class="l-en" lang="en">AI marketing</span><span class="l-zh" lang="zh-Hans">AI 营销</span></li></ol></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a></div></div></div><div class="slide a-slide a-s3" role="group" aria-roledescription="slide" aria-label="3 of 5: Plans"><span class="a-big" aria-hidden="true">RM</span><svg class="a-arch" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ga2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455FF"/><stop offset=".5" stop-color="#5C8DFF"/><stop offset="1" stop-color="#35C4F0"/></linearGradient></defs><g stroke="url(#ga2)" stroke-width="16" stroke-linecap="butt"><path d="M40 420V230a130 130 0 0 1 260 0v190"/><path d="M76 420V230a94 94 0 0 1 188 0v190"/><path d="M300 420V230a130 130 0 0 1 260 0v190"/><path d="M336 420V230a94 94 0 0 1 188 0v190"/></g></svg><div class="a-copy"><p class="sl-eb"><span class="l-en" lang="en">Plans</span><span class="l-zh" lang="zh-Hans">配套</span></p><h3 class="a-h"><span class="l-en" lang="en">Pick how you want to learn</span><span class="l-zh" lang="zh-Hans">选择你的学习方式</span></h3><div class="sl-body"><ul class="plans"><li class="plan"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Monthly</span><span class="l-zh" lang="zh-Hans">月付</span></b></div><div class="plan-p"><strong>RM250</strong><small><span class="l-en" lang="en">/ month</span><span class="l-zh" lang="zh-Hans">/ 月</span></small></div><p class="plan-d"><span class="l-en" lang="en">Courses unlock month by month</span><span class="l-zh" lang="zh-Hans">课程每月逐步解锁</span></p></li><li class="plan plan-best"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Annual</span><span class="l-zh" lang="zh-Hans">年付</span></b><em class="badge"><span class="l-en" lang="en">Best value</span><span class="l-zh" lang="zh-Hans">最划算</span></em></div><div class="plan-p"><strong>RM2,500</strong><small><span class="l-en" lang="en">/ year</span><span class="l-zh" lang="zh-Hans">/ 年</span></small></div><p class="plan-d"><span class="l-en" lang="en">All courses instantly + 12 months Scan Buddy</span><span class="l-zh" lang="zh-Hans">马上开放全部课程 + 12 个月 Scan Buddy</span></p></li><li class="plan"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Masterclass</span><span class="l-zh" lang="zh-Hans">大师班</span></b></div><div class="plan-p"><strong>RM1,500</strong><small><span class="l-en" lang="en">one payment</span><span class="l-zh" lang="zh-Hans">一次付清</span></small></div><p class="plan-d"><span class="l-en" lang="en">2 offline classes in a month + 6 months full course access + 6 months Scan Buddy</span><span class="l-zh" lang="zh-Hans">一个月内 2 堂线下课 + 6 个月全部课程 + 6 个月 Scan Buddy</span></p></li></ul></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a></div></div></div><div class="slide a-slide a-s4" role="group" aria-roledescription="slide" aria-label="4 of 5: Monthly Live & Q&A"><span class="a-big" aria-hidden="true">LIVE</span><svg class="a-arch" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ga3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455FF"/><stop offset=".5" stop-color="#5C8DFF"/><stop offset="1" stop-color="#35C4F0"/></linearGradient></defs><g stroke="url(#ga3)" stroke-width="16" stroke-linecap="butt"><path d="M40 420V230a130 130 0 0 1 260 0v190"/><path d="M76 420V230a94 94 0 0 1 188 0v190"/><path d="M300 420V230a130 130 0 0 1 260 0v190"/><path d="M336 420V230a94 94 0 0 1 188 0v190"/></g></svg><div class="a-copy"><p class="sl-eb"><span class="l-en" lang="en">Every month</span><span class="l-zh" lang="zh-Hans">每个月</span></p><h3 class="a-h"><span class="l-en" lang="en">Monthly Live &amp; Q&amp;A</span><span class="l-zh" lang="zh-Hans">每月直播与问答</span></h3><p class="sl-p"><span class="l-en" lang="en">Every paid member joins us live each month: what works in AI right now, and your questions answered.</span><span class="l-zh" lang="zh-Hans">所有付费会员每月都可参加直播：现在最有效的 AI 做法，现场回答你的问题。</span></p><div class="sl-body"><ul class="chips"><li><span class="l-en" lang="en">Monthly</span><span class="l-zh" lang="zh-Hans">月付</span></li><li><span class="l-en" lang="en">Annual</span><span class="l-zh" lang="zh-Hans">年付</span></li><li><span class="l-en" lang="en">Masterclass</span><span class="l-zh" lang="zh-Hans">大师班</span></li></ul><p class="mini"><span class="l-en" lang="en">Included in every plan</span><span class="l-zh" lang="zh-Hans">每个配套都包含</span></p></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Monthly%20Live%20%26%20Q%26A" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E6%AF%8F%E6%9C%88%E7%9B%B4%E6%92%AD%E4%B8%8E%E9%97%AE%E7%AD%94%E3%80%82" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">Ask on WhatsApp</span><span class="l-zh" lang="zh-Hans">WhatsApp 咨询</span></a></div></div></div><div class="slide a-slide a-s5" role="group" aria-roledescription="slide" aria-label="5 of 5: Referral"><span class="a-big" aria-hidden="true">3</span><svg class="a-arch" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="ga4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455FF"/><stop offset=".5" stop-color="#5C8DFF"/><stop offset="1" stop-color="#35C4F0"/></linearGradient></defs><g stroke="url(#ga4)" stroke-width="16" stroke-linecap="butt"><path d="M40 420V230a130 130 0 0 1 260 0v190"/><path d="M76 420V230a94 94 0 0 1 188 0v190"/><path d="M300 420V230a130 130 0 0 1 260 0v190"/><path d="M336 420V230a94 94 0 0 1 188 0v190"/></g></svg><div class="a-copy"><p class="sl-eb"><span class="l-en" lang="en">Learn with friends</span><span class="l-zh" lang="zh-Hans">推荐朋友一起学</span></p><h3 class="a-h"><span class="l-en" lang="en">Refer 3. Your Masterclass is free.</span><span class="l-zh" lang="zh-Hans">推荐 3 位，你的大师班免费。</span></h3><p class="sl-p"><span class="l-en" lang="en">Refer 3 friends who join the Masterclass, and yours is free. Your friends just tell us your name on WhatsApp when they sign up.</span><span class="l-zh" lang="zh-Hans">推荐 3 位朋友报名大师班，你的大师班就免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。</span></p><div class="sl-body"><p class="mini"><a class="lnk" href="/membership#plans"><span class="l-en" lang="en">Conditions on the plans page</span><span class="l-zh" lang="zh-Hans">条件请看配套页面</span></a></p></div><div class="sl-cta"><a class="bn bn-p" href="https://wa.me/60127816121?text=Hi%2C%20I%20want%20to%20refer%20friends%20to%20TCM%20classes" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8E%A8%E8%8D%90%E6%9C%8B%E5%8F%8B%E6%8A%A5%E5%90%8D%20TCM%20%E8%AF%BE%E7%A8%8B%E3%80%82" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">Refer friends on WhatsApp</span><span class="l-zh" lang="zh-Hans">WhatsApp 推荐朋友</span></a></div></div></div></div><div class="ctrls a-ctrls"><div class="dots"><button type="button" class="dot" data-go="0" aria-label="Go to slide 1: AI Academy"></button><button type="button" class="dot" data-go="1" aria-label="Go to slide 2: What you learn"></button><button type="button" class="dot" data-go="2" aria-label="Go to slide 3: Plans"></button><button type="button" class="dot" data-go="3" aria-label="Go to slide 4: Monthly Live & Q&A"></button><button type="button" class="dot" data-go="4" aria-label="Go to slide 5: Referral"></button></div><span class="count" aria-hidden="true"><b data-n>01</b> / 05</span><div class="arrows"><button type="button" class="ctl ctl-pause" data-pause aria-label="Pause auto-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="i-pause" x="6" y="5" width="4" height="14" rx="1"/><rect class="i-pause" x="14" y="5" width="4" height="14" rx="1"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button><button type="button" class="ctl" data-prev aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ctl" data-next aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+  </section>
+  <section class="opt" id="option-b" aria-labelledby="opt-b-h">
+    <div class="opt-head"><span class="opt-tag" aria-hidden="true">B</span><div><h2 class="opt-h" id="opt-b-h"><span class="sr">Option B: </span><span class="l-en" lang="en">Headline + swipe cards</span><span class="l-zh" lang="zh-Hans">固定标题 + 滑动卡片</span></h2><p class="opt-d"><span class="l-en" lang="en">The headline and buttons stay put on the left (on top on a phone). The info sits on cards you swipe; the next card peeks out so people see there is more.</span><span class="l-zh" lang="zh-Hans">左边（手机在上方）固定大标题和按钮，资料放在可以滑动的卡片上，露出下一张卡片的一角，让人知道还有更多。</span></p></div></div>
+    <div class="bnr bnr-b" data-slider><svg class="b-arch" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455FF"/><stop offset=".5" stop-color="#5C8DFF"/><stop offset="1" stop-color="#35C4F0"/></linearGradient></defs><g stroke="url(#gb)" stroke-width="16" stroke-linecap="butt"><path d="M40 420V230a130 130 0 0 1 260 0v190"/><path d="M76 420V230a94 94 0 0 1 188 0v190"/><path d="M300 420V230a130 130 0 0 1 260 0v190"/><path d="M336 420V230a94 94 0 0 1 188 0v190"/></g></svg><div class="b-left"><p class="sl-eb"><span class="l-en" lang="en">AI Academy · No coding needed</span><span class="l-zh" lang="zh-Hans">AI 学院 · 零编程基础</span></p><h3 class="b-title"><span class="l-en" lang="en">Let AI do the work.</span><span class="l-zh" lang="zh-Hans">让 AI 做事，</span> <span class="accent"><span class="l-en" lang="en">You run the show.</span><span class="l-zh" lang="zh-Hans">你来掌控全局。</span></span></h3><p class="sl-p"><span class="l-en" lang="en">Courses in 华文 · English · Bahasa Melayu, from RM250 a month.</span><span class="l-zh" lang="zh-Hans">华文 · English · Bahasa Melayu 课程，每月 RM250 起。</span></p><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20join%20the%20AI%20classes%21" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%A5%E5%90%8D%20AI%20%E8%AF%BE%E7%A8%8B%EF%BC%81" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">WhatsApp us</span><span class="l-zh" lang="zh-Hans">WhatsApp 我们</span></a></div><p class="b-hint" aria-hidden="true"><span class="l-en" lang="en">Swipe for more</span><span class="l-zh" lang="zh-Hans">滑动看更多</span> <span>&rarr;</span></p></div><div class="b-right"><div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Option B cards"><div class="slide b-card b-c1" role="group" aria-roledescription="slide" aria-label="1 of 5: AI Academy"><div class="b-top"><span class="b-n">01</span><span class="b-key" aria-hidden="true">AI</span></div><p class="sl-eb"><span class="l-en" lang="en">TCM AI Academy</span><span class="l-zh" lang="zh-Hans">TCM AI 学院</span></p><h3 class="b-h"><span class="l-en" lang="en">Learn AI for marketing. No coding.</span><span class="l-zh" lang="zh-Hans">用 AI 做营销，零编程基础。</span></h3><p class="sl-p"><span class="l-en" lang="en">Video, graphics, captions, websites and automation, taught step by step.</span><span class="l-zh" lang="zh-Hans">视频、设计、文案、网站和自动化，一步一步教你。</span></p><div class="sl-body"><p class="mini"><span class="l-en" lang="en">Courses in</span><span class="l-zh" lang="zh-Hans">课程语言</span></p><ul class="chips" aria-label="Course languages"><li>华文</li><li>English</li><li>Bahasa Melayu</li></ul></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20join%20the%20AI%20classes%21" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%A5%E5%90%8D%20AI%20%E8%AF%BE%E7%A8%8B%EF%BC%81" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">WhatsApp us</span><span class="l-zh" lang="zh-Hans">WhatsApp 我们</span></a></div></div><div class="slide b-card b-c2" role="group" aria-roledescription="slide" aria-label="2 of 5: What you learn"><div class="b-top"><span class="b-n">02</span><span class="b-key" aria-hidden="true">7</span></div><p class="sl-eb"><span class="l-en" lang="en">What you learn</span><span class="l-zh" lang="zh-Hans">你会学到</span></p><h3 class="b-h"><span class="l-en" lang="en">7 AI modules for your business</span><span class="l-zh" lang="zh-Hans">7 大 AI 课程模块</span></h3><p class="sl-p"><span class="l-en" lang="en">Every module ends with something you made, for your own business.</span><span class="l-zh" lang="zh-Hans">每个模块结束时，你都会做出一个属于自己生意的成果。</span></p><div class="sl-body"><ol class="mods"><li><b>01</b><span class="l-en" lang="en">Know your AI tools</span><span class="l-zh" lang="zh-Hans">认识 AI 工具</span></li><li><b>02</b><span class="l-en" lang="en">AI video</span><span class="l-zh" lang="zh-Hans">AI 视频</span></li><li><b>03</b><span class="l-en" lang="en">AI graphics</span><span class="l-zh" lang="zh-Hans">AI 设计</span></li><li><b>04</b><span class="l-en" lang="en">AI website builder &amp; AI SEO</span><span class="l-zh" lang="zh-Hans">AI 网站搭建与 AI SEO</span></li><li><b>05</b><span class="l-en" lang="en">AI captions: hook, body, CTA</span><span class="l-zh" lang="zh-Hans">AI 文案：开头钩子、正文、行动呼吁</span></li><li><b>06</b><span class="l-en" lang="en">AI system flow</span><span class="l-zh" lang="zh-Hans">AI 自动化流程</span></li><li><b>07</b><span class="l-en" lang="en">AI marketing</span><span class="l-zh" lang="zh-Hans">AI 营销</span></li></ol></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a></div></div><div class="slide b-card b-c3" role="group" aria-roledescription="slide" aria-label="3 of 5: Plans"><div class="b-top"><span class="b-n">03</span><span class="b-key" aria-hidden="true">RM</span></div><p class="sl-eb"><span class="l-en" lang="en">Plans</span><span class="l-zh" lang="zh-Hans">配套</span></p><h3 class="b-h"><span class="l-en" lang="en">Pick how you want to learn</span><span class="l-zh" lang="zh-Hans">选择你的学习方式</span></h3><div class="sl-body"><ul class="plans"><li class="plan"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Monthly</span><span class="l-zh" lang="zh-Hans">月付</span></b></div><div class="plan-p"><strong>RM250</strong><small><span class="l-en" lang="en">/ month</span><span class="l-zh" lang="zh-Hans">/ 月</span></small></div><p class="plan-d"><span class="l-en" lang="en">Courses unlock month by month</span><span class="l-zh" lang="zh-Hans">课程每月逐步解锁</span></p></li><li class="plan plan-best"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Annual</span><span class="l-zh" lang="zh-Hans">年付</span></b><em class="badge"><span class="l-en" lang="en">Best value</span><span class="l-zh" lang="zh-Hans">最划算</span></em></div><div class="plan-p"><strong>RM2,500</strong><small><span class="l-en" lang="en">/ year</span><span class="l-zh" lang="zh-Hans">/ 年</span></small></div><p class="plan-d"><span class="l-en" lang="en">All courses instantly + 12 months Scan Buddy</span><span class="l-zh" lang="zh-Hans">马上开放全部课程 + 12 个月 Scan Buddy</span></p></li><li class="plan"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Masterclass</span><span class="l-zh" lang="zh-Hans">大师班</span></b></div><div class="plan-p"><strong>RM1,500</strong><small><span class="l-en" lang="en">one payment</span><span class="l-zh" lang="zh-Hans">一次付清</span></small></div><p class="plan-d"><span class="l-en" lang="en">2 offline classes in a month + 6 months full course access + 6 months Scan Buddy</span><span class="l-zh" lang="zh-Hans">一个月内 2 堂线下课 + 6 个月全部课程 + 6 个月 Scan Buddy</span></p></li></ul></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a></div></div><div class="slide b-card b-c4" role="group" aria-roledescription="slide" aria-label="4 of 5: Monthly Live & Q&A"><div class="b-top"><span class="b-n">04</span><span class="b-key" aria-hidden="true">LIVE</span></div><p class="sl-eb"><span class="l-en" lang="en">Every month</span><span class="l-zh" lang="zh-Hans">每个月</span></p><h3 class="b-h"><span class="l-en" lang="en">Monthly Live &amp; Q&amp;A</span><span class="l-zh" lang="zh-Hans">每月直播与问答</span></h3><p class="sl-p"><span class="l-en" lang="en">Every paid member joins us live each month: what works in AI right now, and your questions answered.</span><span class="l-zh" lang="zh-Hans">所有付费会员每月都可参加直播：现在最有效的 AI 做法，现场回答你的问题。</span></p><div class="sl-body"><ul class="chips"><li><span class="l-en" lang="en">Monthly</span><span class="l-zh" lang="zh-Hans">月付</span></li><li><span class="l-en" lang="en">Annual</span><span class="l-zh" lang="zh-Hans">年付</span></li><li><span class="l-en" lang="en">Masterclass</span><span class="l-zh" lang="zh-Hans">大师班</span></li></ul><p class="mini"><span class="l-en" lang="en">Included in every plan</span><span class="l-zh" lang="zh-Hans">每个配套都包含</span></p></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Monthly%20Live%20%26%20Q%26A" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E6%AF%8F%E6%9C%88%E7%9B%B4%E6%92%AD%E4%B8%8E%E9%97%AE%E7%AD%94%E3%80%82" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">Ask on WhatsApp</span><span class="l-zh" lang="zh-Hans">WhatsApp 咨询</span></a></div></div><div class="slide b-card b-c5" role="group" aria-roledescription="slide" aria-label="5 of 5: Referral"><div class="b-top"><span class="b-n">05</span><span class="b-key" aria-hidden="true">3</span></div><p class="sl-eb"><span class="l-en" lang="en">Learn with friends</span><span class="l-zh" lang="zh-Hans">推荐朋友一起学</span></p><h3 class="b-h"><span class="l-en" lang="en">Refer 3. Your Masterclass is free.</span><span class="l-zh" lang="zh-Hans">推荐 3 位，你的大师班免费。</span></h3><p class="sl-p"><span class="l-en" lang="en">Refer 3 friends who join the Masterclass, and yours is free. Your friends just tell us your name on WhatsApp when they sign up.</span><span class="l-zh" lang="zh-Hans">推荐 3 位朋友报名大师班，你的大师班就免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。</span></p><div class="sl-body"><p class="mini"><a class="lnk" href="/membership#plans"><span class="l-en" lang="en">Conditions on the plans page</span><span class="l-zh" lang="zh-Hans">条件请看配套页面</span></a></p></div><div class="sl-cta"><a class="bn bn-p" href="https://wa.me/60127816121?text=Hi%2C%20I%20want%20to%20refer%20friends%20to%20TCM%20classes" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8E%A8%E8%8D%90%E6%9C%8B%E5%8F%8B%E6%8A%A5%E5%90%8D%20TCM%20%E8%AF%BE%E7%A8%8B%E3%80%82" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">Refer friends on WhatsApp</span><span class="l-zh" lang="zh-Hans">WhatsApp 推荐朋友</span></a></div></div></div><div class="ctrls b-ctrls"><div class="dots"><button type="button" class="dot" data-go="0" aria-label="Go to slide 1: AI Academy"></button><button type="button" class="dot" data-go="1" aria-label="Go to slide 2: What you learn"></button><button type="button" class="dot" data-go="2" aria-label="Go to slide 3: Plans"></button><button type="button" class="dot" data-go="3" aria-label="Go to slide 4: Monthly Live & Q&A"></button><button type="button" class="dot" data-go="4" aria-label="Go to slide 5: Referral"></button></div><span class="count" aria-hidden="true"><b data-n>01</b> / 05</span><div class="arrows"><button type="button" class="ctl" data-prev aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ctl" data-next aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></div>
+  </section>
+  <section class="opt" id="option-c" aria-labelledby="opt-c-h">
+    <div class="opt-head"><span class="opt-tag" aria-hidden="true">C</span><div><h2 class="opt-h" id="opt-c-h"><span class="sr">Option C: </span><span class="l-en" lang="en">Slash brand style</span><span class="l-zh" lang="zh-Hans">斜切品牌风格</span></h2><p class="opt-d"><span class="l-en" lang="en">Slanted gradient panels and double lines taken from the TCM logo. Slides move sideways with angled dots and arrows.</span><span class="l-zh" lang="zh-Hans">用 TCM 标志的渐变色和双线条做成斜切色块，左右滑动切换，圆点和箭头也是斜的。</span></p></div></div>
+    <div class="bnr bnr-c" data-slider data-autoplay><div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Option C banner"><div class="slide c-slide c-s1" role="group" aria-roledescription="slide" aria-label="1 of 5: AI Academy"><div class="c-panel" aria-hidden="true"><span class="c-num">01</span><span class="c-key">AI</span></div><div class="c-copy"><p class="sl-eb"><span class="l-en" lang="en">TCM AI Academy</span><span class="l-zh" lang="zh-Hans">TCM AI 学院</span></p><h3 class="c-h"><span class="l-en" lang="en">Learn AI for marketing. No coding.</span><span class="l-zh" lang="zh-Hans">用 AI 做营销，零编程基础。</span></h3><p class="sl-p"><span class="l-en" lang="en">Video, graphics, captions, websites and automation, taught step by step.</span><span class="l-zh" lang="zh-Hans">视频、设计、文案、网站和自动化，一步一步教你。</span></p><div class="sl-body"><p class="mini"><span class="l-en" lang="en">Courses in</span><span class="l-zh" lang="zh-Hans">课程语言</span></p><ul class="chips" aria-label="Course languages"><li>华文</li><li>English</li><li>Bahasa Melayu</li></ul></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20join%20the%20AI%20classes%21" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8A%A5%E5%90%8D%20AI%20%E8%AF%BE%E7%A8%8B%EF%BC%81" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">WhatsApp us</span><span class="l-zh" lang="zh-Hans">WhatsApp 我们</span></a></div></div></div><div class="slide c-slide c-s2" role="group" aria-roledescription="slide" aria-label="2 of 5: What you learn"><div class="c-panel" aria-hidden="true"><span class="c-num">02</span><span class="c-key">7</span></div><div class="c-copy"><p class="sl-eb"><span class="l-en" lang="en">What you learn</span><span class="l-zh" lang="zh-Hans">你会学到</span></p><h3 class="c-h"><span class="l-en" lang="en">7 AI modules for your business</span><span class="l-zh" lang="zh-Hans">7 大 AI 课程模块</span></h3><p class="sl-p"><span class="l-en" lang="en">Every module ends with something you made, for your own business.</span><span class="l-zh" lang="zh-Hans">每个模块结束时，你都会做出一个属于自己生意的成果。</span></p><div class="sl-body"><ol class="mods"><li><b>01</b><span class="l-en" lang="en">Know your AI tools</span><span class="l-zh" lang="zh-Hans">认识 AI 工具</span></li><li><b>02</b><span class="l-en" lang="en">AI video</span><span class="l-zh" lang="zh-Hans">AI 视频</span></li><li><b>03</b><span class="l-en" lang="en">AI graphics</span><span class="l-zh" lang="zh-Hans">AI 设计</span></li><li><b>04</b><span class="l-en" lang="en">AI website builder &amp; AI SEO</span><span class="l-zh" lang="zh-Hans">AI 网站搭建与 AI SEO</span></li><li><b>05</b><span class="l-en" lang="en">AI captions: hook, body, CTA</span><span class="l-zh" lang="zh-Hans">AI 文案：开头钩子、正文、行动呼吁</span></li><li><b>06</b><span class="l-en" lang="en">AI system flow</span><span class="l-zh" lang="zh-Hans">AI 自动化流程</span></li><li><b>07</b><span class="l-en" lang="en">AI marketing</span><span class="l-zh" lang="zh-Hans">AI 营销</span></li></ol></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a></div></div></div><div class="slide c-slide c-s3" role="group" aria-roledescription="slide" aria-label="3 of 5: Plans"><div class="c-panel" aria-hidden="true"><span class="c-num">03</span><span class="c-key">RM</span></div><div class="c-copy"><p class="sl-eb"><span class="l-en" lang="en">Plans</span><span class="l-zh" lang="zh-Hans">配套</span></p><h3 class="c-h"><span class="l-en" lang="en">Pick how you want to learn</span><span class="l-zh" lang="zh-Hans">选择你的学习方式</span></h3><div class="sl-body"><ul class="plans"><li class="plan"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Monthly</span><span class="l-zh" lang="zh-Hans">月付</span></b></div><div class="plan-p"><strong>RM250</strong><small><span class="l-en" lang="en">/ month</span><span class="l-zh" lang="zh-Hans">/ 月</span></small></div><p class="plan-d"><span class="l-en" lang="en">Courses unlock month by month</span><span class="l-zh" lang="zh-Hans">课程每月逐步解锁</span></p></li><li class="plan plan-best"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Annual</span><span class="l-zh" lang="zh-Hans">年付</span></b><em class="badge"><span class="l-en" lang="en">Best value</span><span class="l-zh" lang="zh-Hans">最划算</span></em></div><div class="plan-p"><strong>RM2,500</strong><small><span class="l-en" lang="en">/ year</span><span class="l-zh" lang="zh-Hans">/ 年</span></small></div><p class="plan-d"><span class="l-en" lang="en">All courses instantly + 12 months Scan Buddy</span><span class="l-zh" lang="zh-Hans">马上开放全部课程 + 12 个月 Scan Buddy</span></p></li><li class="plan"><div class="plan-top"><b class="plan-n"><span class="l-en" lang="en">Masterclass</span><span class="l-zh" lang="zh-Hans">大师班</span></b></div><div class="plan-p"><strong>RM1,500</strong><small><span class="l-en" lang="en">one payment</span><span class="l-zh" lang="zh-Hans">一次付清</span></small></div><p class="plan-d"><span class="l-en" lang="en">2 offline classes in a month + 6 months full course access + 6 months Scan Buddy</span><span class="l-zh" lang="zh-Hans">一个月内 2 堂线下课 + 6 个月全部课程 + 6 个月 Scan Buddy</span></p></li></ul></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a></div></div></div><div class="slide c-slide c-s4" role="group" aria-roledescription="slide" aria-label="4 of 5: Monthly Live & Q&A"><div class="c-panel" aria-hidden="true"><span class="c-num">04</span><span class="c-key">LIVE</span></div><div class="c-copy"><p class="sl-eb"><span class="l-en" lang="en">Every month</span><span class="l-zh" lang="zh-Hans">每个月</span></p><h3 class="c-h"><span class="l-en" lang="en">Monthly Live &amp; Q&amp;A</span><span class="l-zh" lang="zh-Hans">每月直播与问答</span></h3><p class="sl-p"><span class="l-en" lang="en">Every paid member joins us live each month: what works in AI right now, and your questions answered.</span><span class="l-zh" lang="zh-Hans">所有付费会员每月都可参加直播：现在最有效的 AI 做法，现场回答你的问题。</span></p><div class="sl-body"><ul class="chips"><li><span class="l-en" lang="en">Monthly</span><span class="l-zh" lang="zh-Hans">月付</span></li><li><span class="l-en" lang="en">Annual</span><span class="l-zh" lang="zh-Hans">年付</span></li><li><span class="l-en" lang="en">Masterclass</span><span class="l-zh" lang="zh-Hans">大师班</span></li></ul><p class="mini"><span class="l-en" lang="en">Included in every plan</span><span class="l-zh" lang="zh-Hans">每个配套都包含</span></p></div><div class="sl-cta"><a class="bn bn-p" href="/membership#plans"><span class="l-en" lang="en">See plans</span><span class="l-zh" lang="zh-Hans">查看配套</span></a><a class="bn bn-g" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Monthly%20Live%20%26%20Q%26A" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E6%AF%8F%E6%9C%88%E7%9B%B4%E6%92%AD%E4%B8%8E%E9%97%AE%E7%AD%94%E3%80%82" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">Ask on WhatsApp</span><span class="l-zh" lang="zh-Hans">WhatsApp 咨询</span></a></div></div></div><div class="slide c-slide c-s5" role="group" aria-roledescription="slide" aria-label="5 of 5: Referral"><div class="c-panel" aria-hidden="true"><span class="c-num">05</span><span class="c-key">3</span></div><div class="c-copy"><p class="sl-eb"><span class="l-en" lang="en">Learn with friends</span><span class="l-zh" lang="zh-Hans">推荐朋友一起学</span></p><h3 class="c-h"><span class="l-en" lang="en">Refer 3. Your Masterclass is free.</span><span class="l-zh" lang="zh-Hans">推荐 3 位，你的大师班免费。</span></h3><p class="sl-p"><span class="l-en" lang="en">Refer 3 friends who join the Masterclass, and yours is free. Your friends just tell us your name on WhatsApp when they sign up.</span><span class="l-zh" lang="zh-Hans">推荐 3 位朋友报名大师班，你的大师班就免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。</span></p><div class="sl-body"><p class="mini"><a class="lnk" href="/membership#plans"><span class="l-en" lang="en">Conditions on the plans page</span><span class="l-zh" lang="zh-Hans">条件请看配套页面</span></a></p></div><div class="sl-cta"><a class="bn bn-p" href="https://wa.me/60127816121?text=Hi%2C%20I%20want%20to%20refer%20friends%20to%20TCM%20classes" data-zh-href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%8E%A8%E8%8D%90%E6%9C%8B%E5%8F%8B%E6%8A%A5%E5%90%8D%20TCM%20%E8%AF%BE%E7%A8%8B%E3%80%82" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span class="l-en" lang="en">Refer friends on WhatsApp</span><span class="l-zh" lang="zh-Hans">WhatsApp 推荐朋友</span></a></div></div></div></div><div class="ctrls c-ctrls"><div class="dots"><button type="button" class="dot" data-go="0" aria-label="Go to slide 1: AI Academy"></button><button type="button" class="dot" data-go="1" aria-label="Go to slide 2: What you learn"></button><button type="button" class="dot" data-go="2" aria-label="Go to slide 3: Plans"></button><button type="button" class="dot" data-go="3" aria-label="Go to slide 4: Monthly Live & Q&A"></button><button type="button" class="dot" data-go="4" aria-label="Go to slide 5: Referral"></button></div><span class="count" aria-hidden="true"><b data-n>01</b> / 05</span><div class="arrows"><button type="button" class="ctl ctl-pause" data-pause aria-label="Pause auto-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="i-pause" x="6" y="5" width="4" height="14" rx="1"/><rect class="i-pause" x="14" y="5" width="4" height="14" rx="1"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button><button type="button" class="ctl" data-prev aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ctl" data-next aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+  </section>
+    <p class="pv-foot"><span class="l-en" lang="en">Tell us A, B or C (or mix: e.g. the layout of B with the colours of C).</span><span class="l-zh" lang="zh-Hans">告诉我们选 A、B 还是 C，也可以混合，例如 B 的排版加 C 的颜色。</span></p>
+  </main>
+  <script>
+    (function(){
+      var root = document.documentElement;
+      root.classList.add('js-on');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // EN / 中文 switch for the whole preview (WhatsApp links switch to the Chinese message too).
+      var langBtns = document.querySelectorAll('[data-lang-set]');
+      function setLang(l){
+        root.setAttribute('data-lang', l);
+        root.setAttribute('lang', l === 'zh' ? 'zh-Hans' : 'en');
+        langBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === l ? 'true' : 'false'); });
+        document.querySelectorAll('[data-zh-href]').forEach(function(a){
+          if (!a.hasAttribute('data-en-href')) a.setAttribute('data-en-href', a.getAttribute('href'));
+          a.setAttribute('href', a.getAttribute(l === 'zh' ? 'data-zh-href' : 'data-en-href'));
+        });
+      }
+      langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang-set')); }); });
+
+      // One small slider for all three options: CSS scroll-snap does the swiping, this adds arrows, dots,
+      // keyboard and (A and C only) auto-play that never runs with reduced motion and stops on any touch.
+      document.querySelectorAll('[data-slider]').forEach(function(box){
+        var track = box.querySelector('.track');
+        var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+        var dots = Array.prototype.slice.call(box.querySelectorAll('[data-go]'));
+        var num = box.querySelector('[data-n]');
+        var pauseBtn = box.querySelector('[data-pause]');
+        var cur = -1, lock = 0, lastW = window.innerWidth, timer = null, stopped = false, hover = false, visible = false;
+        var canAuto = box.hasAttribute('data-autoplay');
+
+        function padL(){ return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+        function maxScroll(){ return track.scrollWidth - track.clientWidth; }
+        function go(i, instant){
+          i = (i + slides.length) % slides.length;
+          var left = Math.min(slides[i].offsetLeft - padL(), maxScroll());
+          lock = Date.now() + (instant || reduce.matches ? 0 : 700);   // no dot flicker while a button-driven scroll runs
+          track.scrollTo({ left: left, behavior: instant || reduce.matches ? 'auto' : 'smooth' });
+          mark(i);
+        }
+        function mark(i){
+          if (i === cur) return;
+          cur = i;
+          slides.forEach(function(s, k){ s.classList.toggle('is-active', k === i); });
+          dots.forEach(function(d, k){ if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+          if (num) num.textContent = ('0' + (i + 1)).slice(-2);
+        }
+        function fromScroll(){
+          if (Date.now() < lock) return;
+          var x = track.scrollLeft, best = 0, dist = Infinity;
+          if (x >= maxScroll() - 2 && maxScroll() > 0) { best = slides.length - 1; }
+          else slides.forEach(function(s, k){ var d = Math.abs(s.offsetLeft - padL() - x); if (d < dist) { dist = d; best = k; } });
+          mark(best);
+        }
+        track.addEventListener('pointerdown', function(){ lock = 0; }, { passive: true });
+        var raf = 0;
+        track.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; fromScroll(); }); }, { passive: true });
+
+        box.querySelector('[data-prev]').addEventListener('click', function(){ stop(); go(cur - 1); });
+        box.querySelector('[data-next]').addEventListener('click', function(){ stop(); go(cur + 1); });
+        dots.forEach(function(d){ d.addEventListener('click', function(){ stop(); go(+d.getAttribute('data-go')); }); });
+        track.addEventListener('keydown', function(e){
+          if (e.target !== track) return;
+          if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(cur + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(cur - 1); }
+          else if (e.key === 'Home') { e.preventDefault(); stop(); go(0); }
+          else if (e.key === 'End') { e.preventDefault(); stop(); go(slides.length - 1); }
+        });
+        // Tabbing to a button inside another slide brings that slide into view.
+        track.addEventListener('focusin', function(e){
+          var s = e.target.closest('.slide');
+          if (s && e.target !== track) { stop(); var i = slides.indexOf(s); if (i !== cur) go(i); }
+        });
+
+        // Auto-play
+        function tick(){ go(cur + 1); }
+        function run(){
+          clearInterval(timer); timer = null;
+          if (canAuto && !stopped && !hover && visible && !document.hidden && !reduce.matches) timer = setInterval(tick, 6500);
+        }
+        function stop(){
+          if (!canAuto || stopped) return;
+          stopped = true; run();
+          if (pauseBtn) { pauseBtn.classList.add('is-paused'); pauseBtn.setAttribute('aria-label', 'Start auto-play'); }
+        }
+        if (canAuto) {
+          box.addEventListener('mouseenter', function(){ hover = true; run(); });
+          box.addEventListener('mouseleave', function(){ hover = false; run(); });
+          box.addEventListener('focusin', function(){ hover = true; run(); });
+          box.addEventListener('focusout', function(e){ if (!box.contains(e.relatedTarget)) { hover = false; run(); } });
+          track.addEventListener('pointerdown', stop, { passive: true });
+          track.addEventListener('touchstart', stop, { passive: true });
+          track.addEventListener('wheel', function(e){ if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+          document.addEventListener('visibilitychange', run);
+          if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; run(); }, { threshold: .5 }).observe(box);
+          else visible = true;
+          if (pauseBtn) {
+            pauseBtn.addEventListener('click', function(){
+              if (stopped) { stopped = false; pauseBtn.classList.remove('is-paused'); pauseBtn.setAttribute('aria-label', 'Pause auto-play'); hover = false; run(); }
+              else stop();
+            });
+          }
+          var syncMotion = function(){ if (pauseBtn) pauseBtn.hidden = reduce.matches; run(); };
+          if (reduce.addEventListener) reduce.addEventListener('change', syncMotion);
+          syncMotion();
+        }
+        mark(0);
+        window.addEventListener('resize', function(){ if (window.innerWidth !== lastW) { lastW = window.innerWidth; go(cur, true); } });
+      });
+    })();
+  </script>
+</body>
+</html>

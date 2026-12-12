@@ -8,8 +8,8 @@ PRIVACY_DESC = ('How Top Creation Media and Scan Buddy collect, use and protect 
 
 PRIVACY = [
     ('who', Z('Who we are', '关于我们'), [
-        Z('Top Creation Media ("TCM", "we") is registered in Malaysia with SSM, registration number 202303107067 (JM0983372-V). We run this website, our courses and Membership, and the Scan Buddy app at scan.topcreationmedia.com.',
-          'Top Creation Media（“TCM”、“我们”）在马来西亚 SSM 注册，注册号码 202303107067（JM0983372-V）。我们经营本网站、课程与会员，以及 Scan Buddy（scan.topcreationmedia.com）。'),
+        Z('Top Creation Media ("TCM", "we") is registered in Malaysia with SSM, registration number 202303107067 (JM0983372-V). We run this website, our courses and academy plans, and the Scan Buddy app at scan.topcreationmedia.com.',
+          'Top Creation Media（“TCM”、“我们”）在马来西亚 SSM 注册，注册号码 202303107067（JM0983372-V）。我们经营本网站、课程与学院配套，以及 Scan Buddy（scan.topcreationmedia.com）。'),
         Z('This policy explains what personal data we collect, why, and the choices you have, under the Personal Data Protection Act 2010 (PDPA). Questions? WhatsApp us at +60 12-781 6121.',
           '本政策依据《2010 年个人资料保护法》（PDPA），说明我们收集哪些个人资料、用途，以及你的选择。有疑问请 WhatsApp：+60 12-781 6121。'),
         Z('Customers in Singapore: we also handle your personal data in line with Singapore\'s Personal Data Protection Act (PDPA). The choices and rights described on this page apply to you in the same way, and you reach us the same way, on WhatsApp at +60 12-781 6121.',
