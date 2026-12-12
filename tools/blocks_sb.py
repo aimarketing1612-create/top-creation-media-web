@@ -902,7 +902,7 @@ def sb_grow_html(t, conv=''):
 # programme (neon glass). Singapore has no reseller programme for now: its Offers (the /sg pages and the S$ templates
 # on the Malaysian pages) show the first two boxes only, and no reseller wording. They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
 # gold or red tag with an icon, an outlined and tinted box, and a gift row for every free item. The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
-# one free month per referred shop once that shop has paid and opened, added automatically, no limit on the number of
+# one free month per referred shop once that shop has paid and opened (two when it pays yearly, PR #1's referralMonths), added automatically, no limit on the number of
 # shops, and no reward when the shop belongs to a reseller. The reward is for referring a shop owner, never for a review.
 # The reseller numbers shown in the Offers box. blocks_reseller.py (exec'd later) asserts they match the programme.
 SB_RSL = dict(lo=20, hi=30, renew=15, months=12)
@@ -927,18 +927,18 @@ def sb_offers_text(rg=None):
         y_note=bt['note'],
         y_btn=Z('See the yearly plan', '查看年付配套'),
         r_k=Z('Refer a shop', '推荐商家'),
-        r_big=Z('1 month free', '多 1 个月免费'),
+        r_big=Z('Up to 2 months free', '最多多 2 个月免费'),
         r_sub=Z('for every shop you refer', '每推荐 1 家店开通'),
         r_steps=[Z('Share your referral link or code. You find it in your merchant dashboard.', '分享你的推荐链接或推荐码，在商家后台就能找到。'),
                  Z('That shop pays and opens on Scan Buddy.', '对方付款，并在 Scan Buddy 开店。'),
-                 Z('1 more month free is added to your shop automatically.', '你的店自动多 1 个月免费。')],
-        r_more=Z('No limit: refer 5 shops, get 5 free months.', '没有上限：推荐 5 家店，就多 5 个月免费。'),
-        r_note=Z('One free month for each new paying shop. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。') if rg is MY else
-               Z('One free month for each new paying shop. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月。奖励只给推荐商家老板，和评价完全无关。'),
+                 Z('Your shop gets 1 more month free automatically, or 2 months when that shop pays yearly.', '你的店自动多 1 个月免费；对方选年付，就多 2 个月。')],
+        r_more=Z('No limit: refer 5 shops that pay yearly, get 10 free months.', '没有上限：推荐 5 家店选年付，就多 10 个月免费。'),
+        r_note=Z('One free month for each new paying shop, two when it pays yearly. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
+                 '每一家新付费商家算 1 个月，年付算 2 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。') if rg is MY else
+               Z('One free month for each new paying shop, two when it pays yearly. The reward is for referring a shop owner, never for a review.',
+                 '每一家新付费商家算 1 个月，年付算 2 个月。奖励只给推荐商家老板，和评价完全无关。'),
         r_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
-        r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get 1 month free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，多 1 个月免费）。'),
+        r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get up to 2 months free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，最多多 2 个月免费）。'),
     ) | (dict(
         p_k=Z('Become a reseller', '成为代理'),
         p_big=Z(f'Earn {lo}–{hi}%', f'赚 {lo}–{hi}% 佣金'),

@@ -453,6 +453,29 @@ def plans_terms(rg, privacy=False, keys=('sb_m', 'sb_y')):
     return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}{portal}</p>'
 
 
+SB_REFERRAL_URL = 'https://scan.topcreationmedia.com/merchant/referral'   # the merchant's own referral link (sign-in first)
+
+
+def sb_refer_html(t):
+    """Wide referral banner under the Scan Buddy plan cards: refer a shop to the yearly plan, get 2 more months free
+    for each one (stackable).
+    TCM gradient with a red outline. t: title, body, eg, btn (already in the page language)."""
+    return f'''<div class="sb-refer" data-rv data-testid="sb-refer">
+          <span class="sb-refer-ic" aria-hidden="true">{icon('gift')}</span>
+          <div class="sb-refer-tx"><b>{esc(t['title'])}</b><span>{esc(t['body'])}</span><small>{esc(t['eg'])}</small></div>
+          <a class="btn btn-sm" href="{SB_REFERRAL_URL}" target="_blank" rel="noopener">{esc(t['btn'])}</a>
+        </div>'''
+
+
+def sb_refer_text(rg):
+    c, y = rg.cur, rg.sb['yf']
+    return dict(title=Z('Refer a shop to Yearly, get 2 months free', '推荐朋友订阅年付，你免费多用 2 个月'),
+                body=Z(f'Already using Scan Buddy? Every shop owner you refer who subscribes to the {c}{y} yearly plan gives you 2 more months of Scan Buddy, free. Refer more shops, get more months. Your referral link is in your Scan Buddy portal.',
+                       f'已经在用 Scan Buddy？你推荐的老板每订阅一个 {c}{y} 年付配套，你的 Scan Buddy 就免费多用 2 个月。推荐越多，送越多。推荐链接在你的 Scan Buddy 商家后台。'),
+                eg=Z('Example: Shop A refers Shops B and C. Both subscribe yearly, Shop A gets 4 months free.', '例子：A 店推荐了 B 店和 C 店，两家都订阅年付，A 店就免费多用 4 个月。'),
+                btn=Z('Get my referral link', '拿我的推荐链接'))
+
+
 def sb_plans_inner(rg, swap=False):
     """Everything inside the Scan Buddy plans section: heading, the big per-month price, the plan cards and the
     lines under them. swap: the Singapore version carried (inert) on a Malaysian page, for site.js to swap in."""
@@ -482,6 +505,7 @@ def sb_plans_inner(rg, swap=False):
         <div class="plans plans-y seq">
           {cards}
         </div>
+        {sb_refer_html(sb_refer_text(rg))}
         {plans_terms(rg)}
         <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>
