@@ -481,9 +481,10 @@ def sb_refer_html(t):
 
 def sb_refer_text(rg):
     c, y = rg.cur, rg.sb['yf']
+    rs_en, rs_zh = ('Shops that join through a reseller do not count. ', '通过代理加入的商家不计算。') if rg is MY else ('', '')   # Singapore has no reseller programme
     return dict(title=Z('Refer a shop to Yearly, get 2 months free', '推荐朋友订阅年付，你免费多用 2 个月'),
-                body=Z(f'Already using Scan Buddy? Every shop owner you refer who subscribes to the {c}{y} yearly plan gives you 2 more months of Scan Buddy, free. Refer more shops, get more months. Shops that join through a reseller do not count. Your referral link is in your merchant dashboard.',
-                       f'已经在用 Scan Buddy？你推荐的老板每订阅一个 {c}{y} 年付配套，你的 Scan Buddy 就免费多用 2 个月。推荐越多，送越多。通过代理加入的商家不计算。推荐链接在你的 Scan Buddy 商家后台。'),
+                body=Z(f'Already using Scan Buddy? Every shop owner you refer who subscribes to the {c}{y} yearly plan gives you 2 more months of Scan Buddy, free. Refer more shops, get more months. {rs_en}Your referral link is in your merchant dashboard.',
+                       f'已经在用 Scan Buddy？你推荐的老板每订阅一个 {c}{y} 年付配套，你的 Scan Buddy 就免费多用 2 个月。推荐越多，送越多。{rs_zh}推荐链接在你的 Scan Buddy 商家后台。'),
                 eg=Z('Example: Shop A refers Shops B and C. Both subscribe yearly, Shop A gets 4 months free.', '例子：A 店推荐了 B 店和 C 店，两家都订阅年付，A 店就免费多用 4 个月。'),
                 btn=Z('Get my referral link', '拿我的推荐链接'))
 
