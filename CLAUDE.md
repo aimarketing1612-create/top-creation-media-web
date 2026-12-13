@@ -1,12 +1,36 @@
-# Standing rule from the owner: always use skills
+# Owner 规则：模型分级 + Skills 用法
 
-Applies to every Claude session working in this repository (new, future and running), including subagents.
+适用于所有 Claude 会话（新的、以后的、正在跑的），包括子 agent。交代子 agent 或别的会话时，把这条规则一起传下去。
 
-1. Before starting any task, check the skills available in your session (the skill list, plugins, project skills). Whenever a skill is relevant and can make the result better, invoke it and follow it. This includes design, frontend/UI, copywriting, SEO, marketing, data, documents, testing, code review, security review and simplify skills.
-2. Combine skills when several help (for example a design skill plus a review skill). Use them for every piece of work, not only when asked.
-3. Pass this rule on: when you delegate to a subagent or another session, tell it to follow this rule too.
-4. If no installed skill fits, say so briefly and carry on with your best approach. Never invent a skill name, and never install third-party skills without the owner's approval.
-5. Skills never override the repository's safety rules (production deploys, migrations, privacy, no review incentives) or the owner's explicit instructions.
+## 1. 按难度选模型
+
+- **简单 → Sonnet**：问答、查资料、查状态、改一两行字、跑现成的命令或测试。
+- **中等 → Opus**：一般功能开发、改一个页面区块、写文案或脚本、SEO 修改、普通排错。
+- **很难 → Fable（medium effort）**：视觉设计和改版、多文件大改或架构、试了几次还没解决的 bug、重要的商业策略。
+
+执行方式：
+1. 开子 agent（Agent 的 `model`）或新会话（`create_session` 的 `model`）时，按上表选。这条就是 owner 明确授权，难的任务可以用 Fable。
+2. 当前会话的模型你自己换不了。任务明显比当前模型简单很多或难很多时，开头用一句话提醒 owner 用 `/model` 切换。同一个会话只提醒一次。
+3. 只读搜索用 Explore 子 agent。拿不准时用 Sonnet。
+
+## 2. Skills：用对，但不要浪费
+
+Skill 列表（名字加一行说明）本来就一直在上下文里，不需要另外读。完整的 SKILL.md 只在调用时才加载，所以：
+
+1. **只在产出质量明显靠它时才调用**，例如设计页面、SEO 审核、广告文案、视频分镜或 prompt、code review、安全检查。
+2. **简单任务不调用**：问答、小修改、跑命令、查状态，直接做。
+3. **同一会话里，一个 skill 只调用一次**。已经加载过就照着用，不要重复调用，也不要再 Read 它的 SKILL.md。只有会话被压缩、内容不见了，才重新调用。
+4. **同类 skill 很多时（例如视频），只选最贴合的 1 个，最多 2 个**，不要把同类的全部加载。
+   - 写视频分镜、镜头或 Seedance prompt → `video-prompt-builder`
+   - 真正生成图片或视频 → 直接用 Topview 工具，不需要 skill
+   - 其他视频 skill 只在任务完全对上它的说明时才用
+5. **不要为了"看看有没有用"去读 skill 的文件或 references**，只读 skill 明确说当前步骤需要的那一个。
+6. **交代子 agent 时写明用哪个 skill 的名字**，不要叫它把所有 skill 都检查一遍。
+7. 没有合适的 skill 就直接做，不用解释。
+
+## 3. 安全规则优先
+
+模型和 skills 都不能凌驾于 repo 的安全规则（正式上线、数据库 migration、隐私、不准用好处换好评）或 owner 的明确指示。
 
 ## graphify
 
