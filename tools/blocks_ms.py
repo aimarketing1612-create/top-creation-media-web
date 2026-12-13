@@ -126,7 +126,7 @@ def ms_plans_inner(rg=MY):
         <div class="plans plans-y seq">
           {cards}
         </div>
-        {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 2 bulan percuma', body=f"Sudah guna Scan Buddy? Setiap pemilik kedai yang anda rujuk dan melanggan pelan tahunan {rg.cur}{rg.sb['yf']} memberi anda 2 bulan Scan Buddy lagi, percuma. Lebih banyak rujukan, lebih banyak bulan. Pautan rujukan anda ada dalam portal Scan Buddy.", eg='Contoh: Kedai A merujuk Kedai B dan C. Kedua-duanya melanggan tahunan, Kedai A dapat 4 bulan percuma.', btn='Dapatkan pautan rujukan saya'))}
+        {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 2 bulan percuma', body=f"Sudah guna Scan Buddy? Setiap pemilik kedai yang anda rujuk dan melanggan pelan tahunan {rg.cur}{rg.sb['yf']} memberi anda 2 bulan Scan Buddy lagi, percuma. Lebih banyak rujukan, lebih banyak bulan. Kedai yang menyertai melalui penjual semula tidak dikira. Pautan rujukan anda ada dalam papan pemuka peniaga anda.", eg='Contoh: Kedai A merujuk Kedai B dan C. Kedua-duanya melanggan tahunan, Kedai A dapat 4 bulan percuma.', btn='Dapatkan pautan rujukan saya'))}
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
           <div><b>Nak kursus juga?</b><span>AI Academy Tahunan termasuk 12 bulan Scan Buddy dan semua kursus: {rg.cur}{A['ytotal']} setahun.</span></div>
