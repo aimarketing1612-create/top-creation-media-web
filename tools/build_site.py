@@ -176,6 +176,7 @@ FOOT = f'''<footer class="foot">
       <a href="/membership">Academy Plans</a>
       <a href="/scan-buddy">Scan Buddy</a>
       <a href="/scan-buddy/reseller">Reseller</a>
+      <a href="/tools/google-review-qr">Free QR generator</a>
       <a href="/ai-video">AI Video</a>
       <a href="/ai-tools">AI Tools</a>
       <a href="/portfolio">Portfolio</a>
@@ -227,7 +228,7 @@ def og_key(slug):
         return 'sg-scan-buddy' if is_sg(slug) else 'scan-buddy'
     if is_sg(slug):   # Singapore cards carry S$ prices
         return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy'}[slug]
-    if slug.endswith('scan-buddy'):
+    if slug.endswith('scan-buddy') or slug.startswith(('scan-buddy/', 'tools/')):   # industry pages and the free QR tool
         return 'scan-buddy'
     if slug == 'membership':
         return 'membership'
@@ -425,13 +426,15 @@ def arches(cls=''):
             f'<g class="arches-base" stroke="url(#tcm-line)">{base}</g><g class="arches-glint">{glint}</g></svg>')
 
 
-def hero(crumbs, h1, lede, buttons='', extra='', eyebrow=''):
+def hero(crumbs, h1, lede, buttons='', extra='', eyebrow='', slogan=''):
+    """slogan: the page's tagline, shown under a keyword-led h1 (already escaped)."""
     crumb = ' / '.join(f'<a href="{h}">{esc(t)}</a>' if h else esc(t) for t, h in crumbs)
     return f'''    <section class="page-hero">
       {arches('arches-side')}
       <div class="crumbs rise">{crumb}</div>
       {f'<div class="eyebrow rise">{eyebrow}</div>' if eyebrow else ''}
       <h1 class="h1 rise" style="animation-delay:.05s">{h1}</h1>
+      {f'<p class="h1-sub rise" style="animation-delay:.12s">{slogan}</p>' if slogan else ''}
       <p class="lede rise" style="animation-delay:.2s">{lede}</p>
       {buttons}
       {extra}
@@ -552,7 +555,14 @@ def panel_intro(h3, lede):
 
 
 ORG_ID = SITE + '#org'
-PROVIDER = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Top Creation Media', 'url': SITE}
+SOCIAL = ['https://www.facebook.com/topcreationmedia', 'https://www.instagram.com/topcreationmedia/', 'https://www.tiktok.com/@topcreationmedia']
+# The short Organization node pages embed. sameAs ties "Top Creation Media" to its social profiles on every page that
+# names it, so search engines read one company (and "Scan Buddy by Top Creation Media", not the scanner app of the same name).
+PROVIDER = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Top Creation Media', 'alternateName': 'TCM', 'url': SITE,
+            'logo': SITE + 'assets/tcm-logo.jpg', 'sameAs': SOCIAL}
+# Added to every Scan Buddy SoftwareApplication node: the full brand name and the company behind it.
+SB_BRAND_LD = {'alternateName': ['Scan Buddy Review QR', 'Scan Buddy Malaysia', 'Scan Buddy by Top Creation Media'], 'publisher': {'@id': ORG_ID}, 'provider': {'@id': ORG_ID},
+               'creator': {'@id': ORG_ID}, 'brand': {'@type': 'Brand', 'name': 'Scan Buddy'}}
 STEPS3 = '''        <div class="cols">
           <div class="col" data-rv><div class="col-n">1</div><div class="col-t">Strategy &amp; discussion</div><p class="col-d">We study your market, define the offer and agree the goals before a single asset is made.</p></div>
           <div class="col" data-rv><div class="col-n">2</div><div class="col-t">Planning &amp; approval</div><p class="col-d">Content calendar, creative direction and media plan, mapped, budgeted and signed off with you.</p></div>
@@ -729,8 +739,9 @@ def member(key, name, role, i):
 home_body = f'''    <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow rise eb-split"><span class="nb">Digital marketing agency</span> <span class="eb-dot">·</span> <span class="nb">Malaysia &amp; International</span></div>
-          <h1 class="h1 rise" style="animation-delay:.05s">Your Marketing,<br><span class="accent">Simplified.</span></h1>
+          <!-- SEO: the keyword line is the h1 (it keeps the eyebrow look); the slogan is the big line under it -->
+          <h1 class="eyebrow rise eb-split"><span class="nb">Digital marketing agency</span> <span class="eb-dot">·</span> <span class="nb">Malaysia &amp; International</span></h1>
+          <h2 class="h1 rise" style="animation-delay:.05s">Your Marketing,<br><span class="accent">Simplified.</span></h2>
           <p class="lede rise" style="animation-delay:.15s">From offline to fully online: ads, videos, livestream, KOC/KOL and AI automation. Let our team run it for you, or learn to run it yourself in just a few clicks.</p>
           <div class="btn-row rise" style="animation-delay:.3s">
             <a class="btn btn-primary" href="{wa("Hi, I'd like a free consultation!")}" target="_blank" rel="noopener">Get a free consultation {ARROW}</a>
@@ -1020,10 +1031,11 @@ academy_ld = {'@context': 'https://schema.org', '@graph': [
      'provider': PROVIDER, 'url': SITE + 'marketing-classes'},
     faq_ld(ACADEMY_FAQ)]}
 
-academy_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("Marketing Academy", "")], 'Learn to run your own ads, <span class="accent">A to Z.</span>',
+academy_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("Marketing Academy", "")], esc(Z('Digital Marketing Course', '数码营销课程')) + ' <span class="accent">' + esc(Z('in Malaysia', '马来西亚实战班')) + '</span>',
        'Facebook, Instagram, TikTok, Google and Xiaohongshu, taught hands-on on your own accounts. Save on agency fees and never waste money on the wrong strategy again.',
        btns(('Join the next class', wa("Hi, I'd like to join the marketing classes!")), ('Choose a platform', '#platforms')),
-       switch('academy') + video('academy', 'Marketing classes introduction video'), eyebrow='Marketing Academy')}
+       switch('academy') + video('academy', 'Marketing classes introduction video'), eyebrow='Marketing Academy',
+       slogan=esc(Z('Learn to run your own ads, A to Z.', '从 A 到 Z，学会自己投广告。')))}
 
 {classroom_strip()}
 
@@ -1073,8 +1085,8 @@ AI_FAQ = [
     ('Which AI tools for marketing do you teach?', 'ChatGPT, Claude and Gemini, plus the AI video, design, website and automation tools around them. We teach the method first, because tools change every month.'),
     ('Can you run AI training for our whole company in Malaysia?', 'Yes. We train teams and departments of any size, with examples built on your industry, products and data rules, so staff use AI on real work from day one.'),
     (Z('What does the learning promise cover?', '学会保证包含什么？'), Z('It is for Masterclass students. Attend both classes and complete the practice tasks. If you still cannot do it yourself, we arrange a free retake of the next Masterclass intake or one-to-one coaching with a trainer, until you can. See our Terms for details.', '学会保证适用于大师班学员。两堂课都出席、完成练习，如果还是没办法自己做出来，我们会安排免费重上下一期大师班，或由导师一对一辅导，直到你学会为止。详情请看条款。')),
-    (Z('How do I join the AI Academy, and what does it cost?', '怎么报名 AI 学院？多少钱？'), Z('There are three ways to join. ' + acad_line(MY) + '. On Monthly, each paid month unlocks the next stage of courses. On Yearly and the Masterclass, every course is open.',
-       '有三种报名方式。' + acad_line(MY, True) + '。月付每成功付款 1 个月解锁下一阶段课程，年付和大师班则开放全部课程。')),
+    (Z('How do I join the AI course, and what does it cost?', '怎么报名 AI 课程？多少钱？'), Z('The AI course runs inside the TCM AI Academy, and there are three ways to join. ' + acad_line(MY) + '. On Monthly, each paid month unlocks the next stage of courses. On Yearly and the Masterclass, every course is open.',
+       'TCM AI 学院的 AI 课程有三种报名方式。' + acad_line(MY, True) + '。月付每成功付款 1 个月解锁下一阶段课程，年付和大师班则开放全部课程。')),
 ]
 AI_FAQ.append(refer_faq())
 ai_ld = {'@context': 'https://schema.org', '@graph': [
@@ -1121,10 +1133,12 @@ def ai_how():
     </section>'''
 
 
-ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Academy", "")], 'Let AI do the work. <span class="accent">You run the show.</span>',
-       'AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
+ai_body = f'''{hero([("Home", "/"), ("Academy", "/marketing-classes"), ("AI Academy", "")], esc(Z('AI Course Malaysia:', '马来西亚 AI 课程：')) + ' <span class="accent">' + esc(Z('No Coding Needed', '零基础也能学')) + '</span>',
+       esc(Z('A hands-on AI course in Malaysia for business owners and teams. AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
+             '这是一门为马来西亚老板和团队而设的 AI 课程，全程动手实战。AI 已经在帮企业更聪明地工作，取代繁琐的人工作业。学会用它做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。')),
        btns(('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')),
-       switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow='AI Academy · No coding needed')}
+       switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow=esc(Z('AI Academy · AI classes', 'AI 学院 · AI 课程')),
+       slogan=esc(Z('Let AI do the work. You run the show.', '让 AI 做事，你来掌控全局。')))}
 
 {ai_who()}
 
@@ -1272,10 +1286,13 @@ def av_mockup():
 '''
 
 
+# Free QR tool and the Scan Buddy industry pages: tools/blocks_seo.py (also gives /scan-buddy its "By industry" row)
+exec(open(os.path.join(ROOT, 'tools', 'blocks_seo.py'), encoding='utf8').read())
+
 # Scan Buddy page: tools/blocks_sb.py (SB_FAQ, sb_page)
-SB_TITLE = Z('Scan Buddy | Google Reviews, Followers & Membership QR | TCM', 'Scan Buddy | 好评、粉丝与会员二维码 | TCM')
-SB_DESC = Z('Scan Buddy: one QR code for shops in Malaysia. More real Google, Xiaohongshu and Facebook reviews, more followers and a stamp-card membership. RM99/month.',
-            'Scan Buddy：给马来西亚店家的一个二维码，带来更多真实的 Google、小红书和 Facebook 好评、更多粉丝，还有会员集章卡。每月 RM99。')
+SB_TITLE = Z('Google Review QR Code | Scan Buddy by Top Creation Media', 'Scan Buddy 好评二维码 | Google 好评、粉丝与会员 | TCM')
+SB_DESC = Z('Google review QR code for shops in Malaysia. One Scan Buddy QR brings real Google, Xiaohongshu and Facebook reviews, followers and a stamp card. RM99/month.',
+            'Scan Buddy：马来西亚店家的 Google 好评二维码。一个二维码带来 Google、小红书、Facebook 真实好评、粉丝和集章卡。每月 RM99。')
 sb_body = sb_page()
 
 AV_FAQ = [
@@ -1366,17 +1383,24 @@ def acad_plans_section(rg=None):
 def acad_hero_lede(rg=None):
     rg = rg or MY
     A, M, c = rg.acad, rg.mc, rg.cur
-    return Z(f"Monthly is {c}{A['m']} a month and opens a new stage of courses with every month you pay. Yearly is {c}{A['ytotal']} a year: every course from day one, with 12 months of Scan Buddy. The Masterclass is {c}{M['price']}: two classes in person, then 6 months online.",
-             f"月付每月 {c}{A['m']}，每成功付款 1 个月解锁下一阶段课程。年付每年 {c}{A['ytotal']}：第一天开放全部课程，并包含 12 个月 Scan Buddy。大师班 {c}{M['price']}：两堂线下课，接着 6 个月线上学习。")
+    return Z(f"Three ways to take our AI course. Monthly is {c}{A['m']} a month and opens a new stage of courses with every month you pay. Yearly is {c}{A['ytotal']} a year: every course from day one, with 12 months of Scan Buddy. The Masterclass is {c}{M['price']}: two classes in person, then 6 months online.",
+             f"TCM AI 学院的 AI 课程有三种配套。月付每月 {c}{A['m']}，每成功付款 1 个月解锁下一阶段课程。年付每年 {c}{A['ytotal']}：第一天开放全部课程，并包含 12 个月 Scan Buddy。大师班 {c}{M['price']}：两堂线下课，接着 6 个月线上学习。")
 
 
-ACAD_H1 = esc(Z('Learn AI your way:', '用你喜欢的方式学 AI：')) + ' <span class="accent">' + esc(Z('monthly, yearly or in a Masterclass.', '月付、年付，或大师班。')) + '</span>'
+ACAD_SLOGAN = Z('Learn AI your way.', '用你喜欢的方式学 AI。')
+
+
+def acad_h1(rg=None):
+    """Keyword-led h1 of the plans page; the slogan (ACAD_SLOGAN) sits under it."""
+    first = Z('AI Academy Malaysia:', '马来西亚 AI 课程配套：') if (rg or MY) is MY else Z('AI Academy Singapore:', '新加坡 AI 课程配套：')
+    return esc(first) + ' <span class="accent">' + esc(Z('Monthly, Yearly or Masterclass', '月付、年付或大师班')) + '</span>'
 mem_body = f'''    <section class="hero">
       <div class="hero-grid">
         <div>
           <div class="crumbs rise" style="margin-bottom:14px"><a href="/">Home</a> / <a href="/marketing-classes">Academy</a> / Academy Plans</div>
           <div class="eyebrow rise">{esc(Z('TCM AI Academy', 'TCM AI 学院'))}</div>
-          <h1 class="h1 rise mem-h1" style="animation-delay:.05s">{ACAD_H1}</h1>
+          <h1 class="h1 rise mem-h1" style="animation-delay:.05s">{acad_h1()}</h1>
+          <p class="h1-sub rise" style="animation-delay:.1s">{esc(ACAD_SLOGAN)}</p>
           <p class="lede rise" style="animation-delay:.15s">{esc(acad_hero_lede())}</p>
           <div class="btn-row rise" style="animation-delay:.3s">
             <a class="btn btn-primary" href="#plans">See plans {ARROW}</a>
@@ -1428,7 +1452,7 @@ def tools_hub_body():
           <h1 class="h1 rise" style="animation-delay:.05s">AI tools that <span class="accent">sell for you.</span></h1>
           <p class="lede rise" style="animation-delay:.15s">Built by TCM for real shops and brands. No coding, no setup headaches.</p>
           <div class="btn-row rise" style="animation-delay:.3s">
-            <a class="btn btn-primary btn-lg" href="/scan-buddy">Explore Scan Buddy</a>
+            <a class="btn btn-primary btn-lg" href="/scan-buddy">{esc(Z('Scan Buddy review QR for shops', 'Scan Buddy 店家好评二维码'))}</a>
             <a class="btn btn-ghost btn-lg" href="#tools">See the tools</a>
           </div>
           <ul class="sbx-chips rise" style="animation-delay:.38s">{chips}</ul>
@@ -1583,22 +1607,85 @@ def h1_accent(key):
     return f'{esc(first)} <span class="accent">{esc(second)}</span>'
 
 
+# ---------------------------------------------------------------- product boxes inside articles
+# Each article about reviews, QR codes or loyalty leads to Scan Buddy; each AI article to the AI course and its plans.
+# The box appears twice: once in the middle of the article (before the middle h2) and as the closing box, both with
+# the gold outline. Prices come from the price dicts, so a box never drifts from the product page.
+_SB_FROM = Z('From RM' + str(SB['m']) + ' a month.', '每月 RM' + str(SB['m']) + ' 起。')
+POST_CTA = {
+    'scan': ('Scan Buddy',
+             Z('Put this to work with one QR code', '用一个二维码把这些做起来'),
+             Z('Scan Buddy is a Google review QR code for Malaysian shops. Customers tap answers to 5 quick questions, AI drafts a review in their own words, and the same scan lets them follow you and join your digital stamp card.',
+               'Scan Buddy 是马来西亚店家的 Google 好评二维码。顾客点选 5 道简单问题的答案，AI 用他自己的话写好评价草稿，同一次扫码还能关注你并加入电子集章卡。') ,
+             _SB_FROM,
+             [('/scan-buddy', Z('Google review QR code for shops', '店家的 Google 好评二维码')),
+              ('/tools/google-review-qr', Z('Free Google review QR code generator', '免费 Google 评价二维码生成器'))]),
+    'ai': (Z('TCM AI Academy', 'TCM AI 学院'),
+           Z('Learn this hands-on in our AI course in Malaysia', '在我们的马来西亚 AI 课程里动手学会'),
+           Z('Seven hands-on modules with no coding: ChatGPT, Claude and Gemini, AI video, graphics, captions, websites and automation, practised on your own business.',
+             '7 个实战单元，不用写程序：ChatGPT、Claude 和 Gemini，AI 视频、设计、文案、网站和自动化，全部用你自己的生意来练习。'),
+           Z('AI Academy from RM' + str(ACAD['m']) + ' a month.', 'AI 学院每月 RM' + str(ACAD['m']) + ' 起。'),
+           [('/ai-classes', Z('See the AI course in Malaysia', '查看马来西亚 AI 课程')),
+            ('/membership', Z('AI Academy plans and prices', 'AI 学院配套与价格'))]),
+    'ai-sg': (Z('TCM AI Academy', 'TCM AI 学院'),
+              Z('Learn this hands-on in our AI course for Singapore', '在我们给新加坡学员的 AI 课程里动手学会'),
+              Z('Seven hands-on modules with no coding: ChatGPT, Claude and Gemini, AI video, graphics, captions, websites and automation, practised on your own business.',
+                '7 个实战单元，不用写程序：ChatGPT、Claude 和 Gemini，AI 视频、设计、文案、网站和自动化，全部用你自己的生意来练习。'),
+              Z('Priced in Singapore dollars.', '以新加坡元计价。'),
+              [('/sg/ai-classes', Z('See the AI course for Singapore', '查看新加坡 AI 课程')),
+               ('/sg/membership', Z('AI Academy plans in S$', 'AI 学院新币配套'))]),
+    'mkt': (Z('TCM Marketing Academy', 'TCM 营销学院'),
+            Z('Learn it hands-on in our digital marketing course', '在我们的数码营销课程里动手学会'),
+            Z('Facebook, Instagram, TikTok, Google and Xiaohongshu ads, taught step by step on your own accounts, for beginners.',
+              'Facebook、Instagram、TikTok、Google 和小红书广告，在你自己的账号上一步步教，新手也能学。'),
+            Z('Prices are on the Academy plans page.', '价格请看学院配套页面。'),
+            [('/marketing-classes', Z('Digital marketing course Malaysia', '马来西亚数码营销课程')),
+             ('/membership', Z('Academy plans and prices', '学院配套与价格'))]),
+}
+ARTICLE_CTA = {
+    'get-more-google-reviews-malaysia': 'scan', 'google-review-qr-code': 'scan', 'digital-stamp-card-malaysia': 'scan',
+    'what-is-perplexity-ai': 'ai', 'what-is-heygen': 'ai', 'what-is-claude-ai': 'ai', 'chatgpt-vs-gemini-vs-claude': 'ai',
+    'kling-ai-veo-3-product-video': 'ai', 'marketing-cost-malaysia': 'ai', 'ai-course-singapore': 'ai-sg',
+    'meta-ads-manager-guide': 'mkt',
+}
+
+
+def post_offer(key):
+    """The gold product box in the middle of an article."""
+    k, h, p, price, links = POST_CTA[key]
+    (h1, l1), rest = links[0], links[1:]
+    more = ''.join(f'<a class="post-offer-l" href="{u}">{esc(l)} {ARROW}</a>' for u, l in rest)
+    return f'''<aside class="post-offer" data-rv>
+            <p class="post-offer-k">{esc(k)}</p>
+            <h3 class="h3">{esc(h)}</h3>
+            <p>{esc(p)} <b>{esc(price)}</b></p>
+            <div class="post-offer-go"><a class="btn btn-primary btn-sm" href="{h1}">{esc(l1)} {ARROW}</a>{more}</div>
+          </aside>'''
+
+
 def article_body(a):
     meta = (f'<div class="post-meta rise" style="animation-delay:.3s"><span><span>{esc(INS_LBL["updated"])}</span> <time datetime="{_adate(a)}">{esc(_date_txt(_adate(a)))}</time></span>'
             f'<span>{_mins(a)} <span>{esc(INS_LBL["read"])}</span></span><span>{esc(INS_LBL["by"])}</span></div>')
     href, nh, nl, nb = a['next']
     others = ''.join(_card(o) for o in INS.ARTICLES if o is not a)
-    blocks = '\n          '.join(_block(b) for b in a['blocks'])
+    parts = [_block(b) for b in a['blocks']]
+    key = ARTICLE_CTA.get(a['slug'])
+    more = ''
+    if key:
+        h2s = [i for i, b in enumerate(a['blocks']) if b[0] == 'h2']
+        parts.insert(h2s[len(h2s) // 2] if h2s else len(parts), post_offer(key))
+        more = ''.join(f'<a class="post-offer-l" href="{u}">{esc(l)} {ARROW}</a>' for u, l in POST_CTA[key][4] if u != href)
+    blocks = '\n          '.join(parts)
     top = hero([(INS_LBL['home'], '/'), (INS_LBL['insights'], '/insights'), (a['short'], '')], h1_accent(a['slug']), esc(a['lede']), extra=meta)
     top = top.replace('<section class="page-hero">', '<section class="page-hero post-hero">', 1)
     return f'''{top}
     <section class="tile post-wrap">
       <article class="post">
           {blocks}
-          <div class="post-next" data-rv>
+          <div class="post-next{' post-offer' if key else ''}" data-rv>
             <h2 class="h3">{esc(nh)}</h2>
             <p>{esc(nl)}</p>
-            <a class="btn btn-primary" href="{href}">{esc(nb)} {ARROW}</a>
+            <div class="post-offer-go"><a class="btn btn-primary" href="{href}">{esc(nb)} {ARROW}</a>{more}</div>
           </div>
       </article>
     </section>
@@ -1638,7 +1725,6 @@ INSIGHT_PAGES = [('insights.html', 'insights', INS.INDEX['title'], INS.INDEX['de
 # One Organization entity (@id ORG_ID) that every page points to, so Google and AI
 # answer engines see a single, consistent "Top Creation Media" with its people,
 # services, languages and markets (Malaysia and Singapore).
-SOCIAL = ['https://www.facebook.com/topcreationmedia', 'https://www.instagram.com/topcreationmedia/', 'https://www.tiktok.com/@topcreationmedia']
 MARKETS = [{'@type': 'Country', 'name': 'Malaysia'}, {'@type': 'Country', 'name': 'Singapore'}]
 ORG = {
     '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID,
@@ -1690,6 +1776,7 @@ def app_ld(name, desc, slug):
 SB_APP = app_ld('Scan Buddy', SB_APP_DESC, 'scan-buddy')
 SB_APP['@id'] = SITE + 'scan-buddy#app'
 SB_APP['inLanguage'] = ['en', 'zh-Hans', 'ms']
+SB_APP.update(SB_BRAND_LD)
 SB_APP['offers'] = sb_offers_ld() + [SB_APP['offers']]   # launch prices, plus "included in AI Academy Yearly"
 AV_APP = app_ld('AI Video', 'Coming soon. Turns a product photo into ready-to-post marketing videos: showcases, new backgrounds, model try-ons, UGC-style clips and captions.', 'ai-video')
 AV_APP.pop('offers')   # coming soon: no price yet
@@ -1808,23 +1895,25 @@ Visitors in Singapore use the pages under {SITE}sg, where every price is in Sing
 
 
 PAGES = [
-    ('index.html', '', 'Digital Marketing Agency Malaysia & Singapore | Top Creation Media',
+    ('index.html', '', Z('Digital Marketing Agency Malaysia | Top Creation Media', '马来西亚数码营销公司 | Top Creation Media'),
      'Digital marketing agency in Malaysia and Singapore: SEO, social media, Google & Meta ads, TikTok, Xiaohongshu, KOL and video, plus AI training for your team.',
      'home', home_ld, home_body, ('/portfolio-data.js',)),
     ('marketing-services.html', 'marketing-services', 'SEO, Social Media & Ads Agency Malaysia | Top Creation Media',
      'SEO and social media agency in Malaysia and Singapore: Facebook, Instagram, TikTok Live, Google SEO & Ads, Xiaohongshu, video, livestream and KOL, done for you.',
      'services', dfy_ld, dfy_body, ()),
-    ('marketing-classes.html', 'marketing-classes', 'Digital Marketing Course Malaysia | Facebook, TikTok, Google & RED',
-     'Learn Facebook, Instagram, TikTok, Google and Xiaohongshu marketing from A to Z, hands-on. Beginner-friendly classes in Malaysia, with a learn-it guarantee.',
+    ('marketing-classes.html', 'marketing-classes', Z('Digital Marketing Course Malaysia | Hands-On Classes | TCM', '马来西亚数码营销课程 | 实战班 | TCM'),
+     Z('Digital marketing course in Malaysia: learn Facebook, Instagram, TikTok, Google and Xiaohongshu ads hands-on. Beginner-friendly, with a learn-it guarantee.',
+       '马来西亚数码营销课程：实战学会 Facebook、Instagram、TikTok、Google 和小红书广告。适合新手，保证教到你会。'),
      'academy', academy_ld, academy_body, ()),
-    ('ai-classes.html', 'ai-classes', 'AI Course & AI Training Malaysia | No Coding Needed | TCM',
-     'AI course and corporate AI training in Malaysia, no coding: ChatGPT, Claude, Gemini, AI video, graphics, captions, websites and automation. Learn-it guarantee.',
+    ('ai-classes.html', 'ai-classes', Z('AI Course Malaysia | AI Training, No Coding Needed | TCM', '马来西亚 AI 课程 | 零基础 AI 培训，不用写程序 | TCM'),
+     Z('AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM' + str(ACAD['m']) + '/month. Learn-it guarantee.',
+       '马来西亚 AI 课程，零基础、不用写程序：ChatGPT、Claude、Gemini、AI 视频、设计、网站与自动化。每月 RM' + str(ACAD['m']) + ' 起，保证教到你会。'),
      'ai', ai_ld, ai_body, ()),
-    ('portfolio.html', 'portfolio', 'Portfolio | Video, Ads & KOL Work in Malaysia & Singapore | TCM',
+    ('portfolio.html', 'portfolio', Z('Portfolio | Video, Ads & KOL Work in Malaysia | TCM', '作品集 | 马来西亚与新加坡的视频、广告与 KOL 案例 | TCM'),
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
     ('scan-buddy.html', 'scan-buddy', SB_TITLE, SB_DESC,
-     'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, sb_howto_ld(), faq_ld(sb_faq_items())]}, sb_body, ()),
+     'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, PROVIDER, sb_howto_ld(), faq_ld(sb_faq_items())]}, sb_body, ()),
     ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
      Z('TCM AI tools for Malaysian businesses: Scan Buddy, the review, follower and membership QR code, available now, and AI Video, coming soon.',
        'TCM 为马来西亚商家打造的 AI 工具：已上线的 Scan Buddy（好评、粉丝与会员二维码），以及即将推出的 AI Video。'),
@@ -1832,12 +1921,13 @@ PAGES = [
     ('ai-video.html', 'ai-video', 'AI Video (Coming Soon) | Product Photos into Video Ads | TCM',
      'Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.',
      'aivideo', {'@context': 'https://schema.org', '@graph': [AV_APP, faq_ld(AV_FAQ)]}, av_body, ()),
-    ('membership.html', 'membership', Z('AI Academy Plans | Monthly, Yearly & Masterclass | TCM', 'AI 学院配套 | 月付、年付与大师班 | TCM'),
-     Z('TCM AI Academy: Monthly RM250, a new stage of courses each paid month. Yearly RM2,500, every course plus 12 months of Scan Buddy. Masterclass RM1,500.', 'TCM AI 学院：月付 RM250，每付款 1 个月解锁一个阶段课程。年付 RM2,500，全部课程加 12 个月 Scan Buddy。大师班 RM1,500。'),
+    ('membership.html', 'membership', Z('AI Academy Malaysia | Monthly, Yearly & Masterclass | TCM', '马来西亚 AI 课程配套 | 月付、年付与大师班 | TCM AI 学院'),
+     Z('AI Academy Malaysia: Monthly RM250, a new stage of courses each paid month. Yearly RM2,500 with 12 months of Scan Buddy. Masterclass RM1,500. See the plans.',
+       '马来西亚 AI 课程配套：TCM AI 学院月付 RM250、年付 RM2,500（含 12 个月 Scan Buddy）、大师班 RM1,500。立即查看。'),
      'member', mem_ld, mem_body, ()),
 ] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
       ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),
-      ('privacy.html', 'privacy', PRIVACY_TITLE, PRIVACY_DESC, 'terms', {}, privacy_body(), ())] + SG_PAGES + INSIGHT_PAGES
+      ('privacy.html', 'privacy', PRIVACY_TITLE, PRIVACY_DESC, 'terms', {}, privacy_body(), ())] + SEO_PAGES + SG_PAGES + INSIGHT_PAGES
 
 NOT_FOUND_LINKS = [
     ('/', 'Home', '首页'),
@@ -2260,7 +2350,7 @@ if __name__ == '__main__':
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
     build_zh.ZH.update(INS.PAIRS)
-    build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES)
+    build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES + SEO_PAGES)
     build_zh.PAGES.update(rsl_slugs)
     for k, (have, mine) in RSL_ZH_KEPT.items():
         print(f'reseller pages keep the site Chinese for {k!r}: {have} (not {mine})')

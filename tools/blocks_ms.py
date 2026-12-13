@@ -5,9 +5,9 @@
 # touches deploy/ms/. Prices and payment links come from SB and PAY (blocks_v2.py).
 
 MS_SLUG = 'ms/scan-buddy'
-MS_TITLE = 'Scan Buddy | Kod QR Ulasan Google, Pengikut & Keahlian | TCM'
-MS_DESC = ('Scan Buddy: satu kod QR untuk kedai di Malaysia. Lebih banyak ulasan Google, Facebook dan Xiaohongshu yang tulen, '
-           'lebih ramai pengikut dan keahlian kad cop. RM99 sebulan.')
+MS_TITLE = 'Kod QR Ulasan Google | Scan Buddy oleh Top Creation Media'
+MS_DESC = ('Kod QR ulasan Google untuk kedai di Malaysia. Satu kod QR Scan Buddy: ulasan tulen, lebih ramai pengikut '
+           'dan kad cop keahlian. RM99 sebulan. Mula hari ini.')
 MS_WA = 'Hai, saya nak tahu lebih lanjut tentang Scan Buddy.'
 MS_GROW = dict(
     eyebrow='Dibina bersama pemilik kedai',
@@ -317,8 +317,9 @@ def ms_body():
           {langs}</div>
           <div class="sbx-brand rise">{('<img class="sbx-logo" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
           <div class="eyebrow">Ulasan · Pengikut · Keahlian</div></div>
-          <h1 class="h1 rise" style="animation-delay:.05s"><span class="sbx-h1a">Satu kod QR.</span> <span class="sbx-h1b">Lebih banyak ulasan, pengikut dan</span> <span class="accent">pelanggan setia.</span></h1>
-          <p class="lede rise" style="animation-delay:.12s">Pelanggan imbas, tekan beberapa jawapan, dan AI sediakan draf ulasan dalam kata-kata mereka sendiri untuk mereka siarkan. Dalam beberapa saat itu juga, mereka sertai keahlian kedai anda. Tak perlu muat turun app.</p>
+          <h1 class="h1 rise" style="animation-delay:.05s">Kod QR Ulasan Google untuk Kedai di Malaysia</h1>
+          <p class="h1-sub sbx-slogan rise" style="animation-delay:.09s"><span class="accent">Satu kod QR. Lebih banyak ulasan, pengikut dan pelanggan setia.</span></p>
+          <p class="lede rise" style="animation-delay:.12s">Scan Buddy Kod QR Ulasan, oleh Top Creation Media: pelanggan imbas, tekan beberapa jawapan, dan AI sediakan draf ulasan dalam kata-kata mereka sendiri untuk mereka siarkan. Dalam beberapa saat itu juga, mereka sertai keahlian kedai anda. Tak perlu muat turun app.</p>
           {sb_wins_html(MS_WINS)}
           <div class="btn-row rise" style="animation-delay:.28s">
             {ms_hero_cta(MY)[0]}
@@ -428,9 +429,10 @@ def ms_ld():
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': MS_TITLE.split(' | ')[0], 'description': MS_DESC, 'inLanguage': 'ms',
          'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': SITE + 'scan-buddy#app'}},
         {'@type': 'SoftwareApplication', '@id': SITE + 'scan-buddy#app', 'name': 'Scan Buddy', 'description': MS_DEFINE, 'url': url,
-         'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'inLanguage': ['ms', 'en', 'zh-Hans'], 'publisher': {'@id': ORG_ID},
+         'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'inLanguage': ['ms', 'en', 'zh-Hans'], **SB_BRAND_LD,
          'offers': [offer('Scan Buddy bulanan (harga pelancaran)', SB['m'], 'MON', 'P1M', 'sb_m'),
                     offer('Scan Buddy tahunan (harga pelancaran)', SB['y'], 'ANN', 'P1Y', 'sb_y')]},
+        PROVIDER,
         {'@type': 'HowTo', 'name': 'Cara pelanggan tinggalkan ulasan dengan Scan Buddy', 'inLanguage': 'ms', 'totalTime': 'PT1M',
          'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': url + '#cara'} for i, (_, t, d, _) in enumerate(MS_STEPS[:3], 1)]},
         {'@type': 'FAQPage', 'inLanguage': 'ms', 'mainEntity': [

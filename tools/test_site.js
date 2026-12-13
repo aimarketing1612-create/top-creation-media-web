@@ -14,7 +14,7 @@ const overflowScan = require('./overflow_scan.js');
 const root = path.join(__dirname, '..', 'deploy');
 const PORT = +process.env.TEST_PORT || 8790, BASE = 'http://127.0.0.1:' + PORT;
 const SG = ['/sg', '/sg/ai-classes', '/sg/membership', '/sg/scan-buddy'];   // Singapore edition: S$ prices only
-const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/insights', '/insights/what-is-perplexity-ai', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy', '/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
+const EN = ['/', '/ai-tools', '/marketing-services', '/marketing-classes', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/tools/google-review-qr', '/scan-buddy/restaurant', '/scan-buddy/salon', '/scan-buddy/car-wash', '/scan-buddy/spa', '/scan-buddy/retail', '/insights', '/insights/what-is-perplexity-ai', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy', '/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
 const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)), ['/ms/scan-buddy', '/ms/scan-buddy/reseller']);   // Scan Buddy also has a Bahasa Melayu page
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
@@ -136,7 +136,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
 
   await page.goto(BASE + '/zh/');
   check(await page.getAttribute('html', 'lang') === 'zh-Hans', 'Chinese home is not lang=zh-Hans');
-  check((await page.locator('h1').innerText()).includes('变简单'), 'Chinese home h1 is not translated');
+  check((await page.locator('.hero .h1').innerText()).includes('变简单') && (await page.locator('h1').innerText()).includes('数码营销公司'), 'Chinese home headline or h1 is not translated');
   await page.locator('a.lang').click();
   check(new URL(page.url()).pathname === '/', 'language switch on /zh/ does not lead to /');
 
@@ -412,6 +412,58 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   }
   GEO = '';
 
+
+  // ---- SEO pages: the free Google review QR generator, the Scan Buddy industry pages and the article product boxes
+  {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const q = await c.newPage();
+    for (const [p, okMsg, cap] of [['/tools/google-review-qr', 'Your QR code is ready', 'Scan to leave us a Google review'], ['/zh/tools/google-review-qr', '二维码做好了', '扫码为我们留下 Google 评价']]) {
+      await q.goto(BASE + p);
+      const ld = await q.$$eval('script[type="application/ld+json"]', xs => xs.map(x => x.textContent).join(''));
+      check(/"WebApplication"/.test(ld) && /"FAQPage"/.test(ld) && /"BreadcrumbList"/.test(ld), `${p} JSON-LD has no WebApplication, FAQ or breadcrumb`);
+      check(await q.getAttribute('#qrt', 'data-l-cap') === cap, `${p} poster line is not "${cap}"`);
+      check(!/reward|gift|discount|free drink|奖励|礼物|折扣/i.test(await q.getAttribute('#qrt', 'data-l-cap')), `${p} poster line offers an incentive`);
+      await q.fill('#qrt-link', 'https://not-google.example.com/review');
+      await q.click('.qrt-go');
+      check(await q.locator('#qrt-canvas').isHidden() && await q.locator('.qrt-msg-bad').count() === 1, `${p} accepted a link that is not Google's`);
+      await q.fill('#qrt-link', 'ChIJN1t_tDeuEmsRUsoyG83frY4');
+      await q.fill('#qrt-name', 'Kedai Kopi Test');
+      await q.click('.qrt-go');
+      await q.locator('#qrt-dl:not([aria-disabled])').waitFor({ timeout: 5000 }).catch(() => {});
+      check((await q.getAttribute('#qrt', 'data-url')) === 'https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4', `${p} did not build the review link from a Place ID`);
+      check((await q.innerText('#qrt-msg')).includes(okMsg), `${p} does not confirm the QR code`);
+      const dark = await q.evaluate(() => { const cv = document.getElementById('qrt-canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 60) n++; return n / (cv.width * cv.height); });
+      check(await q.locator('#qrt-canvas').isVisible() && dark > .1 && dark < .5, `${p} drew no QR code (dark share ${dark})`);
+      check(/^blob:|^data:image\/png/.test(await q.getAttribute('#qrt-dl', 'href')) && /^google-review-qr-kedai-kopi-test\.png$/.test(await q.getAttribute('#qrt-dl', 'download')), `${p} has no PNG download`);
+      check(await q.locator('#scan-buddy .goldbox a[href$="/scan-buddy"]').count() === 1, `${p} has no gold Scan Buddy box`);
+    }
+    const sm = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    for (const ind of ['restaurant', 'salon', 'car-wash', 'spa', 'retail']) for (const pre of ['', '/zh']) {
+      const p = pre + '/scan-buddy/' + ind;
+      await q.goto(BASE + p);
+      check(sm.includes('<loc>' + SITE + p + '</loc>'), `${p} is not in sitemap.xml`);
+      check(await q.getAttribute('link[rel=canonical]', 'href') === SITE + p, `${p} canonical is wrong`);
+      const alts = await q.$$eval('link[rel=alternate][hreflang]', ls => ls.map(l => l.hreflang + ' ' + l.href).sort().join(','));
+      check(alts === `en ${SITE}/scan-buddy/${ind},x-default ${SITE}/scan-buddy/${ind},zh-Hans ${SITE}/zh/scan-buddy/${ind}`, `${p} hreflang is "${alts}"`);
+      const ld = await q.$$eval('script[type="application/ld+json"]', xs => xs.map(x => x.textContent).join(''));
+      check(/"BreadcrumbList"/.test(ld) && /"FAQPage"/.test(ld), `${p} JSON-LD has no breadcrumb or FAQ`);
+      check(await q.locator('.goldbox').count() === 1 && await q.locator('#where .card').count() === 4 && await q.locator('#stamps .col').count() === 3, `${p} lost its price box, placement cards or stamp ideas`);
+      check(await q.locator(`.indc[href="${pre}/scan-buddy/${ind}"]`).count() === 0 && await q.locator('.indc').count() === 4, `${p} does not link to the four other industries`);
+    }
+    for (const pre of ['', '/zh']) {
+      await q.goto(BASE + pre + '/scan-buddy');
+      check(await q.locator('#industries .indc').count() === 5 && await q.locator(`#industries a[href="${pre}/tools/google-review-qr"]`).count() === 1, `${pre}/scan-buddy has no "By industry" row or free tool link`);
+      for (const [a, to] of [['google-review-qr-code', '/scan-buddy'], ['digital-stamp-card-malaysia', '/scan-buddy'], ['get-more-google-reviews-malaysia', '/scan-buddy'], ['what-is-claude-ai', '/ai-classes'], ['chatgpt-vs-gemini-vs-claude', '/membership']]) {
+        await q.goto(BASE + pre + '/insights/' + a);
+        check(await q.locator(`.post aside.post-offer a[href="${pre + to}"]`).count() >= 1 && await q.locator('.post .post-next.post-offer').count() === 1, `${pre}/insights/${a} has no product box to ${to}`);
+      }
+    }
+    for (const p of ['/sg/scan-buddy', '/zh/sg/scan-buddy']) {
+      await q.goto(BASE + p);
+      check(await q.locator('#industries, a[href*="/tools/google-review-qr"]:not(footer a)').count() === 0, `${p} shows the Malaysian industry pages`);
+    }
+    await c.close();
+  }
 
   // ---- AI Academy offer: Monthly (progressive unlock, no Scan Buddy), Yearly (everything + 12 months of Scan Buddy)
   // and the Masterclass. It replaces the Membership, Course + Live and the Live Class everywhere.
