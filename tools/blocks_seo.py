@@ -358,13 +358,24 @@ Z('Free QR generator', '免费二维码生成器')
 IND_BY_IMG = {k: alt for k, _, alt in SB_STANDS}
 
 
-def ind_cards(skip=None):
-    """Picture cards to the industry pages: the stand strip on /scan-buddy and the row under each industry page."""
-    return [f'''<a class="indc" href="/scan-buddy/{d['slug']}">
+def ind_links(skip=None):
+    """Picture cards to the industry pages (the "By industry" row on /scan-buddy and under each industry page)."""
+    return ''.join(f'''<a class="indc" href="/scan-buddy/{d['slug']}" data-rv>
             <img src="/assets/sb/sb-stand-{d['img']}.webp" alt="{esc(IND_BY_IMG[d['img']])}" width="640" height="802" loading="lazy" decoding="async">
             <span class="indc-b"><span class="indc-t">{esc(d['card'])}</span>
             <span class="indc-go">{esc(Z('Google review QR code', 'Google 好评二维码'))} {ARROW}</span></span>
-          </a>''' for d in INDUSTRIES if d['slug'] != skip]
+          </a>''' for d in INDUSTRIES if d['slug'] != skip)
+
+
+def sb_industries():
+    """/scan-buddy: the "By industry" section (Malaysia only; the pages quote RM prices)."""
+    return f'''    <section class="tile" id="industries">
+      <div class="wrap">
+        {head(esc(Z('Scan Buddy for your industry', '你的行业怎样用 Scan Buddy')), esc(Z('By industry', '按行业')), esc(Z('Where to put the stand, what customers do after they scan, and stamp-card ideas for each kind of shop.', '立牌放哪里、顾客扫码后做什么，以及每种店适合的集章卡点子。')))}
+        <div class="indc-grid">{ind_links()}</div>
+        <p class="sbx-note sbx-rule"><a class="post-offer-l" href="/{QR_SLUG}">{esc(Z('Only need a plain QR code? Use our free Google review QR code generator', '只需要普通二维码？试试我们的免费 Google 评价二维码生成器'))} {ARROW}</a></p>
+      </div>
+    </section>'''
 
 
 def ind_body(d):
@@ -426,7 +437,7 @@ def ind_body(d):
     <section class="tile" id="industries">
       <div class="wrap">
         {head(esc(Z('Scan Buddy for other industries', '其他行业怎样用 Scan Buddy')), esc(Z('By industry', '按行业')))}
-        <div class="indc-grid">{''.join(ind_cards(d['slug']))}</div>
+        <div class="indc-grid">{ind_links(d['slug'])}</div>
       </div>
     </section>
 

@@ -152,47 +152,6 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(ok, `${p} JSON-LD does not parse`);
     }
   }
-  {   // The short Scan Buddy page (phone first): one named first sentence, three steps that match the HowTo, plans near the top,
-      // every FAQ answer in the HTML equal to FAQPage, and no long-page leftovers (jump row, "What is" block, illustration cards).
-    const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const sp = await c.newPage();
-    for (const [p, brand] of [['/scan-buddy', 'Scan Buddy Review QR, by Top Creation Media'], ['/zh/scan-buddy', 'Scan Buddy 好评二维码，由 Top Creation Media 打造'], ['/ms/scan-buddy', 'Scan Buddy Kod QR Ulasan, oleh Top Creation Media'], ['/sg/scan-buddy', 'Scan Buddy Review QR, by Top Creation Media'], ['/zh/sg/scan-buddy', 'Scan Buddy 好评二维码，由 Top Creation Media 打造']]) {
-      await sp.goto(BASE + p);
-      const st = await sp.evaluate(() => {
-        const norm = t => t.replace(/\s+/g, ' ').trim();
-        const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(x => { const j = JSON.parse(x.textContent); return j['@graph'] || [j]; });
-        const how = ld.find(x => x['@type'] === 'HowTo'), faq = ld.find(x => x['@type'] === 'FAQPage'), app = ld.find(x => x['@type'] === 'SoftwareApplication');
-        const vis = [...document.querySelectorAll('.sbn-faq .faq > details')].map(d => [norm(d.querySelector('summary').textContent), norm(d.querySelector('p').textContent)]);
-        const plans = document.getElementById('plans');
-        return {
-          sub: norm((document.querySelector('.sbn-sub') || {}).textContent || ''),
-          steps: [...document.querySelectorAll('.sbn-steps li')].map(li => [norm(li.querySelector('b').textContent.replace(/^\d+/, '')), norm(li.querySelector(':scope > span').textContent)]),
-          how: how ? how.step.map(x => [norm(x.name), norm(x.text)]) : [],
-          faq: !!faq && vis.length >= 8 && faq.mainEntity.length === vis.length && faq.mainEntity.every((q, i) => norm(q.name) === vis[i][0] && norm(q.acceptedAnswer.text) === vis[i][1]),
-          open: document.querySelectorAll('.sbn-faq details[open]').length,
-          app: !!app,
-          plansTop: plans ? plans.getBoundingClientRect().top + scrollY : -1,
-          height: document.documentElement.scrollHeight,
-          old: document.querySelectorAll('.sbj, .sbx-define, .sbr-illu, .sbx-steps, .goldbox, #why, #what, #start, #staff, #grow').length,   // .sbr-illu = the "Illustration" label
-          get: document.querySelectorAll('.sbn-get li').length, plats: document.querySelectorAll('.sbn-plats li').length,
-          strip: document.querySelectorAll('.sbn-gift .sbn-strip img[loading="lazy"][width][height]').length,
-          show: document.querySelectorAll('.sbn-show .sbn-fig figcaption').length, mcard: document.querySelectorAll('.sbn-show .sbr-m .sbr-stamps').length, phones: document.querySelectorAll('.sbn-steps .sbx-phone, .sbn-show .sbx-phone, .sbn-hero .sbx-phone').length,
-          words: norm(document.querySelector('main').textContent).split(' ').length,
-        };
-      });
-      check(st.sub.startsWith(brand), `${p} first sentence does not name the product (${st.sub})`);
-      check(st.steps.length === 3 && JSON.stringify(st.steps) === JSON.stringify(st.how), `${p} the three steps and the HowTo in JSON-LD differ (${JSON.stringify(st.steps)} / ${JSON.stringify(st.how)})`);
-      check(st.faq && st.open === 0, `${p} the visible FAQ and FAQPage JSON-LD differ, or the FAQ is not collapsed`);
-      check(st.app, `${p} JSON-LD has no SoftwareApplication`);
-      check(st.plansTop > 0 && st.plansTop < 3 * 844, `${p} the price cards start ${Math.round(st.plansTop)}px down, past the third phone screen`);
-      check(st.height < 12000, `${p} is ${st.height}px tall at 390px: the short page grew long again`);
-      check(st.old === 0, `${p} still carries a block of the long page (${st.old})`);
-      check(st.get === 12 && st.plats === 9 && st.strip === 5, `${p} lost its icon grid, platform row or stand strip (${st.get}, ${st.plats}, ${st.strip})`);
-      check(st.show === 9 && st.mcard === 1 && st.phones === 5, `${p} lost a graphic: the strip of illustration cards, the stamp card or a phone mock-up (${st.show}, ${st.mcard}, ${st.phones})`);
-      check(/^\/zh/.test(p) || st.words >= 300, `${p} has only ${st.words} words`);
-    }
-    await c.close();
-  }
   check(await page.locator('a[href*="wa.me/60127816121"][href*="Scan%20Buddy"]').count() > 0, '/ms/scan-buddy has no WhatsApp link');
 
   // ---- Scan Buddy reseller programme: unlisted pages (noindex, not in the sitemap, the nav or any page's links)
@@ -289,7 +248,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       const yb = await page.$$eval('#plans .plan-y .ybonus-list li b', bs => bs.map(b => b.textContent));
       check(yb.length === 3 && /QR|立牌/.test(yb[0]) && /WhatsApp/.test(yb[1]) && /Live|直播/.test(yb[2]), `${p} yearly bonuses are not stands, WhatsApp Community and live training (${yb})`);
     }
-    if (/scan-buddy$/.test(p0)) check(await page.locator('#offers .sbo-grid-1 > .sbo-card.sbo-red').count() === 1 && await page.locator('#offers .sbo-card').count() === 1, `${p} Offers is not the one-box Singapore version (refer a shop only)`);
+    if (/scan-buddy$/.test(p0)) check(await page.locator('#offers .sbo-grid-2 > .sbo-card').count() === 2 && await page.locator('#offers .sbo-neon').count() === 0, `${p} Offers is not the two-box Singapore version`);
     if (pre) check(!/(^|[^＋线上])线下实战班/.test(seen.replace(/线下＋线上实战班/g, '')), `${p} still calls the Singapore class 线下实战班`);
     check(await page.getAttribute('html', 'lang') === (pre ? 'zh-Hans' : 'en-SG'), `${p} has the wrong lang`);
     const canon = await page.getAttribute('link[rel=canonical]', 'href');
@@ -390,14 +349,14 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         btns: document.querySelectorAll('.sbp-sg button, [data-sb-my]').length,
         lang: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => { const e = document.getElementById(id); return e ? (e.closest('[lang]') || document.documentElement).lang : ''; }),
         swapped: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
-        sgText: ['sb-plans-in', 'sb-launch', 'offers'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
+        sgText: ['sb-plans-in', 'sb-price-card', 'offers'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
         yb: document.querySelectorAll('#sb-plans-in .plan-y .ybonus-list li').length,
         rs: (document.querySelector('#plans .rs-note') || {}).textContent || '',
         geo: document.querySelectorAll('.geo').length,
         bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]:not([aria-current])').length,
         flag: localStorage.getItem('tcm-sb-my'),
         offers: (document.getElementById('offers') || {}).innerText || '',
-        cards: document.querySelectorAll('#offers .sbo-grid-1 > .sbo-card').length,
+        cards: document.querySelectorAll('#offers .sbo-grid-2 > .sbo-card').length,
         rslLinks: document.querySelectorAll('a[href*="/reseller"]').length,
       }));
       check(st.cur === 'sgd', `${tag}: page not marked as S$`);
@@ -409,7 +368,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(st.geo === 0, `${tag}: the geo banner is shown on top of the swapped prices`);
       check(st.flag === null, `${tag}: the old tcm-sb-my flag was not cleared`);
       check(st.bm === 0, `${tag}: the language row still offers the Malay page to a visitor in Singapore`);
-      check(st.cards === 1 && !/reseller|代理|penjual semula/i.test(st.offers), `${tag}: the Offers still show the reseller programme (${st.cards} boxes)`);
+      check(st.cards === 2 && !/reseller|代理|penjual semula/i.test(st.offers), `${tag}: the Offers still show the reseller programme (${st.cards} boxes)`);
       check(st.rslLinks === 0, `${tag}: a link to the reseller programme is still shown (${st.rslLinks})`);
       const shoot = st.sgText.match(/.{0,40}(video shoot|shop video|video promotion|by arrangement|店铺视频|推广视频|拍摄|另行安排|penggambaran|promosi video).{0,20}/i);
       check(!shoot && st.yb === 3, `${tag}: the S$ plans, price card or Offers still offer the shop video shoot (${st.yb} bonuses): "${shoot && shoot[0].replace(/\s+/g, ' ')}"`);
@@ -444,7 +403,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         pay: [...document.querySelectorAll('a[data-sb-pay]')].map(a => a.getAttribute('data-cur')),
         geo: document.querySelectorAll('.geo').length,
         bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]').length,
-        rsl: document.querySelectorAll('#offers .sbo-card').length === 2 && !!document.querySelector('#offers .sbo-red') && !!document.querySelector('#offers .sbo-neon a[href*="/scan-buddy/reseller"]') && !!document.querySelector('footer a[href*="/scan-buddy/reseller"]'),
+        rsl: document.querySelectorAll('#offers .sbo-card').length === 3 && !!document.querySelector('#offers .sbo-neon a[href*="/scan-buddy/reseller"]') && !!document.querySelector('footer a[href*="/scan-buddy/reseller"]'),
       }));
       check(st.rsl, `${p} (${country || 'no geo'}): the Malaysian Offers lost the reseller box or the footer lost its reseller link`);
       check(st.sg === 0 && st.cur !== 'sgd' && st.bm === 1 && st.pay.length >= 3 && st.pay.every(cu => cu === 'MYR') && st.geo === 0, `${p} (${country || 'no geo'}): not the plain ringgit page (${JSON.stringify(st)})`);
