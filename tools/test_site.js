@@ -140,6 +140,43 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await page.locator('a.lang').click();
   check(new URL(page.url()).pathname === '/', 'language switch on /zh/ does not lead to /');
 
+  // Scan Buddy page layout (all five pages): the h1 names the product without "Google" and paints the country in its
+  // flag colours, the results come first as a four-step loop with the one-row price under it, one features section holds
+  // the ten features, and the FAQ is closed behind one button whose answers still match the FAQPage JSON-LD.
+  const sbRound1 = async (pg, p) => {
+    const s = await pg.evaluate(() => {
+      const q = x => document.querySelectorAll(x).length, h1 = document.querySelector('h1');
+      const ids = [...document.querySelectorAll('main section[id], section[id]')].map(e => e.id);
+      const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(x => x.textContent).join('');
+      const faq = (ld.match(/"@type":\s*"Question"/g) || []).length;
+      const all = document.querySelector('.sbq-all');
+      return { h1: h1.textContent, fl: (h1.querySelector('.fl') || {}).textContent || '', what: q('#what,#apa,.sbx-define'), steps: q('.sbc > .sbc-step'), logos: q('.sbc-step:first-child .sbc-logos img'),
+        back: q('.sbc-back'), old: q('.sbr-fly,.sbr-loop,.sbr-price,.sbm,.sbs,.sbx-feats'), price: q('#sb-price-card.sbpb .sbpb-gift'), big: q('.sbf > .sbf-big'), small: q('.sbf > .sbf-s'),
+        order: ids.findIndex(i => /^(why|hasil)$/.test(i)) < ids.findIndex(i => /^(how|cara)$/.test(i)), jump: [...document.querySelectorAll('.sbj a')].map(a => a.getAttribute('href')).join(','),
+        open: all ? all.open : null, qs: q('.sbq-all .faq > details'), faq, tall: all ? all.getBoundingClientRect().height : 999,
+        float: getComputedStyle(document.querySelector('.sbr-stack4 .sbr-card')).animationName };
+    });
+    check(!/google/i.test(s.h1) && /Social Media Review System|社交媒体好评系统|Sistem Ulasan Media Sosial/.test(s.h1), `${p} h1 is "${s.h1}"`);
+    check(/^(Malaysian|Malaysia|马来西亚|Singapore|新加坡)$/.test(s.fl), `${p} h1 has no flag-coloured country word ("${s.fl}")`);
+    check(s.what === 0 && s.old === 0, `${p} still has the "What is Scan Buddy?" section or an old results/feature block`);
+    check(s.order && !/#(what|apa)\b/.test(s.jump) && s.jump.split(',').length === 6, `${p} order or jump row is wrong (${s.jump})`);
+    check(s.steps === 4 && s.logos === 5 && s.back === 1, `${p} loop: ${s.steps} steps, ${s.logos} logos, ${s.back} way back`);
+    check(s.price === 1, `${p} has no one-row price banner with the gold gift box`);
+    check(s.big === 2 && s.small === 8, `${p} features: ${s.big} large and ${s.small} small tiles`);
+    check(s.open === false && s.tall < 120 && s.qs > 10 && s.qs === s.faq, `${p} FAQ: open=${s.open}, ${Math.round(s.tall)}px tall, ${s.qs} questions shown for ${s.faq} in JSON-LD`);
+    await pg.locator('.sbq-btn').click();
+    check(await pg.locator('.sbq-all').evaluate(d => d.open) && await pg.locator('.sbq-all .faq > details').first().isVisible(), `${p} FAQ button does not open the list`);
+    return s.float;
+  };
+  {
+    const sgp = await browser.newPage();
+    for (const p of ['/sg/scan-buddy', '/zh/sg/scan-buddy']) { await sgp.goto(BASE + p); check(await sbRound1(sgp, p) === 'sb-float', `${p} hero cards do not float`); }
+    await sgp.close();
+    const calm = await (await browser.newContext({ reducedMotion: 'reduce' })).newPage();
+    await calm.goto(BASE + '/scan-buddy');
+    check(await calm.evaluate(() => getComputedStyle(document.querySelector('.sbr-stack4 .sbr-card')).animationName) === 'none', '/scan-buddy hero cards still float with reduced motion');
+    await calm.context().close();
+  }
   // Scan Buddy in three languages: lang attribute, hreflang alternates and the visible EN · 中文 · BM row
   for (const [p, lang] of [['/scan-buddy', 'en'], ['/zh/scan-buddy', 'zh-Hans'], ['/ms/scan-buddy', 'ms']]) {
     await page.goto(BASE + p);
@@ -147,6 +184,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const alts = await page.$$eval('link[rel=alternate]', ls => ls.map(l => l.hreflang).sort().join(','));
     check(alts === 'en,en-SG,ms,x-default,zh-Hans,zh-SG', `${p} hreflang alternates are "${alts}"`);
     check(await page.locator('.sbx-langs a').count() === 3, `${p} has no EN · 中文 · BM links`);
+    await sbRound1(page, p);
     for (const t of await page.$$eval('script[type="application/ld+json"]', s => s.map(x => x.textContent))) {
       let ok = true; try { JSON.parse(t); } catch (e) { ok = false; }
       check(ok, `${p} JSON-LD does not parse`);
