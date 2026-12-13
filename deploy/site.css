@@ -3235,9 +3235,9 @@ h1.eyebrow{line-height:1.55}
    the Malaysian blue is lightened so it reads on this dark page. */
 .fl{position:relative;display:inline-block;padding-bottom:.14em;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .fl::after{content:"";position:absolute;left:.02em;right:.02em;bottom:0;height:.085em;min-height:3px;border-radius:999px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
-.fl-my{background-image:linear-gradient(100deg,#4F7BFF 0%,#2EC8F0 48%,#FFCC00 100%)}
-.fl-my::after{background:linear-gradient(90deg,#1E3FD6 0 30%,#2EC8F0 30% 65%,#FFCC00 65%)}
-.fl-sg{background-image:linear-gradient(100deg,#EF3340 0%,#F6626C 34%,#FFFFFF 82%)}
+.fl-my{background-image:linear-gradient(100deg,#6C8DFF 0%,#43D3F2 18%,#FFD25E 36%,#FFFFFF 52%,#FF6B7D 68%,#6C8DFF 84%,#43D3F2 100%);background-size:300% 100%;background-position:0 50%;text-shadow:none;filter:drop-shadow(0 0 10px rgba(110,170,255,.28))}
+.fl-my::after{background:linear-gradient(90deg,#3557E8 0 25%,#43D3F2 25% 50%,#FFD25E 50% 75%,#FF6B7D 75% 88%,#FFFFFF 88%)}
+.fl-sg{background-image:linear-gradient(100deg,#FF5A68 0%,#FF8A94 25%,#FFFFFF 50%,#FF8A94 75%,#FF5A68 100%);background-size:300% 100%;background-position:0 50%;filter:drop-shadow(0 0 10px rgba(255,110,125,.25))}
 .fl-sg::after{background:linear-gradient(180deg,#EF3340 50%,#FFFFFF 50%)}
 
 /* ---- 2. Hero cards float (the individual translate property, so it never fights a transform) */
@@ -3424,3 +3424,24 @@ html[lang^="zh"] .sbf-rule{font-size:17.5px}
 html[lang^="zh"] .sbq-btn{font-size:19px;letter-spacing:.02em}
 @media (hover:hover) and (pointer:fine){.sbq-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(124,77,255,.3),0 24px 52px -12px rgba(124,77,255,.9),0 0 54px -4px rgba(34,211,238,.8)}}
 @media (prefers-reduced-motion:reduce){.sbq-btn,.sbq-btn svg,.sbf-big,.sbf-s{transition:none}}
+
+/* ---- Yearly plan: the per-month price sits next to the yearly price ("RM888/year = RM74/month"), its number in the
+   same bright gradient the big RM74 card used, so the per-month price is the eye-catcher. Wraps under on narrow cards. */
+.plans-y .plan-y .plan-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:6px}
+.plan-eq{display:inline-flex;align-items:baseline;white-space:nowrap}
+.plan-eq-sign{margin-right:8px;font-size:.5em;font-weight:700;color:rgba(255,255,255,.7)}
+.plan-eq b{font-size:1.18em;letter-spacing:-.05em;background:linear-gradient(96deg,#6FF2FF 0%,#8DB6FF 32%,#BE8FFF 64%,#FF8AE6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(124,90,255,.55))}
+
+
+/* Country word: a slow, soft colour drift through the flag's colours (Malaysia blue, cyan, yellow, white, red;
+   Singapore red and white). Long cycle and a light glow so it reads premium, not flashing. Still under reduced motion. */
+@media (prefers-reduced-motion:no-preference){.fl-my,.fl-sg{animation:fl-drift 14s ease-in-out infinite alternate}}
+@keyframes fl-drift{to{background-position:100% 50%}}
+
+/* The per-month number is the eye-catcher: much bigger than the yearly price, allowed to spill past the card's edge. */
+.plans-y .plan-y{overflow:visible}
+.plans-y .plan-y .plan-price{position:relative}
+.plan-eq{line-height:.8}
+.plan-eq b{font-size:2.2em;line-height:.8;margin:0 2px 0 -.02em;letter-spacing:-.06em;filter:drop-shadow(0 0 22px rgba(124,90,255,.7)) drop-shadow(0 0 2px rgba(120,225,255,.4))}
+.plan-eq .plan-cur{margin-left:2px}
+@media (max-width:420px){.plans-y .plan-y .plan-price{font-size:44px}.plan-eq{flex-basis:100%;margin-top:4px}.plan-eq b{font-size:2.6em;margin-right:-.12em}}

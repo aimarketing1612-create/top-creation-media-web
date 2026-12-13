@@ -140,7 +140,7 @@ MS_FEATS = dict(
     cap='Poster: reka bentuk sebenar Scan Buddy untuk kedai demo. Kad hantaran: ilustrasi.')
 
 
-def _ms_plan(name, price, unit, note, label, pay, flag='', best=False, rg=None, yearly=False):
+def _ms_plan(name, price, unit, note, label, pay, flag='', best=False, rg=None, yearly=False, eq=''):
     rg = rg or MY
     rib = f'<span class="plan-rib">{STAR}{esc(MS_BONUS["best"])}</span>' if yearly else ''
     feats = ticks([MS_BONUS['all']]) + sb_bonus_html(MS_BONUS) if yearly else ticks(MS_PLAN_FEATS)
@@ -148,7 +148,7 @@ def _ms_plan(name, price, unit, note, label, pay, flag='', best=False, rg=None, 
     sec = 'Pembayaran selamat melalui Stripe' + ('' if rg is MY else ', dalam S$')
     return f'''<div class="plan{' plan-best' if best else ''}{' plan-y' if yearly else ' plan-m'}" data-rv>{rib}
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
-            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span>{eq}</div>
             <p class="plan-note">{note}</p>{sb_save_html(MS_BONUS, rg) if yearly else ''}
             {feats}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">{sec}</p>
@@ -177,10 +177,9 @@ def ms_plans_inner(rg=MY):
     SB, A = rg.sb, rg.acad
     h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
     cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
-             + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Lebih kurang RM{MS_PER_MONTH_Y} sebulan. <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True))
+             + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Dibayar sekali setahun. Harga asal <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True, eq=plan_eq(rg.cur, MS_PER_MONTH_Y, '/bulan', SB['y'] % 12 != 0)))
     return f'''
         {h}
-        {ms_value(rg)}
         <div class="plans plans-y">
           {cards}
         </div>
