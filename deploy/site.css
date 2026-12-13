@@ -3231,12 +3231,12 @@ h1.eyebrow{line-height:1.55}
    5. .sbq      the FAQ closed behind one button (a <details>)
    ===================================================================== */
 
-/* ---- 1. Flag-coloured country word. The text runs red → white → yellow (Jalur Gemilang) or red → white (Singapore);
-   the royal blue is too dark to read as text on this page, so it sits in the small flag ribbon under the word. */
+/* ---- 1. Flag-coloured country word. The text runs blue → cyan → yellow for Malaysia (owner: no red) or red → white (Singapore);
+   the Malaysian blue is lightened so it reads on this dark page. */
 .fl{position:relative;display:inline-block;padding-bottom:.14em;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .fl::after{content:"";position:absolute;left:.02em;right:.02em;bottom:0;height:.085em;min-height:3px;border-radius:999px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
-.fl-my{background-image:linear-gradient(100deg,#CC0001 0%,#F0282B 18%,#FFFFFF 52%,#FFCC00 100%)}
-.fl-my::after{background:linear-gradient(90deg,#010066 0 27%,#FFCC00 27% 35%,#CC0001 35% 51%,#FFFFFF 51% 67%,#CC0001 67% 83%,#FFFFFF 83%)}
+.fl-my{background-image:linear-gradient(100deg,#4F7BFF 0%,#2EC8F0 48%,#FFCC00 100%)}
+.fl-my::after{background:linear-gradient(90deg,#1E3FD6 0 30%,#2EC8F0 30% 65%,#FFCC00 65%)}
 .fl-sg{background-image:linear-gradient(100deg,#EF3340 0%,#F6626C 34%,#FFFFFF 82%)}
 .fl-sg::after{background:linear-gradient(180deg,#EF3340 50%,#FFFFFF 50%)}
 
