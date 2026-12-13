@@ -3229,3 +3229,96 @@ html[lang^="zh"] .promise .eyebrow{font-size:15px;letter-spacing:.02em}
 @media (max-width:760px){.promise .eyebrow{margin-inline:auto}.refer-red .refer-ic{display:none}}
 .sgx-live .ybonus{margin:18px 0 0}
 :is(.sgx-live,.aps) .ybonus .nb{white-space:normal}
+
+/* ---------- Keyword h1 with the slogan under it (the h1 says what the page is; the slogan keeps the brand voice) ---------- */
+.h1-sub{margin:16px 0 0;max-width:30ch;font-family:'Outfit',var(--font);font-size:clamp(20px,2.2vw,30px);font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+html[lang^="zh"] .h1-sub{font-family:var(--zh-sans);letter-spacing:.01em;line-height:1.45;max-width:20em}
+.page-hero .h1-sub{margin-inline:auto}
+.h1-sub+.lede,.page-hero .h1-sub+.lede,.sbx-hero2 .h1-sub+.lede{margin-top:14px}
+.sbx-slogan{max-width:24ch;font-size:clamp(19px,1.9vw,27px)}
+.sbx-slogan .accent{display:inline}
+@media (max-width:900px){.hero .h1-sub{margin-inline:auto}}
+@media (max-width:760px){.sbx-slogan{margin-top:12px}}
+
+/* ---------- Product box inside an article (gold outline, like the Scan Buddy offers) ---------- */
+.post .post-offer{margin:36px 0;padding:24px 24px 26px;border-radius:22px;border:1.5px solid rgba(255,214,107,.75);background:radial-gradient(120% 80% at 0% 0%,rgba(255,200,70,.2),transparent 62%),linear-gradient(180deg,#2A1B4A,#1A1038);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 60px -38px rgba(255,180,50,.8)}
+.post .post-next.post-offer{margin-top:48px}
+.post-offer-k{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#FFC531;color:#1A1230;font-size:13px;font-weight:800;letter-spacing:.04em}
+.post-offer .h3{margin:0 0 8px;color:#fff}
+.post-offer>p:not(.post-offer-k){margin:0 0 18px;color:var(--ink-2)}
+.post-offer>p b{color:#FFD66B}
+.post-offer-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.post-offer-go .btn{min-height:48px;text-align:center}
+.post-offer-go .btn svg,.post-offer-l svg{flex:none;margin-left:6px}
+.post-offer-l{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#FFD66B;text-decoration:underline;text-underline-offset:4px}
+.post-offer-l svg{width:15px;height:15px}
+a.post-offer-l:hover{color:#fff}
+@media (max-width:560px){.post .post-offer{padding:20px 18px 22px}.post-offer-go .btn{width:100%;justify-content:center;padding:0 12px;font-size:14px}.post-offer-go .btn svg{display:none}}
+
+/* ---------- Gold offer box (free QR tool upsell, industry page price): same gold outline as the Scan Buddy offers ---------- */
+.goldbox{max-width:920px;margin:0 auto;padding:clamp(24px,3.4vw,44px);border-radius:26px;border:1.5px solid rgba(255,214,107,.75);background:radial-gradient(120% 70% at 0% 0%,rgba(255,200,70,.24),transparent 62%),linear-gradient(180deg,#2A1B4A,#1A1038);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 60px -34px rgba(255,180,50,.8)}
+.goldbox-k{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:#FFC531;color:#1A1230;font-size:14px;font-weight:800;letter-spacing:.03em}
+.goldbox-h{margin:0 0 14px;font-size:clamp(26px,3.2vw,40px);font-weight:800;line-height:1.14;letter-spacing:-.02em;color:#FFD66B;text-wrap:balance}
+html:not([lang^="zh"]) .goldbox-h{font-family:'Outfit',var(--font)}
+html[lang^="zh"] .goldbox-h{line-height:1.35;letter-spacing:.01em}
+.goldbox>p:not(.goldbox-k){margin:0 0 10px;max-width:68ch;font-size:17px;line-height:1.6;color:var(--ink)}
+.goldbox-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:560px){.goldbox{border-radius:22px}.goldbox-go .btn{width:100%;padding:0 14px;font-size:15.5px}}
+
+/* ---------- Free tool: Google review QR code generator (/tools/google-review-qr) ---------- */
+.qrt-sec{padding-top:64px}
+.qrt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:1040px}
+.qrt-form{padding:clamp(22px,3vw,34px);border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qrt-h{margin:0 0 20px}
+.qrt-f{display:block;margin-top:18px}
+.qrt-f>span{display:block;margin-bottom:8px;font-size:15.5px;font-weight:700;color:var(--ink)}
+.qrt-f input{display:block;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,6,28,.6);color:#fff;font:inherit;font-size:16px}
+.qrt-f input::placeholder{color:rgba(236,233,251,.5)}
+.qrt-f input:focus-visible{outline:2px solid #35C4F0;outline-offset:2px;border-color:#35C4F0}
+.qrt-f input[aria-invalid="true"]{border-color:#FF7086}
+.qrt-hint{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--ink-3)}
+.qrt-go{width:100%;margin-top:24px}
+.qrt-msg{margin-top:14px;font-size:15.5px;line-height:1.5;font-weight:600}
+.qrt-msg:empty{display:none}
+.qrt-msg-ok{color:#8FF0C0}
+.qrt-msg-bad{color:#FF9CAB}
+.qrt-out{display:grid;justify-items:center;gap:16px}
+.qrt-paper{display:grid;place-items:center;width:100%;max-width:360px;aspect-ratio:4/5;border-radius:20px;background:#fff;box-shadow:var(--shadow-lg);overflow:hidden}
+.qrt-paper canvas{display:block;width:100%;height:auto}
+.qrt-paper canvas[hidden],.qrt-dl[hidden],.qrt-empty[hidden]{display:none}
+.qrt-empty{display:grid;justify-items:center;gap:12px;padding:24px;text-align:center;font-size:15.5px;font-weight:600;color:#5B5670}
+.qrt-empty .ico{margin:0}
+.qrt-dl{width:100%;max-width:360px}
+.qrt-dl[aria-disabled="true"]{opacity:.6}
+.qrt-note{max-width:360px;font-size:14.5px;line-height:1.55;text-align:center;color:var(--ink-3)}
+.qrt-steps{list-style:none;padding:0}
+.qrt-steps .col-t{font-size:clamp(19px,1.6vw,22px)}
+.qrt-guide{justify-content:center}
+.qrt-pid{overflow-wrap:anywhere}
+@media (max-width:1080px){.qrt-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.qrt{grid-template-columns:1fr}.qrt-sec{padding-top:40px}}
+@media (max-width:560px){.qrt-steps{grid-template-columns:1fr}}
+
+/* ---------- Scan Buddy by industry (/scan-buddy/restaurant, salon, car-wash, spa, retail) ---------- */
+.ind-hero .h1.ind-h1{font-size:clamp(34px,4.2vw,58px);text-wrap:balance}
+.ind-hero .h1.ind-h1 .accent{display:block}
+html[lang^="zh"] .ind-hero .h1.ind-h1{font-size:clamp(30px,3.4vw,48px);white-space:normal}
+.ind-launch{margin-top:20px}
+.ind-shot{margin:0 auto;width:100%;max-width:400px;border-radius:26px;overflow:hidden;border:1.5px solid rgba(255,214,107,.6);background:#1B1236;box-shadow:0 30px 70px -36px rgba(255,170,40,.7)}
+.ind-shot img{display:block;width:100%;height:auto}
+.ind-shot figcaption{padding:10px 14px 12px;font-size:13.5px;line-height:1.45;text-align:center;color:var(--ink-3)}
+.indc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.indc{position:relative;display:block;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:#1B1236;aspect-ratio:4/5;transition:transform .35s var(--ease),border-color .2s ease}
+.indc img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.indc::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(12,6,30,.94) 72%);pointer-events:none}
+.indc-b{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:grid;gap:6px;color:#fff}
+.indc-t{font-size:18px;font-weight:800;line-height:1.25}
+.indc-go{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;line-height:1.3;color:#FFD66B}
+.indc-go svg{flex:none;width:14px;height:14px}
+a.indc:hover{color:#fff;border-color:rgba(255,214,107,.7);transform:translateY(-4px)}
+@media (max-width:900px){.ind-hero .ind-launch{margin-inline:auto}}
+@media (max-width:560px){.indc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.indc-t{font-size:16px}.ind-shot{max-width:320px}}
+@media (prefers-reduced-motion:reduce){.indc,.indc:hover{transition:none;transform:none}}
+/* Home: the h1 is the keyword line in the eyebrow style, so it keeps the eyebrow's letter spacing in Chinese too */
+html[lang^="zh"] body h1.eyebrow{letter-spacing:.3em}
+h1.eyebrow{line-height:1.55}

@@ -180,7 +180,7 @@ SG_HUB_TITLE = 'AI Academy, Masterclass & Scan Buddy in Singapore | TCM'
 SG_HUB_DESC = (f'Top Creation Media, Singapore edition, in S$: AI Academy Monthly S${SGA["m"]}, Yearly S${SGA["ytotal"]} with Scan Buddy, '
                f'Masterclass S${SGK["price"]}, Scan Buddy S${SGS["m"]}/month.')
 Z(SG_HUB_TITLE, 'AI 学院、大师班与 Scan Buddy 新加坡版 | TCM')
-Z(SG_HUB_DESC, f'Top Creation Media 新加坡版，价格以新币计算：AI 学院月付 S${SGA["m"]}、年付 S${SGA["ytotal"]}（含 Scan Buddy）、大师班 S${SGK["price"]}、Scan Buddy 每月 S${SGS["m"]}。')
+Z(SG_HUB_DESC, f'TCM 新加坡版，以新币计价：AI 学院月付 S${SGA["m"]}、年付 S${SGA["ytotal"]}（含 Scan Buddy）、大师班 S${SGK["price"]}、Scan Buddy 每月 S${SGS["m"]}。')
 SG_ASK = Z("Hi, I'm in Singapore. I'd like to know which TCM class, plan or tool suits my business.", '你好，我在新加坡，想知道哪个 TCM 课程、配套或工具适合我的生意。')
 
 
@@ -280,11 +280,11 @@ sg_hub_ld = {'@context': 'https://schema.org', '@graph': [
 
 
 # =================================================================== /sg/membership
-SG_MEM_TITLE = 'AI Academy Plans Singapore | Monthly, Yearly & Masterclass | TCM'
-SG_MEM_DESC = (f'TCM AI Academy in Singapore dollars. Monthly S${SGA["m"]}: a new stage of courses each paid month. Yearly S${SGA["ytotal"]}: every course plus '
-               f'12 months of Scan Buddy. Masterclass S${SGK["price"]}.')
-Z(SG_MEM_TITLE, 'AI 学院配套新加坡版 | 月付、年付与大师班 | TCM')
-Z(SG_MEM_DESC, f'以新加坡元计价的 TCM AI 学院。月付 S${SGA["m"]}：每付款 1 个月解锁一个阶段课程。年付 S${SGA["ytotal"]}：全部课程加 12 个月 Scan Buddy。大师班 S${SGK["price"]}。')
+SG_MEM_TITLE = 'AI Academy Singapore | Monthly, Yearly & Masterclass | TCM'
+SG_MEM_DESC = (f'TCM AI Academy in Singapore dollars: Monthly S${SGA["m"]}, Yearly S${SGA["ytotal"]} with 12 months of Scan Buddy, '
+               f'Masterclass S${SGK["price"]}. Compare the plans and join.')
+Z(SG_MEM_TITLE, '新加坡 AI 课程配套 | 月付、年付与大师班 | TCM AI 学院')
+Z(SG_MEM_DESC, f'以新加坡元计价的 TCM AI 学院：月付 S${SGA["m"]}、年付 S${SGA["ytotal"]}（含 12 个月 Scan Buddy）、大师班 S${SGK["price"]}。比较配套，立即报名。')
 SG_MEM_FAQ = SG_AFAQ[:5] + [(SG_Q_PAY, sg_pay_answer()), SG_Q_CANCEL, SG_Q_ATTEND, SG_AFAQ[5], MEM_FAQ[1], refer_faq()]
 sg_mem_ld = {'@context': 'https://schema.org', '@graph': [acad_ld(SG), faq_ld(SG_MEM_FAQ)]}
 SG_MEM_INSIDE = [(t, d, {'/scan-buddy': '/sg/scan-buddy', '/ai-classes': '/sg/ai-classes'}.get(h, h), k, src, alt) for t, d, h, k, src, alt in MEM_INSIDE]
@@ -296,7 +296,8 @@ def sg_mem_body():
         <div>
           <div class="crumbs rise" style="margin-bottom:14px"><a href="/sg">Singapore</a> / Academy Plans</div>
           {edition_bar('sg/membership')}
-          <h1 class="h1 rise mem-h1" style="animation-delay:.05s">{ACAD_H1}</h1>
+          <h1 class="h1 rise mem-h1" style="animation-delay:.05s">{acad_h1(SG)}</h1>
+          <p class="h1-sub rise" style="animation-delay:.1s">{esc(ACAD_SLOGAN)}</p>
           <p class="lede rise" style="animation-delay:.15s">{esc(acad_hero_lede(SG))}</p>
           <div class="btn-row rise" style="animation-delay:.3s">
             <a class="btn btn-primary" href="#plans">See plans {ARROW}</a>
@@ -323,10 +324,10 @@ def sg_mem_body():
 
 # =================================================================== /sg/ai-classes : the AI Academy and the Masterclass, in S$
 SG_AI_TITLE = 'AI Course Singapore | Hands-On AI Classes, No Coding | TCM'
-SG_AI_DESC = (f'AI course for Singapore business owners and teams: 7 hands-on modules, no coding. AI Academy from S${SGA["m"]}/month, '
-              f'or the Masterclass S${SGK["price"]}: 2 in-person classes, then 6 months online.')
+SG_AI_DESC = (f'AI course in Singapore for business owners and teams: 7 hands-on modules, no coding. AI Academy from S${SGA["m"]}/month, '
+              f'or the Masterclass at S${SGK["price"]}.')
 Z(SG_AI_TITLE, '新加坡 AI 课程 | 动手实战，不需要写程序 | TCM')
-Z(SG_AI_DESC, f'给新加坡老板和团队的 AI 课程：7 个实战单元，不需要写程序。AI 学院每月 S${SGA["m"]} 起，或大师班 S${SGK["price"]}：2 堂线下课，接着 6 个月线上学习。')
+Z(SG_AI_DESC, f'给新加坡老板和团队的 AI 课程：7 个实战单元，不需要写程序。AI 学院每月 S${SGA["m"]} 起，或报名大师班 S${SGK["price"]}。')
 SG_AI_FAQ = [
     AI_FAQ[0],
     (Z('How much is the AI course for students in Singapore?', '新加坡学员上 AI 课程要多少钱？'),
@@ -409,15 +410,16 @@ def sg_ai_body():
 
 
 # =================================================================== /sg/scan-buddy
-SG_SB_TITLE = 'Scan Buddy Singapore | Reviews, Followers & Membership QR | TCM'
-SG_SB_DESC = (f'Scan Buddy for shops in Singapore: one QR code for more real Google, Xiaohongshu and Facebook reviews, followers and a stamp-card membership. '
-              f'S${SGS["m"]}/month or S${SGS["yf"]}/year.')
-Z(SG_SB_TITLE, 'Scan Buddy 新加坡版 | 好评、粉丝与会员二维码 | TCM')
-Z(SG_SB_DESC, f'给新加坡店家的 Scan Buddy：一个二维码带来更多真实的 Google、小红书和 Facebook 好评、粉丝，还有会员集章卡。每月 S${SGS["m"]}，或每年 S${SGS["yf"]}。')
+SG_SB_TITLE = 'Google Review QR Code Singapore | Scan Buddy by TCM'
+SG_SB_DESC = (f'Google review QR code for shops in Singapore: real Google, Xiaohongshu and Facebook reviews, followers and a stamp card in one Scan Buddy QR. '
+              f'S${SGS["m"]}/month.')
+Z(SG_SB_TITLE, 'Scan Buddy 好评二维码新加坡版 | Google 好评、粉丝与会员 | TCM')
+Z(SG_SB_DESC, f'Scan Buddy：新加坡店家的 Google 好评二维码。一个二维码带来 Google、小红书、Facebook 真实好评、粉丝和集章卡。每月 S${SGS["m"]}。')
 SG_SB_APP = {'@type': 'SoftwareApplication', '@id': SITE + 'sg/scan-buddy#app', 'name': 'Scan Buddy', 'description': sg_copy(SB_APP_DESC), 'url': SITE + 'sg/scan-buddy',
              'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'publisher': {'@id': ORG_ID}, 'inLanguage': ['en', 'zh-Hans'],
              'offers': sb_offers_ld(SG) + [dict(sg_offer_ld(Z('Included in AI Academy Yearly', '已包含在 AI 学院年付内'), SGA['y'], 'sg/membership'),
                                                 description=Z('Included in AI Academy Yearly (S$' + SGA['ytotal'] + ' a year, 12 months of Scan Buddy)', '已包含在 AI 学院年付内（每年 S$' + SGA['ytotal'] + '，含 12 个月 Scan Buddy）'))]}
+SG_SB_APP.update(SB_BRAND_LD, alternateName=['Scan Buddy Review QR', 'Scan Buddy Singapore', 'Scan Buddy by Top Creation Media'])
 for _o in SG_SB_APP['offers'][:2]:
     _o['eligibleRegion'] = SG_COUNTRY
 
@@ -432,7 +434,7 @@ SG_PAGES = [
     ('sg/ai-classes.html', 'sg/ai-classes', SG_AI_TITLE, SG_AI_DESC, 'sg-ai', sg_ai_ld, sg_ai_body(), ()),
     ('sg/membership.html', 'sg/membership', SG_MEM_TITLE, SG_MEM_DESC, 'sg-mem', sg_mem_ld, sg_mem_body(), ()),
     ('sg/scan-buddy.html', 'sg/scan-buddy', SG_SB_TITLE, SG_SB_DESC, 'sg-scan',
-     {'@context': 'https://schema.org', '@graph': [SG_SB_APP, sb_howto_ld(SG), faq_ld(sb_faq_items(SG))]}, sg_sb_body(), ()),
+     {'@context': 'https://schema.org', '@graph': [SG_SB_APP, PROVIDER, sb_howto_ld(SG), faq_ld(sb_faq_items(SG))]}, sg_sb_body(), ()),
 ]
 
 # The Insights article "AI courses in Singapore" quotes the Masterclass price: stop the build if the two drift apart.

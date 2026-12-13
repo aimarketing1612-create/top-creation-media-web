@@ -674,7 +674,7 @@ def acad_faq(rg=None):
     A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
     n = A['stages']
     return [
-        (Z('How much is the TCM AI Academy?', 'TCM AI 学院多少钱？'),
+        (Z('How much is the TCM AI Academy?', 'TCM AI 学院的 AI 课程多少钱？'),
          Z(f"There are three ways to join. {acad_line(rg)}. Paying yearly saves {c}{A['save']} against 12 monthly payments ({c}{A['full']}).",
            f"有三种报名方式。{acad_line(rg, True)}。年付比 12 次月付（{c}{A['full']}）省 {c}{A['save']}。")),
         (Z('How does AI Academy Monthly unlock the courses?', 'AI 学院月付的课程是怎么解锁的？'),
