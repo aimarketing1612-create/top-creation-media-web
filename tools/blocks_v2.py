@@ -411,7 +411,15 @@ def sb_stands_html(t):
 STAR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
 
 
-def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None, lead='', extra='', ribbon='', pre=''):
+
+def plan_eq(cur, per, unit, approx=False):
+    """The yearly price worked out per month, set next to the yearly price ("RM888/year = RM74/month"), its number
+    in the bright gradient so the per-month price stands out."""
+    return (f'<span class="plan-eq"><span class="plan-eq-sign">{"≈" if approx else "="}</span><span class="plan-cur">{cur}</span>'
+            f'<b>{per}</b><span class="plan-unit">{esc(unit)}</span></span>')
+
+
+def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, pay='', cls='', rg=None, lead='', extra='', ribbon='', pre='', eq=''):
     rg = rg or MY
     href = rg.link(pay, msg)
     track = rg.track(pay)
@@ -420,7 +428,7 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
     rib = f'<span class="plan-rib">{STAR}{esc(ribbon)}</span>' if ribbon else ''
     return f'''<div class="plan{' plan-best' if best else ''}{' ' + cls if cls else ''}" data-rv>{rib}
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>{f'<p class="pc-for">{esc(lead)}</p>' if lead else ''}
-            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
+            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span>{eq}</div>
             <p class="plan-note">{note}</p>{pre}
             {ticks(feats)}{extra}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
@@ -497,16 +505,15 @@ def sb_plans_inner(rg, swap=False):
     if rg is MY:
         sec_head = head(esc(Z('Launch price.', '开业价。')) + ' <span class="accent">' + esc(Z('Locked for the first ' + str(SB['launch']) + ' shops.', '前 ' + str(SB['launch']) + ' 家店锁定。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('The first ' + str(SB['launch']) + ' shops that subscribe keep this price for as long as their subscription stays active.', '前 ' + str(SB['launch']) + ' 家订阅的店，只要订阅不中断，就一直保持这个价格。')))
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), flag=Z('Launch price', '开业价'), pay='sb_m', cls='plan-m')
-                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', [bt['all']], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y', **yearly))
+                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('Billed once a year. Normally', '一年付一次。原价')) + f' <s>RM{SB["full"]}</s>', [bt['all']], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y', eq=plan_eq(rg.cur, per, Z('/month', '/月'), SB['y'] % 12 != 0), **yearly))
     else:
         sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay yearly to pay less and get the yearly bonuses.', '两个配套都包含全部功能。年付更省，还有年付专属福利。')))
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', rg=rg)
-                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', **yearly, rg=rg))
+                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('Billed once a year.', '一年付一次。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', eq=plan_eq(rg.cur, SB['per'], Z('/month', '/月'), True), **yearly, rg=rg))
     inc = Z('AI Academy Yearly includes 12 months of Scan Buddy and every course: ' + rg.cur + A['ytotal'] + ' a year.', 'AI 学院年付已包含 12 个月 Scan Buddy 和全部课程：每年 ' + rg.cur + A['ytotal'] + '。')
     return f'''{sb_sg_note() if swap else ''}
         {sec_head}
-        {sb_value(rg, count=not swap)}
-        <div class="plans plans-y seq">
+        <div class="plans plans-y">
           {cards}
         </div>
         {sb_refer_html(sb_refer_text(rg))}

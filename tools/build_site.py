@@ -2537,4 +2537,5 @@ if __name__ == '__main__':
     build_pwa()
     print('wrote manifest.webmanifest, manifest-zh.webmanifest, offline.html')
     mark_sb_pay()
+    sb_flag_h1()
     polish_pages()

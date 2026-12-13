@@ -129,7 +129,7 @@
   // ---- Floating WhatsApp button: steps aside while it would sit on a plan card, a chart or a form
   var waf = document.querySelector('.wa-float');
   if (waf) {
-    var blockSel = '.plan,.cx,.sbr-card,.sbr-mini,.sbr-price,.sbx-launch,.price,.compare-scroll,.post-table,form,main .btn,.cta .btn,.aix-price,.ty-card';
+    var blockSel = '.plan,.cx,.sbr-card,.sbr-mini,.sbpb,.sbx-launch,.price,.compare-scroll,.post-table,form,main .btn,.cta .btn,.aix-price,.ty-card';
     var blocks = [], waTick = 0, pill = null, pillW = 0, waOpen = false;
     var waHits = function (box, list, pad) {
       for (var i = 0; i < list.length; i++) {
