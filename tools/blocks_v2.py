@@ -361,7 +361,7 @@ def sb_bonus_text(rg=None):
         items=items,
         note=note,
         pk=Z('Yearly plan only', '年付专属'),
-        sh=Z('Free with yearly: 5 table QR stands', '年付免费送 5 个桌面二维码立牌'),
+        sh=KW('Free with yearly: *5 table QR stands*', '年付免费送*5 个桌面二维码立牌*'),
         ss=Z('Designed for your industry: beauty, F&B, auto service, massage or retail.', '按你的行业设计：美容、餐饮、汽车服务、按摩、零售。'),
         stands=SB_STANDS,
         gal=Z('Sample stands for five industries', '五个行业的立牌样品'),
@@ -373,13 +373,17 @@ def _yp(k):
     return f'<svg class="yp" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{YP_ART[k]}</svg>'
 
 
-def sb_bonus_html(t):
-    """The gold bonus block inside the yearly plan card."""
-    li = ''.join(f'<li>{_yp(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['items'])
-    return f'''<div class="ybonus">
+def sb_bonus_html(t, compact=False):
+    """The gold bonus block inside the yearly plan card. compact (the Scan Buddy page): titles only; the conditions
+    of the shop video shoot move into the note under the list, so nothing is promised without them."""
+    li = ''.join(f'<li>{_yp(ic)}<div><b>{esc(h)}</b>{"" if compact else f"<span>{esc(d)}</span>"}</div></li>' for ic, h, d in t['items'])
+    note = esc(t['note'])
+    if compact:
+        note = ''.join(f'<span>{esc(d)}</span> ' for ic, h, d in t['items'] if ic == 'video') + f'<span>{note}</span>'
+    return f'''<div class="ybonus{' ybonus-c' if compact else ''}">
               <p class="ybonus-h">{icon('gift')}<span>{esc(t['h'])}</span></p>
               <ul class="ybonus-list">{li}</ul>
-              <p class="ybonus-note">{esc(t['note'])}</p>
+              <p class="ybonus-note">{note}</p>
             </div>'''
 
 
@@ -393,19 +397,6 @@ def sb_save_html(t, rg):
               <p class="ysave-r ysave-y"><span>{esc(t['sv'][1])}</span><b>{c}{SB['yf']}</b><i style="width:{pct}%"></i></p>
               <p class="ysave-f">{esc(t['sv'][2](c + str(SB['save'])))}</p>
             </div>'''
-
-
-def sb_stands_html(t):
-    """The stand showcase that sits under the monthly card (between the two cards on a phone): what a yearly member
-    gets, shown as photos."""
-    gal = ''.join(f'<li><img src="/assets/sb/sb-stand-{k}.webp" alt="{esc(alt)}" width="640" height="802" loading="lazy" decoding="async"><span aria-hidden="true">{esc(l)}</span></li>' for k, l, alt in t['stands'])
-    return f'''<div class="ystand" data-rv>
-            <div class="ystand-top"><p class="ystand-k">{STAR}{esc(t['pk'])}</p>
-            <h3 class="ystand-h">{esc(t['sh'])}</h3>
-            <p class="ystand-s">{esc(t['ss'])}</p></div>
-            <ul class="ystand-gal" aria-label="{esc(t['gal'])}">{gal}</ul>
-            <p class="ystand-cap">{esc(t['cap'])}</p>
-          </div>'''
 
 
 STAR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
@@ -481,41 +472,31 @@ def sb_refer_text(rg):
 
 
 def sb_plans_inner(rg, swap=False):
-    """Everything inside the Scan Buddy plans section: heading, the big per-month price, the plan cards and the
-    lines under them. swap: the Singapore version carried (inert) on a Malaysian page, for site.js to swap in."""
+    """Everything inside the Scan Buddy plans section: heading, the two plan cards and the lines under them.
+    The cards are short: the feature list lives in "What you get" and the stand photos in their own strip.
+    swap: the Singapore version carried (inert) on a Malaysian page, for site.js to swap in."""
     SB, A = rg.sb, rg.acad
-    # The QR image is a static file (deploy/assets/scanbuddy-qr.svg) that opens SB_REGISTER_URL; regenerate it if the link changes.
-    qr = '<img src="/assets/scanbuddy-qr.svg" alt="' + esc(Z('QR code that opens Scan Buddy', '打开 Scan Buddy 的二维码')) + '" width="132" height="132" loading="lazy">'
-    feats = [Z('Google and Facebook reviews', 'Google 和 Facebook 评价'), Z('Dianping (大众点评) reviews', '大众点评评价'), Z('Xiaohongshu posts', '小红书笔记'),
-             Z('Instagram Story and TikTok posts', 'Instagram 限时动态和 TikTok 贴文'),
-             Z('Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu', '一键关注：Facebook、Instagram、TikTok、小红书'), Z('Membership stamp card and birthday offers', '会员集章卡与生日优惠'),
-             Z('AI writes reviews in 4 languages', 'AI 用 4 种语言写评价'), Z('Scan tracking', '扫码数据追踪')]
+    feats = [Z('Every Scan Buddy feature', 'Scan Buddy 全部功能')]
     bt = sb_bonus_text(rg)
-    yearly = dict(extra=sb_bonus_html(bt), pre='\n            ' + sb_save_html(bt, rg), ribbon=bt['best'], cls='plan-y')
+    yearly = dict(extra=sb_bonus_html(bt, compact=True), pre='\n            ' + sb_save_html(bt, rg), ribbon=bt['best'], cls='plan-y')
     per = round(SB['y'] / 12)
-    mid = '\n          ' + sb_stands_html(bt) + '\n          '   # the stand showcase goes between the two cards (CSS puts it under Monthly on a desktop)
     if rg is MY:
         sec_head = head(esc(Z('Launch price.', '开业价。')) + ' <span class="accent">' + esc(Z('Locked for the first ' + str(SB['launch']) + ' shops.', '前 ' + str(SB['launch']) + ' 家店锁定。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('The first ' + str(SB['launch']) + ' shops that subscribe keep this price for as long as their subscription stays active.', '前 ' + str(SB['launch']) + ' 家订阅的店，只要订阅不中断，就一直保持这个价格。')))
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), flag=Z('Launch price', '开业价'), pay='sb_m', cls='plan-m')
-                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', [bt['all']], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y', **yearly))
+                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About RM' + str(per) + ' a month.', '约每月 RM' + str(per) + '。')) + f' <s>RM{SB["full"]}</s>', [bt['all']], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z('Save RM' + str(SB['save']) + ' (' + str(SB['pct']) + '%)', '省 RM' + str(SB['save']) + '（' + str(SB['pct']) + '%）'), best=True, pay='sb_y', **yearly))
     else:
         sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay yearly to pay less and get the yearly bonuses.', '两个配套都包含全部功能。年付更省，还有年付专属福利。')))
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', rg=rg)
-                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', **yearly, rg=rg))
+                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('About S$' + str(SB['per']) + ' a month.', '约每月 S$' + str(SB['per']) + '。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', **yearly, rg=rg))
     inc = Z('AI Academy Yearly includes 12 months of Scan Buddy and every course: ' + rg.cur + A['ytotal'] + ' a year.', 'AI 学院年付已包含 12 个月 Scan Buddy 和全部课程：每年 ' + rg.cur + A['ytotal'] + '。')
     return f'''{sb_sg_note() if swap else ''}
         {sec_head}
-        {sb_value(rg, count=not swap)}
         <div class="plans plans-y seq">
           {cards}
         </div>
         {sb_refer_html(sb_refer_text(rg))}
         {plans_terms(rg)}
-        <div class="apply"{'' if swap else ' data-rv'}>
-          <div class="apply-qr">{qr}</div>
-          <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>
-          <a class="btn btn-ghost btn-sm" href="{SB_REGISTER_URL}" target="_blank" rel="noopener">{esc(Z('Register your shop', '登记你的店'))}</a>
-        </div>
+        <p class="sbn-also"{'' if swap else ' data-rv'}><span>{esc(Z('Already have your invite code?', '已经有邀请码？'))}</span> <a href="{SB_REGISTER_URL}" target="_blank" rel="noopener">{esc(Z('Register your shop', '登记你的店'))}</a></p>
         <div class="offer"{'' if swap else ' data-rv'}>
           <div><b>{esc(Z('Want the courses too?', '也想上课？'))}</b><span>{esc(inc)}</span></div>
           <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">{esc(Z('See the AI Academy plans', '了解 AI 学院配套'))}</a>
@@ -525,7 +506,7 @@ def sb_plans_inner(rg, swap=False):
 def sb_plans(rg=None):
     rg = rg or MY
     tpl = sb_sg_tpl('sb-plans-in', f'<div class="wrap sbp-in sbp-in-sg" id="sb-plans-in">{sb_plans_inner(SG, swap=True)}\n      </div>') if rg is MY else ''
-    return f'''    <section class="tile tile-dark" id="plans">
+    return f'''    <section class="tile tile-dark sbn" id="plans">
       <div class="wrap sbp-in" id="sb-plans-in">
         {sb_plans_inner(rg)}
       </div>{tpl}
