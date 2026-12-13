@@ -2,9 +2,9 @@
 # dicts (ACAD, MC, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
 TERMS_UPDATED = Z('Last updated: 12 December 2026', '最后更新：2026 年 12 月 12 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
-TERMS_DESC = Z('Terms for the TCM AI Academy (Monthly, Yearly and the Masterclass), Scan Buddy and marketing services: prices, subscriptions, '
-               'how to cancel anytime, the referral offer and the Masterclass learning promise.',
-               'TCM AI 学院（月付、年付与大师班）、Scan Buddy 与营销服务的条款：价格、订阅、如何随时取消、推荐优惠，以及大师班的学会保证。')
+TERMS_DESC = Z('Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling, '
+               'referral offer and learning promise.',
+               'TCM AI 学院、大师班、Scan Buddy 与营销服务的条款：价格、订阅、如何取消、推荐优惠，以及大师班的学会保证。')
 
 
 def _terms_acad(rg):

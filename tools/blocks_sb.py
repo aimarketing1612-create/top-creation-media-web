@@ -154,9 +154,16 @@ def sb_member_html(t):
 
 
 SB_EYEBROW = Z('Reviews · Followers · Membership', '好评 · 粉丝 · 会员')
-SB_H1 = (Z('One QR code.', '一个二维码，'), Z('More reviews, followers and', '带来更多好评、粉丝和'), Z('repeat customers.', '回头客。'))
-SB_LEDE = Z('Customers scan, tap a few answers, and AI drafts a review in their own words for them to post. In the same few seconds they join your membership. No app to download.',
-            '顾客扫码、点选几个答案，AI 用他自己的话写好评价，由他自己发布。同样几秒钟，他就加入了你的会员。不用下载 App。')
+# Keyword-led h1 (what shop owners search for); the slogan sits under it in the brand gradient.
+SB_SLOGAN = Z('One QR code. More reviews, followers and repeat customers.', '一个二维码，带来更多好评、粉丝和回头客。')
+
+
+def sb_h1(rg):
+    if rg is MY:
+        return Z('Google Review QR Code for Malaysian Shops', '马来西亚店家的 Google 好评二维码')
+    return Z('Google Review QR Code for Singapore Shops', '新加坡店家的 Google 好评二维码')
+SB_LEDE = Z('Scan Buddy Review QR, by Top Creation Media: customers scan, tap a few answers, and AI drafts a review in their own words for them to post. In the same few seconds they join your membership. No app to download.',
+            'Scan Buddy 好评二维码，由 Top Creation Media 打造：顾客扫码、点选几个答案，AI 用他自己的话写好评价，由他自己发布。同样几秒钟，他就加入了你的会员。不用下载 App。')
 SB_WINS = [
     ('star', Z('More real reviews', '更多真实好评'), Z('Google, Xiaohongshu, Facebook and more', 'Google、小红书、Facebook 等平台')),
     ('users', Z('More followers', '更多粉丝'), Z('Instagram, TikTok, Facebook and Xiaohongshu, in one tap', '一键关注 Instagram、TikTok、Facebook 和小红书')),
@@ -366,7 +373,8 @@ def sb_hero(rg=None):
           <div class="sbx-top">{top}</div>
           <div class="sbx-brand rise">{('<img class="sbx-logo" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">') if SB_LOGO else ''}
           <div class="eyebrow">{esc(SB_EYEBROW)}</div></div>
-          <h1 class="h1 rise" style="animation-delay:.05s"><span class="sbx-h1a">{esc(SB_H1[0])}</span> <span class="sbx-h1b">{esc(SB_H1[1])}</span> <span class="accent">{esc(SB_H1[2])}</span></h1>
+          <h1 class="h1 rise" style="animation-delay:.05s">{esc(sb_h1(rg))}</h1>
+          <p class="h1-sub sbx-slogan rise" style="animation-delay:.09s"><span class="accent">{esc(SB_SLOGAN)}</span></p>
           <p class="lede rise" style="animation-delay:.12s">{esc(SB_LEDE)}</p>
           {sb_wins_html(SB_WINS)}
           <div class="btn-row rise" style="animation-delay:.28s">
@@ -1067,6 +1075,7 @@ def sb_page(rg=None):
     rg = rg or MY
     ask = Z("Hi, I'd like to know more about Scan Buddy.", '你好，我想了解 Scan Buddy。') if rg is MY else Z("Hi, I'm in Singapore and I'd like to know more about Scan Buddy.", '你好，我在新加坡，想了解 Scan Buddy。')
     guides = f'\n\n{sb_guides()}' if rg is MY else ''   # the guides are written for Malaysian shops
+    industries = f'\n\n{sb_industries()}' if rg is MY else ''   # the industry pages quote RM prices (tools/blocks_seo.py)
     return f'''{sb_hero(rg)}
 
 {sb_jump_html(SB_JUMP)}
@@ -1097,7 +1106,7 @@ def sb_page(rg=None):
 
 {sb_grow_html(SB_GROW, CONV)}
 
-{sb_faq_section(rg)}{guides}
+{sb_faq_section(rg)}{industries}{guides}
 
 {cta(esc(Z('Start collecting real reviews this week.', '这个星期就开始收集真实评价。')), esc(Z('Questions first? WhatsApp us and we will show you a live demo.', '想先了解？WhatsApp 我们，给你看实际示范。')), Z('Ask us on WhatsApp', 'WhatsApp 我们'), ask)}'''
 
