@@ -1,7 +1,10 @@
 {
   "enabledPlugins": {
     "superpowers@superpowers-marketplace": true,
-    "impeccable@impeccable": true
+    "impeccable@impeccable": true,
+    "data@synced": false,
+    "cowork-plugin-management@synced": false,
+    "unreal-engine-skills-for-claude-code@synced": false
   },
   "extraKnownMarketplaces": {
     "superpowers-marketplace": {
