@@ -251,7 +251,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const slots = name => { const o = {}, at = v2.indexOf(name + ' = {'); for (const m of v2.slice(at, v2.indexOf('}', at)).matchAll(/'(\w+)':\s*(?:'([^']*)'|PENDING)/g)) o[m[1]] = m[2] || ''; return o; };
   Object.assign(PAY_SG, slots('PAY_SG'));
   const PAY_MY = slots('PAY');
-  check(Object.keys(PAY_SG).join() === 'sb_m,sb_h,sb_y,acad_m,acad_y,mc' && Object.keys(PAY_MY).join() === 'sb_m,sb_h,sb_y,acad_m,acad_y,mc', `payment slots are "${Object.keys(PAY_MY).join()}" and "${Object.keys(PAY_SG).join()}"`);
+  check(Object.keys(PAY_SG).join() === 'sb_m,sb_h,sb_y,acad_m,acad_y,mc,mc_duo' && Object.keys(PAY_MY).join() === 'sb_m,sb_h,sb_y,acad_m,acad_y,mc,mc_duo', `payment slots are "${Object.keys(PAY_MY).join()}" and "${Object.keys(PAY_SG).join()}"`);
   check(!/STRIPE_LINK_PENDING/.test(fs.readdirSync(root).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('')), 'a page carries the STRIPE_LINK_PENDING placeholder as a link');
   const myLinks = [...v2.slice(v2.indexOf('PAY = {'), v2.indexOf('}', v2.indexOf('PAY = {'))).matchAll(/'(https:[^']+)'/g)].map(m => m[1]);
   const RM = /(^|[^A-Za-z])RM(?![A-Za-z])|MYR|ringgit|Ringgit|马币|令吉|Launch price|launch price|开业价/;
@@ -508,8 +508,10 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const OLD_SG_YEARLY = '28E3cwg5O3Dkao36V2abK0f';   // the withdrawn S$1,188 link
   const isWa = (h, amount) => /^https:\/\/wa\.me\/60127816121\?text=/.test(h) && decodeURIComponent(h).includes(amount);
   const OLD_NAME = /TCM Membership|the Membership|Course \+ Live|Live Class|TCM 会员|课程＋直播|线下实战班|Keahlian TCM|Kelas Live/;
-  const OLD_PRICE = /RM\s?350(?![\d,])|RM\s?2,288|RM\s?4,200|S\$\s?150(?![\d,])|S\$\s?1,500|S\$\s?800(?![\d,])|S\$\s?100(?![\d,])|S\$\s?988/;
+  const OLD_PRICE = /RM\s?350(?![\d,])|RM\s?2,288|RM\s?4,200|S\$\s?150(?![\d,])|S\$\s?1,500|S\$\s?800(?![\d,])|S\$\s?100(?![\d,])/;   // S$988 left this list: it is now the Singapore 二人同行 (two-person pass) price
   const NEVER = /full course library|unlimited|完整课程库|无限/i;   // the monthly plan unlocks in stages: nothing may promise everything
+  // The one allowed use: the Masterclass's own months (owner's wording), never the monthly plan.
+  const MC_UNLIMITED = /所有录影、\s*直播、\s*更新\s*无限看/g;
   const readPage = () => page.evaluate(() => {
     const b = document.body.cloneNode(true);
     b.querySelectorAll('script, style').forEach(e => e.remove());
@@ -524,7 +526,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const sg = /^(\/zh)?\/sg(\/|$)/.test(p), text = await readPage();
     // Terms name the earlier plans once (they are no longer sold); the thank-you page keeps their labels for old buyers
     const legal = /terms|thank-you/.test(p) ? text.replace(/Earlier plans \(TCM Membership, TCM Course \+ Live and the Live Class\)|之前的配套（TCM 会员、TCM 课程＋直播、线下实战班）/g, '') : text;
-    const on = legal.match(OLD_NAME), op = text.match(OLD_PRICE), nv = text.match(NEVER);
+    const on = legal.match(OLD_NAME), op = text.match(OLD_PRICE), nv = text.replace(MC_UNLIMITED, '').match(NEVER);
     check(!on, `${p} still names an earlier plan: "${on && quote(legal, on)}"`);
     check(!op || /insights\/(?!ai-course-singapore)/.test(p), `${p} still shows an earlier price: "${op && quote(text, op)}"`);
     check(!nv, `${p} promises the whole library: "${nv && quote(text, nv)}"`);
@@ -548,7 +550,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     }
   }
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').replace(/replaces the earlier TCM Membership, Course \+ Live and Live Class/, '');
-  check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms), 'llms.txt still describes an earlier plan');
+  check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms.replace(MC_UNLIMITED, '')), 'llms.txt still describes an earlier plan');
   const WANT = { my: { cur: 'RM', iso: 'MYR', m: '250', y: '2,500', mc: '1,500', sb: 'RM899', save: 'RM500', pay: PAY_MY },
                  sg: { cur: 'S$', iso: 'SGD', m: '98', y: '888', mc: '588', sb: 'S$488', save: 'S$288', pay: PAY_SG } };
   const planBtn = (p, k, h, onclick, target, w, amount) => {
@@ -571,7 +573,11 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(/12 months of Scan Buddy|12 个月 Scan Buddy/.test(y.t) && y.t.includes(w.sb) && y.t.includes(w.save) && await page.locator(box + ' .ap-acad_y .ybonus').count() === 1 && await page.locator(box + ' .ap-acad_y .plan-rib').count() === 1,
       `${p} Yearly has no gold bonus box with 12 months of Scan Buddy (${w.sb}) and ${w.save} saved`);
     check(/livestream just for Masterclass students|大师班学员专属直播/.test(c.t), `${p} Masterclass card does not include the monthly Masterclass livestream`);
-    check(/3 hours|3 小时/.test(c.t) && /6 months of Scan Buddy|6 个月 Scan Buddy/.test(c.t) && /retake|免费重上/.test(c.t) && /Ask us|询问我们/.test(c.t), `${p} Masterclass card misses the classes, Scan Buddy, the learning promise or the renewal line`);
+    check(/3 hours|3 小时/.test(c.t) && /3 months of Scan Buddy|3 个月 Scan Buddy/.test(c.t) && !/6 months|6 个月/.test(c.t) && /retake|免费重上/.test(c.t) && /yours for life|终身保留/.test(c.t) && /student price|学员价/.test(c.t), `${p} Masterclass card misses the classes, 3 months of Scan Buddy, the learning promise, the notes kept for life or the student price`);
+    // 二人同行 and the student referral: two gold cards under the plans, the pass with its own payment link.
+    const mcx = await page.$$eval('.mcx .mcx-card', es => es.map(e => ({ t: e.innerText, b: [...e.querySelectorAll('a.btn')].map(a => a.href), border: getComputedStyle(e).borderTopColor })));
+    check(mcx.length === 2 && /Two-person pass|二人同行/.test(mcx[0].t) && /30/.test(mcx[0].t) && /referral code|推荐码/.test(mcx[0].t) && mcx[0].b.length === 1 && /^https:\/\/buy\.stripe\.com\//.test(mcx[0].b[0]) && /No cash|没有现金/.test(mcx[1].t) && mcx[1].b.length === 0 && mcx.every(x => x.border === 'rgb(245, 197, 66)'),
+      `${p} has no gold two-person pass and student referral cards (${JSON.stringify(mcx.map(x => [x.b, x.border]))})`);
     check(!/retake|one-to-one|免费重上|一对一/.test(m.t + y.t), `${p} attaches the learning promise to a subscription plan`);
     check(await page.locator(box + ' .plan s').count() === 0, `${p} a plan card has a struck-through price`);
     check(await page.locator(box + ' .refer .refer-l li').count() === 3 && /Masterclass is free|大师班免费/.test(await page.locator(box + ' .refer').innerText()), `${p} has no referral box with the three rules`);
