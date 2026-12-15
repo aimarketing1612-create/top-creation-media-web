@@ -458,9 +458,13 @@ def sb_plans_inner(rg, swap=False):
         sub = lambda total, per: f'<b>{c}{total}</b> {esc(per)}'
         half_t = dict(h=Z('6-month bonuses', '半年专属福利'), items=[('chat', Z("Members' WhatsApp Community", '会员 WhatsApp 社群'), bt['items'][0][2]), ('stand', Z('2 table QR stands, free', '免费送 2 个桌面二维码立牌'), next(x for x in bt['items'] if x[0] == 'stand')[2])],
                       note=Z('Yearly members get 5 stands plus a shop video.', '年付送 5 个立牌，还有店铺视频。'))
+        mo = SB['m'] - SB['yper']   # RM24 less than Monthly, every month
+        ysave = (f'<span class="ys-big">{esc(Z("Save " + c + str(SB["save"]) + " a year", "一年省 " + c + str(SB["save"])))}</span>'
+                 f'<span class="ys-sm">{esc(Z(c + str(mo) + " less than Monthly, every month. Almost 3 months free.", "每月比月付少 " + c + str(mo) + "，等于白送近\u00a03\u00a0个月。"))}</span>'
+                 f'<span class="ys-was">{esc(Z("Billed once a year. Normally", "一年付一次。原价"))} <s>{c}{SB["full"]}</s></span>')
         cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', sub=sub(SB['m'], Z('/ month', '/ 月')))
                  + '\n          ' + price_plan(Z('Half-year', '半年'), SB['hper'], Z('/month', '/月'), esc(Z('Billed every 6 months. Normally', '每 6 个月付一次。原价')) + f' <s>{c}{SB["hfull"]}</s>', [Z('All 8 Monthly features', '包含月付全部 8 项功能')], SB_H, Z('Subscribe for 6 months', '订阅半年'), flag=Z(f'Save {c}{SB["hsave"]}', f'省 {c}{SB["hsave"]}'), pay='sb_h', cls='plan-h', extra=sb_bonus_html(half_t), sub=sub(SB['hf'], Z('/ 6 months', '/ 6 个月')))
-                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yper'], Z('/month', '/月'), esc(Z('Billed once a year. Normally', '一年付一次。原价')) + f' <s>{c}{SB["full"]}</s>', [Z('All 8 Monthly features', '包含月付全部 8 项功能')], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z(f'Save {c}{SB["save"]} ({SB["pct"]}%)', f'省 {c}{SB["save"]}（{SB["pct"]}%）'), best=True, pay='sb_y', cls='plan-y', extra=sb_bonus_html(bt), ribbon=bt['best'], sub=sub(SB['yf'], Z('/ year', '/ 年')))
+                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yper'], Z('/month', '/月'), ysave, [Z('All 8 Monthly features', '包含月付全部 8 项功能')], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z(f'Save {c}{SB["save"]} ({SB["pct"]}%)', f'省 {c}{SB["save"]}（{SB["pct"]}%）'), best=True, pay='sb_y', cls='plan-y', extra=sb_bonus_html(bt), ribbon=bt['best'], sub=sub(SB['yf'], Z('/ year', '/ 年')))
                  + mid)
         grid = 'plans plans-3'
     else:

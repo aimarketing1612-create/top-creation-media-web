@@ -3507,3 +3507,24 @@ html[lang^="zh"] .sbq-btn{font-size:19px;letter-spacing:.02em}
 .plans-3 .plan-m .ticks li::before{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 .plans-3 .plan-m .ticks li::before{font-family:inherit;font-weight:800;font-size:14px;line-height:1}
 .plans-3 .plan-m .plan-name{background:none;-webkit-text-fill-color:#7FE3F7}.plans-3 .plan-h .plan-name{background:none;-webkit-text-fill-color:#FF8AD8}
+/* v3: bigger yearly number + savings box */
+.plans-3 .plan-price,.plans-3 .plan-y .plan-price{height:132px;margin-top:6px;flex-wrap:wrap;align-content:flex-end}
+.plans-3 .plan-y .plan-num{font-size:1.62em;letter-spacing:-.05em}
+.plans-3 .plan-y .plan-cur{align-self:auto;margin-top:0}
+.plans-3 .plan-cur{align-self:auto;margin-top:0}
+.plans-3 .plan-y .plan-note{display:grid;gap:4px;min-height:0;margin-top:14px;padding:14px 16px;border-radius:16px;border:1.5px solid #FFC533;background:linear-gradient(135deg,rgba(255,197,51,.16),rgba(255,122,217,.10));box-shadow:0 0 22px rgba(255,197,51,.22)}
+.plans-3 .plan-y .ys-big{font-size:26px;font-weight:800;line-height:1.15;color:#FFD45C;letter-spacing:-.01em}
+.plans-3 .plan-y .ys-sm{font-size:15px;font-weight:600;color:#fff;line-height:1.45}
+.plans-3 .plan-y .ys-was{font-size:13.5px;color:var(--ink-2)}
+@media (max-width:980px){.plans-3 .plan-price,.plans-3 .plan-y .plan-price{height:auto;min-height:0}}
+.plans-3 .plan-y .plan-price{margin-top:11px;height:127px}
+@media (max-width:980px){.plans-3 .plan-y .plan-price{margin-top:6px;height:auto}}
+.plans-3 .plan-y .plan-price{margin-top:6px;height:137px;margin-bottom:-5px}
+@media (max-width:980px){.plans-3 .plan-y .plan-price{height:auto;margin-bottom:0}}
+.plans-3 .plan-cur{position:relative;top:-1.25em}
+.plans-3 .plan-y .plan-cur{top:-2.5em}
+.plans-3 .plan-m .ticks li::before{top:calc(50% - 14px);transform:none}
+.plans-3 .plan-price,.plans-3 .plan-y .plan-price{margin-top:0;height:118px}
+.plans-3 .plan-y .plan-price{height:123px;margin-bottom:-5px}
+@media (max-width:980px){.plans-3 .plan-price,.plans-3 .plan-y .plan-price{height:auto;margin-bottom:0;margin-top:8px}}
+.plans-3 .plan-y .ys-sm{text-wrap:pretty}
