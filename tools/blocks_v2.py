@@ -588,6 +588,12 @@ def _btn(rg, pay, label, cls):
     return f'<a class="btn {cls}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a>'
 
 
+# Offline class (Masterclass, Malaysia and Singapore) policy, used on the class cards, the FAQ and the Terms. Payment
+# comes first; a class opens at 20 paid students.
+CLASS_POLICY_EN = "If your class hasn't reached 20 students, you can move to a later class for free. If no class has opened within 90 days of your payment, you get a full refund."
+CLASS_POLICY_ZH = '如果你的班还没满 20 人，你可以免费改到之后的班；如果付款后 90 天内都没有开班，我们全额退款。'
+
+
 def acad_text(rg):
     """Every sentence of the three AI Academy plans, for this edition (currency and numbers from rg)."""
     A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
@@ -627,7 +633,8 @@ def acad_text(rg):
                             ('shield', Z('Learning promise', '学会保证'), Z('Attended both classes, did the practice tasks and still cannot do it? Free retake or 1-to-1 coaching.', '两堂课都出席、练习也做了，还是不会？免费重上或一对一辅导。'))],
                      note=Z('The learning promise has conditions. See the Terms.', '学会保证须符合条件，详情请看条款。')),
         c_renew=Z(f"After {M['months']} months: renewal is available for Masterclass members (a {M['months']}-month extension). Ask us.", f"{M['months']} 个月后：大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。"),
-        c_when=Z('Pay to hold your seat. A class starts once it has enough students; we then confirm the dates and venue with your class on WhatsApp.', '付款即可留位。人数一满就开班，届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。'),
+        c_when=Z('Pay to hold your seat. A class starts once it has 20 students; we then confirm the dates and venue with your class on WhatsApp. ' + CLASS_POLICY_EN,
+                 '付款即可留位。满 20 人就开班，届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。' + CLASS_POLICY_ZH),
         c_live=Z('Next class: {x}/{min} joined. It starts once {min} have joined.', '下一班已报 {x}/{min}，满 {min} 人开班。'),
         c_live_full=Z('Next class: {x} joined, enough to start. Dates are being confirmed; you can still join.', '下一班已报 {x} 人，已达开班人数，正在确认日期，现在仍可报名。'),
         c_btn=Z('Join the Masterclass', '报名大师班'),
@@ -777,8 +784,8 @@ def acad_faq(rg=None):
          Z(f"Every course is unlocked from day one, including new courses as they are released, plus the monthly live class and 12 months of Scan Buddy. Scan Buddy alone is {sby} a year, so it is included at no extra cost. AI Academy Yearly is {c}{A['ytotal']} a year.",
            f"第一天就解锁全部课程，之后推出的新课程也包含在内，另外还有每月直播课和 12 个月 Scan Buddy。Scan Buddy 单独订阅是每年 {sby}，报名年付就不用另外付。AI 学院年付每年 {c}{A['ytotal']}。")),
         (Z('What is the Masterclass?', '大师班是什么？'),
-         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. After {M['months']} months, renewal with a {M['months']}-month extension is available for Masterclass members: ask us.",
-           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月后，大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。")),
+         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. After {M['months']} months, renewal with a {M['months']}-month extension is available for Masterclass members: ask us. You pay to hold your seat and a class starts once it has 20 students. " + CLASS_POLICY_EN,
+           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月后，大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。付款即可留位，满 20 人开班。" + CLASS_POLICY_ZH)),
         (Z('Which plan should I choose?', '我该选哪一个配套？'),
          Z('Choose Monthly to start small and learn stage by stage. Choose Yearly if you want every course at once and Scan Buddy for your shop: it is the best value. Choose the Masterclass if you learn best with a trainer in the room.',
            '想轻松开始、一个阶段一个阶段学，选月付。想一次看全部课程，店铺也要用 Scan Buddy，选年付，最划算。喜欢导师面对面教，选大师班。')),

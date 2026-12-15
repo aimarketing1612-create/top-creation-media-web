@@ -58,6 +58,16 @@
       .catch(function () { return null; });
   }
 
+  // Ad / link source, so two ad angles can point at the same session: /webinar?src=sb-ad, ?src=ai-ad, or UTM tags
+  // (utm_source, plus :utm_campaign). Kept for this visit in case the page is reloaded without the query string.
+  var SRC = '';
+  try {
+    var qs = new URLSearchParams(location.search);
+    SRC = qs.get('src') || (qs.get('utm_source') ? qs.get('utm_source') + (qs.get('utm_campaign') ? ':' + qs.get('utm_campaign') : '') : '');
+    SRC = String(SRC).toLowerCase().replace(/[^a-z0-9._:-]+/g, '-').slice(0, 60);
+    if (SRC) sessionStorage.setItem('tcm_wb_src', SRC); else SRC = sessionStorage.getItem('tcm_wb_src') || '';
+  } catch (e) {}
+
   function digits(v) { return String(v).replace(/\D/g, ''); }
   // Malaysia mobile (+60 1x…) or Singapore mobile (+65 8… / 9…), typed with or without the country code or a leading 0.
   function phoneOk(v, cc) {
@@ -128,7 +138,7 @@
     fetch(API + '/public/webinar/register', {
       method: 'POST', credentials: 'omit', signal: timeout(10000),
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, phone: phone, email: email, session: v.t, lang: ZH ? 'zh' : 'en', consent: true, website: f.website.value })
+      body: JSON.stringify({ name: name, phone: phone, email: email, session: v.t, lang: ZH ? 'zh' : 'en', consent: true, source: SRC, website: f.website.value })
     })
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d || {} }; }); })
       .then(function (r) {

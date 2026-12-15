@@ -2387,7 +2387,7 @@ PWA_ICONS = [
 
 def pwa_manifest(zh=False):
     pre = '/zh' if zh else ''
-    sc = [('Free AI Class', '免费 AI 课', '/webinar'), ('Academy Plans', '学院配套', '/membership'),
+    sc = [('Free AI Session', '免费分享会', '/webinar'), ('Academy Plans', '学院配套', '/membership'),
           ('AI Tools', 'AI 工具', '/ai-tools'), ('Insights', '营销文章', '/insights')]
     return {
         'id': pre + '/',

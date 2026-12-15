@@ -1,6 +1,6 @@
 {
  "ai-classes.html": [
-  "bd91f92def1fb4c7a82e589d3970040f733ef815",
+  "444c999899f16381137967afe97e7b5b2eaee5c3",
   "2026-12-15"
  ],
  "ai-tools.html": [
@@ -20,8 +20,8 @@
   "2026-12-15"
  ],
  "insights/ai-course-singapore.html": [
-  "13a20423553804837f99a7e6c2a750d87f80a70d",
-  "2026-12-13"
+  "6b9dd915524f258cace3bb242dfb427b900cb516",
+  "2026-12-15"
  ],
  "insights/chatgpt-vs-gemini-vs-claude.html": [
   "ede880e5bd156b22a15330c38c3b4d2ad53450ac",
@@ -68,7 +68,7 @@
   "2026-12-13"
  ],
  "marketing-classes.html": [
-  "2d4818c0b26316c8151de0565d8bc6430aedd172",
+  "bab4022a8968650ec72a7f7262ec71ce70880c17",
   "2026-12-15"
  ],
  "marketing-services.html": [
@@ -76,7 +76,7 @@
   "2026-12-13"
  ],
  "membership.html": [
-  "1883381f69ed26388f1aa2fc73c132061f3ac3b7",
+  "4be25a6fd23df0e6b773ea1f335b4af33284b9e4",
   "2026-12-15"
  ],
  "ms/scan-buddy.html": [
@@ -124,15 +124,15 @@
   "2026-12-15"
  ],
  "sg.html": [
-  "fb1d9cc32b6a65cb930a4f51167f5bde7e4dab16",
+  "4d938f5c8bcefd33b4e26d104346f79067d981cb",
   "2026-12-15"
  ],
  "sg/ai-classes.html": [
-  "a0156e876ffa9eade4ffd2e7653c2e907a905f30",
+  "5a8515269fbd0d6dc56736a29180f1894576c6f0",
   "2026-12-15"
  ],
  "sg/membership.html": [
-  "9bc4dd5811a61a5d433972956680b80eee1f5445",
+  "09710b5369ff9d4243d33b884ade3a968e6da223",
   "2026-12-15"
  ],
  "sg/scan-buddy.html": [
@@ -144,7 +144,7 @@
   "2026-12-06"
  ],
  "terms.html": [
-  "12334665c95a47136a6bebc854b321457ab067c7",
+  "f9f8139bc9b6c2a6501eacd5d34d2f930d8fede2",
   "2026-12-15"
  ],
  "tools/google-review-qr.html": [
@@ -152,11 +152,11 @@
   "2026-12-15"
  ],
  "webinar.html": [
-  "ea628b4274b8cdecfd32c9bd262884061e702ea4",
+  "a03374031d57b7ce157570e9a5b2be8484ec24c1",
   "2026-12-15"
  ],
  "zh/ai-classes.html": [
-  "1cc51042a8aa9b96033115b46e88321ae9b60012",
+  "42f54adaf4e1db6d6dbf2d4fa2470258c4f8b560",
   "2026-12-15"
  ],
  "zh/ai-tools.html": [
@@ -176,8 +176,8 @@
   "2026-12-13"
  ],
  "zh/insights/ai-course-singapore.html": [
-  "42a0748a63a93875c88935db0b36c5c7e37ead99",
-  "2026-12-13"
+  "4331985db45ccb45df5ae7732b46fc91d09d5f52",
+  "2026-12-15"
  ],
  "zh/insights/chatgpt-vs-gemini-vs-claude.html": [
   "0762a5d3704f40147461733a858fa15b5655f3c3",
@@ -224,7 +224,7 @@
   "2026-12-13"
  ],
  "zh/marketing-classes.html": [
-  "5cc945d0dafef48d7a95cec8c3b9039aa5820102",
+  "77b3c9d08e231193928e358b908193c00171dfa7",
   "2026-12-15"
  ],
  "zh/marketing-services.html": [
@@ -232,7 +232,7 @@
   "2026-12-13"
  ],
  "zh/membership.html": [
-  "606aa1201d5c575c47ebcb84038d46d95d644d59",
+  "afdf166c1d50c9729340d7d162a3db506fde953c",
   "2026-12-15"
  ],
  "zh/portfolio.html": [
@@ -272,15 +272,15 @@
   "2026-12-15"
  ],
  "zh/sg.html": [
-  "850a46802c8b10911d53b6cadfb04998c88707b7",
+  "c20571cb0122a9e4f71fb6b8baba7137f5d0f83a",
   "2026-12-15"
  ],
  "zh/sg/ai-classes.html": [
-  "89306242a4a9c2ba93b714a6c425cef9c6e2291b",
+  "c8068d260041ac381371ee58e2c0380ec659b94a",
   "2026-12-15"
  ],
  "zh/sg/membership.html": [
-  "7aaef453791f87f0234ff2cae0ad88d332264cb9",
+  "d4c045d5616c5dc6271ff94b604c16d2144827de",
   "2026-12-15"
  ],
  "zh/sg/scan-buddy.html": [
@@ -292,7 +292,7 @@
   "2026-12-06"
  ],
  "zh/terms.html": [
-  "475133a29bc699d376ba94e67ba73950654d9eac",
+  "06a0a422cec18e38820fe4137d87438a1b584426",
   "2026-12-15"
  ],
  "zh/tools/google-review-qr.html": [
@@ -300,7 +300,7 @@
   "2026-12-15"
  ],
  "zh/webinar.html": [
-  "4d2a60d92295661a8a3e0a038135778cae2ca9db",
+  "c066f1c3525c1d589f4ea3c59de7b1c88b2043bb",
   "2026-12-15"
  ]
 }

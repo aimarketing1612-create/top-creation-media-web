@@ -68,6 +68,8 @@ TERMS = [
     ('refunds', Z('Payment policy', '付款说明'), [
         Z('Once your invite code has been sent or your first class has started, payments are final, including any unused time in a month or year.',
           '邀请码发出或第一堂课开始后，付款即为最终，包括当月或当年尚未使用的时间。'),
+        Z('In-person classes (the Masterclass, in Malaysia and in Singapore): the 90-day full refund under “Class schedule” below also applies.',
+          '线下课（马来西亚和新加坡的大师班）：下面「上课安排」中的 90 天全额退款同样适用。'),
         Z('If we charged you twice or charged the wrong amount by mistake, we will refund the extra amount in full.',
           '如果因我们的错误重复扣款或扣错金额，我们会全额退还多扣的部分。'),
         Z('Nothing in these terms takes away any right you have under Malaysian consumer law.',
@@ -90,6 +92,9 @@ TERMS = [
           '此保证以额外上课或辅导的方式提供。出席与练习记录以我们的上课记录为准。'),
     ]),
     ('classes', Z('Class schedule', '上课安排'), [
+        Z('In-person classes (the Masterclass, in Malaysia and in Singapore) are paid first: your payment holds your seat, and a class opens once it has 20 paid students. We then confirm the dates and venue with your class.',
+          '线下课（马来西亚和新加坡的大师班）是先付款：付款即为你保留位子，一班满 20 位已付款学员就开班，届时我们和你这一班确认上课日期与地点。'),
+        Z(CLASS_POLICY_EN, CLASS_POLICY_ZH),
         Z('We set the class dates and venue and tell you in advance. If we must move a class, we give you a new date.',
           '上课日期和地点由我们安排并提前通知。如需改期，我们会提供新的日期。'),
         Z('If you miss a class, you can catch up with the replay or a later class when seats are available. Missed classes are not refunded.',
