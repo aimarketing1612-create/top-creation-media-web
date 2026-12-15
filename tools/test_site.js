@@ -251,7 +251,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const slots = name => { const o = {}, at = v2.indexOf(name + ' = {'); for (const m of v2.slice(at, v2.indexOf('}', at)).matchAll(/'(\w+)':\s*(?:'([^']*)'|PENDING)/g)) o[m[1]] = m[2] || ''; return o; };
   Object.assign(PAY_SG, slots('PAY_SG'));
   const PAY_MY = slots('PAY');
-  check(Object.keys(PAY_SG).join() === 'sb_m,sb_y,acad_m,acad_y,mc' && Object.keys(PAY_MY).join() === 'sb_m,sb_y,acad_m,acad_y,mc', `payment slots are "${Object.keys(PAY_MY).join()}" and "${Object.keys(PAY_SG).join()}"`);
+  check(Object.keys(PAY_SG).join() === 'sb_m,sb_h,sb_y,acad_m,acad_y,mc' && Object.keys(PAY_MY).join() === 'sb_m,sb_h,sb_y,acad_m,acad_y,mc', `payment slots are "${Object.keys(PAY_MY).join()}" and "${Object.keys(PAY_SG).join()}"`);
   check(!/STRIPE_LINK_PENDING/.test(fs.readdirSync(root).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('')), 'a page carries the STRIPE_LINK_PENDING placeholder as a link');
   const myLinks = [...v2.slice(v2.indexOf('PAY = {'), v2.indexOf('}', v2.indexOf('PAY = {'))).matchAll(/'(https:[^']+)'/g)].map(m => m[1]);
   const RM = /(^|[^A-Za-z])RM(?![A-Za-z])|MYR|ringgit|Ringgit|马币|令吉|Launch price|launch price|开业价/;
@@ -331,7 +331,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(await page.getAttribute('.region a[aria-current]', 'data-edition') === 'my', `${p} region switch does not mark Malaysia`);
   }
   // plan buttons: Stripe link when the slot is filled, otherwise a WhatsApp message that names the S$ plan
-  for (const [p, sel, keys] of [['/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc']], ['/sg/scan-buddy', '#plans .plan .btn', ['sb_m', 'sb_y']], ['/sg/ai-classes', '.sgx-live-pay .btn', ['mc']], ['/sg/ai-classes', '#ways .plan > .btn', ['acad_m', 'acad_y', 'mc']], ['/zh/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc']]]) {
+  for (const [p, sel, keys] of [['/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc']], ['/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/zh/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/sg/ai-classes', '.sgx-live-pay .btn', ['mc']], ['/sg/ai-classes', '#ways .plan > .btn', ['acad_m', 'acad_y', 'mc']], ['/zh/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc']]]) {
     await page.goto(BASE + p);
     const btns = await page.$$eval(sel, as => as.map(a => a.href));
     check(btns.length === keys.length, `${p} has ${btns.length} plan buttons, expected ${keys.length}`);

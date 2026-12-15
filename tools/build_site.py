@@ -2035,7 +2035,7 @@ Visitors in Singapore use the pages under {SITE}sg, where every price is in Sing
 - AI Academy Monthly (Singapore): S${SG.acad['m']} a month. Each successfully paid month unlocks the next stage of courses (months 1 to {SG.acad['stages']}); from month {SG.acad['stages'] + 1}, every course is open. Monthly live class and free previews. Scan Buddy is not included. Cancel anytime.
 - AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']} against 12 monthly payments). Every course from day one, new courses included, the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is S${SGS['yf']} a year).
 - Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {SG.mc['months']} months, and {SG.mc['months']} months of Scan Buddy. The venue and the dates are shared on WhatsApp and confirmed with the student before payment; no venue or timetable is published.
-- Scan Buddy (Singapore): S${SGS['m']} a month, or S${SGS['yf']} a year (about S${SGS['per']} a month). Also included in AI Academy Yearly and the Masterclass. Cancel anytime.
+- Scan Buddy (Singapore): S${SGS['m']} a month; S${SGS['hf']} every 6 months (about S${SGS['hper']} a month, normally S${SGS['hfull']}, save S${SGS['hsave']}; comes with the members' WhatsApp Community and 2 free table QR stands); or S${SGS['yf']} a year (about S${SGS['yper']} a month, normally S${SGS['full']}, save S${SGS['save']}; comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training). Singapore has no shop video shoot or video promotion. Also included in AI Academy Yearly and the Masterclass. Cancel anytime.
 - Payment is in Singapore dollars. Contact for Singapore: WhatsApp +{PHONE}.
 - The learning promise (free retake or one-to-one coaching) belongs to the Masterclass, in Malaysia and in Singapore.
 - Scan Buddy sign-up for shops in Singapore needs only the business name; no registration number or document is asked for.
@@ -2136,6 +2136,7 @@ SB_CLAIM = 'https://scan.topcreationmedia.com/stripe/claim?session_id='
 # Plan keys returned by Scan Buddy's /stripe/claim, shown above the code.
 TY_PLANS = json.dumps({
     'sb_monthly': ['Scan Buddy monthly', 'Scan Buddy 月付'],
+    'sb_half': ['Scan Buddy 6 months', 'Scan Buddy 半年'],
     'sb_yearly': ['Scan Buddy yearly', 'Scan Buddy 年付'],
     'acad_monthly': ['AI Academy Monthly', 'AI 学院月付'],
     'acad_yearly': ['AI Academy Yearly', 'AI 学院年付'],
@@ -2407,7 +2408,7 @@ def mark_sb_pay():
     Every Stripe payment link also gets data-cur (MYR or SGD): site.js remembers the currency of the link a
     visitor taps, and the thank-you page reports the purchase in that currency (Stripe does not tell it)."""
     import glob, re as _re
-    sb = {u for u in (PAY.get('sb_m'), PAY.get('sb_y'), PAY_SG.get('sb_m'), PAY_SG.get('sb_y')) if u}
+    sb = {u for u in (PAY.get('sb_m'), PAY.get('sb_h'), PAY.get('sb_y'), PAY_SG.get('sb_m'), PAY_SG.get('sb_h'), PAY_SG.get('sb_y')) if u}
     cur = {u: 'MYR' for u in PAY.values() if u}
     cur.update({u: 'SGD' for u in PAY_SG.values() if u})
     n = 0

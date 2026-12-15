@@ -45,7 +45,7 @@ TERMS = [
     ('singapore', Z('Singapore pricing (paid in SGD)', '新加坡价格（以新币付款）'), [
         Z(f'These prices are for customers in Singapore, are shown on our Singapore pages (topcreationmedia.com/sg) and are paid in Singapore dollars (SGD).',
           f'以下价格适用于新加坡的客户，显示在我们的新加坡版页面（topcreationmedia.com/sg），并以新加坡元（SGD）付款。')] + _terms_acad(SG) + [
-        Z(f'Scan Buddy: S${SG.sb["m"]} a month, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，或每年 S${SG.sb["yf"]}。'),
+        Z(f'Scan Buddy: S${SG.sb["m"]} a month, S${SG.sb["hf"]} every 6 months, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，每 6 个月 S${SG.sb["hf"]}，或每年 S${SG.sb["yf"]}。'),
         Z('Everything else in these terms applies in the same way to customers in Singapore.', '本条款的其他内容，同样适用于新加坡的客户。'),
     ]),
     ('payment', Z('Payment and access', '付款与开通'), [

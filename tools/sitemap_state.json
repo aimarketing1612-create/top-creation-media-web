@@ -4,7 +4,7 @@
   "2026-12-15"
  ],
  "ai-tools.html": [
-  "97f3103710b1cdc37a076db60a768b0dfe352634",
+  "7d207420f06f83490eefd22a7bfa93be0da92c8a",
   "2026-12-15"
  ],
  "ai-video.html": [
@@ -80,7 +80,7 @@
   "2026-12-15"
  ],
  "ms/scan-buddy.html": [
-  "943fcaec4011e94515910c42ebe2556e1b5b5830",
+  "4f8f3310807990f4a7971f65b0efb038796639b9",
   "2026-12-15"
  ],
  "ms/scan-buddy/reseller.html": [
@@ -96,11 +96,11 @@
   "2026-12-13"
  ],
  "scan-buddy.html": [
-  "39b9aa15cfb98f6b3e3ac1152ebdb0fb0a0be120",
+  "98a477b94c715a0de0f5be703385341ade868aeb",
   "2026-12-15"
  ],
  "scan-buddy/car-wash.html": [
-  "4e80ec2bc1f94ea92ca3fa556b18821da6567ab3",
+  "6ca0dd4ca1f51ec4524801f2bd7764ea3ce7433f",
   "2026-12-15"
  ],
  "scan-buddy/reseller.html": [
@@ -108,24 +108,24 @@
   "2026-12-15"
  ],
  "scan-buddy/restaurant.html": [
-  "02a9cdcd3ed7e0708b5d4acdb50be6a5ec25f0b9",
+  "d95a02e307a14cfb8708c419c92bbba4298c082c",
   "2026-12-15"
  ],
  "scan-buddy/retail.html": [
-  "6ac8cfe5e46caaab55a0bad2b46588b0902cdd52",
+  "40f1b6ba7b762ef21a4da53be08dc7260781f116",
   "2026-12-15"
  ],
  "scan-buddy/salon.html": [
-  "30f6c5204e3e93ab7545b9deebc3ebfdde23853b",
+  "2b76c3f08dd36e716c8cb733f8906e6e36cd767b",
   "2026-12-15"
  ],
  "scan-buddy/spa.html": [
-  "4a2937f9f6eadc15b2a1bc1b6f13d6ac91efcd1c",
+  "39fcf0f49eb71cf8fe1f7c8d11924f2661ccde57",
   "2026-12-15"
  ],
  "sg.html": [
-  "6042a36fc86d8796f0fe6717bb0064f3cd070762",
-  "2026-12-12"
+  "2f7c879bc07657b6166357d0bc11b180cbd2a45f",
+  "2026-12-15"
  ],
  "sg/ai-classes.html": [
   "19b01e40cddb650000e7e2a0250d61ebb3ef1e96",
@@ -136,7 +136,7 @@
   "2026-12-15"
  ],
  "sg/scan-buddy.html": [
-  "8a9189614b23556d3b3bb56409beb08c8d2a1148",
+  "8132e790eaa82651aa0d71b26455d3d286677758",
   "2026-12-15"
  ],
  "sg/scan-buddy/reseller.html": [
@@ -144,7 +144,7 @@
   "2026-12-06"
  ],
  "terms.html": [
-  "e76346c919919d13ebdf145bf7f1fdfa50987e67",
+  "eda7f97f126e3ba7c6b405aaafabdb124ec21985",
   "2026-12-15"
  ],
  "tools/google-review-qr.html": [
@@ -160,7 +160,7 @@
   "2026-12-15"
  ],
  "zh/ai-tools.html": [
-  "4da2b843287aa1591074cdcb9c729ba8c620ac3a",
+  "e9d0cf372a23e517a2aeee4eccd621f79e78924c",
   "2026-12-15"
  ],
  "zh/ai-video.html": [
@@ -244,11 +244,11 @@
   "2026-12-13"
  ],
  "zh/scan-buddy.html": [
-  "49758952e6c88c09b5d89955d7d69fec85a8f681",
+  "bbec68e70884e206c7380a6e2debbe58c48dddb8",
   "2026-12-15"
  ],
  "zh/scan-buddy/car-wash.html": [
-  "f5db0448bb53e4c8b94d7223974361aaadbb99a7",
+  "71f99808c45e47c9d4c088b095cc83007d51380b",
   "2026-12-15"
  ],
  "zh/scan-buddy/reseller.html": [
@@ -256,24 +256,24 @@
   "2026-12-15"
  ],
  "zh/scan-buddy/restaurant.html": [
-  "22f05d2c2c3f7bd0c122ac794f6d3bd30f09f80f",
+  "90d64a1eb7a337fee727cd0240aac9ce58aceb3f",
   "2026-12-15"
  ],
  "zh/scan-buddy/retail.html": [
-  "5cbaa6b8c6a05db253adf14e5515d809c1af5f91",
+  "3833da0d5395c2eef93120b5ce4c34c69190ce7d",
   "2026-12-15"
  ],
  "zh/scan-buddy/salon.html": [
-  "bdc6844da556fedeb334266faa5bed60adfe1958",
+  "bd231897f8ee15c9545ebb2925786e47b48be3b3",
   "2026-12-15"
  ],
  "zh/scan-buddy/spa.html": [
-  "237808b3e0bd157ef2b29653d290223ef66861a5",
+  "03d51c7bb28d405b7b20e68881a290e67cea26ee",
   "2026-12-15"
  ],
  "zh/sg.html": [
-  "fceff6ee500bb5073bcd818413fa85a7a0abc857",
-  "2026-12-12"
+  "43c832eda0712916994856f2b25dfc92e28fce59",
+  "2026-12-15"
  ],
  "zh/sg/ai-classes.html": [
   "82486c6b89ffac33f6eed84b2a79fed010aedb1a",
@@ -284,7 +284,7 @@
   "2026-12-15"
  ],
  "zh/sg/scan-buddy.html": [
-  "459b4a64d4650ddfc8515f6de7f2bf85f97c7ea1",
+  "1d32642c91d8dee16aa0d9b56d68a16dacfdccfd",
   "2026-12-15"
  ],
  "zh/sg/scan-buddy/reseller.html": [
@@ -292,7 +292,7 @@
   "2026-12-06"
  ],
  "zh/terms.html": [
-  "41f8b91893a9df582ea056ee1acfcc7730c5c0f2",
+  "7d69cef5bdc89c7bc90bcf77f060e14c1e02ef42",
   "2026-12-15"
  ],
  "zh/tools/google-review-qr.html": [
