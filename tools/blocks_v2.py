@@ -20,7 +20,7 @@ from insights import T as Z
 _A_M, _A_Y = 250, 2500
 ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', full=f'{_A_M * 12:,}', save=_A_M * 12 - _A_Y, per=round(_A_Y / 12), stages=6)
 MC = dict(price='1,500', months=6, classes=2, hours=3)
-SB = dict(m=99, y=899, yf='899', full='1,188', save=289, pct=24, launch=100,   # yearly RM899 (was RM888 launch price)
+SB = dict(m=99, y=899, yf='899', full='1,188', save=289, pct=24, launch=100,   # yearly RM899 (was RM888); launch is no longer shown
           h=499, hf='499', hfull='594', hsave=95, hpct=16, hper=83, yper=75)       # 6 months RM499; per-month figures, rounded
 SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan Buddy merchant sign-up
 # Stripe Payment Links. While a value is empty or PENDING, that plan's button opens WhatsApp instead.
@@ -29,8 +29,8 @@ SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan
 #   AI Academy Monthly (no Scan Buddy): https://www.topcreationmedia.com/thank-you?plan=acad_m&session_id={CHECKOUT_SESSION_ID}
 #   so the thank-you page does not look for a Scan Buddy account.
 PENDING = 'STRIPE_LINK_PENDING'   # >>> replace each PENDING below with the real Stripe Payment Link <<<
-PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month (launch price)
-       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy RM888 / year (launch price)
+PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month
+       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy yearly. TODO(owner): this Stripe link still charges RM888; create an RM899 link and paste it here
        'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
        'acad_y': 'https://buy.stripe.com/8x25kEg5OehY9jZbbiabK0j',   # AI Academy Yearly RM2,500 / year (price_1Ulya4J0GzGgth7b8p0JOIvv)
        'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l'}       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
@@ -41,7 +41,7 @@ ACAD_NAME_M, ACAD_NAME_Y, MC_NAME = Z('AI Academy Monthly', 'AI 学院月付'), 
 SB_M = f"Hi, I'd like to subscribe to Scan Buddy, monthly plan (RM{SB['m']}/month)."
 SB_Y = f"Hi, I'd like to subscribe to Scan Buddy, yearly plan (RM{SB['yf']}/year)."
 SB_H = f"Hi, I'd like to subscribe to Scan Buddy, 6-month plan (RM{SB['hf']} for 6 months)."
-for _en, _zh in [(SB_M, f"你好，我想订阅 Scan Buddy 月付配套（每月 RM{SB['m']}）。"), (SB_Y, f"你好，我想订阅 Scan Buddy 年付配套（每年 RM{SB['yf']}）。")]:
+for _en, _zh in [(SB_M, f"你好，我想订阅 Scan Buddy 月付配套（每月 RM{SB['m']}）。"), (SB_H, f"你好，我想订阅 Scan Buddy 半年配套（每 6 个月 RM{SB['hf']}）。"), (f"RM{SB['hfull']}", f"RM{SB['hfull']}"), (SB_Y, f"你好，我想订阅 Scan Buddy 年付配套（每年 RM{SB['yf']}）。")]:
     Z(_en, _zh)
 
 
@@ -386,7 +386,7 @@ STAR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria
 
 
 def plan_eq(cur, per, unit, approx=False):
-    """The yearly price worked out per month, set next to the yearly price ("RM888/year = RM74/month"), its number
+    """The yearly price worked out per month, set next to the yearly price ("S$488/year ≈ S$41/month"), its number
     in the bright gradient so the per-month price stands out."""
     return (f'<span class="plan-eq"><span class="plan-eq-sign">{"≈" if approx else "="}</span><span class="plan-cur">{cur}</span>'
             f'<b>{per}</b><span class="plan-unit">{esc(unit)}</span></span>')

@@ -3531,3 +3531,119 @@ html[lang^="zh"] .sbq-btn{font-size:19px;letter-spacing:.02em}
 .plans-3 .plan-rib,html[lang^="zh"] .plans-3 .plan-rib{top:-24px;padding:11px 28px;font-size:21px;gap:9px;letter-spacing:.02em;box-shadow:0 12px 30px -8px rgba(255,176,40,.95),0 0 26px rgba(255,197,51,.45),inset 0 1px 0 rgba(255,255,255,.6)}
 .plans-3 .plan-rib svg{width:20px;height:20px}
 @media (max-width:420px){.plans-3 .plan-rib,html[lang^="zh"] .plans-3 .plan-rib{font-size:18px;padding:9px 22px}}
+
+/* ---------- Scan Buddy reseller programme page (rsx-*): clear "what you sell / what you earn / how to start" layout.
+   Earnings are offers, so every earning highlight has the gold outline. ---------- */
+.rsx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.rsx-btn .rsx-wa{flex:none;width:22px;height:22px}
+.rsx-hero .lede{max-width:44ch}
+.rsx-hero .rsl-chips{margin-top:22px}
+.rsx-earn{position:relative;width:100%;max-width:470px;padding:26px;border-radius:28px;border:1.5px solid rgba(255,214,107,.78);background:radial-gradient(120% 70% at 0% 0%,rgba(255,200,70,.2),transparent 62%),linear-gradient(165deg,rgba(157,123,255,.2),rgba(34,211,238,.06) 70%),#1F1647;box-shadow:0 0 0 1px rgba(255,214,107,.12),0 24px 60px -24px rgba(255,180,50,.55),0 0 46px -14px rgba(157,123,255,.6)}
+.rsx-earn-k{display:inline-block;margin:0 0 6px;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);color:#2B1500;font-size:14px;font-weight:800;letter-spacing:.02em}
+.rsx-earn-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rsx-earn-from,.rsx-earn-to{display:grid;gap:3px;min-width:0}
+.rsx-earn-from span,.rsx-earn-to span{font-size:14px;font-weight:600;line-height:1.35;color:var(--ink-3)}
+.rsx-earn-from b{font-family:'Outfit',var(--font);font-size:24px;line-height:1.1;font-weight:700;color:#fff}
+.rsx-earn-arrow{font-size:22px;font-weight:800;color:#FFD66B}
+.rsx-earn-to{padding:12px 14px;border-radius:16px;background:rgba(255,197,51,.1);border:1px solid rgba(255,214,107,.4)}
+.rsx-earn-to span{color:#FFE7A6}
+.rsx-earn-to strong{font-family:'Outfit',var(--font);font-size:clamp(30px,3vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.01em;color:#FFD45C;text-shadow:0 0 22px rgba(255,190,60,.45)}
+.rsx-earn-to small{font-size:13px;font-weight:600;line-height:1.3;color:var(--ink-3)}
+.rsx-earn-foot{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.rsx-earn-foot li{position:relative;padding-left:22px;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink-2)}
+.rsx-earn-foot li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:10px;border-radius:50%;background:#FFD66B;box-shadow:0 0 10px rgba(255,200,80,.7)}
+
+.rsx-sell{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rsx-sell-card{padding:26px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.rsx-sell-card h3{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.rsx-sell-card p{margin:0;font-size:17.5px;line-height:1.55;font-weight:600;color:var(--ink)}
+.rsx-prices{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rsx-prices li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px dashed var(--line);font-size:16.5px;color:var(--ink-2)}
+.rsx-prices li:last-child{padding-bottom:0;border-bottom:0}
+.rsx-prices b{font-family:'Outfit',var(--font);font-size:22px;font-weight:700;color:#fff}
+.rsx-more{margin:22px 0 0;text-align:center}
+.rsx-more a,.rsx-cta-terms a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:700;color:var(--purple-d);text-decoration:underline;text-underline-offset:4px}
+
+.rsx-earn-wrap{max-width:1040px}
+.rsx-rates{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.rsx-rate-box{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:24px;border:1.5px solid rgba(255,214,107,.7);background:radial-gradient(120% 80% at 0% 0%,rgba(255,200,70,.14),transparent 60%),var(--card);box-shadow:0 20px 50px -28px rgba(255,180,50,.6)}
+.rsx-rate-k{display:grid;gap:4px;margin:0}
+.rsx-rate-k b{font-size:19px;font-weight:800;line-height:1.3;color:#fff}
+.rsx-rate-k span{font-size:15px;line-height:1.45;color:var(--ink-3)}
+.rsx-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:auto 0 0;padding:0;list-style:none}
+.rsx-tier{display:grid;gap:6px;justify-items:center;padding:20px 8px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid var(--line);text-align:center}
+.rsx-tier strong,.rsx-renew-n strong{font-family:'Outfit',var(--font);font-size:clamp(40px,5.2vw,64px);line-height:1;font-weight:800;letter-spacing:-.02em;color:#FFD45C;text-shadow:0 0 26px rgba(255,190,60,.4)}
+.rsx-tier span{font-size:15px;font-weight:700;line-height:1.3;color:var(--ink-2)}
+.rsx-tier-top{background:rgba(255,197,51,.1);border-color:rgba(255,214,107,.45)}
+.rsx-renew{background:radial-gradient(110% 90% at 100% 0%,rgba(34,211,238,.18),transparent 65%),radial-gradient(120% 80% at 0% 0%,rgba(255,200,70,.14),transparent 60%),var(--card)}
+.rsx-renew-n{display:grid;place-items:center;flex:1;min-height:96px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid var(--line)}
+
+.rsx-ex{margin-top:18px;padding:clamp(22px,3vw,36px);border-radius:26px;border:1.5px solid rgba(255,214,107,.75);background:radial-gradient(120% 70% at 0% 0%,rgba(255,200,70,.2),transparent 62%),linear-gradient(180deg,rgba(157,123,255,.12),rgba(255,255,255,.02)),var(--card);box-shadow:0 24px 60px -30px rgba(255,180,50,.6)}
+.rsx-ex-k{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFC531;color:#1A1230;font-size:14px;font-weight:800;letter-spacing:.03em}
+.rsx-ex-h{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.rsx-ex-eq{margin:8px 0 0;font-family:'Outfit',var(--font);font-size:19px;font-weight:600;color:var(--ink-2)}
+.rsx-ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.rsx-ex-card{display:grid;gap:6px;align-content:start;padding:22px;border-radius:20px;background:rgba(0,0,0,.26);border:1px solid rgba(255,214,107,.3)}
+.rsx-ex-tag{justify-self:start;padding:5px 12px;border-radius:999px;background:var(--btn);font-size:13.5px;font-weight:800;color:#fff}
+.rsx-ex-sum{margin-top:6px;font-family:'Outfit',var(--font);font-size:17px;font-weight:600;color:var(--ink-3)}
+.rsx-ex-total{font-family:'Outfit',var(--font);font-size:clamp(38px,5vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#FFD45C;text-shadow:0 0 26px rgba(255,190,60,.4)}
+.rsx-ex-d{font-size:16px;font-weight:600;line-height:1.45;color:var(--ink-2)}
+.rsx-ex-note{margin:18px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-3)}
+.rsx-fine{margin-top:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.rsx-fine summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 22px;cursor:pointer;list-style:none;font-size:16.5px;font-weight:700;color:var(--ink)}
+.rsx-fine summary::-webkit-details-marker{display:none}
+.rsx-fine summary::after{content:"+";flex:none;font-size:24px;font-weight:500;line-height:1;color:var(--purple-d)}
+.rsx-fine[open] summary::after{content:"−"}
+.rsx-fine .ticks{margin:0;padding:0 22px 22px}
+.rsx-fine .ticks li{font-size:15.5px;color:var(--ink-2)}
+
+.rsx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:none}
+.rsx-step{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.rsx-step-n{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--btn);font-family:'Outfit',var(--font);font-size:20px;font-weight:800;color:#fff;box-shadow:0 0 20px -4px rgba(124,77,255,.8)}
+.rsx-step h3{margin:0 0 6px;font-size:19px;font-weight:800;line-height:1.3;color:#fff}
+.rsx-step p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.rsx-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.rsx-who-card{display:grid;gap:8px;align-content:start;padding:24px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.rsx-ico{width:48px;height:48px;padding:11px;border-radius:14px;background:linear-gradient(135deg,rgba(180,85,255,.28),rgba(53,196,240,.2));border:1px solid rgba(196,177,255,.35);color:#E4F8FF}
+.rsx-who-card h3{margin:6px 0 0;font-size:18px;font-weight:800;line-height:1.3;color:#fff}
+.rsx-who-card p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.rsx-cta-terms{margin:14px 0 0}
+.rsx-cta-terms a{font-size:15px;color:var(--ink-2)}
+html[lang^="zh"] :is(.rsx-sell-card h3,.rsx-earn-k,.rsx-ex-k,.rsx-ex-tag){letter-spacing:.04em;font-size:14.5px}
+html[lang^="zh"] :is(.rsx-step p,.rsx-who-card p,.rsx-sell-card p,.rsx-ex-note){line-height:1.7}
+@media (max-width:980px){
+  .rsx-steps,.rsx-who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rsx-earn{margin:0 auto}
+}
+@media (max-width:760px){
+  .rsx-sell,.rsx-rates{grid-template-columns:minmax(0,1fr)}
+  .rsx-tile{padding-top:64px;padding-bottom:64px}
+  .rsx-tile .sec-head{margin-bottom:28px}
+  .rsx-renew{flex-direction:row;align-items:center;justify-content:space-between}
+  .rsx-renew-n{flex:none;min-height:0;padding:14px 18px}
+  .rsx-hero .btn-row .btn{width:100%}
+}
+@media (max-width:560px){
+  .rsx-steps,.rsx-who,.rsx-ex-grid{grid-template-columns:minmax(0,1fr)}
+  .rsx-step{flex-direction:row;align-items:flex-start;padding:20px}
+  .rsx-who-card{grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:18px 20px}
+  .rsx-who-card .rsx-ico{grid-row:1/3;align-self:center}
+  .rsx-who-card h3{margin:0}
+  .rsx-earn{padding:20px 18px;border-radius:24px}
+  .rsx-earn-row{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}
+  .rsx-earn-arrow{display:none}
+  .rsx-earn-from{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .rsx-earn-from span{font-size:15px}
+  .rsx-earn-from b{font-size:21px}
+  .rsx-earn-to{grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:12px;padding:12px 14px}
+  .rsx-earn-to span{font-size:16px;font-weight:700}
+  .rsx-earn-to strong{justify-self:end;font-size:34px}
+  .rsx-earn-to small{grid-column:1/-1;justify-self:end}
+  .rsx-rate-box{padding:20px 16px}
+  .rsx-tiers{gap:8px}
+  .rsx-tier{padding:16px 4px}
+  .rsx-tier span{font-size:13.5px}
+  .rsx-ex-card{padding:18px}
+  .cta .rsx-btn{width:100%;max-width:420px;padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){.rsx-earn,.rsx-ex,.rsx-rate-box{transition:none;animation:none}}
