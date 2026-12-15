@@ -39,13 +39,15 @@ def _rt(lang):
 
 
 def _rmoney(rg, n):
-    return f'{rg.cur}{n:,}'
+    """RM1,798 or RM1,348.50: cents only when the amount has them."""
+    return f'{rg.cur}{n:,.2f}' if n != int(n) else f'{rg.cur}{int(n):,}'
 
 
 def rsl_numbers(rg):
+    """Worked example: yearly price, total paid by the example shops, year 1 commission, renewal commission a year."""
     price = rg.sb['y']
     total = RSL_EXAMPLE_SHOPS * price
-    return price, total, total * RSL_TIERS[0][1] // 100, total * RSL_RENEW // 100
+    return price, total, total * RSL_TIERS[0][1] / 100, total * RSL_RENEW / 100
 
 
 def rsl_apply_msg(lang, rg):
@@ -263,20 +265,44 @@ def _rsl_langs(lang, rg):
             f'<a href="/ms/{RSL_SLUG}" hreflang="ms" lang="ms">BM</a></nav>')
 
 
-def _rsl_dash(t, rg):
-    """Illustration of the reseller dashboard (the numbers of the worked example)."""
-    _, _, y1, _ = rsl_numbers(rg)
-    n, goal = RSL_EXAMPLE_SHOPS, 50
-    return f'''<div class="rsl-dash" aria-hidden="true">
-            <div class="rsl-dash-top"><b>{esc(t('Your reseller dashboard', '你的代理后台', 'Papan pemuka penjual semula anda'))}</b><span class="rsl-code">{esc(_rz(RSL_CODE, RSL_CODE))}</span></div>
-            <div class="rsl-dash-rate"><strong>{RSL_TIERS[0][1]}%</strong><span>{esc(t("in each shop's first 12 months", '每家商家的头 12 个月', 'dalam 12 bulan pertama setiap kedai'))}</span></div>
-            <div class="rsl-bar"><i style="width:{n * 100 // goal}%"></i></div>
-            <div class="rsl-dash-row"><span>{esc(t(f'{n} / {goal} active shops', f'{n} / {goal} 家有效商家', f'{n} / {goal} kedai aktif'))}</span><span>{esc(t(f'{goal - n} more for {RSL_TIERS[1][1]}%', f'再 {goal - n} 家升到 {RSL_TIERS[1][1]}%', f'{goal - n} lagi untuk {RSL_TIERS[1][1]}%'))}</span></div>
-            <div class="rsl-dash-grid">
-              <div><small>{esc(t('Earned this month', '本月佣金', 'Diperoleh bulan ini'))}</small><b>{esc(_rz(_rmoney(rg, y1), _rmoney(rg, y1)))}</b></div>
-              <div><small>{esc(t('Renewals after 12 months', '12 个月后续费', 'Pembaharuan selepas 12 bulan'))}</small><b>{RSL_RENEW}%</b></div>
-            </div>
-            <span class="sbr-illu">{esc(t('Illustration', '示意图', 'Ilustrasi'))}</span>
+RSL_WA_ICO = ('<svg class="rsx-wa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8Z"/>'
+              '<path fill="currentColor" d="M8.7 7.3c-.3 0-.6.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.1 2.9.2.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.100c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.6l-.9-2.200c-.2-.5-.5-.5-.7-.5Z"/></svg>')
+RSL_ICONS = {   # line icons for the "who it suits" cards
+    'mega': '<path d="M4 10v4h3l6 4V6l-6 4H4Z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M7 14v4h2.5"/>',
+    'print': '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',
+    'case': '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2h6v2"/><path d="M3.5 12.5h17"/>',
+    'shop': '<path d="M4 10l1.5-5.500h13L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.500V20h13v-7.5"/><path d="M10 20v-4h4v4"/>',
+}
+
+
+def _rsl_ico(k):
+    return ('<svg class="rsx-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{RSL_ICONS[k]}</svg>')
+
+
+def _rsl_earn(t, rg):
+    """Hero card (gold outline, it is an earning highlight): what one shop's payment earns at the starting rate."""
+    r = RSL_TIERS[0][1]
+    M = lambda n: esc(_rz(_rmoney(rg, n), _rmoney(rg, n)))
+    y, m = rg.sb['y'], rg.sb['m']
+    rows = [
+        (t('A shop pays for 1 year', '商家付 1 年', 'Kedai bayar 1 tahun'), y, y * r / 100, t('you earn', '你赚', 'anda dapat'), ''),
+        (t('A shop pays for 1 month', '商家付 1 个月', 'Kedai bayar 1 bulan'), m, m * r / 100, t('you earn', '你赚', 'anda dapat'),
+         t('each month it pays', '每付一个月', 'setiap bulan ia membayar')),
+    ]
+    rows_html = ''.join(
+        f'<div class="rsx-earn-row"><div class="rsx-earn-from"><span>{esc(a)}</span><b>{M(p)}</b></div>'
+        f'<span class="rsx-earn-arrow" aria-hidden="true">→</span>'
+        f'<div class="rsx-earn-to"><span>{esc(lab)}</span><strong>{M(c)}</strong>{f"<small>{esc(tail)}</small>" if tail else ""}</div></div>'
+        for a, p, c, lab, tail in rows)
+    return f'''<div class="rsx-earn">
+            <p class="rsx-earn-k">{esc(t(f'Your commission: {r}% to start', f'你的佣金：{r}% 起', f'Komisen anda: bermula {r}%'))}</p>
+            {rows_html}
+            <ul class="rsx-earn-foot">
+              <li>{esc(t(f'Up to {RSL_TIERS[-1][1]}% with more shops', f'商家越多，最高 {RSL_TIERS[-1][1]}%', f'Sehingga {RSL_TIERS[-1][1]}% dengan lebih banyak kedai'))}</li>
+              <li>{esc(t(f'{RSL_RENEW}% on every renewal after 12 months', f'12 个月后，每次续费 {RSL_RENEW}%', f'{RSL_RENEW}% setiap pembaharuan selepas 12 bulan'))}</li>
+              <li>{esc(t('Paid the same month', '当月结算', 'Dibayar pada bulan yang sama'))}</li>
+            </ul>
           </div>'''
 
 
@@ -294,26 +320,60 @@ def rsl_body(lang, rg):
         crumbs = f'<a href="/">{esc(Z("Home", "首页"))}</a> / <a href="/scan-buddy">Scan Buddy</a> {esc(_rz("/ Reseller programme", "/ 代理计划"))}'
     logo = '<img class="sbx-logo" src="/assets/sb/brand/scan-buddy-logo-dark.svg" alt="Scan Buddy" width="320" height="80">' if SB_LOGO else ''
     chips = ''.join(f'<li>{esc(x)}</li>' for x in (
-        t('Up to 30% commission', '最高 30% 佣金', 'Komisen sehingga 30%'),
-        t('15% on every renewal, ongoing', '每次续费 15%，持续有', '15% setiap pembaharuan, berterusan'),
+        t('Apply on WhatsApp, TCM reviews', 'WhatsApp 申请，TCM 审核', 'Mohon di WhatsApp, TCM semak'),
+        t('Shops pay TCM directly', '商家直接付款给 TCM', 'Kedai bayar terus kepada TCM'),
         t('Paid the same month', '当月结算', 'Dibayar pada bulan yang sama')))
+    sb_href = '/ms/scan-buddy' if lang == 'ms' else rg.pre + '/scan-buddy'
+    hp = rg.sb.get('h')
+    prices = [(t('1 month', '1 个月', '1 bulan'), rg.sb['m'])] + ([(t('6 months', '6 个月', '6 bulan'), hp)] if hp else []) + [(t('1 year', '1 年', '1 tahun'), rg.sb['y'])]
+    prices_html = ''.join(f'<li><span>{esc(a)}</span><b>{M(n)}</b></li>' for a, n in prices)
+    sell = [
+        (t('What you sell', '你卖什么', 'Apa yang anda jual'),
+         t('Scan Buddy: one QR code that brings a shop Google reviews, followers and a digital stamp card.',
+           'Scan Buddy：一个二维码，帮商家带来 Google 评价、粉丝，还有电子集章卡。',
+           'Scan Buddy: satu kod QR yang membawa ulasan Google, pengikut dan kad setem digital kepada kedai.'), ''),
+        (t('What the shop pays', '商家付多少', 'Berapa kedai bayar'), '', f'<ul class="rsx-prices">{prices_html}</ul>'),
+        (t('What you do', '你要做什么', 'Apa yang anda buat'),
+         t('Introduce it and share your link. The shop pays TCM online, so you never collect money.',
+           '介绍给商家，分享你的链接。商家在网上直接付款给 TCM，你不用收钱。',
+           'Perkenalkan dan kongsi pautan anda. Kedai membayar TCM dalam talian, jadi anda tidak perlu mengutip wang.'), ''),
+    ]
+    sell_html = ''.join(f'<div class="rsx-sell-card" data-rv><h3>{esc(h)}</h3>{f"<p>{esc(d)}</p>" if d else ""}{extra}</div>' for h, d, extra in sell)
     steps = [
+        (t('WhatsApp us to apply', 'WhatsApp 申请', 'WhatsApp kami untuk memohon'),
+         t('Tell us who you are and which shops you know. TCM reviews every application.',
+           '告诉我们你是谁、认识哪些商家。每一份申请都由 TCM 审核。',
+           'Beritahu kami siapa anda dan kedai mana yang anda kenali. TCM menyemak setiap permohonan.')),
         (t('Get your code and link', '拿到代理码和链接', 'Dapatkan kod dan pautan anda'),
-         t(f'Once TCM approves you, you get a reseller code such as {RSL_CODE}, your own link and a dashboard that tracks every shop.',
-           f'TCM 批准后，你会拿到一个代理码（例如 {RSL_CODE}）、专属链接，以及一个追踪每家商家的后台。',
-           f'Selepas TCM meluluskan anda, anda mendapat kod penjual semula seperti {RSL_CODE}, pautan anda sendiri dan papan pemuka yang menjejak setiap kedai.')),
+         t(f'Once approved, you get a reseller code such as {RSL_CODE}, your own link and a dashboard.',
+           f'批准后，你会拿到代理码（例如 {RSL_CODE}）、专属链接和后台。',
+           f'Selepas diluluskan, anda mendapat kod penjual semula seperti {RSL_CODE}, pautan sendiri dan papan pemuka.')),
         (t('Share it with shops', '分享给商家', 'Kongsi dengan kedai'),
          t('Send your link on WhatsApp. The shop subscribes on the Scan Buddy page, or types your code when it registers.',
            '在 WhatsApp 发送你的链接。商家在 Scan Buddy 页面订阅，或在注册时填写你的代理码。',
            'Hantar pautan anda di WhatsApp. Kedai melanggan di halaman Scan Buddy, atau menaip kod anda semasa mendaftar.')),
-        (t('Earn on every payment', '每次付款都有佣金', 'Dapat komisen setiap bayaran'),
-         t('Every Scan Buddy payment from your shops earns commission, paid out in the same month. Your dashboard shows each one.',
-           '你的商家每一次支付 Scan Buddy，你都有佣金，当月结算。每一笔都在后台看得到。',
-           'Setiap bayaran Scan Buddy daripada kedai anda mendapat komisen, dibayar pada bulan yang sama. Papan pemuka anda menunjukkan setiap satu.')),
+        (t('Get paid the same month', '当月拿佣金', 'Dibayar pada bulan yang sama'),
+         t('Every Scan Buddy payment from your shops earns commission. Your dashboard shows each one.',
+           '你的商家每付一次 Scan Buddy，你都有佣金。每一笔都在后台看得到。',
+           'Setiap bayaran Scan Buddy daripada kedai anda mendapat komisen. Papan pemuka anda menunjukkan setiap satu.')),
     ]
-    steps_html = ''.join(f'<div class="col" data-rv><div class="col-n">{i}</div><div class="col-t">{esc(a)}</div><p class="col-d">{esc(b)}</p></div>'
+    steps_html = ''.join(f'<li class="rsx-step" data-rv><span class="rsx-step-n" aria-hidden="true">{i}</span><div><h3>{esc(a)}</h3><p>{esc(b)}</p></div></li>'
                          for i, (a, b) in enumerate(steps, 1))
-    tier_rows = ''.join(f'<tr><th scope="row">{esc(n)}</th><td><b>{r}%</b></td></tr>' for n, r in RSL_TIERS)
+    who = [
+        ('mega', t('Marketing freelancers', '营销自由工作者', 'Pekerja bebas pemasaran'),
+         t('You already help shops get customers.', '你本来就在帮商家找顾客。', 'Anda sudah membantu kedai mendapat pelanggan.')),
+        ('print', t('POS, signage and printing suppliers', 'POS、招牌、印刷供应商', 'Pembekal POS, papan tanda dan percetakan'),
+         t('You visit shops every week.', '你每个星期都在跑商家。', 'Anda melawat kedai setiap minggu.')),
+        ('case', t('Business consultants', '商业顾问', 'Perunding perniagaan'),
+         t('Shop owners already ask you for advice.', '商家老板本来就会问你意见。', 'Pemilik kedai sudah meminta nasihat anda.')),
+        ('shop', t('Shop owners with a wide network', '人脉广的店主', 'Pemilik kedai dengan rangkaian luas'),
+         t('You know many other shop owners.', '你认识很多其他老板。', 'Anda kenal ramai pemilik kedai lain.')),
+    ]
+    who_html = ''.join(f'<li class="rsx-who-card" data-rv>{_rsl_ico(k)}<h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for k, a, b in who)
+    tier_cards = ''.join(
+        f'<li class="rsx-tier{" rsx-tier-top" if i == len(RSL_TIERS) - 1 else ""}"><strong>{r}%</strong><span>{esc(t(f"{n} shops", f"{n} 家商家", f"{n} kedai"))}</span></li>'
+        for i, (n, r) in enumerate(RSL_TIERS))
+    wa_apply = f'{RSL_WA_ICO}<span>{esc(t("Apply on WhatsApp", "WhatsApp 申请做代理", "Mohon di WhatsApp"))}</span>'
     tier_notes = [
         t('An active paying shop is one of your shops with a paid-up Scan Buddy subscription (not cancelled or overdue).',
           '有效付费商家：归属于你、Scan Buddy 订阅已付清（未取消、未逾期）的商家。',
@@ -347,81 +407,97 @@ def rsl_body(lang, rg):
     faq = rsl_faq(t)
     m_price = rg.sb['m']
     m_com = f"{rg.cur}{m_price * RSL_TIERS[0][1] / 100:,.2f}"
-    note = t(f'Example at the {_rmoney(rg, price)} yearly price. Monthly plans earn too: when a shop pays {_rmoney(rg, m_price)} for a month, you earn {m_com} at 20%. Every commission is recorded automatically from the Stripe payment.',
-             f'以年付价 {_rmoney(rg, price)} 为例。月付同样有佣金：商家每付一次月费 {_rmoney(rg, m_price)}，你按 20% 可得 {m_com}。每一笔佣金都由 Stripe 付款自动记录。',
-             f'Contoh pada harga tahunan {_rmoney(rg, price)}. Pelan bulanan juga layak: apabila kedai membayar {_rmoney(rg, m_price)} untuk sebulan, anda dapat {m_com} pada kadar 20%. Setiap komisen direkodkan secara automatik daripada bayaran Stripe.')
-    return f'''    <section class="sbx-hero sbx-hero2 rsl-hero">
+    note = t(f'Example at the {_rmoney(rg, price)} yearly price and the 20% rate (0–49 shops). Every commission is recorded automatically from the Stripe payment.',
+             f'以年付价 {_rmoney(rg, price)}、20% 佣金率（0–49 家）为例。每一笔佣金都由 Stripe 付款自动记录。',
+             f'Contoh pada harga tahunan {_rmoney(rg, price)} dan kadar 20% (0–49 kedai). Setiap komisen direkodkan secara automatik daripada bayaran Stripe.')
+    return f'''    <section class="sbx-hero sbx-hero2 rsl-hero rsx-hero">
       {arches('arches-side')}
       <div class="wrap sbx-hero-grid">
         <div class="sbx-hero-copy">
           <div class="sbx-top"><div class="crumbs rise">{crumbs}</div>{_rsl_langs(lang, rg)}</div>
           <div class="sbx-brand rise">{logo}<div class="eyebrow">{esc(t('Reseller programme', '代理计划', 'Program penjual semula'))}</div></div>
           <h1 class="h1 rise" style="animation-delay:.05s">{esc(t('Help shops start Scan Buddy,', '帮商家开 Scan Buddy，', 'Bantu kedai mula guna Scan Buddy,'))} <span class="accent">{esc(t('you earn commission.', '你赚佣金', 'anda dapat komisen.'))}</span></h1>
-          <p class="lede rise" style="animation-delay:.12s">{esc(t(f'Introduce Scan Buddy to the shops you know. Every time a shop you bring in pays for Scan Buddy, you earn 20% to 30% in its first 12 months, then 15% on every renewal for as long as it keeps paying.',
-                                                                   '把 Scan Buddy 介绍给你认识的商家。你带来的商家每付一次 Scan Buddy 费用，你就有佣金：头 12 个月 20% 至 30%，之后每次续费 15%，只要商家继续付费就一直有。',
-                                                                   'Perkenalkan Scan Buddy kepada kedai yang anda kenali. Setiap kali kedai yang anda bawa membayar Scan Buddy, anda dapat 20% hingga 30% dalam 12 bulan pertamanya, kemudian 15% bagi setiap pembaharuan selagi kedai itu terus membayar.'))}</p>
-          <ul class="sbx-chips rsl-chips rise" style="animation-delay:.2s">{chips}</ul>
-          <div class="btn-row rise" style="animation-delay:.28s">
-            <a class="btn btn-primary btn-lg" href="{apply_href}" onclick="{CONV}" target="_blank" rel="noopener">{apply}</a>
-            <a class="btn btn-ghost btn-lg" href="#terms">{esc(t('Read the terms', '查看条款', 'Baca terma'))}</a>
+          <p class="lede rise" style="animation-delay:.12s">{esc(t('Know shop owners? Introduce Scan Buddy to them. Every time one of your shops pays, you earn 20% to 30%.',
+                                                                   '认识商家老板？把 Scan Buddy 介绍给他们。你的商家每付一次费用，你就赚 20% 至 30%。',
+                                                                   'Kenal pemilik kedai? Perkenalkan Scan Buddy kepada mereka. Setiap kali kedai anda membayar, anda dapat 20% hingga 30%.'))}</p>
+          <div class="btn-row rise" style="animation-delay:.2s">
+            <a class="btn btn-primary btn-lg rsx-btn" href="{apply_href}" onclick="{CONV}" target="_blank" rel="noopener">{wa_apply}</a>
+            <a class="btn btn-ghost btn-lg" href="#earn">{esc(t('See what you earn', '看看能赚多少', 'Lihat pendapatan anda'))}</a>
           </div>
+          <ul class="sbx-chips rsl-chips rise" style="animation-delay:.28s">{chips}</ul>
         </div>
         <div class="sbx-hero-visual rsl-visual rise" style="animation-delay:.2s">
-          {_rsl_dash(t, rg)}
+          {_rsl_earn(t, rg)}
         </div>
       </div>
     </section>
 
-    <section class="tile tile-raise" id="how">
+    <section class="tile tile-raise rsx-tile" id="sell">
       <div class="wrap">
-        {head(esc(t('Three simple steps.', '三个简单步骤。', 'Tiga langkah mudah.')), esc(t('How it works', '怎么运作', 'Cara ia berfungsi')))}
-        <div class="cols">{steps_html}</div>
+        {head(esc(t('The programme in 10 seconds.', '10 秒看懂代理计划', 'Program ini dalam 10 saat.')), esc(t('The basics', '一看就懂', 'Asas')))}
+        <div class="rsx-sell">{sell_html}</div>
+        <p class="rsx-more" data-rv><a href="{sb_href}">{esc(t('See what Scan Buddy does', '看看 Scan Buddy 是什么', 'Lihat apa itu Scan Buddy'))} <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
-    <section class="tile tile-dark" id="tiers">
-      <div class="wrap rsl-tiers-wrap">
-        {head(esc(t('More shops,', '商家越多，', 'Lebih banyak kedai,')) + ' <span class="accent">' + esc(t('a higher rate.', '佣金率越高', 'kadar lebih tinggi.')) + '</span>', esc(t('Commission', '佣金', 'Komisen')),
-              esc(t('Your rate depends on how many active paying shops you have when each payment comes in.', '佣金率取决于每笔付款进来时，你有多少家有效付费商家。', 'Kadar anda bergantung pada bilangan kedai aktif yang membayar semasa setiap bayaran masuk.')))}
-        <div class="rsl-tiers" data-rv>
-          <div><p class="rsl-cap" id="rsl-cap-{rg.key}">{esc(t("In each shop's first 12 months", '每家商家的头 12 个月', 'Dalam 12 bulan pertama setiap kedai'))}</p>
-          <table class="rsl-table" aria-describedby="rsl-cap-{rg.key}">
-            <thead><tr><th scope="col">{esc(t('Active paying shops', '有效付费商家', 'Kedai aktif yang membayar'))}</th><th scope="col">{esc(t('Commission', '佣金', 'Komisen'))}</th></tr></thead>
-            <tbody>{tier_rows}</tbody>
-          </table></div>
-          <div class="rsl-renew">
-            <span class="rsl-renew-k">{esc(t("After a shop's first 12 months", '商家头 12 个月之后', 'Selepas 12 bulan pertama kedai'))}</span>
-            <strong>{RSL_RENEW}%</strong>
-            <p>{esc(t('on every renewal payment, for as long as the shop keeps paying.', '每一次续费都有，只要商家继续付费就一直有。', 'bagi setiap bayaran pembaharuan, selagi kedai itu terus membayar.'))}</p>
+    <section class="tile tile-dark rsx-tile" id="earn">
+      <div class="wrap rsx-earn-wrap">
+        {head(esc(t('How much', '你能', 'Berapa banyak')) + ' <span class="accent">' + esc(t('you earn.', '赚多少', 'anda dapat.')) + '</span>', esc(t('Commission', '佣金', 'Komisen')))}
+        <div class="rsx-rates" data-rv id="tiers">
+          <div class="rsx-rate-box">
+            <p class="rsx-rate-k"><b>{esc(t("A shop's first 12 months", '商家头 12 个月', '12 bulan pertama kedai'))}</b><span>{esc(t('More active paying shops, a higher rate', '有效付费商家越多，佣金率越高', 'Lebih banyak kedai aktif yang membayar, kadar lebih tinggi'))}</span></p>
+            <ul class="rsx-tiers">{tier_cards}</ul>
+          </div>
+          <div class="rsx-rate-box rsx-renew">
+            <p class="rsx-rate-k"><b>{esc(t('After 12 months', '12 个月之后', 'Selepas 12 bulan'))}</b><span>{esc(t('Every renewal, as long as the shop keeps paying', '每次续费都有，只要商家继续付费', 'Setiap pembaharuan, selagi kedai terus membayar'))}</span></p>
+            <div class="rsx-renew-n"><strong>{RSL_RENEW}%</strong></div>
           </div>
         </div>
-        <div class="rsl-notes" data-rv>{ticks(tier_notes)}</div>
+
+        <div class="rsx-ex" id="example" data-rv>
+          <p class="rsx-ex-k">{esc(t('Example', '例子', 'Contoh'))}</p>
+          <h3 class="rsx-ex-h">{esc(t(f'You bring in {RSL_EXAMPLE_SHOPS} shops on the yearly plan', f'你带来 {RSL_EXAMPLE_SHOPS} 家商家，都付年费', f'Anda bawa {RSL_EXAMPLE_SHOPS} kedai dengan pelan tahunan'))}</h3>
+          <p class="rsx-ex-eq">{esc(t(f'{RSL_EXAMPLE_SHOPS} shops × {_rmoney(rg, price)} = {_rmoney(rg, total)}', f'{RSL_EXAMPLE_SHOPS} 家 × {_rmoney(rg, price)} = {_rmoney(rg, total)}', f'{RSL_EXAMPLE_SHOPS} kedai × {_rmoney(rg, price)} = {_rmoney(rg, total)}'))}</p>
+          <div class="rsx-ex-grid">
+            <div class="rsx-ex-card">
+              <span class="rsx-ex-tag">{esc(t('Year 1', '第 1 年', 'Tahun 1'))}</span>
+              <span class="rsx-ex-sum">{M(total, f' × {RSL_TIERS[0][1]}%')}</span>
+              <strong class="rsx-ex-total">{M(y1)}</strong>
+              <span class="rsx-ex-d">{esc(t('you earn', '你赚', 'anda dapat'))}</span>
+            </div>
+            <div class="rsx-ex-card">
+              <span class="rsx-ex-tag">{esc(t('Year 2 onward', '第 2 年起', 'Tahun 2 dan seterusnya'))}</span>
+              <span class="rsx-ex-sum">{M(total, f' × {RSL_RENEW}%')}</span>
+              <strong class="rsx-ex-total">{M(y2)}</strong>
+              <span class="rsx-ex-d">{esc(t('every year, while the shops keep renewing', '每年，只要商家继续续费', 'setiap tahun, selagi kedai terus memperbaharui'))}</span>
+            </div>
+          </div>
+          <p class="rsx-ex-note">{esc(note)}</p>
+        </div>
+
+        <details class="rsx-fine" data-rv>
+          <summary>{esc(t('How the rate is counted', '佣金率怎么算', 'Cara kadar dikira'))}</summary>
+          {ticks(tier_notes)}
+        </details>
       </div>
     </section>
 
-    <section class="tile tile-raise" id="example">
+    <section class="tile tile-raise rsx-tile" id="how">
       <div class="wrap">
-        {head(esc(t(f'{RSL_EXAMPLE_SHOPS} shops on the yearly plan', f'{RSL_EXAMPLE_SHOPS} 家商家，年付配套', f'{RSL_EXAMPLE_SHOPS} kedai dengan pelan tahunan')), esc(t('Worked example', '计算例子', 'Contoh pengiraan')))}
-        <div class="rsl-calc">
-          <div class="rsl-calc-card" data-rv>
-            <span class="rsl-calc-k">{esc(t('Year 1', '第 1 年', 'Tahun 1'))}</span>
-            <p class="rsl-eq">{esc(t(f'{RSL_EXAMPLE_SHOPS} shops × {_rmoney(rg, price)} = {_rmoney(rg, total)}', f'{RSL_EXAMPLE_SHOPS} 家 × {_rmoney(rg, price)} = {_rmoney(rg, total)}', f'{RSL_EXAMPLE_SHOPS} kedai × {_rmoney(rg, price)} = {_rmoney(rg, total)}'))}</p>
-            <p class="rsl-eq">{M(total, f' × {RSL_TIERS[0][1]}%')}</p>
-            <div class="rsl-total">{M(y1)}</div>
-            <p class="rsl-calc-d">{esc(t("Each shop's first 12 months, at the 20% tier (0–49 shops).", '每家商家的头 12 个月，20% 级别（0–49 家）。', 'Dalam 12 bulan pertama setiap kedai, pada peringkat 20% (0–49 kedai).'))}</p>
-          </div>
-          <div class="rsl-calc-card rsl-calc-2" data-rv>
-            <span class="rsl-calc-k">{esc(t('Year 2 onward', '第 2 年起', 'Tahun 2 dan seterusnya'))}</span>
-            <p class="rsl-eq">{M(total, f' × {RSL_RENEW}%')}</p>
-            <div class="rsl-total">{M(y2)}<small>{esc(t('a year', '每年', 'setahun'))}</small></div>
-            <p class="rsl-calc-d">{esc(t('Every renewal after the first 12 months, for as long as the shops keep paying.', '头 12 个月后的每一次续费，只要商家继续付费就一直有。', 'Setiap pembaharuan selepas 12 bulan pertama, selagi kedai terus membayar.'))}</p>
-          </div>
-        </div>
-        <p class="rsl-calc-note" data-rv>{esc(note)}</p>
+        {head(esc(t('Start in 4 steps.', '4 个步骤开始', 'Mula dalam 4 langkah.')), esc(t('How it works', '怎么运作', 'Cara ia berfungsi')))}
+        <ol class="rsx-steps">{steps_html}</ol>
       </div>
     </section>
 
-    <section class="tile tile-dark" id="ads">
+    <section class="tile tile-dark rsx-tile" id="who">
+      <div class="wrap">
+        {head(esc(t('Who it suits.', '适合谁', 'Sesuai untuk siapa.')), esc(t('For you?', '适合你吗', 'Untuk anda?')),
+              esc(t('Anyone who already talks to shop owners.', '只要你平时有接触商家老板，就适合。', 'Sesiapa yang sudah biasa berurusan dengan pemilik kedai.')))}
+        <ul class="rsx-who">{who_html}</ul>
+      </div>
+    </section>
+
+    <section class="tile tile-raise rsx-tile" id="ads">
       <div class="wrap rsl-ads">
         <div data-rv>
           <div class="eyebrow">{esc(t('Ads plan', '广告计划', 'Pelan iklan'))}</div>
@@ -440,7 +516,7 @@ def rsl_body(lang, rg):
       </div>
     </section>
 
-    <section class="tile tile-raise">
+    <section class="tile tile-dark rsx-tile" id="faq">
       <div style="max-width:900px;margin:0 auto">
         {head(esc(t('Questions, answered.', '常见问题。', 'Soalan lazim.')), 'FAQ', style='margin-bottom:48px')}
         {faq_html(faq)}
@@ -450,8 +526,9 @@ def rsl_body(lang, rg):
     <section class="cta" id="apply">
       {arches('arches-centre')}
       <h2 class="h2" data-rv>{esc(t('Know shop owners? Start earning.', '认识商家老板？开始赚佣金。', 'Kenal pemilik kedai? Mula jana komisen.'))}</h2>
-      <p class="lede" data-rv>{esc(t('WhatsApp us to apply. TCM reviews every application and sets you up with your code, link and dashboard.', 'WhatsApp 我们申请。TCM 审核每一份申请，批准后为你开好代理码、链接和后台。', 'WhatsApp kami untuk memohon. TCM menyemak setiap permohonan dan menyediakan kod, pautan dan papan pemuka anda.'))}</p>
-      <div class="btn-row" data-rv><a class="btn btn-primary btn-lg" href="{apply_href}" onclick="{CONV}" target="_blank" rel="noopener">{apply}</a></div>
+      <p class="lede" data-rv>{esc(t('Send us one WhatsApp message. TCM reviews your application and sets up your code, link and dashboard.', '发一条 WhatsApp 给我们就可以。TCM 审核后，为你开好代理码、链接和后台。', 'Hantar satu mesej WhatsApp sahaja. TCM menyemak permohonan anda dan menyediakan kod, pautan dan papan pemuka anda.'))}</p>
+      <div class="btn-row" data-rv><a class="btn btn-primary btn-lg rsx-btn" href="{apply_href}" onclick="{CONV}" target="_blank" rel="noopener">{wa_apply}</a></div>
+      <p class="rsx-cta-terms" data-rv><a href="#terms">{esc(t('Read the terms', '查看条款', 'Baca terma'))}</a></p>
     </section>
 
     <section class="tile terms rsl-terms" id="terms">
