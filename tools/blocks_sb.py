@@ -694,11 +694,16 @@ def sb_faq(rg=None):
             f = (q, Z(code_en + ', and most shops are collecting reviews within a day or two. You register your shop with just your business name, and we usually approve it within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
                       code_zh + '，大部分店家一两天内就能开始收集评价。你只需要用店名登记店铺，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。'))
         elif q.startswith('How much does Scan Buddy cost'):
-            pay_en = 'Payment is by card through Stripe, in Singapore dollars' if rg.paid else 'You pay in Singapore dollars, and we arrange payment with you on WhatsApp'
-            pay_zh = '通过 Stripe 刷卡付款，以新加坡元计算' if rg.paid else '以新加坡元付款，我们通过 WhatsApp 和你安排'
+            if rg.paid and rg.pay.get('sb_h'):
+                pay_en, pay_zh = 'Payment is by card through Stripe, in Singapore dollars', '通过 Stripe 刷卡付款，以新加坡元计算'
+            elif rg.paid:   # the 6-month plan opens WhatsApp until it has a payment link
+                pay_en, pay_zh = ('Monthly and yearly are paid by card through Stripe, in Singapore dollars (the 6-month plan is arranged with us on WhatsApp)',
+                                  '月付和年付通过 Stripe 刷卡付款，以新加坡元计算（半年配套通过 WhatsApp 和我们安排付款）')
+            else:
+                pay_en, pay_zh = 'You pay in Singapore dollars, and we arrange payment with you on WhatsApp', '以新加坡元付款，我们通过 WhatsApp 和你安排'
             f = (Z('How much does Scan Buddy cost in Singapore, and can I cancel?', 'Scan Buddy 在新加坡多少钱？可以取消吗？'),
-                 Z('About S$' + day + ' a day: S$' + str(SB['m']) + ' a month, or S$' + SB['yf'] + ' a year (about S$' + str(SB['per']) + ' a month, save S$' + str(SB['save']) + '). ' + pay_en + '. You can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS_SG[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
-                   '大约每天 S$' + day + '：每月 S$' + str(SB['m']) + '，或每年 S$' + SB['yf'] + '（约每月 S$' + str(SB['per']) + '，省 S$' + str(SB['save']) + '）。' + pay_zh + '。随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS_SG[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。'))
+                 Z('About S$' + day + ' a day: S$' + str(SB['m']) + ' a month, S$' + SB['hf'] + ' every 6 months (about S$' + str(SB['hper']) + ' a month, save S$' + str(SB['hsave']) + '), or S$' + SB['yf'] + ' a year (about S$' + str(SB['yper']) + ' a month, save S$' + str(SB['save']) + '). ' + pay_en + '. You can cancel anytime; access continues until the end of the period you paid for. The 6-month plan comes with the members\' WhatsApp Community and 2 free table QR stands. ' + SB_FAQ_BONUS_SG[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
+                   '大约每天 S$' + day + '：每月 S$' + str(SB['m']) + '，每 6 个月 S$' + SB['hf'] + '（约每月 S$' + str(SB['hper']) + '，省 S$' + str(SB['hsave']) + '），或每年 S$' + SB['yf'] + '（约每月 S$' + str(SB['yper']) + '，省 S$' + str(SB['save']) + '）。' + pay_zh + '。随时可以取消，已付款的期间结束前仍可使用。半年配套送会员 WhatsApp 社群和 2 个免费桌面二维码立牌。' + SB_FAQ_BONUS_SG[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。'))
         elif 'PDPA' in q:
             f = (Z('Is customer data safe, and which data protection law applies?', '顾客资料安全吗？适用哪一项资料保护法？'),
                  Z('Yes. Scan Buddy is run by Top Creation Media, a company registered in Malaysia, under Malaysia\'s Personal Data Protection Act 2010. For customers in Singapore, we also handle personal data in line with Singapore\'s Personal Data Protection Act (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
@@ -761,6 +766,7 @@ def sb_offers_ld(rg=None):
                                        'unitCode': unit, 'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': qty, 'unitCode': unit}}}
     if rg is not MY:
         return [offer(Z('Scan Buddy monthly (Singapore)', 'Scan Buddy 月付（新加坡）'), SB['m'], 'MON', 'P1M', 'sb_m'),
+                offer(Z('Scan Buddy 6 months (Singapore)', 'Scan Buddy 半年（新加坡）'), SB['h'], 'MON', 'P6M', 'sb_h', 6),
                 offer(Z('Scan Buddy yearly (Singapore)', 'Scan Buddy 年付（新加坡）'), SB['y'], 'ANN', 'P1Y', 'sb_y')]
     return [offer(Z('Scan Buddy monthly', 'Scan Buddy 月付'), SB['m'], 'MON', 'P1M', 'sb_m'),
             offer(Z('Scan Buddy 6 months', 'Scan Buddy 半年'), SB['h'], 'MON', 'P6M', 'sb_h', 6),

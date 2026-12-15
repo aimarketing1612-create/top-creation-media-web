@@ -30,7 +30,8 @@ SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan
 #   so the thank-you page does not look for a Scan Buddy account.
 PENDING = 'STRIPE_LINK_PENDING'   # >>> replace each PENDING below with the real Stripe Payment Link <<<
 PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy RM99 / month
-       'sb_y': 'https://buy.stripe.com/4gM5kE3j27TA3ZF2EMabK02',    # Scan Buddy yearly. TODO(owner): this Stripe link still charges RM888; create an RM899 link and paste it here
+       'sb_h': 'https://buy.stripe.com/bJeeVebPyehY7bRfryabK0q',    # Scan Buddy RM499 / 6 months
+       'sb_y': 'https://buy.stripe.com/fZu14odXGfm2dAf5QYabK0p',    # Scan Buddy RM899 / year
        'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
        'acad_y': 'https://buy.stripe.com/8x25kEg5OehY9jZbbiabK0j',   # AI Academy Yearly RM2,500 / year (price_1Ulya4J0GzGgth7b8p0JOIvv)
        'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l'}       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
@@ -64,6 +65,7 @@ def _acad_msgs(cur, A, M, sg=False):
 # plan's button opens WhatsApp with a ready message instead. Never put the Malaysian (MYR) links here.
 # Redirects after payment: the same as the Malaysian links above.
 PAY_SG = {'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan Buddy S$50 / month
+          'sb_h': 'https://buy.stripe.com/3cI4gA8Dmgq6dAffryabK0r',     # Scan Buddy S$258 / 6 months
           'sb_y': 'https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08',     # Scan Buddy S$488 / year
           'acad_m': 'https://buy.stripe.com/cNieVe3j2a1I2VB1AIabK0i',   # AI Academy Monthly S$98 / month (price_1Ulya3J0GzGgth7bNrnTvo3L)
           'acad_y': 'https://buy.stripe.com/eVq4gAaLu8XE0Nt1AIabK0k',   # AI Academy Yearly S$888 / year (price_1Ulya5J0GzGgth7bxIFKZQhj)
@@ -71,7 +73,11 @@ PAY_SG = {'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan B
 # Unlisted (not on the site): Masterclass 6-month extension S$488 https://buy.stripe.com/dRm5kE06Q6Pw1Rx4MUabK0o
 
 _SG_SB_M, _SG_SB_Y = 50, 488   # owner-confirmed Singapore prices (SGD)
-SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}', save=_SG_SB_M * 12 - _SG_SB_Y, per=round(_SG_SB_Y / 12))
+_SG_SB_H = 258   # owner-decided Singapore 6-month plan (SGD), billed every 6 months
+SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}', save=_SG_SB_M * 12 - _SG_SB_Y, per=round(_SG_SB_Y / 12),
+             pct=round(100 * (_SG_SB_M * 12 - _SG_SB_Y) / (_SG_SB_M * 12)), yper=round(_SG_SB_Y / 12),
+             h=_SG_SB_H, hf=str(_SG_SB_H), hfull=f'{_SG_SB_M * 6:,}', hsave=_SG_SB_M * 6 - _SG_SB_H,
+             hpct=round(100 * (_SG_SB_M * 6 - _SG_SB_H) / (_SG_SB_M * 6)), hper=round(_SG_SB_H / 6))   # S$258 ≈ S$43/month, save S$42; yearly ≈ S$41/month, save S$112
 _SG_A_M, _SG_A_Y = 98, 888   # AI Academy in Singapore (SGD), owner-confirmed
 ACAD_SG = dict(m=_SG_A_M, y=_SG_A_Y, ytotal=f'{_SG_A_Y:,}', full=f'{_SG_A_M * 12:,}', save=_SG_A_M * 12 - _SG_A_Y, per=round(_SG_A_Y / 12), stages=6)
 MC_SG = dict(price='588', months=6, classes=2, hours=3)
@@ -106,11 +112,12 @@ class Region:
 
 
 MY = Region(key='my', cur='RM', iso='MYR', pre='', lang='en', acad=ACAD, mc=MC, sb=SB, pay=_links(PAY), checkout=CHECKOUT,
-            msg=dict(_acad_msgs('RM', ACAD, MC), sb_m=SB_M, sb_y=SB_Y))
+            msg=dict(_acad_msgs('RM', ACAD, MC), sb_m=SB_M, sb_h=SB_H, sb_y=SB_Y))
 SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', acad=ACAD_SG, mc=MC_SG, sb=SB_SG, pay=_links(PAY_SG),
             checkout=CHECKOUT.replace("'MYR'", "'SGD'"),
             msg=dict(_acad_msgs('S$', ACAD_SG, MC_SG, sg=True),
                      sb_m=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, monthly plan (S${SB_SG['m']}/month).", f"你好，我在新加坡，想订阅 Scan Buddy 月付配套（每月 S${SB_SG['m']}）。"),
+                     sb_h=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, 6-month plan (S${SB_SG['hf']} for 6 months).", f"你好，我在新加坡，想订阅 Scan Buddy 半年配套（每 6 个月 S${SB_SG['hf']}）。"),
                      sb_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, yearly plan (S${SB_SG['yf']}/year).", f"你好，我在新加坡，想订阅 Scan Buddy 年付配套（每年 S${SB_SG['yf']}）。")))
 
 
@@ -449,36 +456,37 @@ def sb_plans_inner(rg, swap=False):
              Z('Follow buttons: Facebook, Instagram, TikTok, Xiaohongshu', '一键关注：Facebook、Instagram、TikTok、小红书'), Z('Membership stamp card and birthday offers', '会员集章卡与生日优惠'),
              Z('AI writes reviews in 4 languages', 'AI 用 4 种语言写评价'), Z('Scan tracking', '扫码数据追踪')]
     bt = sb_bonus_text(rg)
-    yearly = dict(extra=sb_bonus_html(bt), pre='\n            ' + sb_save_html(bt, rg), ribbon=bt['best'], cls='plan-y')
-    per = round(SB['y'] / 12)
-    mid = '\n          ' + sb_stands_html(bt) + '\n          '   # the stand showcase goes between the two cards (CSS puts it under Monthly on a desktop)
-    if rg is MY:
-        sec_head = head(esc(Z('Three ways to pay.', '三种付法，')) + ' <span class="accent">' + esc(Z('The longer, the less each month.', '越长越省。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
-        c = rg.cur
-        sub = lambda total, per: f'<b>{c}{total}</b> {esc(per)}'
-        half_t = dict(h=Z('6-month bonuses', '半年专属福利'), items=[('chat', Z("Members' WhatsApp Community", '会员 WhatsApp 社群'), bt['items'][0][2]), ('stand', Z('2 table QR stands, free', '免费送 2 个桌面二维码立牌'), next(x for x in bt['items'] if x[0] == 'stand')[2])],
-                      note=Z('Yearly members get 5 stands plus a shop video.', '年付送 5 个立牌，还有店铺视频。'))
-        mo = SB['m'] - SB['yper']   # RM24 less than Monthly, every month
-        ysave = (f'<span class="ys-big">{esc(Z("Save " + c + str(SB["save"]) + " a year", "一年省 " + c + str(SB["save"])))}</span>'
-                 f'<span class="ys-sm">{esc(Z(c + str(mo) + " less than Monthly, every month. Almost 3 months free.", "每月比月付少 " + c + str(mo) + "，等于白送近\u00a03\u00a0个月。"))}</span>'
-                 f'<span class="ys-was">{esc(Z("Billed once a year. Normally", "一年付一次。原价"))} <s>{c}{SB["full"]}</s></span>')
-        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, SB_M, Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', sub=sub(SB['m'], Z('/ month', '/ 月')))
-                 + '\n          ' + price_plan(Z('Half-year', '半年'), SB['hper'], Z('/month', '/月'), esc(Z('Billed every 6 months. Normally', '每 6 个月付一次。原价')) + f' <s>{c}{SB["hfull"]}</s>', [Z('All 8 Monthly features', '包含月付全部 8 项功能')], SB_H, Z('Subscribe for 6 months', '订阅半年'), flag=Z(f'Save {c}{SB["hsave"]}', f'省 {c}{SB["hsave"]}'), pay='sb_h', cls='plan-h', extra=sb_bonus_html(half_t), sub=sub(SB['hf'], Z('/ 6 months', '/ 6 个月')))
-                 + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yper'], Z('/month', '/月'), ysave, [Z('All 8 Monthly features', '包含月付全部 8 项功能')], SB_Y, Z('Subscribe yearly', '订阅年付'), flag=Z(f'Save {c}{SB["save"]} ({SB["pct"]}%)', f'省 {c}{SB["save"]}（{SB["pct"]}%）'), best=True, pay='sb_y', cls='plan-y', extra=sb_bonus_html(bt), ribbon=bt['best'], sub=sub(SB['yf'], Z('/ year', '/ 年')))
-                 + mid)
-        grid = 'plans plans-3'
+    c, sg = rg.cur, rg is not MY
+    sub = lambda total, per: f'<b>{c}{total}</b> {esc(per)}'
+    mid = '\n          ' + sb_stands_html(bt) + '\n          '   # the stand showcase, full width under the three cards
+    if sg:
+        sec_head = head(esc(Z('Three ways to pay,', '三种付法，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
+        half_note = Z('Yearly members get 5 stands plus live training.', '年付送 5 个立牌，还有直播教学。')   # Singapore: no shop video, ever
     else:
-        sec_head = head(esc(Z('Simple pricing,', '价格简单，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every feature is in both plans. Pay yearly to pay less and get the yearly bonuses.', '两个配套都包含全部功能。年付更省，还有年付专属福利。')))
-        cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', rg=rg)
-                 + mid + price_plan(Z('Yearly', '年付'), SB['yf'], Z('/year', '/年'), esc(Z('Billed once a year.', '一年付一次。')), [bt['all']], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z('Save S$' + str(SB['save']), '省 S$' + str(SB['save'])), best=True, pay='sb_y', eq=plan_eq(rg.cur, SB['per'], Z('/month', '/月'), True), **yearly, rg=rg))
-        grid = 'plans plans-y'
+        sec_head = head(esc(Z('Three ways to pay.', '三种付法，')) + ' <span class="accent">' + esc(Z('The longer, the less each month.', '越长越省。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
+        half_note = Z('Yearly members get 5 stands plus a shop video.', '年付送 5 个立牌，还有店铺视频。')
+    half_t = dict(h=Z('6-month bonuses', '半年专属福利'), items=[('chat', Z("Members' WhatsApp Community", '会员 WhatsApp 社群'), next(x for x in bt['items'] if x[0] == 'chat')[2]), ('stand', Z('2 table QR stands, free', '免费送 2 个桌面二维码立牌'), next(x for x in bt['items'] if x[0] == 'stand')[2])],
+                  note=half_note)
+    mo = SB['m'] - SB['yper']   # Malaysia RM24, Singapore S$9 less than Monthly, every month
+    fq = SB['save'] / SB['m']   # months of Monthly the yearly saving pays for: say "almost N" only when it is nearly N
+    fn = int(fq)
+    free = ((f'Almost {fn + 1} months free.', f'等于白送近\u00a0{fn + 1}\u00a0个月。') if fq - fn >= 0.75 else
+            (f'Over {fn} months free.', f'等于白送\u00a0{fn}\u00a0个多月。'))
+    ysave = (f'<span class="ys-big">{esc(Z("Save " + c + str(SB["save"]) + " a year", "一年省 " + c + str(SB["save"])))}</span>'
+             f'<span class="ys-sm">{esc(Z(c + str(mo) + " less than Monthly, every month. " + free[0], "每月比月付少 " + c + str(mo) + "，" + free[1]))}</span>'
+             f'<span class="ys-was">{esc(Z("Billed once a year. Normally", "一年付一次。原价"))} <s>{c}{SB["full"]}</s></span>')
+    cards = (price_plan(Z('Monthly', '月付'), SB['m'], Z('/month', '/月'), esc(Z('Billed monthly. Cancel anytime.', '按月付款，随时可以取消。')), feats, rg.msg['sb_m'], Z('Start monthly', '开始月付'), pay='sb_m', cls='plan-m', rg=rg, sub=sub(SB['m'], Z('/ month', '/ 月')))
+             + '\n          ' + price_plan(Z('Half-year', '半年'), SB['hper'], Z('/month', '/月'), esc(Z('Billed every 6 months. Normally', '每 6 个月付一次。原价')) + f' <s>{c}{SB["hfull"]}</s>', [Z('All 8 Monthly features', '包含月付全部 8 项功能')], rg.msg['sb_h'], Z('Subscribe for 6 months', '订阅半年'), flag=Z(f'Save {c}{SB["hsave"]}', f'省 {c}{SB["hsave"]}'), pay='sb_h', cls='plan-h', rg=rg, extra=sb_bonus_html(half_t), sub=sub(SB['hf'], Z('/ 6 months', '/ 6 个月')))
+             + '\n          ' + price_plan(Z('Yearly', '年付'), SB['yper'], Z('/month', '/月'), ysave, [Z('All 8 Monthly features', '包含月付全部 8 项功能')], rg.msg['sb_y'], Z('Subscribe yearly', '订阅年付'), flag=Z(f'Save {c}{SB["save"]} ({SB["pct"]}%)', f'省 {c}{SB["save"]}（{SB["pct"]}%）'), best=True, pay='sb_y', cls='plan-y', rg=rg, extra=sb_bonus_html(bt), ribbon=bt['best'], sub=sub(SB['yf'], Z('/ year', '/ 年')))
+             + mid)
+    grid = 'plans plans-3'
     inc = Z('AI Academy Yearly includes 12 months of Scan Buddy and every course: ' + rg.cur + A['ytotal'] + ' a year.', 'AI 学院年付已包含 12 个月 Scan Buddy 和全部课程：每年 ' + rg.cur + A['ytotal'] + '。')
     return f'''{sb_sg_note() if swap else ''}
         {sec_head}
         <div class="{grid}">
           {cards}
         </div>
-        {plans_terms(rg)}
+        {plans_terms(rg, keys=('sb_m', 'sb_h', 'sb_y'))}
         <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>

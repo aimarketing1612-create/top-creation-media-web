@@ -138,7 +138,7 @@ SG_OFFERS = [
          ticks=[], btn=Z('See the Masterclass', '了解大师班')),
     dict(key='sb', href='/sg/scan-buddy', big=False,
          kick=Z('AI tool for shops', '给店家的 AI 工具'), name='Scan Buddy', price=str(SGS['m']), unit=Z('a month', '每月'),
-         sub=Z('or S$' + SGS['yf'] + ' a year, about S$' + str(SGS['per']) + ' a month', '或每年 S$' + SGS['yf'] + '，约每月 S$' + str(SGS['per'])),
+         sub=Z('or S$' + SGS['hf'] + ' for 6 months, or S$' + SGS['yf'] + ' a year (about S$' + str(SGS['yper']) + ' a month)', '或每 6 个月 S$' + SGS['hf'] + '，或每年 S$' + SGS['yf'] + '（约每月 S$' + str(SGS['yper']) + '）'),
          desc=Z('One QR code on your counter that turns walk-in customers into Google and Xiaohongshu reviews, followers and stamp-card members.', '柜台放一个二维码，把上门的顾客变成 Google 和小红书好评、粉丝和集章卡会员。'),
          ticks=[], btn=Z('See Scan Buddy', '了解 Scan Buddy')),
 ]
@@ -165,8 +165,8 @@ SG_AFAQ = acad_faq(SG)
 SG_FAQ = [
     (SG_Q_PAY, sg_pay_answer()),
     (Z('How much do TCM classes and tools cost in Singapore?', 'TCM 的课程和工具在新加坡多少钱？'),
-     Z(acad_line(SG)[0].upper() + acad_line(SG)[1:] + '. Scan Buddy is S$' + str(SGS['m']) + ' a month or S$' + SGS['yf'] + ' a year, about S$' + str(SGS['per']) + ' a month.',
-       acad_line(SG, True) + '。Scan Buddy 每月 S$' + str(SGS['m']) + '，或每年 S$' + SGS['yf'] + '，约每月 S$' + str(SGS['per']) + '。')),
+     Z(acad_line(SG)[0].upper() + acad_line(SG)[1:] + '. Scan Buddy is S$' + str(SGS['m']) + ' a month, S$' + SGS['hf'] + ' every 6 months (about S$' + str(SGS['hper']) + ' a month) or S$' + SGS['yf'] + ' a year (about S$' + str(SGS['yper']) + ' a month).',
+       acad_line(SG, True) + '。Scan Buddy 每月 S$' + str(SGS['m']) + '，每 6 个月 S$' + SGS['hf'] + '（约每月 S$' + str(SGS['hper']) + '），或每年 S$' + SGS['yf'] + '（约每月 S$' + str(SGS['yper']) + '）。')),
     SG_AFAQ[1], SG_Q_ATTEND, SG_Q_CANCEL,
     (Z('Is Top Creation Media a Singapore company?', 'Top Creation Media 是新加坡公司吗？'),
      Z('No. Top Creation Media is registered in Malaysia (SSM 202303107067) and works with brands in Malaysia and Singapore. Our crew regularly shoots in Singapore, and the Singapore pages are priced in Singapore dollars.',
@@ -275,6 +275,7 @@ sg_hub_ld = {'@context': 'https://schema.org', '@graph': [
         sg_offer_ld(Z('AI Academy Yearly, with 12 months of Scan Buddy', 'AI 学院年付，含 12 个月 Scan Buddy'), SGA['y'], 'sg/membership'),
         sg_offer_ld(Z('TCM Masterclass, two in-person classes and 6 months online', 'TCM 大师班，两堂线下课加 6 个月线上'), SGK['price'], 'sg/ai-classes'),
         sg_offer_ld(Z('Scan Buddy, monthly', 'Scan Buddy，月付'), SGS['m'], 'sg/scan-buddy'),
+        sg_offer_ld(Z('Scan Buddy, 6 months', 'Scan Buddy，半年'), SGS['h'], 'sg/scan-buddy'),
         sg_offer_ld(Z('Scan Buddy, yearly', 'Scan Buddy，年付'), SGS['yf'], 'sg/scan-buddy')]},
     faq_ld(SG_FAQ)]}
 
@@ -420,7 +421,7 @@ SG_SB_APP = {'@type': 'SoftwareApplication', '@id': SITE + 'sg/scan-buddy#app', 
              'offers': sb_offers_ld(SG) + [dict(sg_offer_ld(Z('Included in AI Academy Yearly', '已包含在 AI 学院年付内'), SGA['y'], 'sg/membership'),
                                                 description=Z('Included in AI Academy Yearly (S$' + SGA['ytotal'] + ' a year, 12 months of Scan Buddy)', '已包含在 AI 学院年付内（每年 S$' + SGA['ytotal'] + '，含 12 个月 Scan Buddy）'))]}
 SG_SB_APP.update(SB_BRAND_LD, alternateName=['Scan Buddy Review QR', 'Scan Buddy Singapore', 'Scan Buddy by Top Creation Media'])
-for _o in SG_SB_APP['offers'][:2]:
+for _o in SG_SB_APP['offers']:   # the Scan Buddy offers (monthly, 6 months, yearly) and the AI Academy one
     _o['eligibleRegion'] = SG_COUNTRY
 
 
