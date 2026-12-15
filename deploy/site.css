@@ -3457,3 +3457,28 @@ html[lang^="zh"] .sbq-btn{font-size:19px;letter-spacing:.02em}
   .plan-eq b{font-size:118px;margin-right:4px}
   .plan-eq .plan-unit{font-size:20px;color:#fff}
 }
+
+/* Scan Buddy: three plans (Monthly, 6 months, Yearly). The big number is the price per month; the total sits under it. */
+.plans-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1160px;align-items:stretch}
+.plans-3>.ystand{grid-column:1/-1;margin-top:8px}
+.plans-3>.plan{padding-top:40px}
+.plans-3 .plan-top{height:40px;min-height:0;display:flex;align-items:center;flex-wrap:nowrap;margin:0}
+.plans-3 .plan-flag{display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 10px;font-size:14px;line-height:1.2;background:linear-gradient(135deg,#FFEFB5,#FFC533 52%,#FF9C2E);box-shadow:0 6px 16px -8px rgba(255,180,50,.9);color:#2B1500}
+.plans-3 .plan-flag::before{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:var(--gift-ic) center/contain no-repeat;mask:var(--gift-ic) center/contain no-repeat}
+.plans-3 .plan-price{font-size:clamp(56px,5vw,76px);margin-top:18px;white-space:nowrap}
+.plans-3 .plan-unit{font-size:.28em}
+.plans-3 .plan-y .plan-price b,.plans-3 .plan-y .plan-price{background:linear-gradient(100deg,#FFFFFF 0%,#C9B6FF 40%,#6FD3FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plans-3 .plan-y .plan-cur,.plans-3 .plan-y .plan-unit{-webkit-text-fill-color:var(--ink-2)}
+.plan-sub{margin-top:12px;font-size:17px;font-weight:600;color:var(--ink-2)}
+.plan-sub b{font-size:20px;font-weight:800;color:#fff}
+.plans-3 .plan-note{min-height:2.9em}
+.plans-3 .plan>.btn{margin-top:auto}
+.plans-3 .plan>.ybonus,.plans-3 .plan>ul{margin-bottom:22px}
+@media (max-width:980px){
+  .plans-3{grid-template-columns:minmax(0,1fr);max-width:560px;gap:22px}
+  .plans-3 .plan-note{min-height:0}
+  .plans-3 .plan-y{margin-top:12px}
+}
+@media (max-width:420px){
+  .plans-3 .plan-price{font-size:68px}
+}
