@@ -644,8 +644,8 @@ HOME_FAQ = [
     ('Are you a social media agency for TikTok, Facebook, Instagram and Xiaohongshu?', 'Yes. We run all four in-house: content, ads, TikTok Live and Shop, Xiaohongshu notes and creator seeding, plus Google. You get one plan and one report instead of four agencies.'),
     ('Do you work with KOLs and influencers in Malaysia?', 'Yes. We shortlist KOLs and KOCs by audience fit, engagement quality and real followers, then manage the brief, approvals and results, so every collaboration is measured in reach and sales.'),
     ('Do you do video production and livestreaming in Malaysia?', 'Yes. Our in-house studio shoots short videos, product films and brand films, and runs TikTok and Facebook livestreams with hosts, scripts and live offers.'),
-    (Z('What is the TCM AI Academy?', 'TCM AI 学院是什么？'), Z('Our AI and marketing courses with a live class every month, and three ways to join. AI Academy Monthly is RM' + str(ACAD['m']) + ' a month: each paid month unlocks the next stage of courses, and you can cancel anytime. AI Academy Yearly is RM' + ACAD['ytotal'] + ' a year: every course is open from day one and 12 months of Scan Buddy are included. The Masterclass is RM' + MC['price'] + ', one payment: two in-person classes of 3 hours each within one month, plus 6 months of online access with a monthly livestream just for Masterclass students, and 6 months of Scan Buddy. If a Masterclass student still cannot do it, we arrange a free retake or one-to-one coaching.',
-       '我们的 AI 与营销课程，加上每月一堂直播课，有三种报名方式。AI 学院月付每月 RM' + str(ACAD['m']) + '：每成功付款 1 个月，解锁下一阶段课程，随时可以取消。AI 学院年付每年 RM' + ACAD['ytotal'] + '：第一天就开放全部课程，并包含 12 个月 Scan Buddy。大师班 RM' + MC['price'] + '，一次付清：1 个月内 2 堂线下课，每堂 3 小时，另加 6 个月线上使用期（每月一场大师班学员专属直播）和 6 个月 Scan Buddy。大师班学员如果还是学不会，我们会安排免费重上或一对一辅导。')),
+    (Z('What is the TCM AI Academy?', 'TCM AI 学院是什么？'), Z('Our AI and marketing courses with a live class every month, and three ways to join. AI Academy Monthly is RM' + str(ACAD['m']) + ' a month: each paid month unlocks the next stage of courses, and you can cancel anytime. AI Academy Yearly is RM' + ACAD['ytotal'] + ' a year: every course is open from day one and 12 months of Scan Buddy are included. The Masterclass is RM' + MC['price'] + ', one payment: two in-person classes of 3 hours each within one month, plus 3 months of online access with a monthly livestream just for Masterclass students, and 3 months of Scan Buddy. If a Masterclass student still cannot do it, we arrange a free retake or one-to-one coaching.',
+       '我们的 AI 与营销课程，加上每月一堂直播课，有三种报名方式。AI 学院月付每月 RM' + str(ACAD['m']) + '：每成功付款 1 个月，解锁下一阶段课程，随时可以取消。AI 学院年付每年 RM' + ACAD['ytotal'] + '：第一天就开放全部课程，并包含 12 个月 Scan Buddy。大师班 RM' + MC['price'] + '，一次付清：1 个月内 2 堂线下课，每堂 3 小时，另加 3 个月线上使用期（每月一场大师班学员专属直播）和 3 个月 Scan Buddy。大师班学员如果还是学不会，我们会安排免费重上或一对一辅导。')),
 ]
 home_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'ProfessionalService', 'name': 'Top Creation Media', 'url': SITE, 'logo': SITE + 'assets/tcm-logo.jpg',
@@ -1490,7 +1490,7 @@ mem_ld = {'@context': 'https://schema.org', '@graph': [acad_ld(), faq_ld(MEM_PAG
 MEM_INSIDE = [
     (Z('The courses', '课程'), Z('Every marketing platform and all 7 AI modules, in short episodes you can finish. Monthly members unlock them stage by stage. Yearly and Masterclass members get them all.', '每个营销平台和全部 7 个 AI 单元，都是看得完的短集数。月付会员一个阶段一个阶段解锁，年付和大师班学员可以看全部。'), '/ai-classes', 'photo', 'mem-library', 'Member browsing a library of video lessons on a monitor'),
     (Z('A live class every month', '每月一堂直播课'), Z('Every month we go live with the newest tools and tactics, and you ask your questions on the spot.', '每个月我们都会开直播，带来最新的工具和做法，你可以当场提问。'), '#plans', 'photo', 'mem-live', Z('Instructor running a live online class with students on screen', '导师正在进行线上直播课，屏幕上是学员')),
-    (Z('Scan Buddy for your shop', '给店铺用的 Scan Buddy'), Z('Included with AI Academy Yearly (12 months) and the Masterclass (6 months): one QR code for more reviews, followers and repeat customers.', 'AI 学院年付（12 个月）和大师班（6 个月）已包含：一个二维码，带来更多评价、粉丝和回头客。'), '/scan-buddy', 'photo', 'mem-tools', 'Customer scanning a review QR code at a counter beside a laptop running an AI video tool'),
+    (Z('Scan Buddy for your shop', '给店铺用的 Scan Buddy'), Z('Included with AI Academy Yearly (12 months) and the Masterclass (3 months): one QR code for more reviews, followers and repeat customers.', 'AI 学院年付（12 个月）和大师班（3 个月）已包含：一个二维码，带来更多评价、粉丝和回头客。'), '/scan-buddy', 'photo', 'mem-tools', 'Customer scanning a review QR code at a counter beside a laptop running an AI video tool'),
 ]
 MEM_PROMISES = [
     (Z('Not a screen recording', '不是录屏课'), Z('Every lesson is filmed like a show, with several camera angles, on-screen animation and clear steps. You stay awake, and you finish it.', '每一课都像节目一样拍摄：多个机位、画面动画、步骤清楚。你不会看到睡着，而且看得完。')),
@@ -1545,8 +1545,8 @@ def acad_plans_section(rg=None):
 def acad_hero_lede(rg=None):
     rg = rg or MY
     A, M, c = rg.acad, rg.mc, rg.cur
-    return Z(f"Three ways to take our AI course. Monthly is {c}{A['m']} a month and opens a new stage of courses with every month you pay. Yearly is {c}{A['ytotal']} a year: every course from day one, with 12 months of Scan Buddy. The Masterclass is {c}{M['price']}: two classes in person, then 6 months online.",
-             f"TCM AI 学院的 AI 课程有三种配套。月付每月 {c}{A['m']}，每成功付款 1 个月解锁下一阶段课程。年付每年 {c}{A['ytotal']}：第一天开放全部课程，并包含 12 个月 Scan Buddy。大师班 {c}{M['price']}：两堂线下课，接着 6 个月线上学习。")
+    return Z(f"Three ways to take our AI course. Monthly is {c}{A['m']} a month and opens a new stage of courses with every month you pay. Yearly is {c}{A['ytotal']} a year: every course from day one, with 12 months of Scan Buddy. The Masterclass is {c}{M['price']}: two classes in person, then 3 months online.",
+             f"TCM AI 学院的 AI 课程有三种配套。月付每月 {c}{A['m']}，每成功付款 1 个月解锁下一阶段课程。年付每年 {c}{A['ytotal']}：第一天开放全部课程，并包含 12 个月 Scan Buddy。大师班 {c}{M['price']}：两堂线下课，接着 3 个月线上学习。")
 
 
 ACAD_SLOGAN = Z('Learn AI your way.', '用你喜欢的方式学 AI。')
@@ -1590,8 +1590,8 @@ mem_body = f'''    <section class="hero">
 TOOLS_FAQ = [
     ('What AI tools does TCM offer?', Z('Scan Buddy is live: one QR code that turns walk-in customers into reviews and posts on Google, Xiaohongshu, Facebook and Dianping, followers on Facebook, Instagram, TikTok and Xiaohongshu, and members of your digital stamp card, with no app to download. AI Video, which turns a product photo into ready-to-post video ads, is coming soon.', 'Scan Buddy 已上线：一个二维码，把进店顾客变成 Google、小红书、Facebook 和大众点评上的好评与笔记，Facebook、Instagram、TikTok 和小红书上的粉丝，以及你电子集章卡的会员，不用下载 App。AI Video（把产品照片变成可直接发布的视频广告）即将推出。')),
     ('Do I need technical skills to use them?', 'No. If you can use WhatsApp, you can use both. Add your links or upload a photo, and the tool does the rest.'),
-    ('How much do the AI tools cost?', Z('Scan Buddy is RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months, or RM' + SB['yf'] + ' a year. It is also included in AI Academy Yearly (RM' + ACAD['ytotal'] + ' a year, 12 months of Scan Buddy) and in the Masterclass (RM' + MC['price'] + ', 6 months of Scan Buddy). AI Video is coming soon and its price is not announced yet.',
-       'Scan Buddy 每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '，或每年 RM' + SB['yf'] + '。AI 学院年付（每年 RM' + ACAD['ytotal'] + '，含 12 个月 Scan Buddy）和大师班（RM' + MC['price'] + '，含 6 个月 Scan Buddy）也已包含 Scan Buddy。AI Video 即将推出，价格尚未公布。')),
+    ('How much do the AI tools cost?', Z('Scan Buddy is RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months, or RM' + SB['yf'] + ' a year. It is also included in AI Academy Yearly (RM' + ACAD['ytotal'] + ' a year, 12 months of Scan Buddy) and in the Masterclass (RM' + MC['price'] + ', 3 months of Scan Buddy). AI Video is coming soon and its price is not announced yet.',
+       'Scan Buddy 每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '，或每年 RM' + SB['yf'] + '。AI 学院年付（每年 RM' + ACAD['ytotal'] + '，含 12 个月 Scan Buddy）和大师班（RM' + MC['price'] + '，含 3 个月 Scan Buddy）也已包含 Scan Buddy。AI Video 即将推出，价格尚未公布。')),
     ('Which tool should I start with?', 'Start with Scan Buddy if you have a shop, a booth or packaging. AI Video is coming soon; WhatsApp us to join the waitlist.'),
     (Z('Will you add more tools?', '以后还会有更多工具吗？'), Z('Yes. We keep building tools for shops and marketers, and we announce each one here when it is ready.', '会。我们会继续为商家和营销人员开发工具，每一个工具准备好后都会在这里公布。')),
 ]
@@ -2010,7 +2010,9 @@ def build_seo_files(pages):
 - TCM AI Academy (replaces the earlier TCM Membership, Course + Live and Live Class): three ways to join.
 - AI Academy Monthly: RM{ACAD['m']} a month. Progressive unlock: each successfully paid month unlocks the next stage of courses (months 1 to {ACAD['stages']}, one stage each); from month {ACAD['stages'] + 1}, every course is open. Includes the monthly live class and free previews of locked stages. Scan Buddy is not included. Cancel anytime.
 - AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']} against 12 monthly payments). Every course is unlocked from day one, including new courses, plus the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is RM{SB['yf']} a year).
-- Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {MC['months']} months, and {MC['months']} months of Scan Buddy. After {MC['months']} months, renewal with a {MC['months']}-month extension is available for Masterclass members on request.
+- Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {MC['months']} months, and {MC['months']} months of Scan Buddy. Course notes, prompt templates and checklists are kept for life; Academy recordings are not lifetime access. After {MC['months']} months, Masterclass students can continue the AI Academy at a student price of RM{ACAD['alum']} a month.
+- Masterclass two-person pass: RM{MC['duo']} for two seats in one payment (save RM{MC['duo_save']}). Each person gets their own {MC['months']} months of the AI Academy and Scan Buddy. The second person is named within 30 days. It cannot be combined with a referral code.
+- Masterclass student referral: a friend who enters a student's code at checkout for a single Masterclass saves RM{MC['ref_off']}; the student gets 1 more month of Scan Buddy and the AI Academy. No cash rewards.
 - Referral offer: refer 3 friends who pay for the same plan and yours is free (Yearly: 1 free year; Monthly: 3 free months; Masterclass: your Masterclass free). Conditions on the plans page.
 - Scan Buddy: see the Scan Buddy section below.
 - Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Masterclass students who attend both classes and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
@@ -2034,7 +2036,7 @@ def build_seo_files(pages):
 Visitors in Singapore use the pages under {SITE}sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
 - AI Academy Monthly (Singapore): S${SG.acad['m']} a month. Each successfully paid month unlocks the next stage of courses (months 1 to {SG.acad['stages']}); from month {SG.acad['stages'] + 1}, every course is open. Monthly live class and free previews. Scan Buddy is not included. Cancel anytime.
 - AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']} against 12 monthly payments). Every course from day one, new courses included, the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is S${SGS['yf']} a year).
-- Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {SG.mc['months']} months, and {SG.mc['months']} months of Scan Buddy. The venue and the dates are shared on WhatsApp and confirmed with the student before payment; no venue or timetable is published.
+- Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {SG.mc['months']} months, and {SG.mc['months']} months of Scan Buddy. Course notes, prompt templates and checklists are kept for life. Afterwards the AI Academy student price is S${SG.acad['alum']} a month. Two-person pass: S${SG.mc['duo']} for two (save S${SG.mc['duo_save']}). Student referral: a friend saves S${SG.mc['ref_off']}, the student gets 1 more month. The venue and the dates are shared on WhatsApp and confirmed with the student before payment; no venue or timetable is published.
 - Scan Buddy (Singapore): S${SGS['m']} a month; S${SGS['hf']} every 6 months (about S${SGS['hper']} a month, normally S${SGS['hfull']}, save S${SGS['hsave']}; comes with the members' WhatsApp Community and 2 free table QR stands); or S${SGS['yf']} a year (about S${SGS['yper']} a month, normally S${SGS['full']}, save S${SGS['save']}; comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training). Singapore has no shop video shoot or video promotion. Also included in AI Academy Yearly and the Masterclass. Cancel anytime.
 - Payment is in Singapore dollars. Contact for Singapore: WhatsApp +{PHONE}.
 - The learning promise (free retake or one-to-one coaching) belongs to the Masterclass, in Malaysia and in Singapore.
@@ -2141,6 +2143,7 @@ TY_PLANS = json.dumps({
     'acad_monthly': ['AI Academy Monthly', 'AI 学院月付'],
     'acad_yearly': ['AI Academy Yearly', 'AI 学院年付'],
     'masterclass': ['TCM Masterclass', 'TCM 大师班'],
+    'masterclass_duo': ['TCM Masterclass, two-person pass', 'TCM 大师班二人同行'],
     'masterclass_ext': ['TCM Masterclass 6-month extension', 'TCM 大师班延长 6 个月'],
     # plans sold before the AI Academy offer: a customer who paid earlier may still open this page
     'mem_monthly': ['TCM Membership monthly', 'TCM 会员月付'],
@@ -2223,6 +2226,7 @@ ty_body = f'''    <section class="hero ty">
             <dl class="ty-class-d" id="ty-class-d" hidden><dt>Date · <span lang="zh-Hans">日期</span></dt><dd id="ty-class-date"></dd><dt>Venue · <span lang="zh-Hans">地点</span></dt><dd id="ty-class-venue"></dd></dl>
             <a class="ty-class-wa" id="ty-class-wa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span><b id="ty-class-wa-en"></b><small id="ty-class-wa-zh" lang="zh-Hans"></small></span></a>
             <p class="ty-class-h" id="ty-class-h"></p>
+            <a class="ty-class-duo" id="ty-class-duo" href="#" target="_blank" rel="noopener" hidden>Two-person pass: add the second person within 30 days · <span lang="zh-Hans">二人同行：请在 30 天内填写第二位学员</span></a>
             <a class="ty-class-more" id="ty-class-more" href="#" target="_blank" rel="noopener" hidden>My class page · <span lang="zh-Hans" class="nb">我的班级页面</span></a>
           </div>
           <p class="ty-ref" id="ty-ref" hidden>Order ref · 订单编号：<code></code></p>
@@ -2340,6 +2344,8 @@ ty_body = f'''    <section class="hero ty">
         }}
         var more = safe(k.status_url);
         if (more) {{ $('ty-class-more').href = more; $('ty-class-more').hidden = false; }}
+        // Two-person pass: the buyer still has to name the second person, on their class page.
+        if (k.duo && more) {{ $('ty-class-duo').href = more; $('ty-class-duo').hidden = false; }}
         box.hidden = false;
       }}
       function poll() {{

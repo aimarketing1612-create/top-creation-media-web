@@ -42,13 +42,20 @@ def kwh(s):
 #   AI Academy Yearly    every course open from day one (new ones included), the monthly live class, and 12 months of
 #                        Scan Buddy (its own yearly price is quoted beside it as the value).
 #   Masterclass          one payment: one month with MC['classes'] in-person classes of MC['hours'] hours each, plus
-#                        MC['months'] months of online Academy access (all courses, new courses and replays), a dedicated
-#                        monthly livestream for Masterclass students during those months, and
-#                        MC['months'] months of Scan Buddy. Renewal (a 6-month extension) is for Masterclass members and
-#                        is not priced on the site: "ask us". The learning promise (terms#promise) belongs to the Masterclass.
+#                        MC['months'] (3) months of the AI Academy (every recording, live class and update), a dedicated
+#                        monthly livestream for Masterclass students during those months, and MC['months'] months of
+#                        Scan Buddy. Course notes, prompt templates and checklists are kept for life; never promise
+#                        lifetime replays (the Academy itself is recordings + lives). After the months: the student
+#                        price ACAD['alum'] a month for the AI Academy (the link is only on the student's class page).
+#                        MC['duo'] = 二人同行, two seats in one payment (its own Stripe product, so a referral code
+#                        cannot be used on it). The learning promise (terms#promise) belongs to the Masterclass.
+#                        People who bought before the change keep their 6 months.
 _A_M, _A_Y = 250, 2500
-ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', full=f'{_A_M * 12:,}', save=_A_M * 12 - _A_Y, per=round(_A_Y / 12), stages=6)
-MC = dict(price='1,500', months=6, classes=2, hours=3)
+ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', full=f'{_A_M * 12:,}', save=_A_M * 12 - _A_Y, per=round(_A_Y / 12), stages=6, alum=150)
+# duo = 二人同行 (two seats, one payment); ref_off = what a friend saves with a student's referral code.
+MC = dict(price='1,500', months=3, classes=2, hours=3, duo='2,500', duo_full='3,000', duo_save=500, ref_off=100)
+# The student referral (Stripe coupons live). False hides the referral card and its sentences everywhere.
+REFERRAL_ON = True
 SB = dict(m=99, y=899, yf='899', full='1,188', save=289, pct=24, launch=100,   # yearly RM899 (was RM888); launch is no longer shown
           h=499, hf='499', hfull='594', hsave=95, hpct=16, hper=83, yper=75)       # 6 months RM499; per-month figures, rounded
 SB_REGISTER_URL = 'https://scan.topcreationmedia.com/merchant/register'   # Scan Buddy merchant sign-up
@@ -63,7 +70,9 @@ PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy
        'sb_y': 'https://buy.stripe.com/fZu14odXGfm2dAf5QYabK0p',    # Scan Buddy RM899 / year
        'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
        'acad_y': 'https://buy.stripe.com/8x25kEg5OehY9jZbbiabK0j',   # AI Academy Yearly RM2,500 / year (price_1Ulya4J0GzGgth7b8p0JOIvv)
-       'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l'}       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
+       'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l',       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
+       'mc_duo': 'https://buy.stripe.com/eVqfZiaLu3Dkbs72EMabK0s'}   # Masterclass 二人同行 RM2,500 one-off, two seats (price_1UmxMeJ0GzGgth7br1qSgR0l)
+# Not on the site (only on a student's class page and reminder email): AI Academy student price RM150 / month.
 # Unlisted (not on the site): Masterclass 6-month extension RM1,250 https://buy.stripe.com/8x2fZidXG8XE0NtenuabK0n
 PORTAL = 'https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00'   # Stripe customer portal: change card, receipts, switch plan, cancel
 CHECKOUT = "if (window.gtag) gtag('event', 'begin_checkout', {currency: 'MYR'}); if (window.fbq) fbq('track', 'InitiateCheckout');"
@@ -82,7 +91,8 @@ def _acad_msgs(cur, A, M, sg=False):
     return dict(
         acad_m=Z(f"{hi}{I}AI Academy Monthly ({cur}{A['m']}/month).", f"{nh}我想报名 AI 学院月付配套（每月 {cur}{A['m']}）。"),
         acad_y=Z(f"{hi}{I}AI Academy Yearly ({cur}{A['ytotal']}/year, with 12 months of Scan Buddy).", f"{nh}我想报名 AI 学院年付配套（每年 {cur}{A['ytotal']}，含 12 个月 Scan Buddy）。"),
-        mc=Z(f"{hi}{I}the TCM Masterclass ({cur}{M['price']}). Please share the class dates and venue.", f"{nh}我想报名 TCM 大师班（{cur}{M['price']}）。请告诉我上课日期和地点。"))
+        mc=Z(f"{hi}{I}the TCM Masterclass ({cur}{M['price']}). Please share the class dates and venue.", f"{nh}我想报名 TCM 大师班（{cur}{M['price']}）。请告诉我上课日期和地点。"),
+        mc_duo=Z(f"{hi}{I}the TCM Masterclass with the two-person pass ({cur}{M['duo']} for two). Please share the class dates and venue.", f"{nh}我想用二人同行报名 TCM 大师班（两人 {cur}{M['duo']}）。请告诉我上课日期和地点。"))
 
 
 # ---------------------------------------------------------------- regions
@@ -98,7 +108,9 @@ PAY_SG = {'sb_m': 'https://buy.stripe.com/eVqaEYg5O4Ho53JgvCabK07',     # Scan B
           'sb_y': 'https://buy.stripe.com/aFaeVe7ziehY3ZFdjqabK08',     # Scan Buddy S$488 / year
           'acad_m': 'https://buy.stripe.com/cNieVe3j2a1I2VB1AIabK0i',   # AI Academy Monthly S$98 / month (price_1Ulya3J0GzGgth7bNrnTvo3L)
           'acad_y': 'https://buy.stripe.com/eVq4gAaLu8XE0Nt1AIabK0k',   # AI Academy Yearly S$888 / year (price_1Ulya5J0GzGgth7bxIFKZQhj)
-          'mc': 'https://buy.stripe.com/eVqdRadXG5Lsbs7a7eabK0m'}       # Masterclass S$588 one-off (price_1Ulya6J0GzGgth7bqDGvRJ7b)
+          'mc': 'https://buy.stripe.com/eVqdRadXG5Lsbs7a7eabK0m',       # Masterclass S$588 one-off (price_1Ulya6J0GzGgth7bqDGvRJ7b)
+          'mc_duo': 'https://buy.stripe.com/aFa4gA3j27TA7bR7Z6abK0t'}   # Masterclass 二人同行 S$988 one-off, two seats (price_1UmxMeJ0GzGgth7b4yjdeGXW)
+# Not on the site (only on a student's class page and reminder email): AI Academy student price S$58 / month.
 # Unlisted (not on the site): Masterclass 6-month extension S$488 https://buy.stripe.com/dRm5kE06Q6Pw1Rx4MUabK0o
 
 _SG_SB_M, _SG_SB_Y = 50, 488   # owner-confirmed Singapore prices (SGD)
@@ -108,8 +120,8 @@ SB_SG = dict(m=_SG_SB_M, y=_SG_SB_Y, yf=str(_SG_SB_Y), full=f'{_SG_SB_M * 12:,}'
              h=_SG_SB_H, hf=str(_SG_SB_H), hfull=f'{_SG_SB_M * 6:,}', hsave=_SG_SB_M * 6 - _SG_SB_H,
              hpct=round(100 * (_SG_SB_M * 6 - _SG_SB_H) / (_SG_SB_M * 6)), hper=round(_SG_SB_H / 6))   # S$258 ≈ S$43/month, save S$42; yearly ≈ S$41/month, save S$112
 _SG_A_M, _SG_A_Y = 98, 888   # AI Academy in Singapore (SGD), owner-confirmed
-ACAD_SG = dict(m=_SG_A_M, y=_SG_A_Y, ytotal=f'{_SG_A_Y:,}', full=f'{_SG_A_M * 12:,}', save=_SG_A_M * 12 - _SG_A_Y, per=round(_SG_A_Y / 12), stages=6)
-MC_SG = dict(price='588', months=6, classes=2, hours=3)
+ACAD_SG = dict(m=_SG_A_M, y=_SG_A_Y, ytotal=f'{_SG_A_Y:,}', full=f'{_SG_A_M * 12:,}', save=_SG_A_M * 12 - _SG_A_Y, per=round(_SG_A_Y / 12), stages=6, alum=58)
+MC_SG = dict(price='588', months=3, classes=2, hours=3, duo='988', duo_full='1,176', duo_save=188, ref_off=40)
 
 
 def _links(pay):
@@ -623,16 +635,18 @@ def acad_text(rg):
         y_btn=Z('Join yearly', '报名年付'),
         c_lead=Z(f"{M['classes']} classes in a room with a trainer, then {M['months']} months online.", f"{M['classes']} 堂课和导师面对面，接着 {M['months']} 个月线上学习。"),
         c_unit=Z('one payment', '一次付清'),
-        c_note=Z(f"One month of in-person classes. {M['months']} months of access.", f"线下上课 1 个月，使用期 {M['months']} 个月。"),
+        c_note=Z(f"One month of in-person classes. {M['months']} months of online access.", f"线下上课 1 个月，线上使用期 {M['months']} 个月。"),
         c_flag=Z('In person', '线下上课'),
         c_feats=[Z(f"{M['classes']} in-person classes of {M['hours']} hours each, within one month", f"1 个月内 {M['classes']} 堂线下课，每堂 {M['hours']} 小时"),
-                 Z(f"{M['months']} months of online Academy access: all courses, new courses and replays", f"{M['months']} 个月线上学院使用期：全部课程、新课程和回放"),
-                 Z(f"A monthly livestream just for Masterclass students, during your {M['months']} months", f"{M['months']} 个月内，每月一场大师班学员专属直播")],
+                 Z(f"{M['months']} months of the AI Academy: watch every recording, live class and update as often as you like", f"{M['months']} 个月内 AI 学院所有录影、直播、更新无限看"),
+                 Z(f"A monthly livestream just for Masterclass students, during your {M['months']} months", f"{M['months']} 个月内，每月一场大师班学员专属直播"),
+                 Z('Course notes, prompt templates and checklists are yours for life', '课程讲义、prompt 模板、操作清单终身保留')],
         c_bonus=dict(h=Z('Included with the Masterclass', '大师班已包含'),
                      items=[('stand', Z(f"{M['months']} months of Scan Buddy included", f"已包含 {M['months']} 个月 Scan Buddy"), Z(f"Scan Buddy alone is {c}{rg.sb['m']} a month. With the Masterclass you do not pay for it.", f"Scan Buddy 单独订阅是每月 {c}{rg.sb['m']}，报名大师班就不用另外付。")),
                             ('shield', Z('Learning promise', '学会保证'), Z('Attended both classes, did the practice tasks and still cannot do it? Free retake or 1-to-1 coaching.', '两堂课都出席、练习也做了，还是不会？免费重上或一对一辅导。'))],
                      note=Z('The learning promise has conditions. See the Terms.', '学会保证须符合条件，详情请看条款。')),
-        c_renew=Z(f"After {M['months']} months: renewal is available for Masterclass members (a {M['months']}-month extension). Ask us.", f"{M['months']} 个月后：大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。"),
+        c_renew=Z(f"Course notes, prompt templates and checklists are yours for life. After {M['months']} months, keep watching new AI Academy content at the student price of {c}{A['alum']} a month.",
+                  f"课程讲义、prompt 模板、操作清单终身保留；{M['months']} 个月后可用学员价 {c}{A['alum']}/月 继续看 AI 学院新内容。"),
         c_when=Z('Pay to hold your seat. A class starts once it has 20 students; we then confirm the dates and venue with your class on WhatsApp. ' + CLASS_POLICY_EN,
                  '付款即可留位。满 20 人就开班，届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。' + CLASS_POLICY_ZH),
         c_live=Z('Next class: {x}/{min} joined. It starts once {min} have joined.', '下一班已报 {x}/{min}，满 {min} 人开班。'),
@@ -658,7 +672,7 @@ def cohort_live(rg, text, full):
             f'<span class="cohort-live-t" data-cohort-out></span><span class="cohort-live-bar" aria-hidden="true"><i data-cohort-bar></i></span></p>')
 
 
-def acad_cards(rg=None):
+def acad_cards(rg=None, offers=True):
     """AI Academy Monthly, AI Academy Yearly (best value, with the gold bonus box) and the Masterclass, side by side."""
     rg = rg or MY
     A, M, t = rg.acad, rg.mc, acad_text(rg)
@@ -682,6 +696,42 @@ def acad_cards(rg=None):
           {monthly}
           {yearly}
           {master}
+        </div>
+        {mc_offers(rg) if offers else ''}'''
+
+
+def mc_offers(rg=None):
+    """Under the Masterclass offer, two gold-outlined cards: 二人同行 (two seats in one payment) and the student referral
+    (friend saves, the student gets one more month; no cash). The referral card is hidden while REFERRAL_ON is False."""
+    rg = rg or MY
+    M, c = rg.mc, rg.cur
+    for _p in (c + M['duo'], c + M['duo_full']):
+        Z(_p, _p)   # a price is the same in Chinese
+    duo_rules = [Z(f"Two seats in the same class. Each person gets their own {M['months']} months of the AI Academy and Scan Buddy.", f"两个名额同一班上课，每人各有 {M['months']} 个月 AI 学院和 Scan Buddy。"),
+                 Z('Name the second person within 30 days of paying. They get their own class page.', '付款后 30 天内填写第二位学员，对方会有自己的班级页面。'),
+                 Z('Cannot be combined with a referral code.', '不可与推荐码同时使用。')]
+    duo = f'''<div class="mcx-card mcx-duo" id="duo" data-plan="mc_duo">
+            <p class="otag">{esc(Z('Two-person pass', '二人同行'))}</p>
+            <p class="mcx-t">{esc(Z(f"Two-person pass {c}{M['duo']}: save {c}{M['duo_save']} for two", f"二人同行 {c}{M['duo']}，两人省 {c}{M['duo_save']}"))}</p>
+            <p class="mcx-price"><span class="mcx-now"><span class="plan-cur">{c}</span>{M['duo']}</span><s>{esc(c + M['duo_full'])}</s><span class="mcx-unit">{esc(Z('for two, one payment', '两人，一次付清'))}</span></p>
+            <p class="mcx-d">{esc(Z('Come with a friend, a partner or a colleague, and learn together.', '带朋友、伴侣或同事一起来学。'))}</p>
+            <ul class="mcx-l">{''.join(f'<li>{esc(x)}</li>' for x in duo_rules)}</ul>
+            {_btn(rg, 'mc_duo', Z('Join as two', '二人同行报名'), 'btn-primary')}{_secure(rg, 'mc_duo')}
+          </div>'''
+    ref = ''
+    if REFERRAL_ON:
+        steps = [Z('After you pay, your own referral code is on your class page and in your confirmation email.', '付款后，你的专属推荐码会显示在你的班级页面和确认电邮里。'),
+                 Z(f"Your friend enters it at checkout for the Masterclass and saves {c}{M['ref_off']}.", f"朋友报名大师班时在付款页输入，立刻省 {c}{M['ref_off']}。"),
+                 Z('Once their payment goes through, your extra month is added automatically, for every friend.', '朋友付款成功后，系统自动帮你多加 1 个月，每推荐一位加一次。')]
+        ref = f'''<div class="mcx-card mcx-ref" id="student-refer">
+            <p class="otag">{esc(Z('Student referral', '学员推荐'))}</p>
+            <p class="mcx-t">{esc(Z(f"Students refer friends: your friend saves {c}{M['ref_off']}, you get 1 more month of Scan Buddy + AI Academy", f"学员推荐朋友：朋友省 {c}{M['ref_off']}，你多 1 个月 Scan Buddy + AI 学院"))}</p>
+            <ol class="mcx-l mcx-steps">{''.join(f'<li>{esc(x)}</li>' for x in steps)}</ol>
+            <p class="mcx-fine">{esc(Z('For Masterclass students. The code works on the single Masterclass only, not on the two-person pass. No cash rewards, and you cannot use your own code. A refunded payment does not count.', '只限大师班学员。推荐码只适用于单人大师班，不适用于二人同行。没有现金奖励，不能使用自己的推荐码。退款的付款不计算。'))}</p>
+          </div>'''
+    return f'''<div class="mcx{'' if ref else ' mcx-one'}" data-rv>
+          {duo}
+          {ref}
         </div>'''
 
 
@@ -740,13 +790,13 @@ def acad_join(rg=None):
     return f'<ol class="join">{li}</ol>'
 
 
-def learn_ways(rg=None):
+def learn_ways(rg=None, offers=True):
     """AI Academy and Marketing Academy pages: the three plans, with the referral offer under them."""
     rg = rg or MY
     return f'''    <section class="tile tile-dark" id="ways">
       <div class="wrap">
         {head(esc(Z('Three ways to join', '三种报名方式')) + ' <span class="accent">' + esc(Z('the AI Academy.', 'AI 学院。')) + '</span>', esc(Z('Plans and prices', '配套与价格')), esc(Z('Monthly opens the courses stage by stage. Yearly opens everything and includes Scan Buddy. The Masterclass adds two classes in person.', '月付逐步解锁课程。年付开放全部课程，并包含 Scan Buddy。大师班多了两堂线下课。')))}
-        {acad_cards(rg)}
+        {acad_cards(rg, offers)}
         {refer_box(rg)}
         {plans_terms(rg, keys=ACAD_KEYS)}
         <p class="cmp-note" data-rv><a href="{rg.pre}/membership#compare">{esc(Z('Compare the three plans side by side', '把三个配套放在一起比较'))}</a></p>
@@ -784,8 +834,8 @@ def acad_faq(rg=None):
          Z(f"Every course is unlocked from day one, including new courses as they are released, plus the monthly live class and 12 months of Scan Buddy. Scan Buddy alone is {sby} a year, so it is included at no extra cost. AI Academy Yearly is {c}{A['ytotal']} a year.",
            f"第一天就解锁全部课程，之后推出的新课程也包含在内，另外还有每月直播课和 12 个月 Scan Buddy。Scan Buddy 单独订阅是每年 {sby}，报名年付就不用另外付。AI 学院年付每年 {c}{A['ytotal']}。")),
         (Z('What is the Masterclass?', '大师班是什么？'),
-         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of online Academy access (all courses, new courses and replays), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. After {M['months']} months, renewal with a {M['months']}-month extension is available for Masterclass members: ask us. You pay to hold your seat and a class starts once it has 20 students. " + CLASS_POLICY_EN,
-           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月线上学院使用期（全部课程、新课程和回放）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月后，大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。付款即可留位，满 20 人开班。" + CLASS_POLICY_ZH)),
+         Z(f"One payment of {c}{M['price']}. In one month you attend {M['classes']} in-person classes of {M['hours']} hours each with our trainers. You also get {M['months']} months of the AI Academy (every recording, live class and update, as often as you like), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. The course notes, prompt templates and checklists are yours for life. After {M['months']} months, you can keep watching new AI Academy content at the student price of {c}{A['alum']} a month. Coming with someone? The two-person pass is {c}{M['duo']} for two. You pay to hold your seat and a class starts once it has 20 students. " + CLASS_POLICY_EN,
+           f"{c}{M['price']}，一次付清。在 1 个月内到现场上 {M['classes']} 堂课，每堂 {M['hours']} 小时，由导师面对面教学。另外包含 {M['months']} 个月 AI 学院（所有录影、直播、更新无限看）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。课程讲义、prompt 模板、操作清单终身保留；{M['months']} 个月后可用学员价 {c}{A['alum']}/月 继续看 AI 学院新内容。两个人一起来？二人同行两人 {c}{M['duo']}。付款即可留位，满 20 人开班。" + CLASS_POLICY_ZH)),
         (Z('Which plan should I choose?', '我该选哪一个配套？'),
          Z('Choose Monthly to start small and learn stage by stage. Choose Yearly if you want every course at once and Scan Buddy for your shop: it is the best value. Choose the Masterclass if you learn best with a trainer in the room.',
            '想轻松开始、一个阶段一个阶段学，选月付。想一次看全部课程，店铺也要用 Scan Buddy，选年付，最划算。喜欢导师面对面教，选大师班。')),
