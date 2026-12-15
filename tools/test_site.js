@@ -204,7 +204,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const text = await page.evaluate(() => document.body.innerText);
     for (const want of ['20%', '25%', '30%', '15%']) check(text.includes(want), `${p} does not show ${want}`);
     const sg = p.includes('/sg/');
-    for (const want of sg ? ['S$4,880', 'S$976', 'S$732'] : ['RM8,880', 'RM1,776', 'RM1,332']) check(text.includes(want), `${p} worked example has no ${want}`);
+    for (const want of sg ? ['S$4,880', 'S$976', 'S$732'] : ['RM8,990', 'RM1,798', 'RM1,348.50']) check(text.includes(want), `${p} worked example has no ${want}`);
     check(!/bonus|奖金|bonus100/i.test(text), `${p} mentions a bonus`);
     check(!/30[- ]day hold|hold period|holding period of|冻结 30 天/i.test(text), `${p} mentions a holding period`);
     check(await page.locator('a[href*="wa.me/60127816121"][href*="reseller"], a[href*="wa.me/60127816121"][href*="%E4%BB%A3%E7%90%86"], a[href*="wa.me/60127816121"][href*="penjual%20semula"]').count() >= 2, `${p} has no "apply" WhatsApp button`);
@@ -549,7 +549,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   }
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').replace(/replaces the earlier TCM Membership, Course \+ Live and Live Class/, '');
   check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms), 'llms.txt still describes an earlier plan');
-  const WANT = { my: { cur: 'RM', iso: 'MYR', m: '250', y: '2,500', mc: '1,500', sb: 'RM888', save: 'RM500', pay: PAY_MY },
+  const WANT = { my: { cur: 'RM', iso: 'MYR', m: '250', y: '2,500', mc: '1,500', sb: 'RM899', save: 'RM500', pay: PAY_MY },
                  sg: { cur: 'S$', iso: 'SGD', m: '98', y: '888', mc: '588', sb: 'S$488', save: 'S$288', pay: PAY_SG } };
   const planBtn = (p, k, h, onclick, target, w, amount) => {
     if (w.pay[k]) check(h === w.pay[k] && /begin_checkout/.test(onclick) && onclick.includes("'" + w.iso + "'") && target === '_blank', `${p} ${k} does not use its ${w.iso} payment link with checkout tracking (${h})`);

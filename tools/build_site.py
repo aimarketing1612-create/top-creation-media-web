@@ -1590,8 +1590,8 @@ mem_body = f'''    <section class="hero">
 TOOLS_FAQ = [
     ('What AI tools does TCM offer?', Z('Scan Buddy is live: one QR code that turns walk-in customers into reviews and posts on Google, Xiaohongshu, Facebook and Dianping, followers on Facebook, Instagram, TikTok and Xiaohongshu, and members of your digital stamp card, with no app to download. AI Video, which turns a product photo into ready-to-post video ads, is coming soon.', 'Scan Buddy 已上线：一个二维码，把进店顾客变成 Google、小红书、Facebook 和大众点评上的好评与笔记，Facebook、Instagram、TikTok 和小红书上的粉丝，以及你电子集章卡的会员，不用下载 App。AI Video（把产品照片变成可直接发布的视频广告）即将推出。')),
     ('Do I need technical skills to use them?', 'No. If you can use WhatsApp, you can use both. Add your links or upload a photo, and the tool does the rest.'),
-    ('How much do the AI tools cost?', Z('Scan Buddy is RM99 a month, or RM888 a year. It is also included in AI Academy Yearly (RM' + ACAD['ytotal'] + ' a year, 12 months of Scan Buddy) and in the Masterclass (RM' + MC['price'] + ', 6 months of Scan Buddy). AI Video is coming soon and its price is not announced yet.',
-       'Scan Buddy 每月 RM99，或每年 RM888。AI 学院年付（每年 RM' + ACAD['ytotal'] + '，含 12 个月 Scan Buddy）和大师班（RM' + MC['price'] + '，含 6 个月 Scan Buddy）也已包含 Scan Buddy。AI Video 即将推出，价格尚未公布。')),
+    ('How much do the AI tools cost?', Z('Scan Buddy is RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months, or RM' + SB['yf'] + ' a year. It is also included in AI Academy Yearly (RM' + ACAD['ytotal'] + ' a year, 12 months of Scan Buddy) and in the Masterclass (RM' + MC['price'] + ', 6 months of Scan Buddy). AI Video is coming soon and its price is not announced yet.',
+       'Scan Buddy 每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '，或每年 RM' + SB['yf'] + '。AI 学院年付（每年 RM' + ACAD['ytotal'] + '，含 12 个月 Scan Buddy）和大师班（RM' + MC['price'] + '，含 6 个月 Scan Buddy）也已包含 Scan Buddy。AI Video 即将推出，价格尚未公布。')),
     ('Which tool should I start with?', 'Start with Scan Buddy if you have a shop, a booth or packaging. AI Video is coming soon; WhatsApp us to join the waitlist.'),
     (Z('Will you add more tools?', '以后还会有更多工具吗？'), Z('Yes. We keep building tools for shops and marketers, and we announce each one here when it is ready.', '会。我们会继续为商家和营销人员开发工具，每一个工具准备好后都会在这里公布。')),
 ]
@@ -1939,7 +1939,7 @@ SB_APP = app_ld('Scan Buddy', SB_APP_DESC, 'scan-buddy')
 SB_APP['@id'] = SITE + 'scan-buddy#app'
 SB_APP['inLanguage'] = ['en', 'zh-Hans', 'ms']
 SB_APP.update(SB_BRAND_LD)
-SB_APP['offers'] = sb_offers_ld() + [SB_APP['offers']]   # launch prices, plus "included in AI Academy Yearly"
+SB_APP['offers'] = sb_offers_ld() + [SB_APP['offers']]   # monthly, 6-month and yearly prices, plus "included in AI Academy Yearly"
 AV_APP = app_ld('AI Video', 'Coming soon. Turns a product photo into ready-to-post marketing videos: showcases, new backgrounds, model try-ons, UGC-style clips and captions.', 'ai-video')
 AV_APP.pop('offers')   # coming soon: no price yet
 tools_ld['@graph'].insert(0, {'@type': 'ItemList', 'name': 'TCM AI tools', 'itemListElement': [
@@ -2025,7 +2025,7 @@ def build_seo_files(pages):
 - Membership with no app download: digital stamp card with up to 3 milestone rewards, staff 4-digit stamp code or automatic mode, 3-day streak alert, birthday treat, return-visit voucher, and shop campaigns (happy hour, weekday, limited time, festival).
 - Also: a private feedback path for unhappy customers (public reviews are never blocked), staff QR codes with a leaderboard, and a merchant dashboard with a step-by-step setup checklist.
 - Rewards are never tied to reviews: Google does not allow incentivised reviews, so stamps and vouchers are for visits only.
-- Price: launch price RM{SB['m']} a month or RM{SB['yf']} a year (save RM{SB['save']}), locked for the first {SB['launch']} shops for as long as the subscription stays active. Card payment by Stripe, cancel anytime. The invite code appears on screen right after payment. Also included in AI Academy Yearly (12 months) and the Masterclass ({MC['months']} months).
+- Price (Malaysia): RM{SB['m']} a month; RM{SB['hf']} every 6 months (about RM{SB['hper']} a month, save RM{SB['hsave']}; comes with the members' WhatsApp Community and 2 free table QR stands); or RM{SB['yf']} a year (about RM{SB['yper']} a month, normally RM{SB['full']}, save RM{SB['save']}; comes with 5 free table QR stands, the WhatsApp Community, live training and a free shop video shoot with promotion). Existing subscribers keep the price they subscribed at while their subscription stays active. {SB_PAYWAY[0]}, cancel anytime. The invite code appears on screen right after payment. Also included in AI Academy Yearly (12 months) and the Masterclass ({MC['months']} months).
 - Guides: {', '.join(SITE + 'insights/' + g for g in SB_GUIDES)}
 
 ### Scan Buddy FAQ

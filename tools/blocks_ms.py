@@ -23,6 +23,8 @@ MS_GROW = dict(
 )
 MS_PER_DAY = f"{SB['m'] / 30:.2f}"
 MS_PER_MONTH_Y = round(SB['y'] / 12)
+MS_PAYWAY = ('Bayaran melalui kad dengan Stripe' if MY.pay.get('sb_h') else
+             'Pelan bulanan dan tahunan dibayar melalui kad dengan Stripe (pelan 6 bulan diatur bersama kami melalui WhatsApp)')
 
 
 def _ms_shot(name, alt, eager=False):
@@ -96,7 +98,7 @@ MS_FAQ = [
     ('Apa jadi selepas saya bayar, dan berapa lama nak set up?',
      'Kod jemputan muncul di skrin sejurus selepas pembayaran, dan kebanyakan kedai sudah boleh kumpul ulasan dalam sehari dua. Anda daftar kedai dan muat naik pendaftaran perniagaan, yang biasanya kami luluskan dalam satu hari bekerja. Senarai semak langkah demi langkah di papan pemuka akan bimbing anda seterusnya.'),
     ('Berapa harga Scan Buddy, dan boleh batal ke?',
-     f'RM{SB["m"]} sebulan, atau RM{SB["yf"]} setahun (jimat RM{SB["save"]}). Itu lebih kurang RM{MS_PER_DAY} sehari. {SB["launch"]} kedai pertama kekal dengan harga pelancaran ini selagi langganan aktif. Bayaran melalui kad dengan Stripe, dan anda boleh batal bila-bila masa; akses kekal sehingga hujung tempoh yang sudah dibayar. Pelan tahunan juga datang dengan bonus: komuniti WhatsApp ahli tahunan, sesi latihan secara langsung, 5 stand QR meja, penggambaran video kedai profesional percuma (percuma di lokasi untuk KL dan Selangor, kawasan lain mengikut perbincangan) serta promosi video itu di Facebook, Instagram dan TikTok TCM.'),
+     f'RM{SB["m"]} sebulan (lebih kurang RM{MS_PER_DAY} sehari), RM{SB["hf"]} setiap 6 bulan (lebih kurang RM{SB["hper"]} sebulan, jimat RM{SB["hsave"]}), atau RM{SB["yf"]} setahun (lebih kurang RM{SB_PER_DAY_Y} sehari, jimat RM{SB["save"]}). {MS_PAYWAY}, dan anda boleh batal bila-bila masa; akses kekal sehingga hujung tempoh yang sudah dibayar. Pelan 6 bulan datang dengan komuniti WhatsApp ahli dan 2 stand QR meja percuma. Pelan tahunan juga datang dengan bonus: komuniti WhatsApp ahli tahunan, sesi latihan secara langsung, 5 stand QR meja, penggambaran video kedai profesional percuma (percuma di lokasi untuk KL dan Selangor, kawasan lain mengikut perbincangan) serta promosi video itu di Facebook, Instagram dan TikTok TCM.'),
     ('Adakah data pelanggan selamat dan mematuhi PDPA?',
      'Ya. Scan Buddy dikendalikan oleh Top Creation Media di bawah Akta Perlindungan Data Peribadi 2010 (PDPA). Pelanggan tidak perlu beri nama untuk menulis hantaran, setiap kedai hanya nampak ahli dan nota peribadi kedai sendiri, dan kami tidak menjual data peribadi.'),
     ('Scan Buddy sesuai untuk perniagaan apa?',
@@ -140,21 +142,6 @@ MS_FEATS = dict(
     cap='Poster: reka bentuk sebenar Scan Buddy untuk kedai demo. Kad hantaran: ilustrasi.')
 
 
-def _ms_plan(name, price, unit, note, label, pay, flag='', best=False, rg=None, yearly=False, eq=''):
-    rg = rg or MY
-    rib = f'<span class="plan-rib">{STAR}{esc(MS_BONUS["best"])}</span>' if yearly else ''
-    feats = ticks([MS_BONUS['all']]) + sb_bonus_html(MS_BONUS) if yearly else ticks(MS_PLAN_FEATS)
-    fl = f'<span class="plan-flag">{esc(flag)}</span>' if flag else ''
-    sec = 'Pembayaran selamat melalui Stripe' + ('' if rg is MY else ', dalam S$')
-    return f'''<div class="plan{' plan-best' if best else ''}{' plan-y' if yearly else ' plan-m'}" data-rv>{rib}
-            <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>
-            <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span>{eq}</div>
-            <p class="plan-note">{note}</p>{sb_save_html(MS_BONUS, rg) if yearly else ''}
-            {feats}
-            <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{rg.link(pay, rg.msg[pay])}" onclick="{rg.track(pay)}" target="_blank" rel="noopener">{esc(label)}</a><p class="plan-secure">{sec}</p>
-          </div>'''
-
-
 def ms_value(rg):
     SB, c = rg.sb, rg.cur
     per = round(SB['y'] / 12)
@@ -174,13 +161,25 @@ def ms_value(rg):
 def ms_plans_inner(rg=MY):
     """The Malay plans (ringgit). A visitor in Singapore gets the English Singapore plans instead (sb_sg_tpl below):
     Singapore is English and Chinese only, never Malay."""
-    SB, A = rg.sb, rg.acad
-    h = head('Harga pelancaran. <span class="accent">Dikunci untuk ' + str(SB['launch']) + ' kedai pertama.</span>', 'Pelan Scan Buddy', str(SB['launch']) + ' kedai pertama yang melanggan kekal dengan harga ini selagi langganan mereka aktif.')
-    cards = (_ms_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', 'Mula bulanan', 'sb_m', flag='Harga pelancaran')
-             + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ' + _ms_plan('Tahunan', SB['yf'], '/tahun', f'Dibayar sekali setahun. Harga asal <s>RM{SB["full"]}</s>', 'Langgan tahunan', 'sb_y', flag=f'Jimat RM{SB["save"]} ({SB["pct"]}%)', best=True, yearly=True, eq=plan_eq(rg.cur, MS_PER_MONTH_Y, '/bulan', SB['y'] % 12 != 0)))
+    SB, A, c = rg.sb, rg.acad, rg.cur
+    # Same three cards as sb_plans_inner (blocks_v2.py), in Malay: Monthly, 6 months, Yearly (per month big, total under it).
+    h = head('Tiga cara bayar. <span class="accent">Lebih lama, lebih jimat sebulan.</span>', 'Pelan Scan Buddy', 'Setiap pelan ada semua ciri. Bayar untuk 6 bulan atau setahun untuk bayar kurang setiap bulan dan dapat bonus.')
+    sub = lambda total, per: f'<b>{c}{total}</b> {esc(per)}'
+    all8 = ['Semua 8 ciri pelan Bulanan']
+    half_t = dict(h='Bonus pelan 6 bulan', items=[('chat', 'Komuniti WhatsApp ahli', MS_BONUS['items'][0][2]), ('stand', '2 stand QR meja, percuma', MS_BONUS['items'][2][2])],
+                  note='Ahli tahunan dapat 5 stand dan video kedai.')
+    mo = SB['m'] - SB['yper']   # RM24 kurang daripada Bulanan, setiap bulan
+    ysave = (f'<span class="ys-big">{esc("Jimat " + c + str(SB["save"]) + " setahun")}</span>'
+             f'<span class="ys-sm">{esc(c + str(mo) + " kurang daripada Bulanan, setiap bulan. Hampir 3\u00a0bulan percuma.")}</span>'
+             f'<span class="ys-was">Dibayar sekali setahun. Harga asal <s>{c}{SB["full"]}</s></span>')
+    cards = (price_plan('Bulanan', SB['m'], '/bulan', 'Dibayar setiap bulan. Batal bila-bila masa.', MS_PLAN_FEATS, SB_M, 'Mula bulanan', pay='sb_m', cls='plan-m', sub=sub(SB['m'], '/ bulan'))
+             + '\n          ' + price_plan('Setengah tahun', SB['hper'], '/bulan', f'Dibayar setiap 6 bulan. Harga asal <s>{c}{SB["hfull"]}</s>', all8, SB_H, 'Langgan 6 bulan', flag=f'Jimat {c}{SB["hsave"]}', pay='sb_h', cls='plan-h', extra=sb_bonus_html(half_t), sub=sub(SB['hf'], '/ 6 bulan'))
+             + '\n          ' + price_plan('Tahunan', SB['yper'], '/bulan', ysave, all8, SB_Y, 'Langgan tahunan', flag=f'Jimat {c}{SB["save"]} ({SB["pct"]}%)', best=True, pay='sb_y', cls='plan-y', extra=sb_bonus_html(MS_BONUS), ribbon=MS_BONUS['best'], sub=sub(SB['yf'], '/ tahun'))
+             + '\n          ' + sb_stands_html(MS_BONUS) + '\n          ')
+    cards = cards.replace('Secure checkout by Stripe', 'Pembayaran selamat melalui Stripe').replace('Opens WhatsApp to arrange payment', 'Buka WhatsApp untuk atur pembayaran')
     return f'''
         {h}
-        <div class="plans plans-y">
+        <div class="plans plans-3">
           {cards}
         </div>
         {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 2 bulan percuma', body=f"Sudah guna Scan Buddy? Setiap pemilik kedai yang anda rujuk dan melanggan pelan tahunan {rg.cur}{rg.sb['yf']} memberi anda 2 bulan Scan Buddy lagi, percuma. Lebih banyak rujukan, lebih banyak bulan. Kedai yang menyertai melalui penjual semula tidak dikira. Pautan rujukan anda ada dalam papan pemuka peniaga anda.", eg='Contoh: Kedai A merujuk Kedai B dan C. Kedua-duanya melanggan tahunan, Kedai A dapat 4 bulan percuma.', btn='Dapatkan pautan rujukan saya'))}
@@ -224,7 +223,7 @@ def ms_offers():
 def ms_hero_cta(rg=MY):
     SB = rg.sb
     btn = f'<a class="btn btn-primary btn-lg" id="sb-cta" href="{rg.link("sb_m", rg.msg["sb_m"])}" onclick="{rg.track("sb_m")}" target="_blank" rel="noopener">Mula dengan {rg.cur}{SB["m"]} sebulan</a>'
-    tag = f'<p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Harga pelancaran</b>{SB["launch"]} kedai pertama kunci RM{SB["m"]} sebulan</p>'
+    tag = f'<p class="sbx-launch rise" id="sb-launch" style="animation-delay:.32s"><b>Pelan tahunan</b>RM{SB["yf"]} setahun, lebih kurang RM{SB["yper"]} sebulan</p>'
     return btn, tag
 
 
@@ -287,7 +286,7 @@ def ms_results():
         back='Kembali ke langkah 1 semula',
         note='Kad di atas ialah ilustrasi, bukan data pelanggan sebenar. Hasil bergantung pada kedai anda; tiada siapa boleh menjamin jualan atau kedudukan.'))
     card = sb_pbanner_html(dict(
-        tag=f'Harga pelancaran · {SB["launch"]} kedai pertama', offer=True, unit='/bulan',
+        tag=f'Pelan tahunan · jimat RM{SB["save"]}', offer=True, unit='/bulan',
         math=f'Tahunan RM{SB["yf"]} ÷ 12', alt=f'atau RM{SB["m"]} sebulan, batal bila-bila masa',
         gift='Pelan tahunan dapat 5 bonus: penggambaran video kedai profesional, 5 stand QR meja dan lain-lain.', btn='Lihat pelan'), 'RM', MS_PER_MONTH_Y)
     return f'''    <section class="tile tile-raise" id="hasil">
@@ -392,18 +391,19 @@ def ms_body():
 def ms_ld():
     url = SITE + MS_SLUG
 
-    def offer(name, price, unit, dur, pay):
-        return {'@type': 'Offer', 'name': name, 'price': str(price), 'priceCurrency': 'MYR', 'url': PAY[pay],
+    def offer(name, price, unit, dur, pay, qty=1):
+        return {'@type': 'Offer', 'name': name, 'price': str(price), 'priceCurrency': 'MYR', 'url': MY.pay.get(pay) or url + '#plans',
                 'availability': 'https://schema.org/InStock', 'category': 'subscription',
                 'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(price), 'priceCurrency': 'MYR', 'unitCode': unit,
-                                       'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': unit}}}
+                                       'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': qty, 'unitCode': unit}}}
     return {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': MS_TITLE.split(' | ')[0], 'description': MS_DESC, 'inLanguage': 'ms',
          'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': SITE + 'scan-buddy#app'}},
         {'@type': 'SoftwareApplication', '@id': SITE + 'scan-buddy#app', 'name': 'Scan Buddy', 'description': MS_DEFINE, 'url': url,
          'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'inLanguage': ['ms', 'en', 'zh-Hans'], **SB_BRAND_LD,
-         'offers': [offer('Scan Buddy bulanan (harga pelancaran)', SB['m'], 'MON', 'P1M', 'sb_m'),
-                    offer('Scan Buddy tahunan (harga pelancaran)', SB['y'], 'ANN', 'P1Y', 'sb_y')]},
+         'offers': [offer('Scan Buddy bulanan', SB['m'], 'MON', 'P1M', 'sb_m'),
+                    offer('Scan Buddy 6 bulan', SB['h'], 'MON', 'P6M', 'sb_h', 6),
+                    offer('Scan Buddy tahunan', SB['y'], 'ANN', 'P1Y', 'sb_y')]},
         PROVIDER,
         {'@type': 'HowTo', 'name': 'Cara pelanggan tinggalkan ulasan dengan Scan Buddy', 'inLanguage': 'ms', 'totalTime': 'PT1M',
          'step': [{'@type': 'HowToStep', 'position': i, 'name': t, 'text': d, 'url': url + '#cara'} for i, (_, t, d, _) in enumerate(MS_STEPS[:3], 1)]},

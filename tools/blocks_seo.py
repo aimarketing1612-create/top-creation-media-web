@@ -7,10 +7,9 @@
 # or number that the Scan Buddy page does not state: prices come from SB, features from blocks_sb.py.
 # Rules that also apply here: rewards are for visits, never for reviews; Singapore has no page here.
 
-SB_PRICE_LINE = Z('RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + ').',
-                  '每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。')
-SB_PRICE_LOCK = Z('Launch price, locked for the first ' + str(SB['launch']) + ' shops for as long as the subscription stays active. Cancel anytime.',
-                  '开业价，前 ' + str(SB['launch']) + ' 家店只要订阅不中断就一直锁定。随时可以取消。')
+SB_PRICE_LINE = Z('RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months (save RM' + str(SB['hsave']) + '), or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + ').',
+                  '每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '（省 RM' + str(SB['hsave']) + '），或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。')
+SB_PRICE_NOTE = Z('Every plan has every feature. Cancel anytime.', '每个配套都包含全部功能，随时可以取消。')
 SB_RULE = Z('Rewards are for visits, never for reviews. Google does not allow incentives for reviews, so Scan Buddy keeps the two completely apart.',
             '奖励只给到店消费，从不用来换评价。Google 禁止以奖励换评价，所以 Scan Buddy 把两者完全分开。')
 
@@ -116,7 +115,7 @@ def qr_body():
                   Z('Scan Buddy: reviews, followers and a stamp card in one QR code', 'Scan Buddy：好评、粉丝和集章卡，一个二维码搞定'),
                   [Z('A plain QR code opens an empty review box. With Scan Buddy, customers tap answers to 5 quick questions and AI drafts a review in their own words, which they post themselves on Google, Xiaohongshu, Facebook or Dianping.', '普通二维码打开的是空白评价框。用 Scan Buddy，顾客点选 5 道简单问题的答案，AI 用他自己的话写好评价草稿，由他自己发到 Google、小红书、Facebook 或大众点评。'),
                    Z('The same scan lets them follow your Facebook, Instagram, TikTok and Xiaohongshu and join your digital stamp card, with no app to download.', '同一次扫码，顾客还能关注你的 Facebook、Instagram、TikTok 和小红书，并加入电子集章卡，不用下载 App。'),
-                   SB_PRICE_LINE, SB_PRICE_LOCK],
+                   SB_PRICE_LINE, SB_PRICE_NOTE],
                   [(Z('See the Scan Buddy review QR', '了解 Scan Buddy 好评二维码'), '/scan-buddy', True), (Z('See plans and prices', '查看配套与价格'), '/scan-buddy#plans', False)])}
       </div>
     </section>
@@ -145,8 +144,8 @@ qr_ld = {'@context': 'https://schema.org', '@graph': [
 IND_START = Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始')
 IND_FAQ_PRICE = (
     Z('How much does Scan Buddy cost?', 'Scan Buddy 多少钱？'),
-    Z('RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime. The yearly plan also comes with 5 table QR stands designed for your industry.',
-      '每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消。年付配套还送 5 个按你的行业设计的桌面二维码立牌。'))
+    Z(SB_PRICE_LINE + ' ' + SB_PAYWAY[0] + ', and you can cancel anytime. The 6-month plan comes with 2 table QR stands and the yearly plan with 5, designed for your industry.',
+      '每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '（省 RM' + str(SB['hsave']) + '），或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。' + SB_PAYWAY[1] + '，随时可以取消。半年配套送 2 个、年付配套送 5 个按你的行业设计的桌面二维码立牌。'))
 IND_FAQ_GIFT = lambda q_en, q_zh: (
     Z(q_en, q_zh),
     Z('No. Google\'s policy does not allow money, discounts, free items or any other incentive in exchange for reviews, and reviews that break the rule can be removed. That is why Scan Buddy never ties rewards to reviews: stamps, birthday treats and vouchers are for visits, not for posting.',
@@ -393,7 +392,7 @@ def ind_body(d):
             <a class="btn btn-primary btn-lg" href="{PAY['sb_m']}" onclick="{CHECKOUT}" target="_blank" rel="noopener">{esc(IND_START)}</a>
             <a class="btn btn-ghost btn-lg" href="/scan-buddy#how">{esc(Z('See how Scan Buddy works', '看看 Scan Buddy 怎么运作'))}</a>
           </div>
-          <p class="sbx-launch ind-launch rise" style="animation-delay:.34s"><b>{esc(Z('Launch price', '开业价'))}</b>{esc(Z('First ' + str(SB['launch']) + ' shops lock in RM' + str(SB['m']) + '/month', '前 ' + str(SB['launch']) + ' 家店锁定每月 RM' + str(SB['m'])))}</p>
+          <p class="sbx-launch ind-launch rise" style="animation-delay:.34s"><b>{esc(Z('Yearly plan', '年付配套'))}</b>{esc(Z('RM' + SB['yf'] + ' a year, about RM' + str(SB['yper']) + ' a month', '每年 RM' + SB['yf'] + '，约每月 RM' + str(SB['yper'])))}</p>
         </div>
         <figure class="ind-shot rise" style="animation-delay:.2s">
           <img src="/assets/sb/sb-stand-{d['img']}.webp" alt="{esc(IND_BY_IMG[d['img']])}" width="640" height="802" fetchpriority="high">
@@ -426,8 +425,8 @@ def ind_body(d):
 
     <section class="tile" id="price">
       <div class="wrap">
-        {gold_box(Z('Launch price', '开业价'), Z('One QR code for reviews, followers and members', '一个二维码，带来好评、粉丝和会员'),
-                  [SB_PRICE_LINE, SB_PRICE_LOCK, Z('Yearly plan: 5 table QR stands, free, designed for your industry.', '年付配套：免费送 5 个按你的行业设计的桌面二维码立牌。')],
+        {gold_box(Z('Scan Buddy plans', 'Scan Buddy 配套'), Z('One QR code for reviews, followers and members', '一个二维码，带来好评、粉丝和会员'),
+                  [SB_PRICE_LINE, SB_PRICE_NOTE, Z('Free table QR stands designed for your industry: 2 with the 6-month plan, 5 with the yearly plan.', '免费送按你的行业设计的桌面二维码立牌：半年配套送 2 个，年付配套送 5 个。')],
                   [(Z('See Scan Buddy plans', '查看 Scan Buddy 配套'), '/scan-buddy#plans', True), (Z('See all the features', '查看全部功能'), '/scan-buddy#features', False)])}
       </div>
     </section>

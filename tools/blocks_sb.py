@@ -235,7 +235,7 @@ def sb_features():
 
 def sb_value_html(t, cur, per, count=True):
     """The big price: the yearly plan worked out per month, what it buys and an honest line about results.
-    t carries every string (the Malay page passes its own); cur + per is the big number (RM74, S$41)."""
+    t carries every string (the Malay page passes its own); cur + per is the big number (RM75, S$41)."""
     items = ''.join(f'<li>{icon(ic)}<div><b>{esc(h)}</b><span>{esc(d)}</span></div></li>' for ic, h, d in t['get'])
     return f'''<div class="sbv" data-rv>
           <div class="sbv-main">
@@ -303,7 +303,7 @@ def _sb_hero_cta(rg, swap=False):
     if rg is MY:
         href, track = PAY['sb_m'], CHECKOUT
         start = Z('Start for RM' + str(SB['m']) + '/month', '每月只要 RM' + str(SB['m']) + '，马上开始')
-        tag_b, tag_t = Z('Launch price', '开业价'), Z('First ' + str(SB['launch']) + ' shops lock in RM' + str(SB['m']) + '/month', '前 ' + str(SB['launch']) + ' 家店锁定每月 RM' + str(SB['m']))
+        tag_b, tag_t = Z('Yearly plan', '年付配套'), Z('RM' + SB['yf'] + ' a year, about RM' + str(SB['yper']) + ' a month', '每年 RM' + SB['yf'] + '，约每月 RM' + str(SB['yper']))
     else:
         href, track = rg.link('sb_m', rg.msg['sb_m']), rg.track('sb_m')
         start = Z('Start for S$' + str(SB['m']) + '/month', '每月只要 S$' + str(SB['m']) + '，马上开始')
@@ -430,7 +430,7 @@ def _sb_price_card(rg, swap=False):
     SB, c = rg.sb, rg.cur
     per, exact = round(SB['y'] / 12), SB['y'] % 12 == 0
     if rg is MY:
-        tag = Z('Launch price · first ' + str(SB['launch']) + ' shops', '开业价 · 前 ' + str(SB['launch']) + ' 家店')
+        tag = Z('Yearly plan · save RM' + str(SB['save']), '年付配套 · 省 RM' + str(SB['save']))   # gold offer tag: the yearly saving
         gift = Z('Yearly comes with 5 bonuses: a professional shop video shoot, 5 table QR stands and more.', '年付送 5 项福利：专业拍摄店铺视频、5 个桌面二维码立牌等。')
     else:
         tag = Z('Singapore price', '新加坡价格') if swap else Z('Scan Buddy · Singapore pricing', 'Scan Buddy · 新加坡价格')
@@ -601,7 +601,10 @@ SB_DEFINE = Z('Scan Buddy is a review, follower and membership QR code for shops
               'Scan Buddy 是 Top Creation Media 为马来西亚店家打造的评价、粉丝与会员二维码。顾客扫描柜台或桌上的二维码，点选 5 道简单问题的答案，AI 就用他自己的内容写成贴文草稿（英文、中文或马来文），由顾客自己发到 Google、Facebook、大众点评或小红书。同一个页面还能关注你的 Facebook、Instagram、TikTok 和小红书，并加入你的电子集章卡，什么 App 都不用下载。')
 # ------------------------------------------------ FAQ (also FAQPage JSON-LD). First sentence answers the question directly.
 SB_PER_DAY = f"{SB['m'] / 30:.1f}"
-SB_PER_DAY_Y = f"{SB['y'] / 365:.1f}"
+SB_PER_DAY_Y = f"{SB['y'] / 365:.2f}"   # RM899 / 365 = about RM2.46
+# How each plan is paid: monthly and yearly by Stripe; the 6-month plan opens WhatsApp until it has a payment link.
+SB_PAYWAY = (('Payment is by card through Stripe', '通过 Stripe 刷卡付款') if MY.pay.get('sb_h') else
+             ('Monthly and yearly are paid by card through Stripe (the 6-month plan is arranged with us on WhatsApp)', '月付和年付通过 Stripe 刷卡付款（半年配套通过 WhatsApp 和我们安排付款）'))
 # What the yearly plan adds (the plan card lists the same: sb_bonus_text in blocks_v2.py). No boost budget is named.
 SB_FAQ_BONUS = ("The yearly plan also comes with bonuses: the yearly members' WhatsApp Community, live training sessions, 5 table QR stands, a free professional shop video shoot (free on-site in KL and Selangor, other areas by arrangement) and promotion of that video on TCM's Facebook, Instagram and TikTok.",
                 '年付配套还有专属福利：年付会员 WhatsApp 社群、直播教学、5 个桌面二维码立牌、免费专业拍摄店铺视频（吉隆坡和雪兰莪免费上门，其他地区另行安排），以及在 TCM 的 Facebook、Instagram 和 TikTok 推广这支视频。')
@@ -656,8 +659,8 @@ SB_FAQ = [
      Z('Your invite code appears on screen right after payment, and most shops are collecting reviews within a day or two. You register your shop and upload your business registration, which we usually approve within one working day. A step-by-step checklist in the dashboard then guides you through your links, questions and QR poster.',
        '付款后邀请码马上显示在画面上，大部分店家一两天内就能开始收集评价。你登记店铺并上传营业执照，我们一般在一个工作日内审核通过。接着后台的一步步清单会带你填好链接、问题和二维码海报。')),
     (Z('How much does Scan Buddy cost per day, and can I cancel?', 'Scan Buddy 每天多少钱？可以取消吗？'),
-     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). The first ' + str(SB['launch']) + ' shops keep this launch price for as long as the subscription stays active. Payment is by card through Stripe, and you can cancel anytime; access continues until the end of the period you paid for. ' + SB_FAQ_BONUS[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
-       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。前 ' + str(SB['launch']) + ' 家店只要订阅不中断，就一直保持这个开业价。通过 Stripe 刷卡付款，随时可以取消，已付款的期间结束前仍可使用。' + SB_FAQ_BONUS[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。')),
+     Z('About RM' + SB_PER_DAY + ' a day: RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months (about RM' + str(SB['hper']) + ' a month, save RM' + str(SB['hsave']) + '), or RM' + SB['yf'] + ' a year (about RM' + SB_PER_DAY_Y + ' a day, save RM' + str(SB['save']) + '). ' + SB_PAYWAY[0] + ', and you can cancel anytime; access continues until the end of the period you paid for. The 6-month plan comes with the members\' WhatsApp Community and 2 free table QR stands. ' + SB_FAQ_BONUS[0] + ' Scan Buddy is also included in AI Academy Yearly and the Masterclass.',
+       '大约每天 RM' + SB_PER_DAY + '：每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '（约每月 RM' + str(SB['hper']) + '，省 RM' + str(SB['hsave']) + '），或每年 RM' + SB['yf'] + '（约每天 RM' + SB_PER_DAY_Y + '，省 RM' + str(SB['save']) + '）。' + SB_PAYWAY[1] + '，随时可以取消，已付款的期间结束前仍可使用。半年配套送会员 WhatsApp 社群和 2 个免费桌面二维码立牌。' + SB_FAQ_BONUS[1] + 'AI 学院年付和大师班也已包含 Scan Buddy。')),
     (Z('Is customer data safe, and does Scan Buddy follow the PDPA?', '顾客资料安全吗？Scan Buddy 符合 PDPA 吗？'),
      Z('Yes. Scan Buddy is run by Top Creation Media under Malaysia\'s Personal Data Protection Act 2010 (PDPA). Customers do not give their name to write a post, each shop only sees its own members and private notes, and we do not sell personal data.',
        '是的。Scan Buddy 由 Top Creation Media 依据马来西亚《2010 年个人资料保护法》（PDPA）营运。顾客写贴文不需要填名字，每家店只看得到自己的会员和私下意见，我们也不会出售个人资料。'),
@@ -751,16 +754,17 @@ def sb_offers_ld(rg=None):
     rg = rg or MY
     SB = rg.sb
 
-    def offer(name, price, unit, dur, pay):
+    def offer(name, price, unit, dur, pay, qty=1):
         return {'@type': 'Offer', 'name': name, 'price': str(price), 'priceCurrency': rg.iso, 'url': rg.pay.get(pay) or SITE + (rg.pre + '/scan-buddy').lstrip('/') + '#plans',
                 'availability': 'https://schema.org/InStock', 'category': 'subscription',
                 'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': str(price), 'priceCurrency': rg.iso,
-                                       'unitCode': unit, 'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': unit}}}
+                                       'unitCode': unit, 'billingDuration': dur, 'referenceQuantity': {'@type': 'QuantitativeValue', 'value': qty, 'unitCode': unit}}}
     if rg is not MY:
         return [offer(Z('Scan Buddy monthly (Singapore)', 'Scan Buddy 月付（新加坡）'), SB['m'], 'MON', 'P1M', 'sb_m'),
                 offer(Z('Scan Buddy yearly (Singapore)', 'Scan Buddy 年付（新加坡）'), SB['y'], 'ANN', 'P1Y', 'sb_y')]
-    return [offer(Z('Scan Buddy monthly (launch price)', 'Scan Buddy 月付（开业价）'), SB['m'], 'MON', 'P1M', 'sb_m'),
-            offer(Z('Scan Buddy yearly (launch price)', 'Scan Buddy 年付（开业价）'), SB['y'], 'ANN', 'P1Y', 'sb_y')]
+    return [offer(Z('Scan Buddy monthly', 'Scan Buddy 月付'), SB['m'], 'MON', 'P1M', 'sb_m'),
+            offer(Z('Scan Buddy 6 months', 'Scan Buddy 半年'), SB['h'], 'MON', 'P6M', 'sb_h', 6),
+            offer(Z('Scan Buddy yearly', 'Scan Buddy 年付'), SB['y'], 'ANN', 'P1Y', 'sb_y')]
 
 
 # ------------------------------------------------ guides row (Insights articles about reviews and loyalty)
