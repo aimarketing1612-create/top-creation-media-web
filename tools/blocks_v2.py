@@ -573,7 +573,9 @@ def acad_text(rg):
                             ('shield', Z('Learning promise', '学会保证'), Z('Attended both classes, did the practice tasks and still cannot do it? Free retake or 1-to-1 coaching.', '两堂课都出席、练习也做了，还是不会？免费重上或一对一辅导。'))],
                      note=Z('The learning promise has conditions. See the Terms.', '学会保证须符合条件，详情请看条款。')),
         c_renew=Z(f"After {M['months']} months: renewal is available for Masterclass members (a {M['months']}-month extension). Ask us.", f"{M['months']} 个月后：大师班学员可以续期（延长 {M['months']} 个月），欢迎询问我们。"),
-        c_when=Z('Class dates and venue are confirmed with you on WhatsApp before you pay.', '上课日期和地点会在你付款前通过 WhatsApp 和你确认。'),
+        c_when=Z('Pay to hold your seat. A class starts once it has enough students; we then confirm the dates and venue with your class on WhatsApp.', '付款即可留位。人数一满就开班，届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。'),
+        c_live=Z('Next class: {x}/{min} joined. It starts once {min} have joined.', '下一班已报 {x}/{min}，满 {min} 人开班。'),
+        c_live_full=Z('Next class: {x} joined, enough to start. Dates are being confirmed; you can still join.', '下一班已报 {x} 人，已达开班人数，正在确认日期，现在仍可报名。'),
         c_btn=Z('Join the Masterclass', '报名大师班'),
     )
 
@@ -585,6 +587,14 @@ def stage_strip(rg, t):
     last = f'<li class="stg-all"><b>{n + 1}+</b><span>{esc(t["stg_all_s"])}</span></li>'
     aria = esc(Z(f'Months 1 to {n} unlock one stage each. From month {n + 1}, every course is open.', f'第 1 至第 {n} 个月每月解锁一个阶段。第 {n + 1} 个月起，全部课程开放。'))
     return f'<div class="stg"><p class="stg-h">{esc(t["stg_h"])}</p><ol class="stg-l" aria-label="{aria}">{li}{last}</ol><p class="stg-k">{esc(Z(f"The number is the paid month. From month {n + 1}, every course is open.", f"数字是已付款的月份。第 {n + 1} 个月起，全部课程开放。"))}</p></div>'
+
+
+def cohort_live(rg, text, full):
+    """Live "next class: X/20 joined" line for the Masterclass (site.js fills it from the Scan Buddy worker; hidden until the
+    numbers arrive, and when they cannot be read). Malaysia and Singapore are counted separately."""
+    region = 'sg' if rg is not MY else 'my'
+    return (f'<p class="cohort-live" data-cohort="{region}" data-l-cohort="{esc(text)}" data-l-cohort-full="{esc(full)}" role="status" hidden>'
+            f'<span class="cohort-live-t" data-cohort-out></span><span class="cohort-live-bar" aria-hidden="true"><i data-cohort-bar></i></span></p>')
 
 
 def acad_cards(rg=None):
@@ -606,7 +616,7 @@ def acad_cards(rg=None):
     yearly = card('acad_y', 'plan-best plan-y', ACAD_NAME_Y, t['y_flag'], t['y_lead'], A['ytotal'], Z('/year', '/年'), t['y_note'],
                   ticks(t['y_feats']) + sb_bonus_html(t['y_bonus']), 'acad_y', t['y_btn'], 'btn-primary', rib=t['y_best'])
     master = card('mc', 'plan-live', MC_NAME, t['c_flag'], t['c_lead'], M['price'], t['c_unit'], t['c_note'],
-                  ticks(t['c_feats']) + sb_bonus_html(t['c_bonus']) + f'<p class="ap-renew">{esc(t["c_renew"])}</p><p class="ap-when">{esc(t["c_when"])}</p>', 'mc', t['c_btn'], 'btn-primary')
+                  ticks(t['c_feats']) + sb_bonus_html(t['c_bonus']) + f'<p class="ap-renew">{esc(t["c_renew"])}</p><p class="ap-when">{esc(t["c_when"])}</p>{cohort_live(rg, t["c_live"], t["c_live_full"])}', 'mc', t['c_btn'], 'btn-primary')
     return f'''<div class="plans three aps">
           {monthly}
           {yearly}

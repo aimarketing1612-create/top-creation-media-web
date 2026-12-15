@@ -2054,6 +2054,15 @@ ty_body = f'''    <section class="hero ty">
             <p class="ty-login-l">Already registered? <a href="{SB_LOGIN}">Log in · 登入</a></p>
           </div>
           </div>
+          <div class="ty-class" id="ty-class" hidden>
+            <p class="ty-class-k">Your in-person class · <span lang="zh-Hans" class="nb">你的线下班</span></p>
+            <p class="ty-class-n"><b id="ty-class-en"></b><span id="ty-class-zh" lang="zh-Hans"></span></p>
+            <div class="ty-class-bar" aria-hidden="true"><i id="ty-class-bar"></i></div>
+            <dl class="ty-class-d" id="ty-class-d" hidden><dt>Date · <span lang="zh-Hans">日期</span></dt><dd id="ty-class-date"></dd><dt>Venue · <span lang="zh-Hans">地点</span></dt><dd id="ty-class-venue"></dd></dl>
+            <a class="ty-class-wa" id="ty-class-wa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span><b id="ty-class-wa-en"></b><small id="ty-class-wa-zh" lang="zh-Hans"></small></span></a>
+            <p class="ty-class-h" id="ty-class-h"></p>
+            <a class="ty-class-more" id="ty-class-more" href="#" target="_blank" rel="noopener" hidden>My class page · <span lang="zh-Hans" class="nb">我的班级页面</span></a>
+          </div>
           <p class="ty-ref" id="ty-ref" hidden>Order ref · 订单编号：<code></code></p>
           <ul class="ty-trust">
             <li>{TY_ICON('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>We reply within 1 working day · <span lang="zh-Hans" class="nb">一个工作日内回复</span></span></li>
@@ -2147,11 +2156,36 @@ ty_body = f'''    <section class="hero ty">
         show('active');
         setTimeout(function () {{ focusBtn($('ty-login')); }}, 400);
       }}
+      // Masterclass: the class the payment joined, how full it is, and the WhatsApp waiting group (the class group once
+      // the class is confirmed). Links are shown only when they are WhatsApp or Scan Buddy links.
+      function cohort(k) {{
+        var box = $('ty-class');
+        if (!box || !k || !(k.seq > 0) || !(k.min > 0)) return;
+        var ok = k.status === 'confirmed';
+        var full = k.count >= k.min;
+        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : full ? 'Class ' + k.seq + ': ' + k.count + ' joined, enough to start. We are confirming the dates.' : 'Class ' + k.seq + ': ' + k.count + '/' + k.min + ' joined. It starts once ' + k.min + ' have joined.';
+        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : full ? '第 ' + k.seq + ' 班：已报 ' + k.count + ' 人，已达开班人数，正在确认日期' : '第 ' + k.seq + ' 班：已报 ' + k.count + '/' + k.min + '，满 ' + k.min + ' 人开班';
+        $('ty-class-bar').style.width = Math.max(4, Math.min(100, Math.round(k.count / k.min * 100))) + '%';
+        if (ok && (k.class_date || k.venue)) {{ $('ty-class-date').textContent = k.class_date || ''; $('ty-class-venue').textContent = k.venue || ''; $('ty-class-d').hidden = false; }}
+        var wa = ok ? k.group_url : k.waiting_url, a = $('ty-class-wa');
+        if (typeof wa === 'string' && /^https:\\/\\/(chat\\.whatsapp\\.com|wa\\.me|(www\\.)?whatsapp\\.com)\\//.test(wa)) {{
+          a.href = wa; a.hidden = false;
+          $('ty-class-wa-en').textContent = ok ? 'Join your class group' : 'Join the waiting group';
+          $('ty-class-wa-zh').textContent = ok ? '加入本班的班级群' : '加入 WhatsApp 等候群';
+          $('ty-class-h').textContent = ok ? 'Class notices are posted in this group only. · 上课通知只发在这个群。' : 'Class news is posted here first. We also email you when the class is confirmed. · 开班消息会先在群里公布，确认开班时也会发电邮给你。';
+        }} else {{
+          $('ty-class-h').textContent = 'We will add you to the WhatsApp group and email you when the class is confirmed. · 我们会把你加入 WhatsApp 群，确认开班时也会发电邮给你。';
+        }}
+        var more = safe(k.status_url);
+        if (more) {{ $('ty-class-more').href = more; $('ty-class-more').hidden = false; }}
+        box.hidden = false;
+      }}
       function poll() {{
         tries++;
         fetch(API + encodeURIComponent(id), {{ cache: 'no-store', credentials: 'omit' }})
           .then(function (r) {{ if (!r.ok) throw new Error('http ' + r.status); return r.json(); }})
           .then(function (d) {{
+            if (d && d.cohort) cohort(d.cohort);
             if (d && d.status === 'ready') return ready(d);
             if (d && (d.status === 'claimed' || d.status === 'extended')) return active(d);
             if (d && d.status === 'waiting' && tries < MAX) return setTimeout(poll, 2000);

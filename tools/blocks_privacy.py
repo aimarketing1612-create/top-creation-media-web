@@ -1,7 +1,7 @@
 # Privacy policy page (/privacy). exec'd inside build_site.py after blocks_terms.py, so Z(), esc(), wa()
 # and PORTAL are available. Written for Malaysia's Personal Data Protection Act 2010 (PDPA).
 # Keep it true to what the site and Scan Buddy actually collect; update it when that changes.
-PRIVACY_UPDATED = Z('Last updated: 3 December 2026', '最后更新：2026 年 12 月 3 日')
+PRIVACY_UPDATED = Z('Last updated: 15 December 2026', '最后更新：2026 年 12 月 15 日')
 PRIVACY_TITLE = 'Privacy Policy | Top Creation Media & Scan Buddy'
 PRIVACY_DESC = ('How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian '
                 'PDPA, and how to ask for access or deletion.')
@@ -18,6 +18,8 @@ PRIVACY = [
     ('collect', Z('What we collect', '我们收集什么'), [
         Z('Website visitors: pages you view, your device and browser, and rough location, through Google Analytics and the Meta Pixel. If you WhatsApp us, we see your name, number and messages.',
           '网站访客：你浏览的页面、设备与浏览器，以及大概位置（通过 Google Analytics 和 Meta Pixel）。如果你 WhatsApp 我们，我们会看到你的名字、号码和信息。'),
+        Z('Free sharing session sign-ups: your name, WhatsApp number and email, with the consent you tick on the form. We use them to send the session link and reminders, and to tell you about TCM classes.',
+          '免费分享会报名：你的名字、WhatsApp 号码和电邮，以及你在表格上勾选的同意。我们用来发送分享会链接和提醒，并向你介绍 TCM 的课程。'),
         Z('Paying customers: your name, email, phone number and billing details. Card payments are handled by Stripe, so we never see or store your full card number.',
           '付费客户：你的名字、电邮、电话和账单资料。刷卡由 Stripe 处理，我们不会看到或保存你的完整卡号。'),
         Z('Scan Buddy shop owners: your login email, name, shop name, phone number, logo, review links, settings, and the business registration document you upload for verification.',
@@ -65,6 +67,8 @@ PRIVACY = [
         Z('Payment and tax records: 7 years, as Malaysian law requires.', '付款与税务记录：依马来西亚法律保存 7 年。'),
         Z('Scan Buddy visit data and memberships: while the shop uses Scan Buddy, or until the shop or you ask us to remove it.',
           'Scan Buddy 扫码记录与会员资料：商家使用 Scan Buddy 期间，或直到商家或你要求删除为止。'),
+        Z('Sharing session sign-ups: up to 12 months after the session, then deleted. Ask us on WhatsApp to remove them sooner.',
+          '分享会报名资料：场次结束后最多保存 12 个月，之后删除。想提早删除，可以 WhatsApp 我们。'),
         Z('One-time codes expire within minutes.', '一次性验证码会在几分钟内失效。'),
     ]),
     ('safe', Z('How we protect it', '我们如何保护'), [

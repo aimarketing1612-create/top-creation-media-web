@@ -1,6 +1,6 @@
 {
  "ai-classes.html": [
-  "4204bbfdcd6482dd66d11034441cf145b220448b",
+  "51af6cbe5d2def6bceabad3756a42169bec34639",
   "2026-12-15"
  ],
  "ai-tools.html": [
@@ -68,7 +68,7 @@
   "2026-12-13"
  ],
  "marketing-classes.html": [
-  "d4e98ea69f448698278c2dca14abc1147540a7ca",
+  "f33cff541239be90132eddfa5c7828d431a0fefe",
   "2026-12-15"
  ],
  "marketing-services.html": [
@@ -76,7 +76,7 @@
   "2026-12-13"
  ],
  "membership.html": [
-  "d506a6feeace90d60c2d5a11901c831bf1bc7b2b",
+  "a7bce27492ab584124f61535831e3e24c917e72f",
   "2026-12-15"
  ],
  "ms/scan-buddy.html": [
@@ -92,8 +92,8 @@
   "2026-12-13"
  ],
  "privacy.html": [
-  "95f40f3eb3a6fce59316dc190cd37b404da59043",
-  "2026-12-13"
+  "d852b98e0b660f0264bafaeac25f3ff59f23332a",
+  "2026-12-15"
  ],
  "scan-buddy.html": [
   "113ac2d8cc1d87aec77752c559bf56b85a3cd2d4",
@@ -124,15 +124,15 @@
   "2026-12-15"
  ],
  "sg.html": [
-  "2f7c879bc07657b6166357d0bc11b180cbd2a45f",
+  "fb1d9cc32b6a65cb930a4f51167f5bde7e4dab16",
   "2026-12-15"
  ],
  "sg/ai-classes.html": [
-  "1c6a2abc68b1ed437c2a73b97962b2c937ef5c53",
+  "eb3847b0b75ff0c8a9b7d2d624c7d66cf8bd5231",
   "2026-12-15"
  ],
  "sg/membership.html": [
-  "3f90f4d76c6068f2b7b935a6b8ed33f7eea0b763",
+  "a5a0997071e79984d6cddd0fb7f1970bf97d5431",
   "2026-12-15"
  ],
  "sg/scan-buddy.html": [
@@ -144,7 +144,7 @@
   "2026-12-06"
  ],
  "terms.html": [
-  "cce7c3cc227df3a84c595af40fa7acdcaaaff0c2",
+  "c7e824cc92eed3613167e5075f301e4c36ae2d3b",
   "2026-12-15"
  ],
  "tools/google-review-qr.html": [
@@ -152,11 +152,11 @@
   "2026-12-15"
  ],
  "webinar.html": [
-  "3d10f7c5931f847960ee5766329fe587ce840b8f",
-  "2026-12-13"
+  "ea628b4274b8cdecfd32c9bd262884061e702ea4",
+  "2026-12-15"
  ],
  "zh/ai-classes.html": [
-  "60ba220f27650fdd98f6d9398399865d592e8fd3",
+  "7822be8c2e02cfd3bd47d971844a3641bdf27b3e",
   "2026-12-15"
  ],
  "zh/ai-tools.html": [
@@ -224,7 +224,7 @@
   "2026-12-13"
  ],
  "zh/marketing-classes.html": [
-  "ddf56e642501a638d99d04f575a323395ea59fd7",
+  "64c7c0d16ea2cc133a7707ab9151cded7d0d197e",
   "2026-12-15"
  ],
  "zh/marketing-services.html": [
@@ -232,7 +232,7 @@
   "2026-12-13"
  ],
  "zh/membership.html": [
-  "d721273a4fd874c0dcae3a96fab62986d78d3e40",
+  "8d02dfe03a7725b531c49f70c01c658d17766200",
   "2026-12-15"
  ],
  "zh/portfolio.html": [
@@ -240,8 +240,8 @@
   "2026-12-13"
  ],
  "zh/privacy.html": [
-  "06d2ea3b97484c248f234b42f2c57c0ec4ac525f",
-  "2026-12-13"
+  "45f895a8e25ee77e18db280185c391c407f8bd85",
+  "2026-12-15"
  ],
  "zh/scan-buddy.html": [
   "ee600645d8fa63c31d270f11f044c495d9c88c73",
@@ -272,15 +272,15 @@
   "2026-12-15"
  ],
  "zh/sg.html": [
-  "43c832eda0712916994856f2b25dfc92e28fce59",
+  "850a46802c8b10911d53b6cadfb04998c88707b7",
   "2026-12-15"
  ],
  "zh/sg/ai-classes.html": [
-  "443af936f59f384288682f6a76c8355fc635bbb5",
+  "d04960fe1659b0c3c70e4f35df8dd99156946e75",
   "2026-12-15"
  ],
  "zh/sg/membership.html": [
-  "6ad6dd94a56e96822c325315d0eaa71c07237d23",
+  "7388ffcdae7464ed637bbc1b5bbb4d4ac22df0cc",
   "2026-12-15"
  ],
  "zh/sg/scan-buddy.html": [
@@ -292,7 +292,7 @@
   "2026-12-06"
  ],
  "zh/terms.html": [
-  "56885b319e1eb39d23160114a8720a1eac5f7a35",
+  "20401d19f10e02616fb7c989c0d2af4885e504ad",
   "2026-12-15"
  ],
  "zh/tools/google-review-qr.html": [
@@ -300,7 +300,7 @@
   "2026-12-15"
  ],
  "zh/webinar.html": [
-  "bdec62d7efadf1b36af6bcb1155dbc33e48ef58a",
-  "2026-12-13"
+  "4d2a60d92295661a8a3e0a038135778cae2ca9db",
+  "2026-12-15"
  ]
 }
