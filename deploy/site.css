@@ -3710,3 +3710,34 @@ html[lang^="zh"] .cohort-live{font-size:16px;line-height:1.7}
 }
 @media (prefers-reduced-motion:no-preference){.cohort-live-bar i,.ty-class-bar i{transition:width .6s ease}}
 .wb-done [hidden],.wb-form [hidden],.ty-class [hidden]{display:none!important}
+
+/* ---- Masterclass offers under the plan cards: .mcx = 二人同行 (two-person pass) and the student referral, two gold-outlined
+   cards. One column on phones, side by side from 860px. .ty-class-duo = the thank-you page prompt for a two-person pass. */
+.mcx{display:grid;gap:16px;max-width:1080px;margin:26px auto 0;text-align:left}
+.mcx-card{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px 18px 18px;border-radius:22px;border:2px solid #F5C542;background:radial-gradient(120% 110% at 0% 0%,rgba(255,197,51,.2),transparent 58%),rgba(255,197,51,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 26px 60px -38px rgba(255,190,60,.8)}
+.mcx-t{margin:2px 0 0;font-size:clamp(21px,5.6vw,26px);font-weight:800;line-height:1.3;color:#FFE08A;text-wrap:balance}
+.mcx-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0;color:var(--ink)}
+.mcx-now{font-size:clamp(38px,10vw,48px);font-weight:800;line-height:1;color:#fff;letter-spacing:-.01em}
+.mcx-now .plan-cur{font-size:.5em;margin-right:3px;vertical-align:.5em;color:var(--ink-2)}
+.mcx-price s{font-size:18px;color:var(--ink-3);text-decoration-thickness:2px}
+.mcx-unit{flex-basis:100%;font-size:15px;color:var(--ink-2)}
+.mcx-d{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.mcx-l{display:grid;gap:8px;margin:2px 0 4px;padding:0;list-style:none}
+.mcx-l li{position:relative;padding-left:26px;font-size:16px;line-height:1.5;color:var(--ink)}
+.mcx-l li::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:8px;border-left:2.5px solid #F5C542;border-bottom:2.5px solid #F5C542;transform:rotate(-45deg)}
+.mcx-steps{counter-reset:mcx}
+.mcx-steps li{counter-increment:mcx;padding-left:38px;min-height:28px}
+.mcx-steps li::before{content:counter(mcx);left:0;top:0;width:26px;height:26px;border:0;border-radius:50%;transform:none;display:grid;place-items:center;background:#F5C542;color:#2B1500;font-size:14px;font-weight:800}
+.mcx-fine{margin:auto 0 0;padding-top:6px;font-size:14.5px;line-height:1.6;color:var(--ink-3)}
+.mcx-card .btn{margin-top:auto;width:100%;justify-content:center;text-align:center}
+.mcx-card .plan-secure{margin:0;text-align:center}
+html[lang^="zh"] .mcx-d,html[lang^="zh"] .mcx-l li{font-size:17px}
+html[lang^="zh"] .mcx-fine{font-size:15.5px}
+@media (min-width:860px){
+  .mcx{grid-template-columns:1fr 1fr;gap:20px}
+  .mcx.mcx-one{grid-template-columns:minmax(0,560px);justify-content:center}
+  .mcx-card{padding:26px 26px 24px}
+  .mcx-t{font-size:24px}
+}
+.ty-class-duo{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid #F5C542;background:rgba(255,197,51,.1);color:#FFE08A;font-weight:700;line-height:1.5;text-decoration:none}
+.ty-class-duo[hidden]{display:none}

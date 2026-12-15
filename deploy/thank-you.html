@@ -183,6 +183,7 @@
             <dl class="ty-class-d" id="ty-class-d" hidden><dt>Date · <span lang="zh-Hans">日期</span></dt><dd id="ty-class-date"></dd><dt>Venue · <span lang="zh-Hans">地点</span></dt><dd id="ty-class-venue"></dd></dl>
             <a class="ty-class-wa" id="ty-class-wa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span><b id="ty-class-wa-en"></b><small id="ty-class-wa-zh" lang="zh-Hans"></small></span></a>
             <p class="ty-class-h" id="ty-class-h"></p>
+            <a class="ty-class-duo" id="ty-class-duo" href="#" target="_blank" rel="noopener" hidden>Two-person pass: add the second person within 30 days · <span lang="zh-Hans">二人同行：请在 30 天内填写第二位学员</span></a>
             <a class="ty-class-more" id="ty-class-more" href="#" target="_blank" rel="noopener" hidden>My class page · <span lang="zh-Hans" class="nb">我的班级页面</span></a>
           </div>
           <p class="ty-ref" id="ty-ref" hidden>Order ref · 订单编号：<code></code></p>
@@ -228,7 +229,7 @@
       if (q.get('plan') === 'acad_m' || q.get('plan') === 'course') { var t = document.getElementById('ty-get-sb'); if (t) t.hidden = true; document.getElementById('ty-later').hidden = false; document.getElementById('ty-have').hidden = true; return; }
       if (!id || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(id) || !window.fetch) return;
       var API = 'https://scan.topcreationmedia.com/stripe/claim?session_id=', SB = 'https://scan.topcreationmedia.com/', WA = 'https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid.%20My%20Scan%20Buddy%20code%20is%20', WA_ACTIVE = 'https://wa.me/60127816121?text=Hi%2C%20I%20just%20paid%20for%20Scan%20Buddy.%20My%20shop%20is%20already%20active%20and%20I%20need%20help%20logging%20in.';
-      var PLANS = {"sb_monthly": ["Scan Buddy monthly", "Scan Buddy 月付"], "sb_half": ["Scan Buddy 6 months", "Scan Buddy 半年"], "sb_yearly": ["Scan Buddy yearly", "Scan Buddy 年付"], "acad_monthly": ["AI Academy Monthly", "AI 学院月付"], "acad_yearly": ["AI Academy Yearly", "AI 学院年付"], "masterclass": ["TCM Masterclass", "TCM 大师班"], "masterclass_ext": ["TCM Masterclass 6-month extension", "TCM 大师班延长 6 个月"], "mem_monthly": ["TCM Membership monthly", "TCM 会员月付"], "mem_yearly": ["TCM Membership yearly", "TCM 会员年付"], "live_6m": ["TCM Live Class", "TCM 线下实战班"], "course_monthly": ["TCM Course + Live monthly", "TCM 课程＋直播月付"], "course_yearly": ["TCM Course + Live yearly", "TCM 课程＋直播年付"]};
+      var PLANS = {"sb_monthly": ["Scan Buddy monthly", "Scan Buddy 月付"], "sb_half": ["Scan Buddy 6 months", "Scan Buddy 半年"], "sb_yearly": ["Scan Buddy yearly", "Scan Buddy 年付"], "acad_monthly": ["AI Academy Monthly", "AI 学院月付"], "acad_yearly": ["AI Academy Yearly", "AI 学院年付"], "masterclass": ["TCM Masterclass", "TCM 大师班"], "masterclass_duo": ["TCM Masterclass, two-person pass", "TCM 大师班二人同行"], "masterclass_ext": ["TCM Masterclass 6-month extension", "TCM 大师班延长 6 个月"], "mem_monthly": ["TCM Membership monthly", "TCM 会员月付"], "mem_yearly": ["TCM Membership yearly", "TCM 会员年付"], "live_6m": ["TCM Live Class", "TCM 线下实战班"], "course_monthly": ["TCM Course + Live monthly", "TCM 课程＋直播月付"], "course_yearly": ["TCM Course + Live yearly", "TCM 课程＋直播年付"]};
       var $ = function (x) { return document.getElementById(x); };
       var claim = $('ty-claim'), manual = $('ty-manual'), steps = $('ty-steps'), sbSteps = $('ty-steps-sb'), card = $('ty-card');
       if (!claim || !manual) return;
@@ -300,6 +301,8 @@
         }
         var more = safe(k.status_url);
         if (more) { $('ty-class-more').href = more; $('ty-class-more').hidden = false; }
+        // Two-person pass: the buyer still has to name the second person, on their class page.
+        if (k.duo && more) { $('ty-class-duo').href = more; $('ty-class-duo').hidden = false; }
         box.hidden = false;
       }
       function poll() {
