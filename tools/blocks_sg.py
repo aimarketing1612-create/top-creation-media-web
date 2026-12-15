@@ -89,7 +89,7 @@ def sg_pay_answer():
 SG_Q_PAY = Z('Can I pay in Singapore dollars?', '可以用新加坡元付款吗？')
 # The Masterclass in Singapore: the same format as in Malaysia. No venue, dates or timetable on the site: they are
 # confirmed with each student on WhatsApp.
-SG_VENUE = Z('The class venue and the dates are shared on WhatsApp and confirmed with you before you pay.', '上课地点和日期会通过 WhatsApp 告诉你，并在你付款前和你确认。')
+SG_VENUE = Z('Pay to hold your seat. A class starts once it has enough students; we then confirm the venue and dates with your class on WhatsApp.', '付款即可留位。人数一满就开班，届时我们会通过 WhatsApp 和你这一班确认上课地点与日期。')
 SG_T = acad_text(SG)
 
 
@@ -159,8 +159,8 @@ SG_Q_CANCEL = (Z('Can I cancel anytime?', '可以随时取消吗？'),
                Z('Yes, for subscriptions. AI Academy Monthly, AI Academy Yearly and Scan Buddy have no lock-in and no cancellation fee, and you keep access until the end of the period you paid for. The Masterclass is a single payment, not a subscription.',
                  '订阅可以随时取消。AI 学院月付、AI 学院年付和 Scan Buddy 没有绑约，也没有取消费用，已付款的期间结束前仍可使用。大师班是一次付清，不是订阅。'))
 SG_Q_ATTEND = (Z('Can I attend the Masterclass from Singapore?', '我在新加坡，可以参加大师班吗？'),
-               Z('Yes. The Masterclass is two in-person classes of 3 hours each within one month, followed by 6 months of online Academy access with a monthly livestream just for Masterclass students. We share the venue and the dates on WhatsApp and confirm them with you before you pay. If in-person classes do not suit you, AI Academy Monthly and Yearly are fully online.',
-                 '可以。大师班是 1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上学院使用期，每月还有一场大师班学员专属直播。上课地点和日期，我们会通过 WhatsApp 告诉你，并在你付款前和你确认。如果线下上课不方便，AI 学院月付和年付是完全线上的。'))
+               Z('Yes. The Masterclass is two in-person classes of 3 hours each within one month, followed by 6 months of online Academy access with a monthly livestream just for Masterclass students. You pay to hold your seat, and a class starts once it has enough students; we then confirm the venue and the dates with your class on WhatsApp. If in-person classes do not suit you, AI Academy Monthly and Yearly are fully online.',
+                 '可以。大师班是 1 个月内 2 堂线下课，每堂 3 小时，接着 6 个月线上学院使用期，每月还有一场大师班学员专属直播。付款即可留位，人数一满就开班，届时我们会通过 WhatsApp 和你这一班确认上课地点与日期。如果线下上课不方便，AI 学院月付和年付是完全线上的。'))
 SG_AFAQ = acad_faq(SG)
 SG_FAQ = [
     (SG_Q_PAY, sg_pay_answer()),
@@ -375,6 +375,7 @@ def sg_live_section():
             <p class="sgx-price sgx-price-xl"><span class="sgx-cur">S$</span><b>{SGK['price']}</b></p>
             <p class="sgx-live-unit">{esc(Z('one payment · 6 months of access', '一次付清 · 使用期 6 个月'))}</p>
             <a class="btn btn-primary btn-lg" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(Z('Join the Masterclass', '报名大师班'))}</a>{_secure(SG, 'mc')}
+            {cohort_live(SG, SG_T['c_live'], SG_T['c_live_full'])}
             <p class="sgx-live-alt">{esc(Z('Prefer to learn online?', '想在线上学？'))} <a href="#ways">{esc(Z('AI Academy from S$' + str(SGA['m']) + ' a month', 'AI 学院每月 S$' + str(SGA['m']) + ' 起'))}</a></p>
             <p class="sgx-live-alt">{esc(SG_T['c_renew'])}</p>
           </div>

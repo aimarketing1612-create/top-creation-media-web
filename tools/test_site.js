@@ -710,6 +710,121 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check(still[0] === 'none' && still[1] === 13 && still[2] && still[3], `home: with reduced motion the logo strip must be a still, wrapped set of 13 logos (${still})`);
   await rctx.close();
 
+  // Sharing-session funnel: the /webinar form posts to the Scan Buddy worker (mocked here), shows the Google Meet link
+  // and calendar links, and falls back to the WhatsApp confirm step when the worker cannot be reached. The Masterclass
+  // cards and the thank-you page show the live class numbers, and hide them when they cannot be read.
+  {
+    const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+    const FUNNEL = { ready: true, webinar: { weekday: 3, time: '21:00', minutes: 90, show: 2, meet_ready: true }, cohorts: { my: { seq: 2, count: 7, min: 20 }, sg: { seq: 1, count: 3, min: 20 } } };
+    const mock = async (pg, o) => {
+      const sent = [];
+      await pg.route('**/public/funnel.json', r => o.down ? r.abort() : r.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(o.funnel || FUNNEL) }));
+      await pg.route('**/public/webinar/register', r => {
+        if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });
+        if (o.down) return r.abort();
+        sent.push(JSON.parse(r.request().postData() || '{}'));
+        return r.fulfill({ status: o.status || 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(o.reply || { ok: true, meet_url: 'https://meet.google.com/abc-defg-hij', calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE', ics_url: 'http://127.0.0.1:8787/public/webinar/ics/tok123' }) });
+      });
+      return sent;
+    };
+    const fill = async (pg, o = {}) => {
+      await pg.fill('#seat [name=name]', o.name ?? '陈美玲');
+      await pg.fill('#seat [name=phone]', o.phone ?? '012-345 6789');
+      await pg.fill('#seat [name=email]', o.email ?? 'meiling@gmail.com');
+      if (o.consent !== false) await pg.check('#seat [name=consent]');
+      await pg.click('#seat .wb-submit');
+    };
+    const fctx = await browser.newContext({ ...devices['iPhone 13'] });
+    let fp = await fctx.newPage();
+    let sent = await mock(fp, {});
+    await fp.goto(BASE + '/zh/webinar');
+    await fp.waitForFunction(() => document.querySelectorAll('.wb-slot').length === 2);
+    const slot = await fp.textContent('.wb-slot');
+    check(/星期三/.test(slot) && /21:00/.test(slot), `webinar: sessions must follow the admin schedule (Wednesday 21:00), got "${slot}"`);
+    check(await fp.isHidden('#seat .wb-hp input') || await fp.evaluate(() => document.querySelector('.wb-hp').getBoundingClientRect().right < 0), 'webinar: the honeypot field must be off-screen');
+    await fp.click('#seat .wb-submit');
+    check(/名字/.test(await fp.textContent('.wb-err')), 'webinar: an empty form must ask for the name');
+    await fill(fp, { phone: '12345', consent: false });
+    check(/WhatsApp/.test(await fp.textContent('.wb-err')), 'webinar: a bad number must be refused');
+    await fill(fp, { email: 'nope', consent: false });
+    check(/电邮/.test(await fp.textContent('.wb-err')), 'webinar: a bad email must be refused');
+    await fill(fp, { consent: false });
+    check(/同意/.test(await fp.textContent('.wb-err')) && sent.length === 0, 'webinar: without the consent tick nothing may be sent');
+    await fill(fp);
+    await fp.waitForSelector('#wb-done:not([hidden])');
+    const b = sent[0] || {};
+    check(sent.length === 1 && b.name === '陈美玲' && b.phone === '+60123456789' && b.email === 'meiling@gmail.com' && b.consent === true && b.lang === 'zh' && b.website === '' && b.session > Date.now(), `webinar: wrong sign-up body ${JSON.stringify(b)}`);
+    const ok = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, meet: q('.wb-meet-a').href, meetShown: !q('.wb-meet-a').hidden, later: q('.wb-meet-later').hidden, ics: !q('.wb-ics').hidden && q('.wb-ics').href, cal: q('.wb-cal').href, fb: q('.wb-fallback').hidden, cls: !q('.wb-class').hidden && q('.wb-class-n').textContent, sx: document.documentElement.scrollWidth - innerWidth, form: q('#seat').hidden }; });
+    check(ok.saved === 'server' && ok.meetShown && ok.meet === 'https://meet.google.com/abc-defg-hij' && ok.later && ok.fb && ok.form, `webinar: the success state must show the Google Meet link (${JSON.stringify(ok)})`);
+    check(/\/public\/webinar\/ics\/tok123$/.test(ok.ics || '') && /^https:\/\/calendar\.google\.com\//.test(ok.cal), `webinar: calendar and .ics links are missing (${ok.ics}, ${ok.cal})`);
+    check(ok.cls === '下一班已报 7/20，满 20 人开班。', `webinar: the class progress must read 7/20, got "${ok.cls}"`);
+    check(ok.sx <= 0, `webinar: the success state scrolls sideways by ${ok.sx}px on a phone`);
+    await fp.close();
+
+    // Meet link not set yet: saved by the worker, "we will WhatsApp you the link".
+    fp = await fctx.newPage();
+    await mock(fp, { reply: { ok: true, meet_url: '', calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE', ics_url: 'http://127.0.0.1:8787/public/webinar/ics/tok123' } });
+    await fp.goto(BASE + '/zh/webinar');
+    await fill(fp, { phone: '9123 4567' });
+    check(/WhatsApp/.test(await fp.textContent('.wb-err')), 'webinar: a Singapore number needs the +65 code picked');
+    await fp.selectOption('#seat [name=cc]', '65');
+    await fp.click('#seat .wb-submit');
+    await fp.waitForSelector('#wb-done:not([hidden])');
+    check(await fp.isHidden('.wb-meet-a') && /WhatsApp/.test(await fp.textContent('.wb-meet-later')) && await fp.isVisible('.wb-meet-later'), 'webinar: without a Meet link the page must say we will WhatsApp it');
+    await fp.close();
+
+    // A field the worker refuses is shown on the form; a busy or broken worker falls back to WhatsApp.
+    fp = await fctx.newPage();
+    await mock(fp, { status: 400, reply: { ok: false, error: 'email' } });
+    await fp.goto(BASE + '/zh/webinar');
+    await fill(fp);
+    await fp.waitForFunction(() => !document.querySelector('.wb-err').hidden);
+    check(/电邮/.test(await fp.textContent('.wb-err')) && await fp.isVisible('#seat'), 'webinar: a server-side field error must stay on the form');
+    await fp.close();
+    for (const o of [{ down: true }, { status: 503, reply: { ok: false, error: 'unavailable' } }, { status: 429, reply: { ok: false, error: 'rate_limited' } }, { funnel: { ready: false } }]) {
+      fp = await fctx.newPage();
+      await mock(fp, o);
+      await fp.goto(BASE + '/zh/webinar');
+      if (o.down || o.funnel) check((await fp.locator('.wb-slot').count()) === 3, 'webinar: without the worker the built-in schedule (3 sessions) must show');
+      await fill(fp);
+      await fp.waitForSelector('#wb-done:not([hidden])');
+      const fb = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, fb: !q('.wb-fallback').hidden, conf: q('.wb-conf').href, meet: q('.wb-meet-a').offsetHeight === 0, ics: q('.wb-ics').offsetHeight === 0, cal: q('.wb-cal').href, cls: q('.wb-class').hidden }; });
+      check(fb.saved === 'whatsapp' && fb.fb && /^https:\/\/wa\.me\/60127816121\?text=/.test(fb.conf) && fb.meet && fb.ics && /calendar\.google\.com/.test(fb.cal), `webinar: fallback to WhatsApp failed for ${JSON.stringify(o)} (${JSON.stringify(fb)})`);
+      check(/陈美玲/.test(decodeURIComponent(fb.conf)), 'webinar: the WhatsApp fallback message must carry the name');
+      if (o.down || o.funnel) check(fb.cls, 'webinar: the class progress must stay hidden when the numbers cannot be read');
+      await fp.close();
+    }
+
+    // Masterclass cards: live numbers per region, hidden when unavailable.
+    for (const [url, want] of [['/zh/ai-classes', '下一班已报 7/20，满 20 人开班。'], ['/membership', 'Next class: 7/20 joined. It starts once 20 have joined.'], ['/zh/sg/ai-classes', '下一班已报 3/20，满 20 人开班。']]) {
+      fp = await fctx.newPage();
+      await mock(fp, {});
+      await fp.goto(BASE + url);
+      await fp.waitForFunction(() => [...document.querySelectorAll('.cohort-live')].some(e => !e.hidden)).catch(() => {});
+      const got = await fp.evaluate(() => { const e = [...document.querySelectorAll('.cohort-live')].find(x => !x.hidden); return e ? [e.querySelector('[data-cohort-out]').textContent, document.documentElement.scrollWidth - innerWidth, e.getBoundingClientRect().width > 100] : null; });
+      check(got && got[0] === want && got[1] <= 0 && got[2], `${url}: class progress should read "${want}", got ${JSON.stringify(got)}`);
+      await fp.close();
+      fp = await fctx.newPage();
+      await mock(fp, { down: true });
+      await fp.goto(BASE + url);
+      await fp.waitForTimeout(400);
+      check(await fp.evaluate(() => document.querySelectorAll('.cohort-live').length > 0 && [...document.querySelectorAll('.cohort-live')].every(e => e.hidden && e.getBoundingClientRect().height === 0)), `${url}: class progress must stay hidden when the worker is unreachable`);
+      await fp.close();
+    }
+
+    // Thank-you page: a Masterclass buyer sees the class card; only WhatsApp links become a button.
+    for (const [wa, shown] of [['https://chat.whatsapp.com/WAIT123', true], ['https://evil.example/x', false]]) {
+      fp = await fctx.newPage();
+      await fp.route('**/stripe/claim**', r => r.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify({ status: 'ready', code: 'ABC123', plan: 'masterclass', register_url: 'https://scan.topcreationmedia.com/merchant/register?code=ABC123', cohort: { region: 'my', seq: 2, count: 7, min: 20, status: 'open', waiting_url: wa, class_date: '', venue: '', group_url: '', status_url: 'https://scan.topcreationmedia.com/class/tok' } }) }));
+      await fp.goto(BASE + '/thank-you?session_id=cs_test_a1b2c3d4e5f6');
+      await fp.waitForSelector('#ty-class:not([hidden])');
+      const ty = await fp.evaluate(() => { const $ = i => document.getElementById(i); return { zh: $('ty-class-zh').textContent, wa: !$('ty-class-wa').hidden && $('ty-class-wa').href, more: $('ty-class-more').href, sx: document.documentElement.scrollWidth - innerWidth }; });
+      check(ty.zh === '第 2 班：已报 7/20，满 20 人开班' && (shown ? ty.wa === wa : ty.wa === false) && ty.more === 'https://scan.topcreationmedia.com/class/tok' && ty.sx <= 0, `thank-you: class card is wrong (${JSON.stringify(ty)})`);
+      await fp.close();
+    }
+    await fctx.close();
+  }
+
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
