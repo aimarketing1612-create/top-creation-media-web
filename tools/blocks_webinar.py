@@ -1,13 +1,17 @@
 # ---------------------------------------------------------------- Webinar landing page (/webinar)
-# A free AI marketing session for ad traffic: pick a session, leave a name and WhatsApp number,
-# then add it to your calendar, join the WhatsApp Community and confirm on WhatsApp.
+# A free AI marketing sharing session (分享会) on Google Meet, for ad traffic: pick a session, leave a name, WhatsApp
+# number and email (with consent), then get the Google Meet link, calendar links and the WhatsApp steps.
 # exec'd inside build_site.py after blocks_v2.py (uses Z, esc, head, wa, ARROW, PHONE).
 #
-# SETTINGS (edit here, then rebuild):
-#   weekday / time   when sessions run (Malaysia time). The page always shows the next upcoming dates.
+# Sign-ups are saved by the Scan Buddy worker (POST {api}/public/webinar/register), which also emails the confirmation
+# and the reminders. The schedule, the Google Meet link and the class numbers are edited in the Scan Buddy admin console
+# (分享会 / 线下班); the page reads them from {api}/public/funnel.json. When the worker cannot be reached the form still
+# works: it falls back to the WhatsApp confirm step, with the times below.
+#
+# SETTINGS (edit here, then rebuild). weekday / time / minutes / show are only the fallback for when the worker is
+# unreachable: the live values come from the admin console.
 #   community        your WhatsApp Community invite link. Empty: the button opens a chat with us instead.
-#   lead_endpoint    a Google Apps Script web app URL (see tools/webinar-apps-script.gs). When set, every
-#                    sign-up is saved to your Google Sheet and added to your Google Calendar automatically.
+#   api              the Scan Buddy worker. On a local preview (localhost) the page talks to http://localhost:8787.
 #   booking_url      optional Cal.com / Google appointment link for 1-to-1 consultations.
 WEBINAR = dict(
     weekday=6,            # 0 = Sunday ... 6 = Saturday
@@ -15,7 +19,7 @@ WEBINAR = dict(
     minutes=60,
     show=3,               # how many upcoming sessions to offer
     community='',
-    lead_endpoint='',
+    api='https://scan.topcreationmedia.com',
     booking_url='',
 )
 
@@ -61,7 +65,7 @@ WB_FOR = [Z('Business owners who want more customers without hiring more staff',
           Z('Beginners: no coding or design skills needed', '零基础：不需要会写程序或设计')]
 WB_FAQ = [
     (Z('Is the class really free?', '分享会真的免费吗？'), Z('Yes. There is no fee and no card needed. At the end we share how our AI Academy and Masterclass work, for those who want to go further.', '是的，完全免费，也不需要信用卡。最后我们会介绍 AI 学院和大师班，给想继续深入的人参考。')),
-    (Z('Where does the class happen?', '分享会在哪里进行？'), Z('Online. After you sign up, we send the link to your WhatsApp before the class starts.', '线上进行。报名后，我们会在开课前把链接发到你的 WhatsApp。')),
+    (Z('Where does the class happen?', '分享会在哪里进行？'), Z('Online, on Google Meet. After you sign up you get the link by email, and we also send it to your WhatsApp before it starts. No app to install on a computer; on a phone, the free Google Meet app.', '线上进行，用 Google Meet。报名后你会收到电邮，开始前我们也会把链接发到你的 WhatsApp。电脑不用安装软件；手机用免费的 Google Meet app 就可以。')),
     (Z('Is it live?', '是现场直播吗？'), Z('The lesson is a prepared class so every session covers everything. Our trainers then join live to answer your questions.', '课程部分是预先准备好的完整内容，确保每一场都讲到重点；之后导师会真人上线回答你的问题。')),
     (Z('What if I cannot make it?', '如果那天没空怎么办？'), Z('Pick another session, or WhatsApp us and we will move you to the next one.', '选择其他场次，或 WhatsApp 我们，帮你改到下一场。')),
 ]
@@ -84,16 +88,31 @@ def webinar_body():
     W = WEBINAR
     L = {k: esc(v) for k, v in dict(
         seat=Z('Save my free seat', '免费预留位子'), name=Z('Your name', '你的名字'), phone=Z('WhatsApp number', 'WhatsApp 号码'),
-        pick=Z('Choose a session', '选择场次'), loading=Z('Loading the next sessions…', '正在载入场次…'), note=Z('We only use your number to send the class link and reminders.', '你的号码只会用来发送上课链接和提醒。'),
+        email=Z('Email (Gmail works best)', '电邮（建议用 Gmail）'), cc=Z('Country code', '国家区号'),
+        pick=Z('Choose a session', '选择场次'), loading=Z('Loading the next sessions…', '正在载入场次…'),
+        consent=Z('I agree that Top Creation Media may use my name, WhatsApp number and email to send me the link and reminders for this session, and to tell me about TCM classes.',
+                  '我同意 Top Creation Media 使用我的名字、WhatsApp 号码和电邮，向我发送这场分享会的链接和提醒，以及 TCM 的课程资讯。'),
+        privacy=Z('Privacy', '隐私政策'),
+        note=Z('We keep your details for up to 12 months and never sell them. To remove them sooner, WhatsApp us.', '你的资料最多保留 12 个月，绝不转卖。想提早删除，WhatsApp 我们就可以。'),
+        sending=Z('Saving your seat…', '正在预留位子…'),
         done=Z('You are in!', '报名成功！'), next=Z('Three quick steps so you do not miss it:', '三个小步骤，确保你不会错过：'),
-        cal=Z('Add to my calendar', '加入我的日历'), comm=Z('Join the WhatsApp Community', '加入 WhatsApp 社群'), conf=Z('Confirm on WhatsApp', '在 WhatsApp 确认'),
-        s1=Z('Save the date', '记下时间'), s2=Z('Get reminders and the link', '收到提醒和链接'), s3=Z('Tell us you are coming', '告诉我们你会来'),
+        cal=Z('Add to Google Calendar', '加入 Google 日历'), ics=Z('Download .ics', '下载 .ics'), comm=Z('Join the WhatsApp Community', '加入 WhatsApp 社群'), conf=Z('Confirm on WhatsApp', '在 WhatsApp 确认'),
+        s1=Z('Save the date', '记下时间'), s2=Z('Get updates in the community', '在社群收到最新消息'), s3=Z('Tell us you are coming', '告诉我们你会来'),
+        meet_k=Z('Your Google Meet link', '你的 Google Meet 链接'), meet_a=Z('Open Google Meet', '打开 Google Meet'),
+        meet_later=Z('We will WhatsApp you the Google Meet link before the session starts.', '分享会开始前，我们会通过 WhatsApp 把 Google Meet 链接发给你。'),
+        meet_mail=Z('We also emailed you the link and a calendar invite. No email? Check your spam folder.', '我们也把链接和日历邀请发到你的电邮了。没收到？请看看垃圾邮件。'),
+        fallback=Z('One last step: tap “Confirm on WhatsApp” below so we can save your seat.', '还差一步：请按下面的「在 WhatsApp 确认」，我们才能帮你留位。'),
         starts=Z('Starts in', '距离开始'), d=Z('days', '天'), h=Z('hours', '小时'), m=Z('min', '分'), s=Z('sec', '秒'),
-        err_phone=Z('Please enter a valid WhatsApp number.', '请输入正确的 WhatsApp 号码。'), err_name=Z('Please enter your name.', '请输入你的名字。'),
-        evt=Z('Free AI Marketing Class by Top Creation Media', 'Top Creation Media 免费 AI 营销分享会'),
-        evtd=Z('Online class with live Q&A. We will send the link to your WhatsApp before it starts.', '线上分享会，最后有真人问答。开课前会把链接发到你的 WhatsApp。'),
+        err_phone=Z('Please enter a valid WhatsApp number (Malaysia or Singapore mobile).', '请输入正确的 WhatsApp 号码（马来西亚或新加坡手机）。'), err_name=Z('Please enter your name.', '请输入你的名字。'),
+        err_email=Z('Please enter a valid email address.', '请输入正确的电邮地址。'), err_consent=Z('Please tick the box so we can send you the link.', '请先勾选同意，我们才能把链接发给你。'),
+        err_session=Z('That session just closed. Please choose another one.', '这一场刚截止报名，请选择另一场。'),
+        evt=Z('Free AI Marketing Sharing Session by Top Creation Media', 'Top Creation Media 免费 AI 营销分享会'),
+        evtd=Z('Online sharing session on Google Meet, with live Q&A. We will send the Google Meet link to your WhatsApp before it starts.', '线上分享会（Google Meet），最后有真人问答。开始前会把 Google Meet 链接发到你的 WhatsApp。'),
         msg=Z('Hi, I signed up for the free AI marketing class.', '你好，我报名了免费 AI 营销分享会。'),
         sess=Z('Session', '场次'), nm=Z('Name', '名字'),
+        cls_k=Z('Want to go further?', '想学得更深入？'), cls_t=Z('In-person AI class', '线下 AI 实战班'),
+        cls_n=Z('Next class: {x}/{min} joined. It starts once {min} have joined.', '下一班已报 {x}/{min}，满 {min} 人开班。'), cls_a=Z('See the Masterclass', '了解大师班'),
+        cls_f=Z('Next class: {x} joined, enough to start. Dates are being confirmed; you can still join.', '下一班已报 {x} 人，已达开班人数，正在确认日期，现在仍可报名。'),
     ).items()}
     learn = ''.join(f'<div class="wb-card" data-rv><div class="wb-card-img"><img src="{WB_LEARN_IMG[k][0]}" alt="{esc(WB_LEARN_IMG[k][1])}" width="1200" height="750" loading="lazy"></div><div class="wb-card-body"><i>{_wb_ic(k)}</i><h3>{esc(t)}</h3><p>{esc(d)}</p></div></div>' for k, t, d in WB_LEARN)
     def _pt(a, hl, b):
@@ -105,13 +124,16 @@ def webinar_body():
     team = ''.join(f'<figure class="wb-tr" data-rv><img src="/assets/video/team-{k}-cover.jpg" alt="{esc(n)}, {esc(r)}" width="1280" height="720" loading="lazy"><figcaption><b>{n}</b><span>{esc(r)}</span></figcaption></figure>' for k, n, r in WB_TEAM)
     community = W['community'] or wa(Z('Hi, please add me to the TCM WhatsApp Community.', '你好，请把我加入 TCM 的 WhatsApp 社群。'))
     data = (f'data-weekday="{W["weekday"]}" data-time="{W["time"]}" data-minutes="{W["minutes"]}" data-show="{W["show"]}" '
-            f'data-endpoint="{esc(W["lead_endpoint"])}" data-phone="{PHONE}" data-community="{esc(community)}"')
+            f'data-api="{esc(W["api"])}" data-phone="{PHONE}" data-community="{esc(community)}"')
     labels = ' '.join(f'data-l-{k}="{v}"' for k, v in L.items())
     form = f'''<form class="wb-form" id="seat" {data} {labels} novalidate>
-            <div class="wb-form-head"><b>{L['seat']}</b><span>{esc(Z('Free · Online · Live Q&A', '免费 · 线上 · 真人问答'))}</span></div>
+            <div class="wb-form-head"><b>{L['seat']}</b><span>{esc(Z('Free · Google Meet · Live Q&A', '免费 · Google Meet · 真人问答'))}</span></div>
             <fieldset class="wb-sessions"><legend>{L['pick']}</legend><div class="wb-slots" role="radiogroup"><p class="wb-loading">{L['loading']}</p></div></fieldset>
-            <label class="wb-field"><span>{L['name']}</span><input name="name" autocomplete="name" required></label>
-            <label class="wb-field"><span>{L['phone']}</span><div class="wb-tel"><b>+60</b><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12 345 6789" required></div></label>
+            <label class="wb-field"><span>{L['name']}</span><input name="name" autocomplete="name" maxlength="80" required></label>
+            <label class="wb-field"><span>{L['phone']}</span><div class="wb-tel"><select name="cc" aria-label="{L['cc']}" autocomplete="tel-country-code"><option value="60">MY +60</option><option value="65">SG +65</option></select><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12 345 6789" maxlength="20" required></div></label>
+            <label class="wb-field"><span>{L['email']}</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@gmail.com" maxlength="254" required></label>
+            <div class="wb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label class="wb-consent"><input type="checkbox" name="consent" value="1" required><span>{L['consent']} <a href="/privacy" target="_blank" rel="noopener">{L['privacy']}</a></span></label>
             <p class="wb-err" role="alert" hidden></p>
             <button class="btn btn-primary btn-lg wb-submit" type="submit">{L['seat']} {ARROW}</button>
             <p class="wb-note">{L['note']}</p>
@@ -120,20 +142,30 @@ def webinar_body():
             <div class="wb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
             <h2>{L['done']}</h2><p class="wb-when"></p>
             <div class="wb-count" aria-live="polite"></div>
+            <div class="wb-meet">
+              <p class="wb-meet-k">{L['meet_k']}</p>
+              <a class="btn btn-primary wb-meet-a" href="#" target="_blank" rel="noopener" hidden>{L['meet_a']} {ARROW}</a>
+              <p class="wb-meet-later">{L['meet_later']}</p>
+              <p class="wb-meet-mail" hidden>{L['meet_mail']}</p>
+            </div>
+            <p class="wb-fallback" role="status" hidden>{L['fallback']}</p>
             <p class="wb-next">{L['next']}</p>
             <ol class="wb-steps">
-              <li><b>1</b><div><strong>{L['s1']}</strong><a class="btn btn-ghost btn-sm wb-cal" href="#" target="_blank" rel="noopener">{L['cal']}</a></div></li>
-              <li><b>2</b><div><strong>{L['s2']}</strong><a class="btn btn-primary btn-sm wb-comm" href="{esc(community)}" target="_blank" rel="noopener">{L['comm']}</a></div></li>
+              <li><b>1</b><div><strong>{L['s1']}</strong><span class="wb-step-btns"><a class="btn btn-ghost btn-sm wb-cal" href="#" target="_blank" rel="noopener">{L['cal']}</a><a class="btn btn-ghost btn-sm wb-ics" href="#" hidden>{L['ics']}</a></span></div></li>
+              <li><b>2</b><div><strong>{L['s2']}</strong><a class="btn btn-ghost btn-sm wb-comm" href="{esc(community)}" target="_blank" rel="noopener">{L['comm']}</a></div></li>
               <li><b>3</b><div><strong>{L['s3']}</strong><a class="btn btn-ghost btn-sm wb-conf" href="#" target="_blank" rel="noopener">{L['conf']}</a></div></li>
             </ol>
-          </div>'''
+          </div>
+          <a class="wb-class" href="/ai-classes#ways" data-cohort="my" data-l-cohort="{L['cls_n']}" data-l-cohort-full="{L['cls_f']}" hidden>
+            <span class="wb-class-k">{L['cls_k']}</span><b>{L['cls_t']}</b><span class="wb-class-n" data-cohort-out></span><span class="wb-class-a">{L['cls_a']} {ARROW}</span>
+          </a>'''
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in WB_FAQ)
     return f'''    <section class="wb-hero">
       <div class="wb-hero-bg" aria-hidden="true"></div>
       <div class="wb-grid">
         <div class="wb-copy">
           <div class="crumbs rise"><a href="/">Home</a> / {esc(Z('Free class', '免费分享会'))}</div>
-          <div class="eyebrow rise">{esc(Z('Free online class · Live Q&A', '免费线上分享会 · 真人问答'))}</div>
+          <div class="eyebrow rise">{esc(Z('Free online class · Google Meet · Live Q&A', '免费线上分享会 · Google Meet · 真人问答'))}</div>
           <h1 class="h1 rise wb-h1" style="animation-delay:.05s">{esc(Z('Let AI do your marketing.', '让 AI 帮你做营销，'))} <span class="accent">{esc(Z('You run the business.', '你专心做生意。'))}</span></h1>
           <p class="lede rise" style="animation-delay:.15s">{esc(Z('In one hour, see how business owners in Malaysia use AI to make content, run ads and follow up every lead. Then ask our trainers anything.', '一个小时，看马来西亚的老板们怎样用 AI 做内容、投广告、跟进每一个顾客，最后直接问我们的导师。'))}</p>
           <ul class="wb-facts rise" style="animation-delay:.25s">
@@ -193,7 +225,7 @@ def webinar_body():
 
     <section class="cta wb-cta">
       <h2 class="h2" data-rv>{esc(Z('One hour can change how you market.', '一个小时，改变你做营销的方式。'))}</h2>
-      <p class="lede" data-rv>{esc(Z('Free, online, with live Q&A. Seats for each session are limited.', '免费、线上、有真人问答。每一场名额有限。'))}</p>
+      <p class="lede" data-rv>{esc(Z('Free, online on Google Meet, with live Q&A. Seats for each session are limited.', '免费、线上（Google Meet）、有真人问答。每一场名额有限。'))}</p>
       <div class="btn-row" data-rv><a class="btn btn-primary btn-lg" href="#seat">{L['seat']} {ARROW}</a></div>
     </section>
 '''
