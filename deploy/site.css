@@ -3528,3 +3528,6 @@ html[lang^="zh"] .sbq-btn{font-size:19px;letter-spacing:.02em}
 .plans-3 .plan-y .plan-price{height:123px;margin-bottom:-5px}
 @media (max-width:980px){.plans-3 .plan-price,.plans-3 .plan-y .plan-price{height:auto;margin-bottom:0;margin-top:8px}}
 .plans-3 .plan-y .ys-sm{text-wrap:pretty}
+.plans-3 .plan-rib,html[lang^="zh"] .plans-3 .plan-rib{top:-24px;padding:11px 28px;font-size:21px;gap:9px;letter-spacing:.02em;box-shadow:0 12px 30px -8px rgba(255,176,40,.95),0 0 26px rgba(255,197,51,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.plans-3 .plan-rib svg{width:20px;height:20px}
+@media (max-width:420px){.plans-3 .plan-rib,html[lang^="zh"] .plans-3 .plan-rib{font-size:18px;padding:9px 22px}}
