@@ -727,7 +727,7 @@ def mc_offers(rg=None):
             <p class="otag">{esc(Z('Student referral', '学员推荐'))}</p>
             <p class="mcx-t">{esc(Z(f"Students refer friends: your friend saves {c}{M['ref_off']}, you get 1 more month of Scan Buddy + AI Academy", f"学员推荐朋友：朋友省 {c}{M['ref_off']}，你多 1 个月 Scan Buddy + AI 学院"))}</p>
             <ol class="mcx-l mcx-steps">{''.join(f'<li>{esc(x)}</li>' for x in steps)}</ol>
-            <p class="mcx-fine">{esc(Z('For Masterclass students. The code works on the single Masterclass only, not on the two-person pass. No cash rewards, and you cannot use your own code. A refunded payment does not count.', '只限大师班学员。推荐码只适用于单人大师班，不适用于二人同行。没有现金奖励，不能使用自己的推荐码。退款的付款不计算。'))}</p>
+            <p class="mcx-fine">{esc(Z('For Masterclass students. The code works on the single Masterclass only, not on the two-person pass. No cash rewards, and you cannot use your own code. A refunded payment does not count. If your Scan Buddy renews automatically, one month’s fee comes off your next charge instead.', '只限大师班学员。推荐码只适用于单人大师班，不适用于二人同行。没有现金奖励，不能使用自己的推荐码。退款的付款不计算。Scan Buddy 自动续费的会员：下次扣款自动扣除 1 个月费用。'))}</p>
           </div>'''
     return f'''<div class="mcx{'' if ref else ' mcx-one'}" data-rv>
           {duo}
@@ -845,12 +845,13 @@ def acad_faq(rg=None):
     ]
 
 
-# Referral offer under the plan cards (owner's rule, no cash): 3 friends on the same plan make yours free.
-REFER_COND_ZH = '朋友必须成功付款：月付在朋友付完第一个月后才计算，大师班在开课后才计算。退款的不计算。不能推荐自己。不能与其他优惠同时使用。每推荐 3 位朋友送一次，可以累积。奖励不能换成现金。'
-REFER_COND = Z('Your friends must pay successfully: a monthly plan counts after their first month is paid, and the Masterclass counts once the class starts. Refunded payments do not count. You cannot refer yourself. It cannot be combined with other offers. Rewards add up for every 3 friends. Rewards cannot be exchanged for cash.', REFER_COND_ZH)
+# Referral offer under the plan cards (owner's rule, no cash): 3 friends on the same AI Academy plan make yours free.
+# AI Academy Monthly and Yearly only. The Masterclass is not part of it: it has the student referral (mc_offers).
+REFER_COND_ZH = '朋友必须成功付款：月付在朋友付完第一个月后才计算。退款的不计算。不能推荐自己。不能与其他优惠同时使用。每推荐 3 位朋友送一次，可以累积。奖励不能换成现金。'
+REFER_COND = Z('Your friends must pay successfully: a monthly plan counts after their first month is paid. Refunded payments do not count. You cannot refer yourself. It cannot be combined with other offers. Rewards add up for every 3 friends. Rewards cannot be exchanged for cash.', REFER_COND_ZH)
 REFER_RULES = [(Z('3 friends join Yearly', '3 位朋友报名年付'), Z('1 free year', '送你 1 年')),
-               (Z('3 friends join Monthly', '3 位朋友报名月付'), Z('3 free months', '送你 3 个月')),
-               (Z('3 friends join the Masterclass', '3 位朋友报名大师班'), Z('Your Masterclass is free', '你的大师班免费'))]
+               (Z('3 friends join Monthly', '3 位朋友报名月付'), Z('3 free months', '送你 3 个月'))]
+REFER_MC = Z('For AI Academy Monthly and Yearly. The Masterclass has its own student referral instead.', '适用于 AI 学院月付和年付。大师班另有学员推荐。')
 
 
 def refer_msg(rg):
@@ -858,7 +859,7 @@ def refer_msg(rg):
 
 
 def refer_box(rg=None):
-    """The referral offer under the plan cards, as a red highlight box: the three rules, a WhatsApp link and the
+    """The referral offer under the plan cards, as a red highlight box: the two AI Academy rules, a WhatsApp link and the
     conditions (tap to open)."""
     rg = rg or MY
     gift = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>'
@@ -867,9 +868,10 @@ def refer_box(rg=None):
           <div class="refer-ic">{gift}</div>
           <div class="refer-body">
             <p class="otag otag-red">{esc(Z('Referral offer', '推荐优惠'))}</p>
-            <p class="refer-t">{esc(Z('Refer 3 friends, yours is free', '推荐 3 位朋友，你的配套免费'))}</p>
-            <p class="refer-d">{esc(Z('Refer 3 friends who pay for the same plan as you, and you get that plan free.', '推荐 3 位朋友报名和你一样的配套，你的配套就免费。'))}</p>
+            <p class="refer-t">{esc(Z('Refer 3 friends to the AI Academy, yours is free', '推荐 3 位朋友报名 AI 学院，你的配套免费'))}</p>
+            <p class="refer-d">{esc(Z('Refer 3 friends who pay for the same AI Academy plan as you, and you get that plan free.', '推荐 3 位朋友报名和你一样的 AI 学院配套，你的配套就免费。'))}</p>
             <ul class="refer-l">{rules}</ul>
+            <p class="refer-how">{esc(REFER_MC)}</p>
             <p class="refer-how">{esc(Z('Your friends just tell us your name on WhatsApp when they sign up.', '朋友报名时，WhatsApp 告诉我们推荐人名字即可。'))} <a class="refer-wa" href="{wa(refer_msg(rg))}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a></p>
             <details class="refer-c"><summary>{esc(Z('Conditions', '条件'))}</summary><p>{esc(REFER_COND)}</p></details>
           </div>
@@ -879,8 +881,8 @@ def refer_box(rg=None):
 def refer_faq():
     """The same offer as an FAQ entry, for the pages with the plan cards."""
     return (Z('Do you have a referral offer?', '推荐朋友有优惠吗？'),
-            Z('Yes, and it is free learning, not cash. Refer 3 friends who pay for the same plan as you and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, 3 friends on AI Academy Monthly give you 3 free months, and 3 friends on the Masterclass make your Masterclass free. Your friends just tell us your name on WhatsApp when they sign up. Conditions: ' + REFER_COND,
-              '有，送的是免费课程，不是现金。推荐 3 位朋友报名和你一样的配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月；3 位朋友报名大师班，你的大师班免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。条件：' + REFER_COND_ZH))
+            Z('Yes, and it is free learning, not cash. Refer 3 friends who pay for the same AI Academy plan as you and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, and 3 friends on AI Academy Monthly give you 3 free months. Your friends just tell us your name on WhatsApp when they sign up. Conditions: ' + REFER_COND + ' ' + REFER_MC,
+              '有，送的是免费课程，不是现金。推荐 3 位朋友报名和你一样的 AI 学院配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月。朋友报名时，WhatsApp 告诉我们推荐人名字即可。条件：' + REFER_COND_ZH + '适用于 AI 学院月付和年付。大师班另有学员推荐。'))
 
 
 def acad_ld(rg=None):

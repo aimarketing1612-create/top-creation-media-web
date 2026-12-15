@@ -580,7 +580,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       `${p} has no gold two-person pass and student referral cards (${JSON.stringify(mcx.map(x => [x.b, x.border]))})`);
     check(!/retake|one-to-one|免费重上|一对一/.test(m.t + y.t), `${p} attaches the learning promise to a subscription plan`);
     check(await page.locator(box + ' .plan s').count() === 0, `${p} a plan card has a struck-through price`);
-    check(await page.locator(box + ' .refer .refer-l li').count() === 3 && /Masterclass is free|大师班免费/.test(await page.locator(box + ' .refer').innerText()), `${p} has no referral box with the three rules`);
+    {
+      // The AI Academy referral box: two rules (Yearly, Monthly). The old "3 friends, your Masterclass is free" offer is gone.
+      const rt = await page.locator(box + ' .refer').innerText();
+      check(await page.locator(box + ' .refer .refer-l li').count() === 2 && /AI Academy|AI 学院/.test(rt) && /student referral|学员推荐/.test(rt), `${p} has no AI Academy referral box with its two rules`);
+      check(!/Masterclass is free|Masterclass free|大师班免费|3 friends (join|on) the Masterclass|3 位朋友报名大师班/.test(await page.locator('body').innerText()), `${p} still shows the old "3 friends, Masterclass free" offer`);
+      check(/renews automatically|自动续费/.test(mcx[1] ? mcx[1].t : ''), `${p} student referral card does not say what an auto-renewing member gets`);
+    }
     if (box === '#plans') {
       const cta = await page.$$eval('.acx .cx-cta a', as => as.map(a => [a.href, a.getAttribute('onclick') || '', a.target]));
       check(cta.length === 3, `${p} comparison table has ${cta.length} buttons`);

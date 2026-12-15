@@ -26,8 +26,8 @@ def _terms_acad(rg):
           "在这次调整之前已付款的大师班学员，保留原有的 6 个月。"),
         Z(f"Two-person pass: {c}{M['duo']} for two seats in one payment (two single seats are {c}{M['duo_full']}). Each person gets their own seat and their own {M['months']} months of the AI Academy and Scan Buddy; the second person's {M['months']} months start when they open their access. The buyer gives us the second person's name, WhatsApp number and email within 30 days of paying, with that person's agreement. Both seats are in the same class. The two-person pass cannot be combined with a referral code, and a refund covers the whole pass.",
           f"二人同行：两个名额一次付款 {c}{M['duo']}（两个单人名额原价 {c}{M['duo_full']}）。每人有自己的名额，以及各自的 {M['months']} 个月 AI 学院和 Scan Buddy；第二位学员的 {M['months']} 个月从他开通那天起算。购买者须在付款后 30 天内，在对方同意下，提供第二位学员的名字、WhatsApp 号码和电邮。两个名额在同一班。二人同行不可与推荐码同时使用；退款以整个二人同行为单位。"),
-        Z(f"Student referral: every paid Masterclass student gets a personal referral code. A friend who enters it at checkout for a single Masterclass saves {c}{M['ref_off']}. When that payment succeeds, the student gets 1 more month of Scan Buddy and 1 more month of the AI Academy, added from their current end date (or from that day if it has already ended). There is no cash reward. A student cannot use their own code, the code does not work on the two-person pass, and a refunded payment does not count.",
-          f"学员推荐：每位已付款的大师班学员都有自己的推荐码。朋友报名单人大师班时在付款页输入，可以省 {c}{M['ref_off']}。朋友付款成功后，学员多 1 个月 Scan Buddy 和 1 个月 AI 学院，从目前的到期日往后加（已到期的从当天起算）。没有现金奖励。学员不能使用自己的推荐码，推荐码不适用于二人同行，退款的付款不计算。"),
+        Z(f"Student referral: every paid Masterclass student gets a personal referral code. A friend who enters it at checkout for a single Masterclass saves {c}{M['ref_off']}. When that payment succeeds, the student gets 1 more month of Scan Buddy and 1 more month of the AI Academy, added from their current end date (or from that day if it has already ended). For a student whose Scan Buddy subscription renews automatically, the Scan Buddy month is given as one month's fee taken off their next charge instead. There is no cash reward. A student cannot use their own code, the code does not work on the two-person pass, and a refunded payment does not count.",
+          f"学员推荐：每位已付款的大师班学员都有自己的推荐码。朋友报名单人大师班时在付款页输入，可以省 {c}{M['ref_off']}。朋友付款成功后，学员多 1 个月 Scan Buddy 和 1 个月 AI 学院，从目前的到期日往后加（已到期的从当天起算）。Scan Buddy 自动续费的学员，这 1 个月改为在下次扣款时自动扣除 1 个月费用。没有现金奖励。学员不能使用自己的推荐码，推荐码不适用于二人同行，退款的付款不计算。"),
     ]
 
 
@@ -82,8 +82,8 @@ TERMS = [
           '本条款不影响你在马来西亚消费者法律下享有的任何权利。'),
     ]),
     ('referral', Z('Referral offer', '推荐优惠'), [
-        Z('Refer 3 friends who pay for the same plan as you, and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, 3 friends on AI Academy Monthly give you 3 free months, and 3 friends on the Masterclass make your Masterclass free.',
-          '推荐 3 位朋友报名和你一样的配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月；3 位朋友报名大师班，你的大师班免费。'),
+        Z('Refer 3 friends who pay for the same AI Academy plan as you, and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, and 3 friends on AI Academy Monthly give you 3 free months. This offer is for AI Academy Monthly and Yearly only; the Masterclass has the student referral described under Products and prices.',
+          '推荐 3 位朋友报名和你一样的 AI 学院配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月。这项优惠只适用于 AI 学院月付和年付；大师班另有学员推荐，见「产品与价格」部分。'),
         REFER_COND,
         Z('Your friends tell us your name on WhatsApp when they sign up. Our records decide whether a referral counts.', '朋友报名时，通过 WhatsApp 告诉我们推荐人的名字。推荐是否计算，以我们的记录为准。'),
         Z('Scan Buddy has its own referral reward for shop owners (one free month for each shop referred, two when that shop pays yearly), described on the Scan Buddy page.', 'Scan Buddy 另有给商家的推荐奖励（每推荐一家店多 1 个月免费，对方选年付就多 2 个月），详情见 Scan Buddy 页面。'),

@@ -1254,7 +1254,7 @@ def ai_banner(rg, crumbs, h1, lede, eyebrow, buttons, top='', below='', slogan='
         ('3', Z('Refer friends', '推荐朋友'), esc(Z('Referral offer', '推荐优惠')), esc(Z('Refer 3 friends, yours is free', '推荐 3 位朋友，你的配套免费')),
          esc(Z('Refer 3 friends who pay for the same plan as you, and you get that plan free. Your friends just tell us your name on WhatsApp when they sign up.',
                '推荐 3 位朋友报名和你一样的配套，你的配套就免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。')),
-         rules + f'<p class="aib-mini"><a class="aib-link" href="#refer">{esc(Z("See the conditions", "查看条件"))}</a></p>',
+         rules + f'<p class="aib-mini">{esc(REFER_MC)} <a class="aib-link" href="#refer">{esc(Z("See the conditions", "查看条件"))}</a></p>',
          row(cta(Z('Refer friends on WhatsApp', 'WhatsApp 推荐朋友'), wa(refer_msg(rg)), True))),
     ]
     count = len(slides)
@@ -2012,8 +2012,8 @@ def build_seo_files(pages):
 - AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']} against 12 monthly payments). Every course is unlocked from day one, including new courses, plus the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is RM{SB['yf']} a year).
 - Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {MC['months']} months, and {MC['months']} months of Scan Buddy. Course notes, prompt templates and checklists are kept for life; Academy recordings are not lifetime access. After {MC['months']} months, Masterclass students can continue the AI Academy at a student price of RM{ACAD['alum']} a month.
 - Masterclass two-person pass: RM{MC['duo']} for two seats in one payment (save RM{MC['duo_save']}). Each person gets their own {MC['months']} months of the AI Academy and Scan Buddy. The second person is named within 30 days. It cannot be combined with a referral code.
-- Masterclass student referral: a friend who enters a student's code at checkout for a single Masterclass saves RM{MC['ref_off']}; the student gets 1 more month of Scan Buddy and the AI Academy. No cash rewards.
-- Referral offer: refer 3 friends who pay for the same plan and yours is free (Yearly: 1 free year; Monthly: 3 free months; Masterclass: your Masterclass free). Conditions on the plans page.
+- Masterclass student referral: a friend who enters a student's code at checkout for a single Masterclass saves RM{MC['ref_off']}; the student gets 1 more month of Scan Buddy and the AI Academy (with an auto-renewing Scan Buddy subscription, one month's fee comes off the next charge instead). No cash rewards.
+- AI Academy referral offer (Monthly and Yearly only, not the Masterclass): refer 3 friends who pay for the same AI Academy plan and yours is free (Yearly: 1 free year; Monthly: 3 free months). Conditions on the plans page.
 - Scan Buddy: see the Scan Buddy section below.
 - Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Masterclass students who attend both classes and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
 - In-house video and livestream studio
