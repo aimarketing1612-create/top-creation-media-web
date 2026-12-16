@@ -3,7 +3,7 @@
 // It serves deploy/ locally (Vercel-style clean URLs) and checks every page at
 // desktop and phone width: no JS errors, no sideways scroll, every internal link
 // answers 200, nav dropdowns open, platform tabs switch and deep links work.
-// Navigation: Scan Buddy and AI Video are direct links (desktop row, phone tab strip, footer); the current phone tab
+// Navigation: Scan Buddy and Chat Buddy (its card on /ai-tools) are direct links (desktop row, phone tab strip); the current phone tab
 // is scrolled into view. Text overflow: tools/overflow_scan.js runs on every page at 360, 390 and 430 px.
 // The Singapore edition (/sg, /zh/sg) is also checked for: no RM price anywhere, SGD in JSON-LD, reciprocal
 // hreflang, the region switch, plan buttons (payment link or WhatsApp fallback) and the geo banner.
@@ -96,16 +96,18 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await page.locator('.nav-links > a[href="/scan-buddy"]').focus();
   check(!(await page.locator('.dd-menu').first().isVisible()), 'nav dropdown stays open after focus leaves it');
 
-  // Scan Buddy and AI Video are direct links in every header (no "AI Tools" stop in between); the hub stays in the footer
+  // Scan Buddy and Chat Buddy are direct links in every header (no "AI Tools" stop in between); the hub stays in the footer.
+  // AI Video was taken out of the nav, footer and home page (its page stays reachable by URL).
   for (const [w, h] of [[1440, 900], [1280, 800], [1024, 768], [820, 1180], [769, 900], [390, 844]]) {
     await page.setViewportSize({ width: w, height: h });
-    for (const p of ['/', '/zh/', '/ms/scan-buddy', '/ai-video', '/zh/scan-buddy', '/sg', '/zh/sg/scan-buddy']) {
+    for (const p of ['/', '/zh/', '/ms/scan-buddy', '/zh/scan-buddy', '/sg', '/zh/sg/scan-buddy']) {
       await page.goto(BASE + p);
       await page.evaluate(() => document.fonts.ready);
       const sg = p.includes('/sg'), zh = p.startsWith('/zh'), pre = zh ? '/zh' : '';
       const bar = w > 768 ? '.nav-links' : '.subnav';
       const hrefs = await page.$$eval(bar + ' a:visible', as => as.map(a => a.getAttribute('href')));
-      const want = sg ? [pre + '/sg/scan-buddy'] : [pre + '/scan-buddy', pre + '/ai-video'];
+      const want = sg ? [pre + '/sg/scan-buddy'] : [pre + '/scan-buddy', pre + '/ai-tools#chat-buddy'];
+      if (!sg) check(!hrefs.some(x => /\/ai-video/.test(x)) && await page.locator('.foot a[href*="/ai-video"]').count() === 0, `${p} [${w}] still links to AI Video in the header or footer`);
       for (const h2 of want) check(hrefs.includes(h2), `${p} [${w}] ${bar} has no direct link to ${h2}`);
       check(!hrefs.some(x => /\/ai-tools$/.test(x)), `${p} [${w}] ${bar} still has an AI Tools stop`);
       if (!sg) check(await page.locator(`.foot a[href="${pre}/ai-tools"]`).count() === 1, `${p} footer does not link to the AI Tools hub`);
