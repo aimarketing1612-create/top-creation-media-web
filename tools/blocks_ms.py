@@ -194,19 +194,14 @@ def ms_offers_text():
     lo, hi, RSL_RENEW, RSL_MONTHS = SB_RSL['lo'], SB_RSL['hi'], SB_RSL['renew'], SB_RSL['months']
     return dict(
         eyebrow='Tawaran', h1='Semua tawaran Scan Buddy,', h2='di satu tempat.',
-        lede='Apa yang anda dapat bila bayar tahunan, bila rujuk kedai lain, dan bila jadi penjual semula Scan Buddy.',
+        lede='Apa yang anda dapat bila bayar tahunan, dan bila jadi penjual semula Scan Buddy.',
         y_k='Bayar tahunan', y_big=f"Jimat RM{SB['save']}", y_sub='dan dapat 5 bonus tahunan',
         y_list=[f"RM{SB['yf']} setahun, berbanding RM{SB['full']} untuk 12 bayaran bulanan",
                 MS_BONUS['items'][2][1], MS_BONUS['items'][3][1], MS_BONUS['items'][4][1], 'Komuniti WhatsApp ahli tahunan dan latihan secara langsung'],
         y_note=MS_BONUS['note'], y_btn='Lihat pelan tahunan',
-        r_k='Rujuk sebuah kedai', r_big='1 bulan percuma', r_sub='untuk setiap kedai yang anda rujuk',
-        r_steps=['Kongsi pautan atau kod rujukan anda. Ia ada di papan pemuka peniaga anda.', 'Kedai itu membayar dan dibuka di Scan Buddy.', '1 bulan percuma lagi ditambah ke kedai anda secara automatik.'],
-        r_more='Tiada had: rujuk 5 kedai, dapat 5 bulan percuma.',
-        r_note='Satu bulan percuma bagi setiap kedai baharu yang membayar. Kedai yang menyertai melalui penjual semula tidak dikira. Ganjaran ini untuk merujuk pemilik kedai, bukan untuk ulasan.',
-        r_btn='Tanya kami di WhatsApp', r_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat 1 bulan percuma).',
         p_k='Jadi penjual semula', p_big=f'Komisen {lo}–{hi}%', p_sub='bagi setiap kedai yang anda bawa masuk',
         p_list=[f'{lo}% hingga {hi}% daripada setiap bayaran dalam {RSL_MONTHS} bulan pertama kedai', f'{RSL_RENEW}% bagi setiap pembaharuan selepas itu', 'Dibayar pada bulan yang sama kedai membayar'],
-        p_note='Melalui permohonan: TCM meluluskan setiap penjual semula. Sesebuah kedai dikira untuk program penjual semula atau rujukan peniaga, bukan kedua-duanya.',
+        p_note='Melalui permohonan: TCM meluluskan setiap penjual semula.',
         p_btn='Lihat program penjual semula')
 
 

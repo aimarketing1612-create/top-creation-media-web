@@ -8,26 +8,29 @@ TERMS_DESC = Z('Terms for the TCM AI Academy, the Masterclass, Scan Buddy and ma
 
 
 def _terms_acad(rg):
-    """The three AI Academy plans as terms, in this edition's currency."""
+    """The AI Academy plans as terms, in this edition's currency: online (Monthly, Yearly) and offline (Masterclass,
+    two-person pass), with the systems each one includes."""
     A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
     n = A['stages']
     return [
-        Z(f"AI Academy Monthly: {c}{A['m']} a month. Courses are unlocked in stages. Each successfully paid month unlocks the next stage: one stage a month for months 1 to {n}. From month {n + 1}, every course is open. It includes the monthly live class and free previews of the stages not yet unlocked. It does not include Scan Buddy.",
-          f"AI 学院月付：每月 {c}{A['m']}。课程分阶段解锁，每成功付款 1 个月解锁下一阶段：第 1 至第 {n} 个月，每月解锁一个阶段；第 {n + 1} 个月起，全部课程开放。包含每月直播课，未解锁的阶段可以免费试看。不包含 Scan Buddy。"),
+        Z("The systems: Scan Buddy, Chat Buddy and Client Buddy. Scan Buddy is live; Chat Buddy and Client Buddy are in early access and may change as we build them. Chat Buddy uses the customer's own Twilio and Meta accounts, and the message fees are paid by the customer directly to them.",
+          '系统：Scan Buddy、Chat Buddy 和 Client Buddy。Scan Buddy 已上线；Chat Buddy 和 Client Buddy 为优先体验，会在开发过程中调整。Chat Buddy 使用客户自己的 Twilio 与 Meta 账户，讯息费用由客户直接支付给他们。'),
+        Z(f"Online, AI Academy Monthly: {c}{A['m']} a month. It includes every system (Scan Buddy, Chat Buddy, Client Buddy) from the first month, the monthly live class and free previews of the stages not yet unlocked. Courses are unlocked in stages. Each successfully paid month unlocks the next stage: one stage a month for months 1 to {n}. From month {n + 1}, every course is open.",
+          f"线上・AI 学院月付：每月 {c}{A['m']}。从第一个月起包含全部系统（Scan Buddy、Chat Buddy、Client Buddy）、每月直播课，未解锁的阶段可以免费试看。课程分阶段解锁，每成功付款 1 个月解锁下一阶段：第 1 至第 {n} 个月，每月解锁一个阶段；第 {n + 1} 个月起，全部课程开放。"),
         Z('A month counts once its payment has succeeded. If a monthly payment fails or the subscription is cancelled, no further stage is unlocked.',
           '付款成功后，该月份才计算。如果月付扣款失败或订阅已取消，就不会再解锁新的阶段。'),
-        Z(f"AI Academy Yearly: {c}{A['ytotal']} a year. Every course is unlocked from the first day, including new courses released during your year. It includes the monthly live class and 12 months of Scan Buddy (Scan Buddy alone is {sby} a year), for the same 12 months as your yearly plan.",
-          f"AI 学院年付：每年 {c}{A['ytotal']}。第一天就解锁全部课程，包括你订阅期间推出的新课程。包含每月直播课，以及 12 个月 Scan Buddy（Scan Buddy 单独订阅是每年 {sby}），使用期与你的年付配套相同。"),
-        Z(f"Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of Scan Buddy. The {M['months']} months start from your first class. You pay to hold your seat. A class starts once the minimum number of students has joined (the class page shows how many have joined so far); we then confirm the dates and venue with your class on WhatsApp.",
-          f"大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上 AI 学院使用期（期间所有录影、直播和更新）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月 Scan Buddy。{M['months']} 个月从第一堂课起算。付款即可留位。达到开班人数后才开班（课程页面会显示目前的报名人数），届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。"),
-        Z(f"The course notes, prompt templates and checklists we give Masterclass students are theirs to keep for life. Access to the AI Academy recordings and live classes is for the {M['months']} months only; it is not lifetime access. After the {M['months']} months, Masterclass students may continue the AI Academy at the student price of {c}{A['alum']} a month (a monthly subscription, cancel anytime), offered on their class page.",
-          f"我们发给大师班学员的课程讲义、prompt 模板和操作清单，学员可以终身保留。AI 学院的录影和直播只在这 {M['months']} 个月内开放，不是终身观看。{M['months']} 个月结束后，大师班学员可以用学员价每月 {c}{A['alum']} 继续订阅 AI 学院（按月订阅，随时可以取消），链接在学员的班级页面。"),
+        Z(f"Online, AI Academy Yearly: {c}{A['ytotal']} a year. Every course is unlocked from the first day, including new courses released during your year. It includes the monthly live class and every system (Scan Buddy, Chat Buddy, Client Buddy) from the first day, for the same 12 months as your yearly plan (Scan Buddy alone is {sby} a year).",
+          f"线上・AI 学院年付：每年 {c}{A['ytotal']}。第一天就解锁全部课程，包括你订阅期间推出的新课程。从第一天起包含每月直播课和全部系统（Scan Buddy、Chat Buddy、Client Buddy），使用期与你的年付配套相同，共 12 个月（Scan Buddy 单独订阅是每年 {sby}）。"),
+        Z('Online access depends on an active subscription. When a Monthly or Yearly subscription stops (cancelled, not renewed or unpaid), the systems stop, every course is locked and new content cannot be opened.',
+          '线上使用权取决于有效订阅。月付或年付订阅停止（取消、没有续订或扣款失败）后，系统随之停用，全部课程锁上，也无法观看新内容。'),
+        Z(f"Offline, Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of every system (Scan Buddy, Chat Buddy, Client Buddy). The {M['months']} months start from your first class. You pay to hold your seat. A class starts once the minimum number of students has joined (the class page shows how many have joined so far); we then confirm the dates and venue with your class on WhatsApp.",
+          f"线下・大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上 AI 学院使用期（期间所有录影、直播和更新）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月全部系统（Scan Buddy、Chat Buddy、Client Buddy）。{M['months']} 个月从第一堂课起算。付款即可留位。达到开班人数后才开班（课程页面会显示目前的报名人数），届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。"),
+        Z(f"The course notes, prompt templates and checklists we give Masterclass students are theirs to keep for life. The online AI Academy access and the systems end after the {M['months']} months; it is not lifetime access. Students can then continue with an AI Academy subscription (Monthly or Yearly, at the prices above).",
+          f"我们发给大师班学员的课程讲义、prompt 模板和操作清单，学员可以终身保留。线上 AI 学院使用权和系统在 {M['months']} 个月后结束，不是终身使用。之后学员可以订阅 AI 学院（月付或年付，价格如上）继续使用。"),
         Z(f"Students who paid for the Masterclass before this change keep the 6 months they were given.",
           "在这次调整之前已付款的大师班学员，保留原有的 6 个月。"),
-        Z(f"Two-person pass: {c}{M['duo']} for two seats in one payment (two single seats are {c}{M['duo_full']}). Each person gets their own seat and their own {M['months']} months of the AI Academy and Scan Buddy; the second person's {M['months']} months start when they open their access. The buyer gives us the second person's name, WhatsApp number and email within 30 days of paying, with that person's agreement. Both seats are in the same class. The two-person pass cannot be combined with a referral code, and a refund covers the whole pass.",
-          f"二人同行：两个名额一次付款 {c}{M['duo']}（两个单人名额原价 {c}{M['duo_full']}）。每人有自己的名额，以及各自的 {M['months']} 个月 AI 学院和 Scan Buddy；第二位学员的 {M['months']} 个月从他开通那天起算。购买者须在付款后 30 天内，在对方同意下，提供第二位学员的名字、WhatsApp 号码和电邮。两个名额在同一班。二人同行不可与推荐码同时使用；退款以整个二人同行为单位。"),
-        Z(f"Student referral: every paid Masterclass student gets a personal referral code. A friend who enters it at checkout for a single Masterclass saves {c}{M['ref_off']}. When that payment succeeds, the student gets 1 more month of Scan Buddy and 1 more month of the AI Academy, added from their current end date (or from that day if it has already ended). For a student whose Scan Buddy subscription renews automatically, the Scan Buddy month is given as one month's fee taken off their next charge instead. There is no cash reward. A student cannot use their own code, the code does not work on the two-person pass, and a refunded payment does not count.",
-          f"学员推荐：每位已付款的大师班学员都有自己的推荐码。朋友报名单人大师班时在付款页输入，可以省 {c}{M['ref_off']}。朋友付款成功后，学员多 1 个月 Scan Buddy 和 1 个月 AI 学院，从目前的到期日往后加（已到期的从当天起算）。Scan Buddy 自动续费的学员，这 1 个月改为在下次扣款时自动扣除 1 个月费用。没有现金奖励。学员不能使用自己的推荐码，推荐码不适用于二人同行，退款的付款不计算。"),
+        Z(f"Offline, two-person pass: {c}{M['duo']} for two seats in one payment (two single seats are {c}{M['duo_full']}). Each person gets their own seat and everything the Masterclass includes, with their own {M['months']} months of the AI Academy and the systems; the second person's {M['months']} months start when they open their access. The buyer gives us the second person's name, WhatsApp number and email within 30 days of paying, with that person's agreement. Both seats are in the same class. A refund covers the whole pass.",
+          f"线下・二人同行：两个名额一次付款 {c}{M['duo']}（两个单人名额原价 {c}{M['duo_full']}）。每人有自己的名额和大师班的全部内容，以及各自的 {M['months']} 个月 AI 学院和系统；第二位学员的 {M['months']} 个月从他开通那天起算。购买者须在付款后 30 天内，在对方同意下，提供第二位学员的名字、WhatsApp 号码和电邮。两个名额在同一班。退款以整个二人同行为单位。"),
     ]
 
 
@@ -39,8 +42,8 @@ TERMS = [
           '付款购买任何 TCM 产品，即表示你同意本条款。有疑问请 WhatsApp：+60 12-781 6121。'),
     ]),
     ('prices', Z('Products and prices', '产品与价格'), _terms_acad(MY) + [
-        Z('The Scan Buddy access that comes with AI Academy Yearly and the Masterclass is the Scan Buddy subscription itself. The bonuses of the Scan Buddy 6-month and yearly plans (table QR stands, shop video shoot and promotion) belong to shops that buy those Scan Buddy plans.',
-          'AI 学院年付和大师班所包含的 Scan Buddy，是 Scan Buddy 订阅本身。Scan Buddy 半年和年付配套的福利（桌面二维码立牌、店铺视频拍摄与推广）只属于购买这些 Scan Buddy 配套的商家。'),
+        Z('The Scan Buddy access that comes with the AI Academy and the Masterclass is the Scan Buddy subscription itself. The bonuses of the Scan Buddy 6-month and yearly plans (table QR stands, shop video shoot and promotion) belong to shops that buy those Scan Buddy plans.',
+          'AI 学院和大师班所包含的 Scan Buddy，是 Scan Buddy 订阅本身。Scan Buddy 半年和年付配套的福利（桌面二维码立牌、店铺视频拍摄与推广）只属于购买这些 Scan Buddy 配套的商家。'),
         Z(f'Scan Buddy: RM{SB["m"]} a month, RM{SB["hf"]} every 6 months, or RM{SB["yf"]} a year.', f'Scan Buddy：每月 RM{SB["m"]}，每 6 个月 RM{SB["hf"]}，或每年 RM{SB["yf"]}。'),
         Z('Scan Buddy price changes: existing subscribers keep the price they subscribed at for as long as their subscription stays active. New subscribers pay the current price. If a subscription is cancelled and later restarted, the current price at the time of re-subscribing applies.',
           'Scan Buddy 价格调整：现有订阅者只要订阅不中断，就一直保持订阅时的价格。新订阅者按当时的价格付款。如果取消订阅后再重新订阅，以重新订阅时的价格为准。'),
@@ -57,8 +60,8 @@ TERMS = [
     ('payment', Z('Payment and access', '付款与开通'), [
         Z('Online payments are processed securely by Stripe. We never see or store your full card number.',
           '线上付款由 Stripe 安全处理，我们不会看到或保存你的完整卡号。'),
-        Z('After you pay, we send your Academy login, normally within one working day. Scan Buddy buyers see their invite code on screen right after payment; AI Academy Yearly and Masterclass members receive their Scan Buddy invite code with their login.',
-          '付款后，我们一般会在一个工作日内发出你的学院登入资料。购买 Scan Buddy 的商家付款后马上在画面上看到邀请码；AI 学院年付和大师班学员会连同登入资料一起收到 Scan Buddy 邀请码。'),
+        Z('After you pay, we send your Academy login, normally within one working day. Scan Buddy buyers see their invite code on screen right after payment; AI Academy and Masterclass members receive their access to the systems with their login.',
+          '付款后，我们一般会在一个工作日内发出你的学院登入资料。购买 Scan Buddy 的商家付款后马上在画面上看到邀请码；AI 学院和大师班学员会连同登入资料一起收到系统的使用资料。'),
         Z('AI Academy Monthly, AI Academy Yearly and Scan Buddy are subscriptions. They renew automatically at the end of each month or year, and charge the same payment method, until you cancel. The Masterclass is a single payment and does not renew by itself.',
           'AI 学院月付、AI 学院年付和 Scan Buddy 属于订阅，每月或每年到期时会自动续订，并从同一个付款方式扣款，直到你取消为止。大师班是一次付清，不会自动续订。'),
         Z('Earlier plans (TCM Membership, TCM Course + Live and the Live Class) are no longer sold. If you already have one, it continues on the terms you joined under until it ends or you cancel it.',
