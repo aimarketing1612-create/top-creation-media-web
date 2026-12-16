@@ -1026,7 +1026,6 @@ ACADEMY_FAQ = [
     (Z('How do I get the marketing courses?', '怎么报名营销课程？'), Z('Join the TCM AI Academy: the marketing courses and the AI courses are in the same place. ' + acad_line(MY) + '. On Monthly, each paid month unlocks the next stage of courses. On Yearly and the Masterclass, every course is open.',
        '报名 TCM AI 学院：营销课程和 AI 课程都在同一个地方。' + acad_line(MY, True) + '。月付每成功付款 1 个月解锁下一阶段课程，年付和大师班则开放全部课程。')),
 ]
-ACADEMY_FAQ.append(refer_faq())   # the plan cards on this page carry the referral offer
 academy_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': 'Marketing Academy: Facebook, Instagram, TikTok, Google & Xiaohongshu',
      'description': 'Hands-on marketing classes in Malaysia, from account setup and tracking to creative, optimisation and scaling, for Facebook, Instagram, TikTok, Google and Xiaohongshu.',
@@ -1090,7 +1089,6 @@ AI_FAQ = [
     (Z('How do I join the AI course, and what does it cost?', '怎么报名 AI 课程？多少钱？'), Z('The AI course runs inside the TCM AI Academy, and there are three ways to join. ' + acad_line(MY) + '. On Monthly, each paid month unlocks the next stage of courses. On Yearly and the Masterclass, every course is open.',
        'TCM AI 学院的 AI 课程有三种报名方式。' + acad_line(MY, True) + '。月付每成功付款 1 个月解锁下一阶段课程，年付和大师班则开放全部课程。')),
 ]
-AI_FAQ.append(refer_faq())
 ai_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': 'AI Classes: AI Video, Graphics, Captions, Websites & Automation',
      'description': 'Hands-on AI classes in Malaysia, no coding needed: ChatGPT, Claude and Gemini, AI video, AI graphics, AI websites and SEO, AI captions, AI automation and AI marketing.',
@@ -1198,10 +1196,10 @@ def zh_of(en):
 
 def ai_banner(rg, crumbs, h1, lede, eyebrow, buttons, top='', below='', slogan=''):
     """Top of the AI Academy page (/ai-classes, /sg/ai-classes and their /zh twins), in place of the intro video:
-    five slanted brand slides (gradient panel with the logo's double slash) that swipe sideways with CSS scroll-snap.
+    four slanted brand slides (gradient panel with the logo's double slash) that swipe sideways with CSS scroll-snap.
     site.js adds arrows, dots, arrow keys and a gentle auto-play (paused on hover, focus and touch, off with reduced motion).
     Without JS the slides still scroll sideways. Slide 1 carries the page's one H1, its lede and its primary buttons.
-    Every plan fact and price comes from acad_text(), REFER_RULES and this edition's region (rg), so the slides always
+    Every plan fact and price comes from acad_text() and this edition's region (rg), so the slides always
     say what the plan cards say, and Singapore shows S$ while Malaysia shows RM."""
     A, M, c, sg, t = rg.acad, rg.mc, rg.cur, rg is SG, acad_text(rg)
     for p in (c + str(A['m']), c + A['ytotal'], c + M['price'], 'AI'):
@@ -1237,7 +1235,6 @@ def ai_banner(rg, crumbs, h1, lede, eyebrow, buttons, top='', below='', slogan='
              + '</ul>')
     live_msg = (Z("Hi, I'm in Singapore. I'd like to know more about the AI Academy monthly live class.", '你好，我在新加坡，想了解 AI 学院的每月直播课。') if sg
                 else Z("Hi, I'd like to know more about the AI Academy monthly live class.", '你好，我想了解 AI 学院的每月直播课。'))
-    rules = '<ul class="aib-rules">' + ''.join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in REFER_RULES) + '</ul>'
     live_t = Z('Monthly live class', '每月直播课')
     # (panel word, label for the dot, eyebrow, heading, paragraph, body, buttons); slide 1's heading is the page's H1
     slides = [
@@ -1252,11 +1249,6 @@ def ai_banner(rg, crumbs, h1, lede, eyebrow, buttons, top='', below='', slogan='
                f"AI 学院月付和年付每个月都有一堂直播课与问答。大师班学员在 {M['months']} 个月内，每月还有一场专属直播。")),
          chips([ACAD_NAME_M, ACAD_NAME_Y, Z('Masterclass livestream', '大师班专属直播')]),
          row(cta(Z('More about the live', '了解每月直播'), '#monthly-live', True), cta(Z('Ask on WhatsApp', 'WhatsApp 咨询'), wa(live_msg)))),
-        ('3', Z('Refer friends', '推荐朋友'), esc(Z('Referral offer', '推荐优惠')), esc(Z('Refer 3 friends, yours is free', '推荐 3 位朋友，你的配套免费')),
-         esc(Z('Refer 3 friends who pay for the same plan as you, and you get that plan free. Your friends just tell us your name on WhatsApp when they sign up.',
-               '推荐 3 位朋友报名和你一样的配套，你的配套就免费。朋友报名时，WhatsApp 告诉我们推荐人名字即可。')),
-         rules + f'<p class="aib-mini">{esc(REFER_MC)} <a class="aib-link" href="#refer">{esc(Z("See the conditions", "查看条件"))}</a></p>',
-         row(cta(Z('Refer friends on WhatsApp', 'WhatsApp 推荐朋友'), wa(refer_msg(rg)), True))),
     ]
     count = len(slides)
     out = []
@@ -1486,7 +1478,7 @@ MEM_FAQ = [
     ('Will the trainer disappear after a few lessons?', 'No. We go live every month with the newest tools and tactics, answer your questions and guide you step by step until your marketing runs.'),
     (Z('Can I cancel anytime?', '可以随时取消吗？'), Z('Yes, for the subscriptions. AI Academy Monthly and AI Academy Yearly have no lock-in and no cancellation fee, and you keep access until the end of the month or year you paid for. The Masterclass is a single payment, not a subscription.', '订阅可以随时取消。AI 学院月付和年付都没有绑约，也没有取消费用，已付款的月份或年份结束前仍可使用。大师班是一次付清，不是订阅。')),
 ]
-MEM_PAGE_FAQ = acad_faq() + MEM_FAQ + [refer_faq()]   # the Malaysian page; Singapore builds its own list
+MEM_PAGE_FAQ = acad_faq() + MEM_FAQ   # the Malaysian page; Singapore builds its own list
 mem_ld = {'@context': 'https://schema.org', '@graph': [acad_ld(), faq_ld(MEM_PAGE_FAQ)]}
 MEM_INSIDE = [
     (Z('The courses', '课程'), Z('Every marketing platform and all 7 AI modules, in short episodes you can finish. Monthly members unlock them stage by stage. Yearly and Masterclass members get them all.', '每个营销平台和全部 7 个 AI 单元，都是看得完的短集数。月付会员一个阶段一个阶段解锁，年付和大师班学员可以看全部。'), '/ai-classes', 'photo', 'mem-library', 'Member browsing a library of video lessons on a monitor'),
@@ -1523,7 +1515,7 @@ def mem_why():
 
 
 def acad_plans_section(rg=None):
-    """The plans section of the plans page: the three cards, the referral box, the comparison and how to join."""
+    """The plans section of the plans page: the three cards, the comparison and how to join."""
     rg = rg or MY
     S = rg.sb
     h2 = esc(Z('Choose your plan', '选择你的配套')) if rg is MY else esc(Z('Choose your plan,', '选择你的配套，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>'
@@ -1531,7 +1523,6 @@ def acad_plans_section(rg=None):
       <div class="wrap">
         {head(h2, 'Pricing', esc(Z('Monthly opens the courses stage by stage. Yearly opens everything and includes Scan Buddy. The Masterclass adds two classes in person.', '月付逐步解锁课程。年付开放全部课程，并包含 Scan Buddy。大师班多了两堂线下课。')))}
         {acad_cards(rg)}
-        {refer_box(rg)}
         {plans_terms(rg, privacy=True, keys=ACAD_KEYS)}
         <div id="compare">{compare_table(rg)}</div>
         {acad_join(rg)}
@@ -2039,7 +2030,6 @@ def build_seo_files(pages):
 - Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {MC['months']} months, and {MC['months']} months of Scan Buddy. Course notes, prompt templates and checklists are kept for life; Academy recordings are not lifetime access. After {MC['months']} months, Masterclass students can continue the AI Academy at a student price of RM{ACAD['alum']} a month.
 - Masterclass two-person pass: RM{MC['duo']} for two seats in one payment (save RM{MC['duo_save']}). Each person gets their own {MC['months']} months of the AI Academy and Scan Buddy. The second person is named within 30 days. It cannot be combined with a referral code.
 - Masterclass student referral: a friend who enters a student's code at checkout for a single Masterclass saves RM{MC['ref_off']}; the student gets 1 more month of Scan Buddy and the AI Academy (with an auto-renewing Scan Buddy subscription, one month's fee comes off the next charge instead). No cash rewards.
-- AI Academy referral offer (Monthly and Yearly only, not the Masterclass): refer 3 friends who pay for the same AI Academy plan and yours is free (Yearly: 1 free year; Monthly: 3 free months). Conditions on the plans page.
 - Scan Buddy: see the Scan Buddy section below.
 - Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Masterclass students who attend both classes and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
 - In-house video and livestream studio
