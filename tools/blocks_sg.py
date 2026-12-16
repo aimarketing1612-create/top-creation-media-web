@@ -301,7 +301,7 @@ SG_MEM_DESC = (f'TCM AI Academy in Singapore dollars: Monthly S${SGA["m"]}, Year
                f'Masterclass S${SGK["price"]}. Compare the plans and join.')
 Z(SG_MEM_TITLE, '新加坡 AI 课程配套 | 月付、年付与大师班 | TCM AI 学院')
 Z(SG_MEM_DESC, f'以新加坡元计价的 TCM AI 学院：月付 S${SGA["m"]}、年付 S${SGA["ytotal"]}（含 12 个月 Scan Buddy）、大师班 S${SGK["price"]}。比较配套，立即报名。')
-SG_MEM_FAQ = SG_AFAQ[:5] + [(SG_Q_PAY, sg_pay_answer()), SG_Q_CANCEL, SG_Q_ATTEND, SG_AFAQ[5], MEM_FAQ[1], refer_faq()]
+SG_MEM_FAQ = SG_AFAQ[:5] + [(SG_Q_PAY, sg_pay_answer()), SG_Q_CANCEL, SG_Q_ATTEND, SG_AFAQ[5], MEM_FAQ[1]]
 sg_mem_ld = {'@context': 'https://schema.org', '@graph': [acad_ld(SG), faq_ld(SG_MEM_FAQ)]}
 SG_MEM_INSIDE = [(t, d, {'/scan-buddy': '/sg/scan-buddy', '/ai-classes': '/sg/ai-classes'}.get(h, h), k, src, alt) for t, d, h, k, src, alt in MEM_INSIDE]
 
@@ -356,7 +356,6 @@ SG_AI_FAQ = [
      Z('The Masterclass is a single payment, not a subscription, so there is nothing to cancel later. Once your first class has started, the payment is final. See our Terms for the full payment policy.',
        '大师班是一次付清，不是订阅，所以之后没有需要取消的项目。第一堂课开始后，付款即为最终。完整的付款说明请看条款。')),
 ]
-SG_AI_FAQ.append(refer_faq())
 SG_AI_TEACHES = ['ChatGPT, Claude and Gemini for business', 'AI video', 'AI graphics', 'AI captions and copywriting', 'AI websites and SEO', 'AI automation', 'AI marketing']
 sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': Z('AI Course for Singapore Businesses: TCM AI Academy and Masterclass', '给新加坡企业的 AI 课程：TCM AI 学院与大师班'),

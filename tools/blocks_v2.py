@@ -737,13 +737,12 @@ def acad_join(rg=None):
 
 
 def learn_ways(rg=None, offers=True):
-    """AI Academy and Marketing Academy pages: the three plans, with the referral offer under them."""
+    """AI Academy and Marketing Academy pages: the three plans."""
     rg = rg or MY
     return f'''    <section class="tile tile-dark" id="ways">
       <div class="wrap">
         {head(esc(Z('Three ways to join', '三种报名方式')) + ' <span class="accent">' + esc(Z('the AI Academy.', 'AI 学院。')) + '</span>', esc(Z('Plans and prices', '配套与价格')), esc(Z('Monthly opens the courses stage by stage. Yearly opens everything and includes Scan Buddy. The Masterclass adds two classes in person.', '月付逐步解锁课程。年付开放全部课程，并包含 Scan Buddy。大师班多了两堂线下课。')))}
         {acad_cards(rg, offers)}
-        {refer_box(rg)}
         {plans_terms(rg, keys=ACAD_KEYS)}
         <p class="cmp-note" data-rv><a href="{rg.pre}/membership#compare">{esc(Z('Compare the three plans side by side', '把三个配套放在一起比较'))}</a></p>
       </div>
@@ -789,46 +788,6 @@ def acad_faq(rg=None):
          Z('The learning promise is for the Masterclass. Attend both classes and do the practice tasks. If you still cannot do it, we arrange a free retake or one-to-one coaching until you can. See our Terms for the conditions. AI Academy Monthly has no lock-in: cancel anytime.',
            '学会保证适用于大师班。两堂课都出席、完成练习，如果还是不会，我们会安排免费重上或一对一辅导，直到你学会为止。条件请看条款。AI 学院月付没有绑约，随时可以取消。')),
     ]
-
-
-# Referral offer under the plan cards (owner's rule, no cash): 3 friends on the same AI Academy plan make yours free.
-# AI Academy Monthly and Yearly only. The Masterclass is not part of it: it has the student referral (mc_offers).
-REFER_COND_ZH = '朋友必须成功付款：月付在朋友付完第一个月后才计算。退款的不计算。不能推荐自己。不能与其他优惠同时使用。每推荐 3 位朋友送一次，可以累积。奖励不能换成现金。'
-REFER_COND = Z('Your friends must pay successfully: a monthly plan counts after their first month is paid. Refunded payments do not count. You cannot refer yourself. It cannot be combined with other offers. Rewards add up for every 3 friends. Rewards cannot be exchanged for cash.', REFER_COND_ZH)
-REFER_RULES = [(Z('3 friends join Yearly', '3 位朋友报名年付'), Z('1 free year', '送你 1 年')),
-               (Z('3 friends join Monthly', '3 位朋友报名月付'), Z('3 free months', '送你 3 个月'))]
-REFER_MC = Z('For AI Academy Monthly and Yearly. The Masterclass has its own student referral instead.', '适用于 AI 学院月付和年付。大师班另有学员推荐。')
-
-
-def refer_msg(rg):
-    return Z("Hi, I'm in Singapore. I want to refer friends to the TCM AI Academy.", '你好，我在新加坡，想推荐朋友报名 TCM AI 学院。') if rg is SG else Z('Hi, I want to refer friends to the TCM AI Academy.', '你好，我想推荐朋友报名 TCM AI 学院。')
-
-
-def refer_box(rg=None):
-    """The referral offer under the plan cards, as a red highlight box: the two AI Academy rules, a WhatsApp link and the
-    conditions (tap to open)."""
-    rg = rg or MY
-    gift = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>'
-    rules = ''.join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in REFER_RULES)
-    return f'''<div class="refer refer-red" id="refer" data-rv>
-          <div class="refer-ic">{gift}</div>
-          <div class="refer-body">
-            <p class="otag otag-red">{esc(Z('Referral offer', '推荐优惠'))}</p>
-            <p class="refer-t">{esc(Z('Refer 3 friends to the AI Academy, yours is free', '推荐 3 位朋友报名 AI 学院，你的配套免费'))}</p>
-            <p class="refer-d">{esc(Z('Refer 3 friends who pay for the same AI Academy plan as you, and you get that plan free.', '推荐 3 位朋友报名和你一样的 AI 学院配套，你的配套就免费。'))}</p>
-            <ul class="refer-l">{rules}</ul>
-            <p class="refer-how">{esc(REFER_MC)}</p>
-            <p class="refer-how">{esc(Z('Your friends just tell us your name on WhatsApp when they sign up.', '朋友报名时，WhatsApp 告诉我们推荐人名字即可。'))} <a class="refer-wa" href="{wa(refer_msg(rg))}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a></p>
-            <details class="refer-c"><summary>{esc(Z('Conditions', '条件'))}</summary><p>{esc(REFER_COND)}</p></details>
-          </div>
-        </div>'''
-
-
-def refer_faq():
-    """The same offer as an FAQ entry, for the pages with the plan cards."""
-    return (Z('Do you have a referral offer?', '推荐朋友有优惠吗？'),
-            Z('Yes, and it is free learning, not cash. Refer 3 friends who pay for the same AI Academy plan as you and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, and 3 friends on AI Academy Monthly give you 3 free months. Your friends just tell us your name on WhatsApp when they sign up. Conditions: ' + REFER_COND + ' ' + REFER_MC,
-              '有，送的是免费课程，不是现金。推荐 3 位朋友报名和你一样的 AI 学院配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月。朋友报名时，WhatsApp 告诉我们推荐人名字即可。条件：' + REFER_COND_ZH + '适用于 AI 学院月付和年付。大师班另有学员推荐。'))
 
 
 def acad_ld(rg=None):
