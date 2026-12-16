@@ -182,7 +182,6 @@ def ms_plans_inner(rg=MY):
         <div class="plans plans-3">
           {cards}
         </div>
-        {sb_refer_html(dict(title='Rujuk kedai ke pelan Tahunan, dapat 2 bulan percuma', body=f"Sudah guna Scan Buddy? Setiap pemilik kedai yang anda rujuk dan melanggan pelan tahunan {rg.cur}{rg.sb['yf']} memberi anda 2 bulan Scan Buddy lagi, percuma. Lebih banyak rujukan, lebih banyak bulan. Kedai yang menyertai melalui penjual semula tidak dikira. Pautan rujukan anda ada dalam papan pemuka peniaga anda.", eg='Contoh: Kedai A merujuk Kedai B dan C. Kedua-duanya melanggan tahunan, Kedai A dapat 4 bulan percuma.', btn='Dapatkan pautan rujukan saya'))}
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
           <div><b>Nak kursus juga?</b><span>AI Academy Tahunan termasuk 12 bulan Scan Buddy dan semua kursus: {rg.cur}{A['ytotal']} setahun.</span></div>
@@ -195,19 +194,14 @@ def ms_offers_text():
     lo, hi, RSL_RENEW, RSL_MONTHS = SB_RSL['lo'], SB_RSL['hi'], SB_RSL['renew'], SB_RSL['months']
     return dict(
         eyebrow='Tawaran', h1='Semua tawaran Scan Buddy,', h2='di satu tempat.',
-        lede='Apa yang anda dapat bila bayar tahunan, bila rujuk kedai lain, dan bila jadi penjual semula Scan Buddy.',
+        lede='Apa yang anda dapat bila bayar tahunan, dan bila jadi penjual semula Scan Buddy.',
         y_k='Bayar tahunan', y_big=f"Jimat RM{SB['save']}", y_sub='dan dapat 5 bonus tahunan',
         y_list=[f"RM{SB['yf']} setahun, berbanding RM{SB['full']} untuk 12 bayaran bulanan",
                 MS_BONUS['items'][2][1], MS_BONUS['items'][3][1], MS_BONUS['items'][4][1], 'Komuniti WhatsApp ahli tahunan dan latihan secara langsung'],
         y_note=MS_BONUS['note'], y_btn='Lihat pelan tahunan',
-        r_k='Rujuk sebuah kedai', r_big='Sehingga 2 bulan percuma', r_sub='untuk setiap kedai yang anda rujuk',
-        r_steps=['Kongsi pautan atau kod rujukan anda. Ia ada di papan pemuka peniaga anda.', 'Kedai itu membayar dan dibuka di Scan Buddy.', 'Kedai anda dapat 1 bulan percuma lagi secara automatik, atau 2 bulan jika kedai itu bayar tahunan.'],
-        r_more='Tiada had: rujuk 5 kedai yang bayar tahunan, dapat 10 bulan percuma.',
-        r_note='Satu bulan percuma bagi setiap kedai baharu yang membayar, dua bulan jika ia bayar tahunan. Kedai yang menyertai melalui penjual semula tidak dikira. Ganjaran ini untuk merujuk pemilik kedai, bukan untuk ulasan.',
-        r_btn='Tanya kami di WhatsApp', r_ask='Hai, saya nak tahu tentang program rujukan Scan Buddy (rujuk sebuah kedai, dapat sehingga 2 bulan percuma).',
         p_k='Jadi penjual semula', p_big=f'Komisen {lo}–{hi}%', p_sub='bagi setiap kedai yang anda bawa masuk',
         p_list=[f'{lo}% hingga {hi}% daripada setiap bayaran dalam {RSL_MONTHS} bulan pertama kedai', f'{RSL_RENEW}% bagi setiap pembaharuan selepas itu', 'Dibayar pada bulan yang sama kedai membayar'],
-        p_note='Melalui permohonan: TCM meluluskan setiap penjual semula. Sesebuah kedai dikira untuk program penjual semula atau rujukan peniaga, bukan kedua-duanya.',
+        p_note='Melalui permohonan: TCM meluluskan setiap penjual semula.',
         p_btn='Lihat program penjual semula')
 
 

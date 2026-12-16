@@ -828,7 +828,7 @@ def _gico(name):
 
 def sb_grow_html(t, conv=''):
     """Big closing statement near the end of the Scan Buddy page (EN, 中文, BM, SG): feedback and recent updates.
-    Recent updates: a grid of equal rows, each with its own sticker. The referral offer lives in the Offers section (sb_offers_html)."""
+    Recent updates: a grid of equal rows, each with its own sticker. """
     oc = f' onclick="{conv}"' if conv else ''
     items = ''.join(f'<li>{_gico(i)}<span class="sbg-x">{esc(x)}</span></li>' for i, x in t['new'])
     return f'''    <section class="tile sbg" id="grow">
@@ -846,12 +846,11 @@ def sb_grow_html(t, conv=''):
 
 
 # ------------------------------------------------ offers: every Scan Buddy offer in one place, right after the plans
-# Three boxes: pay yearly (gold, a short summary that points back to the yearly card), refer a shop (red), reseller
-# programme (neon glass). Singapore has no reseller programme for now: its Offers (the /sg pages and the S$ templates
-# on the Malaysian pages) show the first two boxes only, and no reseller wording. They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
-# gold or red tag with an icon, an outlined and tinted box, and a gift row for every free item. The referral rules must match the Scan Buddy app (scan-buddy repo, src/lib/referrals.ts):
-# one free month per referred shop once that shop has paid and opened (two when it pays yearly, PR #1's referralMonths), added automatically, no limit on the number of
-# shops, and no reward when the shop belongs to a reseller. The reward is for referring a shop owner, never for a review.
+# Two boxes: pay yearly (gold, a short summary that points back to the yearly card) and the reseller programme (neon
+# glass). The merchant referral (refer a shop, 1 month free) was cancelled by the owner: no referral wording anywhere.
+# Singapore has no reseller programme: its Offers (the /sg pages and the S$ templates on the Malaysian pages) show the
+# yearly box only, and no reseller wording. They follow the site's offer highlight pattern (site.css, "Offer highlight pattern"): a solid
+# gold or red tag with an icon, an outlined and tinted box, and a gift row for every free item. 
 # The reseller numbers shown in the Offers box. blocks_reseller.py (exec'd later) asserts they match the programme.
 SB_RSL = dict(lo=20, hi=30, renew=15, months=12)
 
@@ -863,9 +862,9 @@ def sb_offers_text(rg=None):
     return dict(
         eyebrow=Z('Offers', '优惠'),
         h1=Z('Every Scan Buddy offer,', 'Scan Buddy 的全部优惠，'), h2=Z('in one place.', '一次看清楚。'),
-        lede=Z('What you get for paying yearly, for referring another shop, and for selling Scan Buddy as a reseller.',
-               '年付有什么、推荐其他商家有什么、当代理有什么，都写在这里。') if rg is MY else
-             Z('What you get for paying yearly, and for referring another shop.', '年付有什么、推荐其他商家有什么，都写在这里。'),
+        lede=Z('What you get for paying yearly, and for selling Scan Buddy as a reseller.',
+               '年付有什么、当代理有什么，都写在这里。') if rg is MY else
+             Z('What you get for paying yearly.', '年付有什么，都写在这里。'),
         y_k=Z('Pay yearly', '年付'),
         y_big=Z(f"Save {c}{SB['save']}", f"省 {c}{SB['save']}"),
         y_sub=Z('plus 5 yearly bonuses', '再送 5 项年付福利') if rg is MY else Z('plus 3 yearly bonuses', '再送 3 项年付福利'),
@@ -874,19 +873,6 @@ def sb_offers_text(rg=None):
                + [Z("Yearly members' WhatsApp Community and live training", '年付会员 WhatsApp 社群与直播教学')],
         y_note=bt['note'],
         y_btn=Z('See the yearly plan', '查看年付配套'),
-        r_k=Z('Refer a shop', '推荐商家'),
-        r_big=Z('Up to 2 months free', '最多多 2 个月免费'),
-        r_sub=Z('for every shop you refer', '每推荐 1 家店开通'),
-        r_steps=[Z('Share your referral link or code. You find it in your merchant dashboard.', '分享你的推荐链接或推荐码，在商家后台就能找到。'),
-                 Z('That shop pays and opens on Scan Buddy.', '对方付款，并在 Scan Buddy 开店。'),
-                 Z('Your shop gets 1 more month free automatically, or 2 months when that shop pays yearly.', '你的店自动多 1 个月免费；对方选年付，就多 2 个月。')],
-        r_more=Z('No limit: refer 5 shops that pay yearly, get 10 free months.', '没有上限：推荐 5 家店选年付，就多 10 个月免费。'),
-        r_note=Z('One free month for each new paying shop, two when it pays yearly. A shop that joined through a reseller does not count. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月，年付算 2 个月。通过代理加入的商家不计算。奖励只给推荐商家老板，和评价完全无关。') if rg is MY else
-               Z('One free month for each new paying shop, two when it pays yearly. The reward is for referring a shop owner, never for a review.',
-                 '每一家新付费商家算 1 个月，年付算 2 个月。奖励只给推荐商家老板，和评价完全无关。'),
-        r_btn=Z('Ask us on WhatsApp', 'WhatsApp 问我们'),
-        r_ask=Z("Hi, I'd like to know about the Scan Buddy referral programme (refer a shop, get up to 2 months free).", '你好，我想了解 Scan Buddy 推荐计划（推荐一位商家开店，最多多 2 个月免费）。'),
     ) | (dict(
         p_k=Z('Become a reseller', '成为代理'),
         p_big=Z(f'Earn {lo}–{hi}%', f'赚 {lo}–{hi}% 佣金'),
@@ -894,8 +880,7 @@ def sb_offers_text(rg=None):
         p_list=[Z(f'{lo}% to {hi}% of every payment in a shop\'s first {RSL_MONTHS} months', f'商家头 {RSL_MONTHS} 个月的每一次付款，佣金 {lo}% 至 {hi}%'),
                 Z(f'{RSL_RENEW}% on every renewal after that', f'之后每一次续费，佣金 {RSL_RENEW}%'),
                 Z('Paid out in the same month the shop pays', '商家哪个月付款，佣金就在哪个月结算')],
-        p_note=Z('By application: TCM approves every reseller. A shop counts for the reseller programme or for the merchant referral, never both.',
-                 '需要申请，由 TCM 批准。同一家店只能算代理计划或商家推荐其中一项，不会重复奖励。'),
+        p_note=Z('By application: TCM approves every reseller.', '需要申请，由 TCM 批准。'),
         p_btn=Z('See the reseller programme', '看代理计划'),
     ) if rg is MY else {})   # Singapore has no reseller programme (for now): its Offers show two boxes, never a reseller card
 
@@ -915,7 +900,7 @@ def sb_offers_inner(t, conv='', reseller=None, swap=False):
             <a class="btn btn-ghost" href="{reseller}">{esc(t['p_btn'])} {ARROW}</a>
           </article>''' if reseller and 'p_k' in t else ''
     return f'''{head(esc(t['h1']) + ' <span class="accent">' + esc(t['h2']) + '</span>', esc(t['eyebrow']), esc(t['lede']))}
-        <div class="sbo-grid{'' if rsl else ' sbo-grid-2'}">
+        <div class="sbo-grid{' sbo-grid-2' if rsl else ' sbo-grid-1'}">
           <article class="sbo-card sbo-gold"{rv}>
             <p class="sbo-k">{STAR}<span>{esc(t['y_k'])}</span></p>
             <h3 class="sbo-h"><b>{esc(t['y_big'])}</b><span>{esc(t['y_sub'])}</span></h3>
@@ -924,13 +909,6 @@ def sb_offers_inner(t, conv='', reseller=None, swap=False):
             <p class="sbo-note">{esc(t['y_note'])}</p>
             <a class="btn btn-primary" href="#plans">{esc(t['y_btn'])}</a>
           </article>
-          <article class="sbo-card sbo-red"{rv}>
-            <p class="sbo-k">{icon('gift')}<span>{esc(t['r_k'])}</span></p>
-            <h3 class="sbo-h"><b>{esc(t['r_big'])}</b><span>{esc(t['r_sub'])}</span></h3>
-            <ol class="sbo-list sbo-steps">{li(t['r_steps'])}</ol>
-            <p class="sbo-more">{esc(t['r_more'])}</p>
-            <p class="sbo-note">{esc(t['r_note'])}</p>
-            <a class="btn btn-ghost" href="{wa(t['r_ask'])}"{oc} target="_blank" rel="noopener">{esc(t['r_btn'])} {ARROW}</a>
           </article>{rsl}
         </div>'''
 

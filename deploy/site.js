@@ -103,6 +103,55 @@
     });
   }
 
+  // ---- AI Tools menu: one nav item for Scan Buddy, Chat Buddy and Client Buddy. Desktop: a dropdown (hover with a
+  // mouse, or click / Enter / Space / Arrow Down). Phone: the tab opens a sheet under the header. aria-expanded follows
+  // the state; Escape closes and puts focus back on the trigger; a tap outside or focus leaving also closes it.
+  document.querySelectorAll('[data-tools-btn]').forEach(function (btn) {
+    var menu = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!menu) return;
+    var box = btn.parentElement.classList.contains('dd') ? btn.parentElement : null;
+    var isOpen = function () { return btn.getAttribute('aria-expanded') === 'true'; };
+    var set = function (open, focus) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (box) { if (open) box.setAttribute('data-open', ''); else box.removeAttribute('data-open'); }
+      else menu.hidden = !open;
+      if (open && focus) { var f = menu.querySelector('a'); if (f) f.focus(); }
+    };
+    var hoverDev = !!(box && window.matchMedia && matchMedia('(hover: hover)').matches);
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (hoverDev && e.detail > 0) return set(true);   // a mouse already opened it on hover: a click keeps it open
+      set(!isOpen(), e.detail === 0);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); set(!isOpen(), true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); set(true, true); }
+    });
+    menu.addEventListener('keydown', function (e) {
+      var items = [].slice.call(menu.querySelectorAll('a')), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var n = items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length];
+        if (n) n.focus();
+      }
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) { set(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) set(false);
+    });
+    (box || menu).addEventListener('focusout', function (e) {
+      var to = e.relatedTarget;
+      if (isOpen() && to && !menu.contains(to) && to !== btn) set(false);
+    });
+    if (hoverDev) {
+      box.addEventListener('mouseenter', function () { set(true); });
+      box.addEventListener('mouseleave', function () { if (!box.contains(document.activeElement)) set(false); });
+    }
+  });
+
   // ---- Phone tab strip: bring the current tab into view, and fade the edge where more tabs wait
   var strip = document.querySelector('.subnav');
   if (strip) {
@@ -113,7 +162,7 @@
       strip.setAttribute('data-more', m.join(' '));
     };
     var showCurrent = function () {
-      var cur = strip.querySelector('[aria-current="page"]');
+      var cur = strip.querySelector('[aria-current="page"], [data-cur]');
       if (cur && strip.clientWidth) {
         var a = cur.getBoundingClientRect(), b = strip.getBoundingClientRect();
         strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2;   // centred; the browser clamps at both ends

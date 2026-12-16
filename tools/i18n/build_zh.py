@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, 'deploy')
 ZH = json.load(open(os.path.join(HERE, 'zh.json'), encoding='utf8'))
 TEXT_ATTRS = {'alt', 'aria-label', 'title', 'data-alt'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
-PAGES = {'', 'ai-tools', 'marketing-services', 'marketing-classes', 'ai-classes', 'portfolio', 'scan-buddy', 'ai-video', 'membership', 'webinar', 'insights', 'terms', 'privacy'}
+PAGES = {'', 'ai-tools', 'marketing-services', 'ai-classes', 'portfolio', 'scan-buddy', 'ai-video', 'membership', 'webinar', 'insights', 'terms', 'privacy'}
 missing = set()
 # On the Singapore pages (/zh/sg...) the Live Class is 3 months in person + 3 months online, so its Chinese name
 # is 线下＋线上实战班. Malaysian pages keep 线下实战班. build_all() switches this on per file.

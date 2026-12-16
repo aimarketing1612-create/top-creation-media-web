@@ -136,9 +136,9 @@ def rsl_terms(t, rg):
               '你不能从自己的店，或你拥有或控制的店赚取佣金，包括任何用你的电邮注册的店。这类付款没有佣金。',
               'Anda tidak boleh mendapat komisen daripada kedai anda sendiri, atau kedai yang anda miliki atau kawal, termasuk mana-mana kedai yang didaftarkan dengan alamat e-mel anda. Bayaran sedemikian tidak layak mendapat komisen.')], []),
         (t('No stacking', '不重复奖励', 'Tiada ganjaran berganda'), [
-            t('A shop attributed to you does not also earn a Scan Buddy merchant referral reward (the free months a shop owner gets for referring another shop). When both apply, the reseller attribution wins and the merchant referral is recorded as not rewarded.',
-              '归属于你的商家，不会同时产生 Scan Buddy 商家推荐奖励（商家推荐另一家店所得的免费月份）。两者同时出现时，以代理归属为准，商家推荐会记录为不奖励。',
-              'Kedai yang dikaitkan dengan anda tidak juga memberi ganjaran rujukan peniaga Scan Buddy (bulan percuma yang diterima pemilik kedai kerana merujuk kedai lain). Jika kedua-duanya berlaku, pengaitan penjual semula diutamakan dan rujukan peniaga direkodkan sebagai tidak diberi ganjaran.'),
+            t('A shop attributed to you does not also earn a Scan Buddy merchant referral reward (the free month a shop owner gets for referring another shop). When both apply, the reseller attribution wins and the merchant referral is recorded as not rewarded.',
+              '归属于你的商家，不会同时产生 Scan Buddy 商家推荐奖励（商家推荐另一家店所得的免费一个月）。两者同时出现时，以代理归属为准，商家推荐会记录为不奖励。',
+              'Kedai yang dikaitkan dengan anda tidak juga memberi ganjaran rujukan peniaga Scan Buddy (sebulan percuma yang diterima pemilik kedai kerana merujuk kedai lain). Jika kedua-duanya berlaku, pengaitan penjual semula diutamakan dan rujukan peniaga direkodkan sebagai tidak diberi ganjaran.'),
             t('This changes nothing for a shop owner who adds a branch of their own shop.',
               '商家老板为自己的店增加分店，不受这一条影响。',
               'Ini tidak mengubah apa-apa bagi pemilik kedai yang menambah cawangan kedainya sendiri.')], []),

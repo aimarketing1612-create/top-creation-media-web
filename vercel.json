@@ -68,6 +68,26 @@
       "permanent": true
     },
     {
+      "source": "/marketing-classes",
+      "destination": "/ai-classes",
+      "permanent": true
+    },
+    {
+      "source": "/zh/marketing-classes",
+      "destination": "/zh/ai-classes",
+      "permanent": true
+    },
+    {
+      "source": "/sg/marketing-classes",
+      "destination": "/sg/ai-classes",
+      "permanent": true
+    },
+    {
+      "source": "/zh/sg/marketing-classes",
+      "destination": "/zh/sg/ai-classes",
+      "permanent": true
+    },
+    {
       "source": "/social-media",
       "destination": "/marketing-services",
       "permanent": true
