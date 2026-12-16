@@ -211,6 +211,19 @@ def sg_offer(o):
           </a>'''
 
 
+# Chat Buddy: not launched yet, so only an early-access sign-up on WhatsApp. No price, no results, no launch date.
+SG_CB_ASK = Z("Hi, I'm in Singapore and I'd like an early-access slot for Chat Buddy (WhatsApp auto-reply and customer CRM).",
+              '你好，我在新加坡，想登记 Chat Buddy（WhatsApp 自动回复 + 客户管理）的优先体验名额。')
+
+
+def sg_chat_buddy():
+    """A short early-access band under the four offers (gold rim: it is an offer of a slot, not a priced plan)."""
+    return f'''<div class="offer cb-early" id="chat-buddy" data-rv>
+          <div><span class="cb-early-k">{esc(Z('Early access', '优先体验'))}</span><b>{esc(Z('Chat Buddy: WhatsApp auto-reply and customer CRM', 'Chat Buddy：WhatsApp 自动回复 + 客户管理'))}</b><span>{esc(Z('For beauty salons, clinics and other appointment businesses. AI answers customers’ WhatsApp questions with your own FAQ and photos, sends follow-ups, and keeps a simple customer list with tags, notes and follow-up reminders. Not launched yet.', '给美容院、诊所和其他预约制生意。AI 用你店里自己的常见问题和照片回答顾客的 WhatsApp 询问、发送跟进讯息，并整理简单的客户名单：标签、备注和跟进提醒。还没有正式推出。'))}</span></div>
+          <a class="btn btn-ghost btn-sm" href="{wa(SG_CB_ASK)}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('Ask for an early-access slot', '登记优先体验名额'))}</a>
+        </div>'''
+
+
 def sg_hub_body():
     rail = ''.join(f'<a href="{o["href"]}"><span>{esc(o["name"])}</span><b>S${o["price"]}</b><small>{esc(o["unit"])}</small></a>' for o in SG_OFFERS)
     why = ''.join(f'<div class="sgx-why-row" data-rv>{icon(ic)}<div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div></div>' for ic, t, d in SG_WHY)
@@ -238,6 +251,7 @@ def sg_hub_body():
           {sg_offer(SG_OFFERS[2])}
           {sg_offer(SG_OFFERS[3])}
         </div>
+        {sg_chat_buddy()}
       </div>
     </section>
 

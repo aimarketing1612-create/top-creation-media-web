@@ -95,7 +95,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [AI Course Malaysia](https://www.topcreationmedia.com/ai-classes): AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM250/month. Learn-it guarantee.
 - [Portfolio](https://www.topcreationmedia.com/portfolio): See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.
 - [Google Review QR Code](https://www.topcreationmedia.com/scan-buddy): Google review QR code for shops in Malaysia. One Scan Buddy QR brings real Google, Xiaohongshu and Facebook reviews, followers and a stamp card. RM99/month.
-- [AI Tools for Business Malaysia](https://www.topcreationmedia.com/ai-tools): TCM AI tools for Malaysian businesses: Scan Buddy, the review, follower and membership QR code, available now, and AI Video, coming soon.
+- [AI Tools for Business Malaysia](https://www.topcreationmedia.com/ai-tools): TCM AI tools for Malaysian shops: Scan Buddy, the review and membership QR code, live now, and Chat Buddy, WhatsApp auto-reply and CRM, in early access.
 - [AI Video (Coming Soon)](https://www.topcreationmedia.com/ai-video): Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.
 - [AI Academy Malaysia](https://www.topcreationmedia.com/membership): AI Academy Malaysia: Monthly RM250, a new stage of courses each paid month. Yearly RM2,500 with 12 months of Scan Buddy. Masterclass RM1,500. See the plans.
 - [Free AI Marketing Session: Content, Follow-Up and More Reviews](https://www.topcreationmedia.com/webinar): A free 60-minute online session for business owners: use AI to make content and follow up customers, then see how one QR code helps you collect Google reviews and members. Live Q&A. Pick a session and save your seat.
@@ -108,6 +108,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas](https://www.topcreationmedia.com/scan-buddy/spa): Google review QR code for spas and massage shops in Malaysia: guests scan at reception after the session, review in 4 languages, join a stamp card. RM99/month.
 - [Google Review QR Code for Retail Shops](https://www.topcreationmedia.com/scan-buddy/retail): Google review QR code for retail shops in Malaysia: shoppers scan at the cashier or on the bag, review your shop and join a digital stamp card. RM99/month.
 - [AI & Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia: Google reviews, Claude AI, Meta Ads, marketing costs, ChatGPT vs Gemini, AEO and GEO.
+- [What is NotebookLM? How to Use It for Business](https://www.topcreationmedia.com/insights/what-is-notebooklm): NotebookLM explained for business owners: what it does, how it differs from ChatGPT and Gemini, 5 marketing uses, how to start and whether it is free.
 - [What is Perplexity AI? Free vs Pro & How to Use It](https://www.topcreationmedia.com/insights/what-is-perplexity-ai): Perplexity AI explained for business owners: how it differs from ChatGPT, free vs Pro, 5 marketing research tasks to try, and how to get your business cited.
 - [AI Course Singapore: How to Choose One (2026 Guide)](https://www.topcreationmedia.com/insights/ai-course-singapore): Choosing an AI course in Singapore? A plain checklist: who it is for, hands-on practice, tools taught, class format, support, price and funding checks.
 - [How to Get More Google Reviews in Malaysia (2026)](https://www.topcreationmedia.com/insights/get-more-google-reviews-malaysia): How Malaysian shops get more Google reviews: what Google allows and bans, 7 practical steps, a staff script, and why you must never reward reviews.
@@ -141,6 +142,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas (中文)](https://www.topcreationmedia.com/zh/scan-buddy/spa)
 - [Google Review QR Code for Retail Shops (中文)](https://www.topcreationmedia.com/zh/scan-buddy/retail)
 - [AI & Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [What is NotebookLM? How to Use It for Business (中文)](https://www.topcreationmedia.com/zh/insights/what-is-notebooklm)
 - [What is Perplexity AI? Free vs Pro & How to Use It (中文)](https://www.topcreationmedia.com/zh/insights/what-is-perplexity-ai)
 - [AI Course Singapore: How to Choose One (2026 Guide) (中文)](https://www.topcreationmedia.com/zh/insights/ai-course-singapore)
 - [How to Get More Google Reviews in Malaysia (2026) (中文)](https://www.topcreationmedia.com/zh/insights/get-more-google-reviews-malaysia)
