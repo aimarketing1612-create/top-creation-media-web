@@ -31,7 +31,6 @@ window.TCM_MEDIA = {
     home:         { youtubeId: '', driveId: '', mp4: '/assets/video/home.mp4', poster: '/assets/video/home-cover.jpg' },  // Home page intro
     social:       { youtubeId: '', driveId: '', mp4: '', poster: '' },  // Social Media page intro
     services:     { youtubeId: '', driveId: '', mp4: '', poster: '' },  // Done-For-You page
-    academy:      { youtubeId: '', driveId: '', mp4: '/assets/video/academy.mp4', poster: '/assets/video/academy-cover.jpg' },  // Marketing Academy page
     ai:           { youtubeId: '', driveId: '', mp4: '/assets/video/ai.mp4', poster: '/assets/video/ai-cover.jpg' },  // AI Classes intro
     'scan-buddy': { youtubeId: '', driveId: '', mp4: '', poster: '' },  // Scan Buddy demo
     'ai-video':   { youtubeId: '', driveId: '', mp4: '', poster: '' },  // AI Video demo
