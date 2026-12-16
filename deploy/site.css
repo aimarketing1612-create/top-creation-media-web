@@ -3741,3 +3741,36 @@ html[lang^="zh"] .mcx-fine{font-size:15.5px}
 }
 .ty-class-duo{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid #F5C542;background:rgba(255,197,51,.1);color:#FFE08A;font-weight:700;line-height:1.5;text-decoration:none}
 .ty-class-duo[hidden]{display:none}
+
+/* ---------- Chat Buddy (early access): card on /ai-tools (#chat-buddy) and the band under the offers on /sg ----------
+   Gold rim: an early-access slot is an offer. The chat and customer card are drawn in HTML (an illustration, no image). */
+.aix-tool-early{border-color:rgba(255,214,107,.75);box-shadow:var(--shadow),0 0 46px -18px rgba(255,180,50,.75)}
+.aix-status-early{border-color:rgba(255,214,107,.6);background:rgba(255,200,70,.14);color:#FFE6A3}
+.aix-art-cb{align-items:center;background:radial-gradient(70% 85% at 50% 28%,rgba(255,190,70,.2),transparent 76%),linear-gradient(180deg,rgba(168,85,247,.16),rgba(53,196,240,.08))}
+.cbx{display:flex;flex-direction:column;gap:9px;width:min(320px,88%);font-size:13.5px;line-height:1.4}
+.cbx-msg{margin:0;max-width:86%;padding:8px 11px;border-radius:12px;color:#E9EDEF;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
+.cbx-in{align-self:flex-start;background:#202C33;border-top-left-radius:4px}
+.cbx-out{align-self:flex-end;background:#005C4B;border-top-right-radius:4px}
+.cbx-ai{display:block;margin-bottom:3px;font-size:11px;font-weight:700;letter-spacing:.04em;color:#7FE3C4}
+.cbx-pics{display:flex;gap:5px;margin-top:7px}
+.cbx-pics i{flex:1;height:34px;border-radius:7px;background:linear-gradient(135deg,#F7C6D9,#C58AF0)}
+.cbx-pics i:nth-child(2){background:linear-gradient(135deg,#FFE0B8,#F59EB5)}
+.cbx-pics i:nth-child(3){background:linear-gradient(135deg,#BDE8FF,#9F8CFF)}
+.cbx-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 11px;border-radius:12px;background:rgba(14,10,40,.88);border:1px solid rgba(255,214,107,.55)}
+.cbx-card b{font-size:13px;color:#fff}
+.cbx-tags{display:flex;flex-wrap:wrap;gap:5px}
+.cbx-tags em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(138,107,255,.28);color:#DCD3FF}
+.cbx-rem{flex-basis:100%;font-size:12px;color:#FFE6A3}
+.cbx-rem::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#FFD66B;vertical-align:1px}
+.aix-early-note{flex-direction:column;align-items:flex-start;gap:6px}
+.aix-early-note small{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.offer.cb-early{max-width:none;margin-top:20px;border:1.5px solid rgba(255,214,107,.75);background:radial-gradient(120% 90% at 0% 0%,rgba(255,200,70,.16),transparent 62%),var(--card);box-shadow:0 22px 50px -34px rgba(255,180,50,.75)}
+.offer.cb-early > div{min-width:0}
+.cb-early-k{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,214,107,.6);font-size:12px !important;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFE6A3 !important}
+.offer.cb-early b{margin-bottom:4px}
+.offer.cb-early .btn{flex:none}
+@media (max-width:560px){
+  .cbx{font-size:12.5px;gap:7px}
+  .cbx-pics i{height:28px}
+  .offer.cb-early .btn{width:100%;justify-content:center}
+}

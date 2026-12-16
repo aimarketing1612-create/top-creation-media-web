@@ -99,11 +99,13 @@ def nav(cur, slug='', rg=None):
           </div>
         </div>
         <a href="/scan-buddy"{on(cur == 'scan')}>Scan Buddy</a>
-        <a href="/ai-video"{on(cur == 'aivideo')}>AI Video</a>
+        <a href="/ai-tools#chat-buddy">Chat Buddy</a>
         <a href="/insights"{on(cur == 'insights')}>Insights</a>
         <a href="/portfolio"{on(cur == 'portfolio')}>Portfolio</a>'''
-    # Phone tab strip: the two AI tools are their own tabs, straight after Home (the /ai-tools hub stays in the footer).
-    sub = [(cur == 'home', '/', 'Home'), (cur == 'scan', '/scan-buddy', 'Scan Buddy'), (cur == 'aivideo', '/ai-video', 'AI Video'),
+    # Phone tab strip: the AI tools are their own tabs, straight after Home (the /ai-tools hub stays in the footer).
+    # Chat Buddy has no page of its own yet (early access): its tab leads to its card on the hub.
+    # /ai-video is no longer in the nav, the footer or the home page; the page itself stays reachable by URL.
+    sub = [(cur == 'home', '/', 'Home'), (cur == 'scan', '/scan-buddy', 'Scan Buddy'), (False, '/ai-tools#chat-buddy', 'Chat Buddy'),
            (cur == 'services', '/marketing-services', 'Services'), (cur == 'academy', '/marketing-classes', 'Marketing Academy'),
            (cur == 'ai', '/ai-classes', 'AI Academy'), (cur == 'member', '/membership', 'Academy Plans'),
            (cur == 'insights', '/insights', 'Insights'), (cur == 'portfolio', '/portfolio', 'Portfolio')]
@@ -177,7 +179,6 @@ FOOT = f'''<footer class="foot">
       <a href="/scan-buddy">Scan Buddy</a>
       <a href="/scan-buddy/reseller">Reseller</a>
       <a href="/tools/google-review-qr">Free QR generator</a>
-      <a href="/ai-video">AI Video</a>
       <a href="/ai-tools">AI Tools</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
@@ -681,7 +682,7 @@ INDEX = [
     ('AI tools & proof', [
         ('AI tools for marketing', '/ai-tools'),
         (Z('Scan Buddy: reviews, followers and membership QR code', 'Scan Buddy：好评、粉丝与会员二维码'), '/scan-buddy'),
-        ('AI Video (coming soon)', '/ai-video'),
+        (Z('Chat Buddy: WhatsApp auto-reply and customer CRM (early access)', 'Chat Buddy：WhatsApp 自动回复 + 客户管理（优先体验）'), '/ai-tools#chat-buddy'),
         ('Portfolio & campaign results', '/portfolio'),
         ('Insights: AI & marketing guides', '/insights'),
     ]),
@@ -1426,21 +1427,47 @@ mem_body = f'''    <section class="hero">
 
 # =================================================================== AI TOOLS HUB
 TOOLS_FAQ = [
-    ('What AI tools does TCM offer?', Z('Scan Buddy is live: one QR code that turns walk-in customers into reviews and posts on Google, Xiaohongshu, Facebook and Dianping, followers on Facebook, Instagram, TikTok and Xiaohongshu, and members of your digital stamp card, with no app to download. AI Video, which turns a product photo into ready-to-post video ads, is coming soon.', 'Scan Buddy 已上线：一个二维码，把进店顾客变成 Google、小红书、Facebook 和大众点评上的好评与笔记，Facebook、Instagram、TikTok 和小红书上的粉丝，以及你电子集章卡的会员，不用下载 App。AI Video（把产品照片变成可直接发布的视频广告）即将推出。')),
-    ('Do I need technical skills to use them?', 'No. If you can use WhatsApp, you can use both. Add your links or upload a photo, and the tool does the rest.'),
-    ('How much do the AI tools cost?', Z('Scan Buddy is RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months, or RM' + SB['yf'] + ' a year. It is also included in AI Academy Yearly (RM' + ACAD['ytotal'] + ' a year, 12 months of Scan Buddy) and in the Masterclass (RM' + MC['price'] + ', 3 months of Scan Buddy). AI Video is coming soon and its price is not announced yet.',
-       'Scan Buddy 每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '，或每年 RM' + SB['yf'] + '。AI 学院年付（每年 RM' + ACAD['ytotal'] + '，含 12 个月 Scan Buddy）和大师班（RM' + MC['price'] + '，含 3 个月 Scan Buddy）也已包含 Scan Buddy。AI Video 即将推出，价格尚未公布。')),
-    ('Which tool should I start with?', 'Start with Scan Buddy if you have a shop, a booth or packaging. AI Video is coming soon; WhatsApp us to join the waitlist.'),
+    ('What AI tools does TCM offer?', Z('Scan Buddy is live: one QR code that turns walk-in customers into reviews and posts on Google, Xiaohongshu, Facebook and Dianping, followers on Facebook, Instagram, TikTok and Xiaohongshu, and members of your digital stamp card, with no app to download. Chat Buddy, WhatsApp auto-reply and a simple customer list for beauty salons, clinics and other appointment businesses, is not launched yet: you can ask for an early-access slot.', 'Scan Buddy 已上线：一个二维码，把进店顾客变成 Google、小红书、Facebook 和大众点评上的好评与笔记，Facebook、Instagram、TikTok 和小红书上的粉丝，以及你电子集章卡的会员，不用下载 App。Chat Buddy（给美容院、诊所和其他预约制生意的 WhatsApp 自动回复 + 客户管理）还没有正式推出，现在可以登记优先体验名额。')),
+    (Z('Do I need technical skills to use them?', '需要懂技术吗？'), Z('No. If you can use WhatsApp, you can use both. For Scan Buddy you add your links; for Chat Buddy you give us your FAQ and photos.', '不需要。会用 WhatsApp 就会用。Scan Buddy 只要填上你的链接；Chat Buddy 只要把你的常见问题和照片交给我们。')),
+    ('How much do the AI tools cost?', Z('Scan Buddy is RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months, or RM' + SB['yf'] + ' a year. It is also included in AI Academy Yearly (RM' + ACAD['ytotal'] + ' a year, 12 months of Scan Buddy) and in the Masterclass (RM' + MC['price'] + ', 3 months of Scan Buddy). Chat Buddy is not launched yet and has no price yet.',
+       'Scan Buddy 每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '，或每年 RM' + SB['yf'] + '。AI 学院年付（每年 RM' + ACAD['ytotal'] + '，含 12 个月 Scan Buddy）和大师班（RM' + MC['price'] + '，含 3 个月 Scan Buddy）也已包含 Scan Buddy。Chat Buddy 还没有正式推出，也还没有定价。')),
+    (Z('Which tool should I start with?', '应该先用哪个工具？'), Z('Start with Scan Buddy if you have a shop, a booth or packaging. If your customers book and ask questions on WhatsApp, ask us for a Chat Buddy early-access slot.', '有店面、摊位或产品包装，就先用 Scan Buddy。如果你的顾客通过 WhatsApp 询问和预约，可以向我们登记 Chat Buddy 优先体验名额。')),
     (Z('Will you add more tools?', '以后还会有更多工具吗？'), Z('Yes. We keep building tools for shops and marketers, and we announce each one here when it is ready.', '会。我们会继续为商家和营销人员开发工具，每一个工具准备好后都会在这里公布。')),
 ]
 tools_ld = {'@context': 'https://schema.org', '@graph': [faq_ld(TOOLS_FAQ)]}
+# Chat Buddy: not launched yet, so only an early-access sign-up on WhatsApp. No price, no results, no launch date.
+CB_ASK = Z("Hi, I'd like an early-access slot for Chat Buddy (WhatsApp auto-reply and customer CRM).", '你好，我想登记 Chat Buddy（WhatsApp 自动回复 + 客户管理）的优先体验名额。')
+
+
+def chat_buddy_art():
+    """Drawn WhatsApp chat and customer card (HTML, no image): an illustration of what Chat Buddy does."""
+    t = {k: esc(v) for k, v in dict(
+        q=Z('Hi, what facials do you have?', '你好，你们有什么脸部护理？'),
+        a=Z('Hi! Here are our 3 facials, with photos. Which one would you like to know more about?', '你好！这是我们的 3 款脸部护理和照片，你想了解哪一款？'),
+        ai=Z('AI reply from your FAQ', '根据你的 FAQ 自动回复'),
+        name=Z('New customer', '新顾客'), t1=Z('Facial', '脸部护理'), t2=Z('Asked on WhatsApp', 'WhatsApp 询问'),
+        rem=Z('Reminder: follow up on Thursday', '提醒：星期四跟进'),
+        alt=Z('Illustration: Chat Buddy answers a WhatsApp question with the shop’s own photos, then adds the customer to a list with tags and a follow-up reminder',
+              '示意图：Chat Buddy 用店家自己的照片回答 WhatsApp 询问，再把顾客加入名单，加上标签和跟进提醒')).items()}
+    return f'''<div class="aix-art aix-art-cb" role="img" aria-label="{t['alt']}">
+              <div class="cbx" aria-hidden="true">
+                <p class="cbx-msg cbx-in">{t['q']}</p>
+                <div class="cbx-msg cbx-out"><span class="cbx-ai">{t['ai']}</span>{t['a']}<span class="cbx-pics"><i></i><i></i><i></i></span></div>
+                <div class="cbx-card"><b>{t['name']}</b><span class="cbx-tags"><em>{t['t1']}</em><em>{t['t2']}</em></span><span class="cbx-rem">{t['rem']}</span></div>
+              </div>
+            </div>'''
+
+
 def tools_hub_body():
-    """/ai-tools: the two tools, in the same visual language as the Scan Buddy page (sbx-* hero, cards and mock-ups)."""
+    """/ai-tools: Scan Buddy (live) and Chat Buddy (early access), in the same visual language as the Scan Buddy page (sbx-* hero, cards and mock-ups)."""
     chips = ''.join(f'<li>{esc(t)}</li>' for t in (
         Z('No coding', '不用写程序'), Z('No app to download', '不用下载 App'),
-        Z('Scan Buddy is live', 'Scan Buddy 已上线'), Z('AI Video is coming soon', 'AI Video 即将推出')))
+        Z('Scan Buddy is live', 'Scan Buddy 已上线'), Z('Chat Buddy early access', 'Chat Buddy 优先体验名额')))
     sb_ticks = ticks(['Reviews on Google, Xiaohongshu, Facebook, Dianping', 'Followers on Instagram, TikTok, Facebook, Xiaohongshu', 'AI drafts the review from their answers', Z('Membership stamp card, no app to download', '会员集章卡，不用下载 App')])
-    av_ticks = ticks(['No filming, no editing', 'Showcase, lifestyle and UGC styles', 'Captions in English, 中文 and Bahasa', 'Every format: 9:16, 1:1, 16:9'])
+    cb_ticks = ticks([Z('AI answers customers’ WhatsApp questions with your own FAQ and photos', 'AI 用你店里自己的常见问题和照片，回答顾客的 WhatsApp 询问'),
+                      Z('Follow-up messages after an enquiry or a visit', '询问或到店之后的跟进讯息'),
+                      Z('A simple customer list with tags and notes', '简单的客户名单：标签、备注'),
+                      Z('Follow-up reminders, so no customer is forgotten', '跟进提醒，不漏掉任何一位顾客')])
     poster = ''.join(f'<img class="l-{L}" src="/assets/sb/sb-poster-{L}.webp" alt="{esc(Z("The Scan Buddy QR poster customers scan", "顾客扫描的 Scan Buddy 二维码海报"))}" width="560" height="792" loading="lazy" decoding="async">' for L in ('en', 'zh'))
     cards = ''.join(f'<article class="sbr-res" data-rv>{_mini(k)}<h3>{esc(t)}</h3></article>' for k, t, _ in RESULTS)
     return f"""    <section class="sbx-hero aix-hero">
@@ -1467,7 +1494,7 @@ def tools_hub_body():
 
     <section class="tile tile-raise" id="tools">
       <div class="wrap">
-        {head(esc(Z('Two tools for your marketing', '两个营销工具')), 'The tools')}
+        {head(esc(Z('Two tools for your shop', '两个给店家的工具')), 'The tools')}
         <div class="aix-tools">
           <article class="aix-tool aix-tool-live" data-rv>
             <div class="aix-art aix-art-sb">
@@ -1486,17 +1513,16 @@ def tools_hub_body():
               </div>
             </div>
           </article>
-          <article class="aix-tool" data-rv>
-            <div class="aix-art aix-art-av">{av_clips()}</div>
+          <article class="aix-tool aix-tool-early" id="chat-buddy" data-rv>
+            {chat_buddy_art()}
             <div class="aix-body">
-              <div class="aix-top"><span class="way-k">Photo to video</span><span class="aix-status">Coming soon</span></div>
-              <h3 class="way-t aix-t">AI Video</h3>
-              <p class="way-d aix-d">Upload a product photo. Get ready-to-post video ads.</p>
-              {av_ticks}
-              <p class="aix-price aix-price-note"><span>{esc(Z('Join the waitlist and we tell you first.', '加入候补名单，推出时第一时间通知你。'))}</span></p>
+              <div class="aix-top"><span class="way-k">{esc(Z('WhatsApp auto-reply + CRM', 'WhatsApp 自动回复 + 客户管理'))}</span><span class="aix-status aix-status-early">{esc(Z('Early access', '优先体验'))}</span></div>
+              <h3 class="way-t aix-t">Chat Buddy</h3>
+              <p class="way-d aix-d">{esc(Z('WhatsApp auto-reply and customer CRM for beauty salons, clinics and other appointment businesses.', '给美容院、诊所和其他预约制生意的 WhatsApp 自动回复 + 客户管理。'))}</p>
+              {cb_ticks}
+              <p class="aix-price aix-price-note aix-early-note"><span>{esc(Z('Not launched yet. Ask for an early-access slot and we will contact you on WhatsApp.', '还没有正式推出。登记优先体验名额，我们会通过 WhatsApp 联系你。'))}</span><small>{esc(Z('WhatsApp message fees from Twilio and Meta are paid by the shop, straight to its own accounts.', 'Twilio 和 Meta 的 WhatsApp 讯息费用，由店家直接付到自己的账户。'))}</small></p>
               <div class="aix-cta">
-                <a class="btn btn-ghost" href="{wa("Hi, I'd like to join the AI Video waitlist.")}" target="_blank" rel="noopener">Join the waitlist</a>
-                <a class="aix-link" href="/ai-video">Preview AI Video {ARROW}</a>
+                <a class="btn btn-primary" href="{wa(CB_ASK)}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('Ask for an early-access slot', '登记优先体验名额'))}</a>
               </div>
             </div>
           </article>
@@ -1781,7 +1807,7 @@ SB_APP['offers'] = sb_offers_ld() + [SB_APP['offers']]   # monthly, 6-month and 
 AV_APP = app_ld('AI Video', 'Coming soon. Turns a product photo into ready-to-post marketing videos: showcases, new backgrounds, model try-ons, UGC-style clips and captions.', 'ai-video')
 AV_APP.pop('offers')   # coming soon: no price yet
 tools_ld['@graph'].insert(0, {'@type': 'ItemList', 'name': 'TCM AI tools', 'itemListElement': [
-    {'@type': 'ListItem', 'position': 1, 'item': SB_APP}, {'@type': 'ListItem', 'position': 2, 'item': AV_APP}]})
+    {'@type': 'ListItem', 'position': 1, 'item': SB_APP}]})   # Chat Buddy joins once it launches; AI Video is off the hub
 
 
 def build_seo_files(pages):
@@ -1916,9 +1942,9 @@ PAGES = [
      'portfolio', pf_ld, pf_body, ('/portfolio-data.js', '/portfolio.js')),
     ('scan-buddy.html', 'scan-buddy', SB_TITLE, SB_DESC,
      'scan', {'@context': 'https://schema.org', '@graph': [SB_APP, PROVIDER, sb_howto_ld(), faq_ld(sb_faq_items())]}, sb_body, ()),
-    ('ai-tools.html', 'ai-tools', 'AI Tools for Business Malaysia | Scan Buddy & AI Video | TCM',
-     Z('TCM AI tools for Malaysian businesses: Scan Buddy, the review, follower and membership QR code, available now, and AI Video, coming soon.',
-       'TCM 为马来西亚商家打造的 AI 工具：已上线的 Scan Buddy（好评、粉丝与会员二维码），以及即将推出的 AI Video。'),
+    ('ai-tools.html', 'ai-tools', Z('AI Tools for Business Malaysia | Scan Buddy & Chat Buddy | TCM', '马来西亚企业 AI 工具 | Scan Buddy 与 Chat Buddy | TCM'),
+     Z('TCM AI tools for Malaysian shops: Scan Buddy, the review and membership QR code, live now, and Chat Buddy, WhatsApp auto-reply and CRM, in early access.',
+       'TCM 为马来西亚店家打造的 AI 工具：已上线的 Scan Buddy（好评与会员二维码），以及开放优先体验名额的 Chat Buddy（WhatsApp 自动回复 + 客户管理）。'),
      'tools', tools_ld, tools_body, ()),
     ('ai-video.html', 'ai-video', 'AI Video (Coming Soon) | Product Photos into Video Ads | TCM',
      'Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.',
