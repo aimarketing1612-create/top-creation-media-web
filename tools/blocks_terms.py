@@ -1,10 +1,10 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
 # dicts (ACAD, MC, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 12 December 2026', '最后更新：2026 年 12 月 12 日')
+TERMS_UPDATED = Z('Last updated: 16 December 2026', '最后更新：2026 年 12 月 16 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
-TERMS_DESC = Z('Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling, '
-               'referral offer and learning promise.',
-               'TCM AI 学院、大师班、Scan Buddy 与营销服务的条款：价格、订阅、如何取消、推荐优惠，以及大师班的学会保证。')
+TERMS_DESC = Z('Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling '
+               'and learning promise.',
+               'TCM AI 学院、大师班、Scan Buddy 与营销服务的条款：价格、订阅、如何取消，以及大师班的学会保证。')
 
 
 def _terms_acad(rg):
@@ -80,13 +80,6 @@ TERMS = [
           '如果因我们的错误重复扣款或扣错金额，我们会全额退还多扣的部分。'),
         Z('Nothing in these terms takes away any right you have under Malaysian consumer law.',
           '本条款不影响你在马来西亚消费者法律下享有的任何权利。'),
-    ]),
-    ('referral', Z('Referral offer', '推荐优惠'), [
-        Z('Refer 3 friends who pay for the same AI Academy plan as you, and you get that plan free: 3 friends on AI Academy Yearly give you 1 free year, and 3 friends on AI Academy Monthly give you 3 free months. This offer is for AI Academy Monthly and Yearly only; the Masterclass has the student referral described under Products and prices.',
-          '推荐 3 位朋友报名和你一样的 AI 学院配套，你的配套就免费：3 位朋友报名 AI 学院年付，送你 1 年；3 位朋友报名 AI 学院月付，送你 3 个月。这项优惠只适用于 AI 学院月付和年付；大师班另有学员推荐，见「产品与价格」部分。'),
-        REFER_COND,
-        Z('Your friends tell us your name on WhatsApp when they sign up. Our records decide whether a referral counts.', '朋友报名时，通过 WhatsApp 告诉我们推荐人的名字。推荐是否计算，以我们的记录为准。'),
-        Z('Scan Buddy has its own referral reward for shop owners (one free month for each shop referred), described on the Scan Buddy page.', 'Scan Buddy 另有给商家的推荐奖励（每推荐一家店多 1 个月免费），详情见 Scan Buddy 页面。'),
     ]),
     ('promise', Z('Masterclass learning promise', '大师班学会保证'), [
         Z('This learning promise applies to the Masterclass, in Malaysia and in Singapore. It is not part of AI Academy Monthly or AI Academy Yearly.', '本学会保证适用于马来西亚和新加坡的大师班，不属于 AI 学院月付或年付的内容。'),
