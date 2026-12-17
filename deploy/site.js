@@ -16,7 +16,10 @@
   // Elements that arrive together are staggered; once shown, an element hands its transition back
   // to the quick hover/press one (.rv-done), so cards do not lift at reveal speed.
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
-  var STEP = 70, MAX_STEPS = 6;
+  // Children of a .seq list (the story sections on the Scan Buddy and AI Academy pages) take a longer step, so the
+  // cards of one row clearly arrive one after another; stacked cards on a phone still appear one by one as they scroll in.
+  var STEP = 70, MAX_STEPS = 6, SEQ_STEP = 150, SEQ_MAX = 8;
+  function inSeq(el) { return !!(el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('seq')); }
   function shown(el, delay) {
     if (el.classList.contains('in')) return;
     if (delay) el.style.setProperty('--rv-d', delay + 'ms');
@@ -34,9 +37,18 @@
         var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
         return Math.abs(ra.top - rb.top) > 8 ? ra.top - rb.top : ra.left - rb.left;
       });
+      // A .seq card counts its place among the cards of its own list in this batch, so a list that arrives together
+      // with headings or other sections still starts at once and steps card by card.
+      var seqN = [];
       batch.forEach(function (el, i) {
         revealIO.unobserve(el);
-        shown(el, reduce ? 0 : Math.min(i, MAX_STEPS) * STEP);
+        var d = Math.min(i, MAX_STEPS) * STEP;
+        if (inSeq(el)) {
+          var k = seqN.indexOf(el.parentNode);
+          if (k < 0) { k = seqN.length; seqN.push(el.parentNode, 0); }
+          d = Math.min(seqN[k + 1]++, SEQ_MAX) * SEQ_STEP;
+        }
+        shown(el, reduce ? 0 : d);
       });
     }, { threshold: 0, rootMargin: '0px 0px -7% 0px' });
     els.forEach(function (el) { revealIO.observe(el); });
@@ -701,6 +713,89 @@
     note.textContent = (/^zh/.test(lang) ? '推荐人：代理 ' : lang === 'ms' ? 'Dirujuk oleh penjual semula ' : 'Referred by reseller ') + code;
     plans.parentNode.insertBefore(note, plans);
   }
+
+  // ---- AI Academy top banner (.aib, built by ai_banner() in tools/build_site.py). CSS scroll-snap does the swiping;
+  // this adds arrows, dots, arrow keys and a gentle auto-play that pauses on hover, focus and touch, stops for good once the
+  // visitor steers it, waits while the banner is off screen and never runs with reduced motion.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-aib]'), function (box) {
+    var track = box.querySelector('.aib-track');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.aib-slide'));
+    var dots = Array.prototype.slice.call(box.querySelectorAll('[data-go]'));
+    var num = box.querySelector('[data-n]');
+    var pauseBtn = box.querySelector('[data-pause]');
+    var motion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: true };
+    var cur = -1, lock = 0, lastW = window.innerWidth, timer = null, stopped = false, held = false, visible = !hasIO, raf = 0;
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+    function mark(i) {
+      if (i === cur) return;
+      cur = i;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      if (num) num.textContent = ('0' + (i + 1)).slice(-2);
+    }
+    function go(i, instant) {
+      i = (i + slides.length) % slides.length;
+      var now = instant || motion.matches;
+      lock = now ? 0 : Date.now() + 700;   // no dot flicker while a button-driven scroll runs
+      track.scrollTo({ left: Math.min(slides[i].offsetLeft, maxScroll()), behavior: now ? 'auto' : 'smooth' });
+      mark(i);
+    }
+    function fromScroll() {
+      if (Date.now() < lock) return;
+      var x = track.scrollLeft, best = 0, dist = Infinity;
+      if (maxScroll() > 0 && x >= maxScroll() - 2) best = slides.length - 1;
+      else slides.forEach(function (s, k) { var d = Math.abs(s.offsetLeft - x); if (d < dist) { dist = d; best = k; } });
+      mark(best);
+    }
+    function run() {
+      clearInterval(timer); timer = null;
+      if (!stopped && !held && visible && !document.hidden && !motion.matches) timer = setInterval(function () { go(cur + 1); }, 7000);
+      track.setAttribute('aria-live', timer ? 'off' : 'polite');   // announce slide changes only when the visitor makes them
+    }
+    function stop() {
+      if (stopped) return;
+      stopped = true; run();
+      if (pauseBtn) { pauseBtn.classList.add('is-paused'); pauseBtn.setAttribute('aria-label', pauseBtn.getAttribute('data-l-play')); }
+    }
+    function steer(i) { stop(); go(i); }
+    track.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fromScroll(); }); }, { passive: true });
+    track.addEventListener('pointerdown', function () { lock = 0; stop(); }, { passive: true });
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    box.querySelector('[data-prev]').addEventListener('click', function () { steer(cur - 1); });
+    box.querySelector('[data-next]').addEventListener('click', function () { steer(cur + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { steer(+d.getAttribute('data-go')); }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.target !== track) return;
+      var k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: slides.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); steer(k);
+    });
+    // Tabbing to a link inside another slide brings that slide into view.
+    track.addEventListener('focusin', function (e) {
+      var s = e.target.closest && e.target.closest('.aib-slide');
+      if (s && e.target !== track) { stop(); var i = slides.indexOf(s); if (i !== cur) go(i); }
+    });
+    // Hover or keyboard focus holds the auto-play (focus on the pause button itself does not, so Start keeps it running).
+    function focusHolds() { var a = document.activeElement; return box.contains(a) && a !== pauseBtn; }
+    box.addEventListener('mouseenter', function () { held = true; run(); });
+    box.addEventListener('mouseleave', function () { held = focusHolds(); run(); });
+    box.addEventListener('focusin', function () { held = focusHolds(); run(); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { held = false; run(); } });
+    document.addEventListener('visibilitychange', run);
+    if (hasIO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }, { threshold: 0.5 }).observe(box);
+    if (pauseBtn) pauseBtn.addEventListener('click', function () {
+      if (!stopped) { stop(); return; }
+      stopped = false; held = false;
+      pauseBtn.classList.remove('is-paused'); pauseBtn.setAttribute('aria-label', pauseBtn.getAttribute('data-l-pause'));
+      run();
+    });
+    function syncMotion() { if (pauseBtn) pauseBtn.hidden = motion.matches; run(); }
+    if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+    mark(0);
+    syncMotion();
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; go(cur, true); } });
+  });
 
   // ---- Footer year
   var y = document.getElementById('year');
