@@ -86,14 +86,7 @@
             <a href="/marketing-services#more">Video, livestream, KOL &amp; events</a>
           </div>
         </div>
-        <div class="dd">
-          <a href="/ai-classes">AI Academy</a>
-          <div class="dd-menu">
-            <a href="/ai-classes">AI Academy<small>AI and marketing courses, no coding needed</small></a>
-            <hr>
-            <a class="dd-hl" href="/membership">Academy Plans<small>Online RM250/month or RM2,500/year · Offline RM1,500</small></a>
-          </div>
-        </div>
+        <a href="/ai-classes">AI Academy</a>
         <div class="dd dd-tools">
           <a role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu" data-tools-btn>AI Tools</a>
           <div class="dd-menu tm-menu" id="tools-menu">
@@ -111,7 +104,6 @@
         <a class="sn-tools" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="tools-sheet" data-tools-btn>AI Tools</a>
         <a href="/marketing-services">Services</a>
         <a href="/ai-classes">AI Academy</a>
-        <a href="/membership">Academy Plans</a>
         <a href="/insights">Insights</a>
         <a href="/portfolio">Portfolio</a>
     </div></nav>
@@ -181,7 +173,6 @@
           <div class="ty-class" id="ty-class" hidden>
             <p class="ty-class-k">Your in-person class · <span lang="zh-Hans" class="nb">你的线下班</span></p>
             <p class="ty-class-n"><b id="ty-class-en"></b><span id="ty-class-zh" lang="zh-Hans"></span></p>
-            <div class="ty-class-bar" aria-hidden="true"><i id="ty-class-bar"></i></div>
             <dl class="ty-class-d" id="ty-class-d" hidden><dt>Date · <span lang="zh-Hans">日期</span></dt><dd id="ty-class-date"></dd><dt>Venue · <span lang="zh-Hans">地点</span></dt><dd id="ty-class-venue"></dd></dl>
             <a class="ty-class-wa" id="ty-class-wa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span><b id="ty-class-wa-en"></b><small id="ty-class-wa-zh" lang="zh-Hans"></small></span></a>
             <p class="ty-class-h" id="ty-class-h"></p>
@@ -281,16 +272,14 @@
         show('active');
         setTimeout(function () { focusBtn($('ty-login')); }, 400);
       }
-      // Masterclass: the class the payment joined, how full it is, and the WhatsApp waiting group (the class group once
+      // Masterclass: the class the payment joined (no head count: the owner shows no sign-up numbers), and the WhatsApp waiting group (the class group once
       // the class is confirmed). Links are shown only when they are WhatsApp or Scan Buddy links.
       function cohort(k) {
         var box = $('ty-class');
         if (!box || !k || !(k.seq > 0) || !(k.min > 0)) return;
         var ok = k.status === 'confirmed';
-        var full = k.count >= k.min;
-        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : full ? 'Class ' + k.seq + ': ' + k.count + ' joined, enough to start. We are confirming the dates.' : 'Class ' + k.seq + ': ' + k.count + '/' + k.min + ' joined. It starts once ' + k.min + ' have joined.';
-        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : full ? '第 ' + k.seq + ' 班：已报 ' + k.count + ' 人，已达开班人数，正在确认日期' : '第 ' + k.seq + ' 班：已报 ' + k.count + '/' + k.min + '，满 ' + k.min + ' 人开班';
-        $('ty-class-bar').style.width = Math.max(4, Math.min(100, Math.round(k.count / k.min * 100))) + '%';
+        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : 'Class ' + k.seq + ': it starts once it has ' + k.min + ' students. We confirm the dates with you on WhatsApp.';
+        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : '第 ' + k.seq + ' 班：满 ' + k.min + ' 人开班，我们会通过 WhatsApp 和你确认日期';
         if (ok && (k.class_date || k.venue)) { $('ty-class-date').textContent = k.class_date || ''; $('ty-class-venue').textContent = k.venue || ''; $('ty-class-d').hidden = false; }
         var wa = ok ? k.group_url : k.waiting_url, a = $('ty-class-wa');
         if (typeof wa === 'string' && /^https:\/\/(chat\.whatsapp\.com|wa\.me|(www\.)?whatsapp\.com)\//.test(wa)) {
@@ -341,7 +330,6 @@
     <div class="foot-links">
       <a href="/marketing-services">Services</a>
       <a href="/ai-classes">AI Academy</a>
-      <a href="/membership">Academy Plans</a>
       <span class="foot-grp" role="group" aria-label="AI Tools"><a class="foot-grp-h" href="/ai-tools">AI Tools</a><a href="/scan-buddy">Scan Buddy</a><a href="/ai-tools#chat-buddy">Chat Buddy</a><a href="/ai-tools#client-buddy">Client Buddy</a></span>
       <a href="/scan-buddy/reseller">Reseller</a>
       <a href="/tools/google-review-qr">Free QR generator</a>

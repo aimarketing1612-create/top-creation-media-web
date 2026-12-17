@@ -1,6 +1,6 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
 # dicts (ACAD, MC, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 16 December 2026', '最后更新：2026 年 12 月 16 日')
+TERMS_UPDATED = Z('Last updated: 17 December 2026', '最后更新：2026 年 12 月 17 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
 TERMS_DESC = Z('Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling '
                'and learning promise.',
@@ -13,8 +13,8 @@ def _terms_acad(rg):
     A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
     n = A['stages']
     return [
-        Z("The systems: Scan Buddy, Chat Buddy and Client Buddy. Scan Buddy is live; Chat Buddy and Client Buddy are in early access and may change as we build them. Chat Buddy uses the customer's own Twilio and Meta accounts, and the message fees are paid by the customer directly to them.",
-          '系统：Scan Buddy、Chat Buddy 和 Client Buddy。Scan Buddy 已上线；Chat Buddy 和 Client Buddy 为优先体验，会在开发过程中调整。Chat Buddy 使用客户自己的 Twilio 与 Meta 账户，讯息费用由客户直接支付给他们。'),
+        Z("The systems: Scan Buddy, Chat Buddy and Client Buddy. Scan Buddy is live; Chat Buddy and Client Buddy are in early access and may change as we build them.",
+          '系统：Scan Buddy、Chat Buddy 和 Client Buddy。Scan Buddy 已上线；Chat Buddy 和 Client Buddy 为优先体验，会在开发过程中调整。'),
         Z(f"Online, AI Academy Monthly: {c}{A['m']} a month. It includes every system (Scan Buddy, Chat Buddy, Client Buddy) from the first month, the monthly live class and free previews of the stages not yet unlocked. Courses are unlocked in stages. Each successfully paid month unlocks the next stage: one stage a month for months 1 to {n}. From month {n + 1}, every course is open.",
           f"线上・AI 学院月付：每月 {c}{A['m']}。从第一个月起包含全部系统（Scan Buddy、Chat Buddy、Client Buddy）、每月直播课，未解锁的阶段可以免费试看。课程分阶段解锁，每成功付款 1 个月解锁下一阶段：第 1 至第 {n} 个月，每月解锁一个阶段；第 {n + 1} 个月起，全部课程开放。"),
         Z('A month counts once its payment has succeeded. If a monthly payment fails or the subscription is cancelled, no further stage is unlocked.',
@@ -23,10 +23,10 @@ def _terms_acad(rg):
           f"线上・AI 学院年付：每年 {c}{A['ytotal']}。第一天就解锁全部课程，包括你订阅期间推出的新课程。从第一天起包含每月直播课和全部系统（Scan Buddy、Chat Buddy、Client Buddy），使用期与你的年付配套相同，共 12 个月（Scan Buddy 单独订阅是每年 {sby}）。"),
         Z('Online access depends on an active subscription. When a Monthly or Yearly subscription stops (cancelled, not renewed or unpaid), the systems stop, every course is locked and new content cannot be opened.',
           '线上使用权取决于有效订阅。月付或年付订阅停止（取消、没有续订或扣款失败）后，系统随之停用，全部课程锁上，也无法观看新内容。'),
-        Z(f"Offline, Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of every system (Scan Buddy, Chat Buddy, Client Buddy). The {M['months']} months start from your first class. You pay to hold your seat. A class starts once the minimum number of students has joined (the class page shows how many have joined so far); we then confirm the dates and venue with your class on WhatsApp.",
-          f"线下・大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上 AI 学院使用期（期间所有录影、直播和更新）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月全部系统（Scan Buddy、Chat Buddy、Client Buddy）。{M['months']} 个月从第一堂课起算。付款即可留位。达到开班人数后才开班（课程页面会显示目前的报名人数），届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。"),
-        Z(f"The course notes, prompt templates and checklists we give Masterclass students are theirs to keep for life. The online AI Academy access and the systems end after the {M['months']} months; it is not lifetime access. Students can then continue with an AI Academy subscription (Monthly or Yearly, at the prices above).",
-          f"我们发给大师班学员的课程讲义、prompt 模板和操作清单，学员可以终身保留。线上 AI 学院使用权和系统在 {M['months']} 个月后结束，不是终身使用。之后学员可以订阅 AI 学院（月付或年付，价格如上）继续使用。"),
+        Z(f"Offline, Masterclass: {c}{M['price']}, one payment. It covers one month with {M['classes']} in-person classes of {M['hours']} hours each, {M['months']} months of online AI Academy access (every recording, live class and update during those months), a dedicated monthly livestream for Masterclass students during those {M['months']} months, and {M['months']} months of every system (Scan Buddy, Chat Buddy, Client Buddy). The {M['months']} months start from your first class. You pay to hold your seat. A class starts once it has 20 students; we then confirm the dates and venue with your class on WhatsApp.",
+          f"线下・大师班：{c}{M['price']}，一次付清。包含 1 个月内 {M['classes']} 堂线下课（每堂 {M['hours']} 小时）、{M['months']} 个月线上 AI 学院使用期（期间所有录影、直播和更新）、这 {M['months']} 个月内每月一场大师班学员专属直播，以及 {M['months']} 个月全部系统（Scan Buddy、Chat Buddy、Client Buddy）。{M['months']} 个月从第一堂课起算。付款即可留位。满 20 人开班，届时我们会通过 WhatsApp 和你这一班确认上课日期与地点。"),
+        Z(f"For Masterclass students, the online AI Academy access and the systems end after the {M['months']} months; it is not lifetime access. Students can then continue with an AI Academy subscription (Monthly or Yearly, at the prices above).",
+          f"大师班学员的线上 AI 学院使用权和系统在 {M['months']} 个月后结束，不是终身使用。之后学员可以订阅 AI 学院（月付或年付，价格如上）继续使用。"),
         Z(f"Students who paid for the Masterclass before this change keep the 6 months they were given.",
           "在这次调整之前已付款的大师班学员，保留原有的 6 个月。"),
         Z(f"Offline, two-person pass: {c}{M['duo']} for two seats in one payment (two single seats are {c}{M['duo_full']}). Each person gets their own seat and everything the Masterclass includes, with their own {M['months']} months of the AI Academy and the systems; the second person's {M['months']} months start when they open their access. The buyer gives us the second person's name, WhatsApp number and email within 30 days of paying, with that person's agreement. Both seats are in the same class. A refund covers the whole pass.",

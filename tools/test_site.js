@@ -122,7 +122,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       } else {         // phone: the current tab is fully inside the strip, and the strip (not the page) scrolls
         const tab = await page.evaluate(() => { const s = document.querySelector('.subnav'), c = s.querySelector('[aria-current="page"], [data-cur]'); if (!c) return null; const a = c.getBoundingClientRect(), b = s.getBoundingClientRect(); return [Math.round(a.left - b.left), Math.round(b.right - a.right), s.scrollWidth > s.clientWidth, getComputedStyle(s).overflowX]; });
         check(tab && tab[0] >= 0 && tab[1] >= 0, `${p} [${w}] the current tab is not fully visible in the tab strip (${tab})`);
-        check(tab && tab[2] && /auto|scroll/.test(tab[3]), `${p} [${w}] the tab strip does not scroll`);
+        check(tab && /auto|scroll/.test(tab[3]), `${p} [${w}] the tab strip does not scroll`);   // it may now fit (the Singapore strip lost "Academy Plans")
         check(await page.locator('.subnav [aria-current="page"], .subnav [data-cur]').count() === 1, `${p} [${w}] tab strip needs exactly one current tab`);
       }
       if (w === 1440 || w === 390) {
@@ -621,28 +621,29 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       `${p} does not show Online (Monthly, Yearly) and Offline (Masterclass, two-person pass) groups (${JSON.stringify(groups)})`);
     check(!zh || (/线上：自己的时间学/.test(groups[0] && groups[0].head) && /线下：面对面上课/.test(groups[1] && groups[1].head)), `${p} group lines are not 线上：自己的时间学 / 线下：面对面上课`);
     const cards = await page.$$eval(box + ' .apg .plan', es => es.map(e => ({ k: e.dataset.plan, t: e.innerText, price: e.querySelector('.plan-price').innerText.replace(/\s+/g, ''),
-      lists: e.querySelectorAll(':scope > .apl').length, need: e.querySelector('.apl-need') ? e.querySelector('.apl-need').innerText : '',
+      lists: e.querySelectorAll(':scope > .apl').length, need: e.querySelector('.apl-need') ? e.querySelector('.apl-need').innerText : '', fine: (e.querySelector(':scope > .ap-fine') || {}).innerText || '',
       rib: !!e.querySelector('.plan-rib'), border: getComputedStyle(e).borderTopColor,
       b: [...e.querySelectorAll(':scope > a.btn')].map(a => [a.href, a.getAttribute('onclick') || '', a.target]) })));
     if (cards.length !== 4) { check(false, `${p} has ${cards.length} plan cards, expected 4`); continue; }
     const [m, y, c, d] = cards;
     check(m.price === w.cur + w.m + (zh ? '/月' : '/month') && y.price === w.cur + w.y + (zh ? '/年' : '/year') && c.price.startsWith(w.cur + w.mc) && d.price.startsWith(w.cur + w.duo), `${p} plan prices are wrong (${cards.map(x => x.price)})`);
     [[m, 'acad_m', w.m], [y, 'acad_y', w.y], [c, 'mc', w.mc], [d, 'mc_duo', w.duo]].forEach(([card, k, amount]) => { check(card.b.length === 1, `${p} ${k} has ${card.b.length} buttons`); if (card.b[0]) planBtn(p, k, ...card.b[0], w, amount); });
-    // the same structure on every card: "What you get" and "What you need"
-    check(cards.every(x => x.lists === 2), `${p} not every card has the two lists (what you get, what you need)`);
-    // every card names the three systems; Chat Buddy needs your own Twilio and Meta accounts
-    check([m, y, c].every(x => /Scan Buddy/.test(x.t) && /Chat Buddy/.test(x.t) && /Client Buddy/.test(x.t)) && cards.every(x => /Twilio/.test(x.need)), `${p} a card does not list the three systems or the Twilio/Meta need`);
-    // Monthly: systems from day one, courses in stages (the 7-step picture), access stops with the subscription
-    check(await page.locator(box + ' .ap-acad_m .stg-l li').count() === 7, `${p} Monthly does not picture the 6 stages and "month 7 onwards"`);
-    check(/from day one|第一天就能用/.test(m.t) && (!zh || m.t.includes('可使用全部系统（Scan Buddy、Chat Buddy、Client Buddy），课程分阶段开放，付满 6 个月后全部视频开放。')), `${p} Monthly does not say every system from day one, courses in stages`);
-    check(/(If it stops|订阅一停)/.test(m.need) && /(If you do not|不续订)/.test(y.need), `${p} online cards do not say access stops when the subscription stops`);
+    // the same structure on every card: ONE list "What you get", the button, one small grey footnote; no "What you need"
+    check(cards.every(x => x.lists === 1 && x.need === '' && x.fine), `${p} not every card has one list and one footnote (or a "What you need" list is back)`);
+    check([m, y, c].every(x => /Scan Buddy/.test(x.t) && /Chat Buddy/.test(x.t) && /Client Buddy/.test(x.t)), `${p} a card does not list the three systems`);
+    check(!cards.some(x => /Twilio|for life|终身|What you need|你需要什么/.test(x.t)), `${p} a card still has the Twilio line, the lifetime-notes line or a "What you need" list`);
+    check(await page.locator(box + ' .stg, .cohort-live, [data-cohort]').count() === 0, `${p} still has the stage box or the class head count`);
+    check(/from day one|第一天就能用/.test(m.t), `${p} Monthly does not say every system from day one`);
+    check([m, y].every(x => /(subscription is active|订阅有效期间可使用)/.test(x.fine)) && [c, d].every(x => /20/.test(x.fine) && /90/.test(x.fine)), `${p} footnotes miss the subscription or the class rule (${cards.map(x => x.fine)})`);
+    // colour-coded groups: online cool blue, offline warm magenta/coral
+    const tint = await page.$$eval(box + ' .apg-head', hs => hs.map(h => getComputedStyle(h).backgroundImage));
+    check(tint.length === 2 && /3, 105, 161|29, 78, 216/.test(tint[0]) && /190, 24, 93|194, 65, 12/.test(tint[1]), `${p} the online/offline groups are not colour-coded (${tint})`);
     check(!/after 6 months.*unlock all the systems|同时解锁全部系统/.test(m.t), `${p} Monthly still says the systems unlock after 6 months`);
     check(/12 months|12 个月/.test(y.t) && y.t.includes(w.save) && y.rib && d.rib && !m.rib && !c.rib, `${p} Yearly and the two-person pass are not the two "Best value" cards (Yearly saves ${w.save})`);
     check([y, d].every(x => x.border === 'rgba(0, 0, 0, 0)' || /rgb\(2[45]\d, (1[6-9]\d|2\d\d)/.test(x.border)), `${p} the best-value cards have no gold outline (${[y.border, d.border]})`);
     check(/livestream just for Masterclass students|大师班学员专属直播/.test(c.t), `${p} Masterclass card does not include the monthly Masterclass livestream`);
-    check(/3 hours|3 小时/.test(c.t) && /3 months|3 个月/.test(c.t) && /retake|免费重上/.test(c.t) && /yours for life|终身保留/.test(c.t) && /20/.test(c.need) && /90/.test(c.need), `${p} Masterclass card misses the classes, the 3 months, the learning promise, the notes kept for life or the class rule`);
-    check(/(both classes|两堂课都出席)/.test(c.need), `${p} Masterclass "what you need" does not say: attend both classes`);
-    check(/30/.test(d.need) && /(Two seats|两个名额)/.test(d.t), `${p} two-person pass does not say two seats and the 30 days`);
+    check(/3 hours|3 小时/.test(c.t) && /3 months|3 个月/.test(c.t) && /retake|免费重上/.test(c.t), `${p} Masterclass card misses the classes, the 3 months or the learning promise`);
+    check(/30/.test(d.fine) && /(Two seats|两个名额)/.test(d.t), `${p} two-person pass does not say two seats and the 30 days`);
     check(!/retake|one-to-one|免费重上|一对一/.test(m.t + y.t), `${p} attaches the learning promise to a subscription plan`);
     check(await page.locator(box + ' .plan s').count() === 0, `${p} a plan card has a struck-through price`);
     check(await page.locator('.mcx, #student-refer, .refer, #refer, .sysbox').count() === 0, `${p} still has the old Masterclass offer cards or extra boxes`);
@@ -660,10 +661,20 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(offers[2] && /livestream|专属直播/.test(offers[2].description), `${p} JSON-LD Masterclass offer does not mention the monthly livestream`);
     }
   }
-  // The closed Marketing Academy is summed up in one small "marketing with AI" list on the AI Academy page (no module list)
-  for (const p of ['/ai-classes', '/zh/ai-classes', '/sg/ai-classes']) {
+  // The "marketing with AI" section is gone (owner); the AI Academy page has 10 FAQs, closed by default, all in FAQPage JSON-LD
+  for (const p of ['/ai-classes', '/zh/ai-classes', '/sg/ai-classes', '/zh/sg/ai-classes']) {
     await page.goto(BASE + p);
-    check(await page.locator('#marketing .mkt-ai li').count() === 5 && await page.locator('#marketing [role=tab], #marketing .stepc').count() === 0, `${p} has no short "marketing with AI" list, or still lists marketing modules`);
+    check(await page.locator('#marketing, .mkt-ai').count() === 0, `${p} still has the "marketing with AI" section`);
+    const fq = await page.evaluate(() => { const ds = [...document.querySelectorAll('.faq > details')]; const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(x => x.textContent).join(''); return { n: ds.length, open: ds.filter(d => d.open).length, ld: (ld.match(/"@type":\s*"Question"/g) || []).length }; });
+    check(fq.n === 10 && fq.open === 0 && fq.ld === 10, `${p} FAQ should be 10 closed questions with 10 in JSON-LD (${JSON.stringify(fq)})`);
+    check(!/(RM|S\$)\d/.test(await page.locator('.faq').innerText()) || (p.includes('/sg') ? !/RM\d/.test(await page.locator('.faq').innerText()) : !/S\$\d/.test(await page.locator('.faq').innerText())), `${p} FAQ has the other edition's prices`);
+  }
+  // No sign-up head count anywhere, no "Academy Plans" dropdown entry in the nav
+  for (const p of ['/', '/zh/', '/ai-classes', '/zh/ai-classes', '/membership', '/sg', '/sg/ai-classes', '/zh/sg/membership', '/webinar']) {
+    await page.goto(BASE + p);
+    check(await page.locator('[data-cohort], .cohort-live').count() === 0, `${p} still has the class head-count UI`);
+    check(await page.locator('.nav-links a[href$="/membership"]:not(.lang), .subnav a[href$="/membership"]').count() === 0, `${p} nav still links "Academy Plans"`);
+    check(await page.locator('.nav-links a[href$="/ai-classes"]:not(.lang)').count() === 1 && await page.locator('.nav-links .dd > a[href$="/ai-classes"]').count() === 0, `${p} "AI Academy" is not one plain nav link`);
   }
   // thank-you for AI Academy Monthly (?plan=acad_m): no Scan Buddy lookup, the WhatsApp step stays
   let claimed = 0;
@@ -830,10 +841,10 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     await fp.waitForSelector('#wb-done:not([hidden])');
     const b = sent[0] || {};
     check(sent.length === 1 && b.name === '陈美玲' && b.phone === '+60123456789' && b.email === 'meiling@gmail.com' && b.consent === true && b.lang === 'zh' && b.website === '' && b.source === 'sb-ad' && b.session > Date.now(), `webinar: wrong sign-up body ${JSON.stringify(b)}`);
-    const ok = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, meet: q('.wb-meet-a').href, meetShown: !q('.wb-meet-a').hidden, later: q('.wb-meet-later').hidden, ics: !q('.wb-ics').hidden && q('.wb-ics').href, cal: q('.wb-cal').href, fb: q('.wb-fallback').hidden, cls: !q('.wb-class').hidden && q('.wb-class-n').textContent, sx: document.documentElement.scrollWidth - innerWidth, form: q('#seat').hidden }; });
+    const ok = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, meet: q('.wb-meet-a').href, meetShown: !q('.wb-meet-a').hidden, later: q('.wb-meet-later').hidden, ics: !q('.wb-ics').hidden && q('.wb-ics').href, cal: q('.wb-cal').href, fb: q('.wb-fallback').hidden, cls: !q('.wb-class').hidden && !q('.wb-class-n') && !q('[data-cohort]'), sx: document.documentElement.scrollWidth - innerWidth, form: q('#seat').hidden }; });
     check(ok.saved === 'server' && ok.meetShown && ok.meet === 'https://meet.google.com/abc-defg-hij' && ok.later && ok.fb && ok.form, `webinar: the success state must show the Google Meet link (${JSON.stringify(ok)})`);
     check(/\/public\/webinar\/ics\/tok123$/.test(ok.ics || '') && /^https:\/\/calendar\.google\.com\//.test(ok.cal), `webinar: calendar and .ics links are missing (${ok.ics}, ${ok.cal})`);
-    check(ok.cls === '下一班已报 7/20，满 20 人开班。', `webinar: the class progress must read 7/20, got "${ok.cls}"`);
+    check(ok.cls === true, 'webinar: the Masterclass link must show, without a head count');
     check(ok.sx <= 0, `webinar: the success state scrolls sideways by ${ok.sx}px on a phone`);
     await fp.close();
 
@@ -867,24 +878,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       const fb = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, fb: !q('.wb-fallback').hidden, conf: q('.wb-conf').href, meet: q('.wb-meet-a').offsetHeight === 0, ics: q('.wb-ics').offsetHeight === 0, cal: q('.wb-cal').href, cls: q('.wb-class').hidden }; });
       check(fb.saved === 'whatsapp' && fb.fb && /^https:\/\/wa\.me\/60127816121\?text=/.test(fb.conf) && fb.meet && fb.ics && /calendar\.google\.com/.test(fb.cal), `webinar: fallback to WhatsApp failed for ${JSON.stringify(o)} (${JSON.stringify(fb)})`);
       check(/陈美玲/.test(decodeURIComponent(fb.conf)), 'webinar: the WhatsApp fallback message must carry the name');
-      if (o.down || o.funnel) check(fb.cls, 'webinar: the class progress must stay hidden when the numbers cannot be read');
-      await fp.close();
-    }
-
-    // Masterclass cards: live numbers per region, hidden when unavailable.
-    for (const [url, want] of [['/zh/ai-classes', '下一班已报 7/20，满 20 人开班。'], ['/membership', 'Next class: 7/20 joined. It starts once 20 have joined.'], ['/zh/sg/ai-classes', '下一班已报 3/20，满 20 人开班。']]) {
-      fp = await fctx.newPage();
-      await mock(fp, {});
-      await fp.goto(BASE + url);
-      await fp.waitForFunction(() => [...document.querySelectorAll('.cohort-live')].some(e => !e.hidden)).catch(() => {});
-      const got = await fp.evaluate(() => { const e = [...document.querySelectorAll('.cohort-live')].find(x => !x.hidden); return e ? [e.querySelector('[data-cohort-out]').textContent, document.documentElement.scrollWidth - innerWidth, e.getBoundingClientRect().width > 100] : null; });
-      check(got && got[0] === want && got[1] <= 0 && got[2], `${url}: class progress should read "${want}", got ${JSON.stringify(got)}`);
-      await fp.close();
-      fp = await fctx.newPage();
-      await mock(fp, { down: true });
-      await fp.goto(BASE + url);
-      await fp.waitForTimeout(400);
-      check(await fp.evaluate(() => document.querySelectorAll('.cohort-live').length > 0 && [...document.querySelectorAll('.cohort-live')].every(e => e.hidden && e.getBoundingClientRect().height === 0)), `${url}: class progress must stay hidden when the worker is unreachable`);
+      check(!fb.cls && !/\d+\/\d+/.test(await fp.locator('.wb-class').innerText()), 'webinar: the Masterclass link must show, without a head count');
       await fp.close();
     }
 
@@ -895,7 +889,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       await fp.goto(BASE + '/thank-you?session_id=cs_test_a1b2c3d4e5f6');
       await fp.waitForSelector('#ty-class:not([hidden])');
       const ty = await fp.evaluate(() => { const $ = i => document.getElementById(i); return { zh: $('ty-class-zh').textContent, wa: !$('ty-class-wa').hidden && $('ty-class-wa').href, more: $('ty-class-more').href, sx: document.documentElement.scrollWidth - innerWidth }; });
-      check(ty.zh === '第 2 班：已报 7/20，满 20 人开班' && (shown ? ty.wa === wa : ty.wa === false) && ty.more === 'https://scan.topcreationmedia.com/class/tok' && ty.sx <= 0, `thank-you: class card is wrong (${JSON.stringify(ty)})`);
+      check(ty.zh === '第 2 班：满 20 人开班，我们会通过 WhatsApp 和你确认日期' && (shown ? ty.wa === wa : ty.wa === false) && ty.more === 'https://scan.topcreationmedia.com/class/tok' && ty.sx <= 0, `thank-you: class card is wrong (${JSON.stringify(ty)})`);
       await fp.close();
     }
     await fctx.close();
@@ -904,5 +898,5 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   await browser.close();
   srv.close();
   if (fails.length) { console.log('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (AI Tools menu, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp (and its pill), reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), AI Academy offer (online Monthly and Yearly, offline Masterclass and two-person pass: groups, prices, buttons, what you get / what you need, JSON-LD; no referral, no student price, no earlier plan names or prices), AI Tools menu, marketing-with-AI section and Marketing Academy redirects`);
+  console.log(`PASS: ${PAGES.length} pages x 4 widths, ${links.size} internal links, nav (AI Tools menu, tab strip), text overflow at 360/390/430, logo strip, tabs, deep link, WhatsApp (and its pill), reseller pages (noindex, unlisted) and reseller link attribution, thank-you code, Singapore edition (no RM, hreflang, region switch, payment fallback, geo banner), Scan Buddy S$ swap for Singapore (always S$, never Malay, stale flag, reseller, MY and no-geo unchanged), AI Academy offer (colour-coded online Monthly and Yearly, offline Masterclass and two-person pass: groups, prices, buttons, one list and one footnote, JSON-LD; no referral, no student price, no earlier plan names or prices, no head count), 10 closed FAQs, AI Tools menu, no marketing section, plain AI Academy nav link and Marketing Academy redirects`);
 })();

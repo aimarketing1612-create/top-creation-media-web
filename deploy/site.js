@@ -702,29 +702,6 @@
     plans.parentNode.insertBefore(note, plans);
   }
 
-  // ---- Offline class progress ("next class: X/20 joined"): counts only, from the Scan Buddy worker. Each
-  // [data-cohort="my|sg"] element stays hidden unless the numbers arrive (webinar.js may already have asked for them).
-  (function () {
-    var els = document.querySelectorAll('[data-cohort]');
-    if (!els.length || !window.fetch) return;
-    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var api = local ? 'http://' + location.hostname + ':8787' : 'https://scan.topcreationmedia.com';
-    var sig; try { var ac = new AbortController(); setTimeout(function () { ac.abort(); }, 6000); sig = ac.signal; } catch (e) {}
-    var p = window.__tcmFunnel || fetch(api + '/public/funnel.json', { credentials: 'omit', signal: sig }).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); });
-    p.then(function (d) {
-      if (!d || !d.ready || !d.cohorts) return;
-      Array.prototype.forEach.call(els, function (el) {
-        var c = d.cohorts[el.getAttribute('data-cohort')];
-        if (!c || !(c.min > 0) || !(c.count >= 0) || !(c.seq > 0)) return;
-        var out = el.querySelector('[data-cohort-out]') || el;
-        out.textContent = ((c.count >= c.min && el.getAttribute('data-l-cohort-full')) || el.getAttribute('data-l-cohort') || '{x}/{min}').replace(/\{x\}/g, c.count).replace(/\{min\}/g, c.min).replace(/\{n\}/g, c.seq);
-        var bar = el.querySelector('[data-cohort-bar]');
-        if (bar) bar.style.width = Math.max(4, Math.min(100, Math.round(c.count / c.min * 100))) + '%';
-        el.hidden = false;
-      });
-    }).catch(function () {});
-  })();
-
   // ---- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
