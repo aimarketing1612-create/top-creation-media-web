@@ -729,7 +729,7 @@ ARTICLES = [
              T('Common reasons are an ad still in review or rejected for policy, a payment problem, a budget too small for the audience, or an audience that is too narrow. Check the delivery column and your account quality page first.',
                '常见原因包括广告还在审核或违反政策被拒、付款出问题、预算对受众来说太小，或受众太窄。先看"投放"栏和账户质量页面。')),
         ],
-        'next': ('/ai-classes#marketing', T('Learn Meta ads hands-on, on your own business', '用自己的生意实战学会 Meta 广告'),
+        'next': ('/ai-classes#curriculum', T('Learn Meta ads hands-on, on your own business', '用自己的生意实战学会 Meta 广告'),
                  T('Inside the TCM AI Academy you learn to use AI for Meta ads, content, SEO, WhatsApp marketing and customer follow-up.',
                    '在 TCM AI 学院里，你会学到怎样用 AI 做 Meta 广告、内容、SEO、WhatsApp 营销和顾客跟进。'),
                  T('See the AI Academy', '了解 AI 学院')),

@@ -21,7 +21,7 @@ for _en, _zh in [('Singapore', '新加坡'), ('AI Classes', 'AI 课程'), ('Edit
     Z(_en, _zh)
 
 SG_HI = Z("Hi, I'm in Singapore and I'd like to know more!", '你好，我在新加坡，想了解更多！')
-SG_NAV = [('sg', '/sg', 'Singapore'), ('sg-ai', '/sg/ai-classes', 'AI Classes'), ('sg-mem', '/sg/membership', 'Academy Plans'),
+SG_NAV = [('sg', '/sg', 'Singapore'), (('sg-ai', 'sg-mem'), '/sg/ai-classes', 'AI Classes'),
           ('tools', '', ''), ('', '/marketing-services', 'Services'), ('', '/insights', 'Insights')]
 
 
@@ -31,7 +31,7 @@ def nav_sg(cur, slug=''):
     (their early-access bands on /sg, in S$ context)."""
     t_desk, t_tab, t_sheet = tools_menu(cur == 'sg-scan', sg=True)
     def links(indent, tool):
-        return ('\n' + indent).join(tool if k == 'tools' else f'<a href="{h}"{" aria-current=\"page\"" if k and k == cur else ""}>{l}</a>' for k, h, l in SG_NAV)
+        return ('\n' + indent).join(tool if k == 'tools' else f'<a href="{h}"{" aria-current=\"page\"" if k and (cur in k if isinstance(k, tuple) else k == cur) else ""}>{l}</a>' for k, h, l in SG_NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
   <header class="nav nav-sg">
     <div class="progress" aria-hidden="true"><i></i></div>
@@ -58,7 +58,6 @@ FOOT_SG = f'''<footer class="foot">
     <div class="foot-links">
       <a href="/sg">Singapore</a>
       <a href="/sg/ai-classes">AI Classes</a>
-      <a href="/sg/membership">Academy Plans</a>
       <span class="foot-grp" role="group" aria-label="AI Tools"><span class="foot-grp-h">AI Tools</span><a href="/sg/scan-buddy">Scan Buddy</a><a href="/sg#chat-buddy">Chat Buddy</a><a href="/sg#client-buddy">Client Buddy</a></span>
       <a href="/marketing-services">Services</a>
       <a href="/portfolio">Portfolio</a>
@@ -357,18 +356,7 @@ SG_AI_DESC = (f'AI course in Singapore for business owners and teams: 7 hands-on
               f'or the Masterclass at S${SGK["price"]}.')
 Z(SG_AI_TITLE, '新加坡 AI 课程 | 动手实战，不需要写程序 | TCM')
 Z(SG_AI_DESC, f'给新加坡老板和团队的 AI 课程：7 个实战单元，不需要写程序。AI 学院每月 S${SGA["m"]} 起，或报名大师班 S${SGK["price"]}。')
-SG_AI_FAQ = [
-    AI_FAQ[0],
-    (Z('How much is the AI course for students in Singapore?', '新加坡学员上 AI 课程要多少钱？'),
-     Z(acad_line(SG)[0].upper() + acad_line(SG)[1:] + '.', acad_line(SG, True) + '。')),
-    SG_AFAQ[1], SG_AFAQ[3], SG_Q_ATTEND,
-    (SG_Q_PAY, sg_pay_answer()),
-    AI_FAQ[1],
-    SG_AFAQ[5],
-    (Z('Can I cancel the Masterclass?', '大师班可以取消吗？'),
-     Z('The Masterclass is a single payment, not a subscription, so there is nothing to cancel later. Once your first class has started, the payment is final. See our Terms for the full payment policy.',
-       '大师班是一次付清，不是订阅，所以之后没有需要取消的项目。第一堂课开始后，付款即为最终。完整的付款说明请看条款。')),
-]
+SG_AI_FAQ = ai_course_faq(SG)
 SG_AI_TEACHES = ['ChatGPT, Claude and Gemini for business', 'AI video', 'AI graphics', 'AI captions and copywriting', 'AI websites and SEO', 'AI automation', 'AI marketing']
 sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': Z('AI Course for Singapore Businesses: TCM AI Academy and Masterclass', '给新加坡企业的 AI 课程：TCM AI 学院与大师班'),
@@ -397,8 +385,6 @@ def sg_ai_body():
 {ai_who(banner('mem-class', Z('Marketing trainer teaching a full class of students how to use AI', '营销导师在教一整班学员使用 AI')))}
 
 {ai_curriculum()}
-
-{ai_marketing(SG)}
 
 {module_samples(SG)}
 {ai_how()}

@@ -127,14 +127,7 @@ def nav(cur, slug='', rg=None):
             <a href="/marketing-services#more">Video, livestream, KOL &amp; events</a>
           </div>
         </div>
-        <div class="dd">
-          <a href="/ai-classes"{on(cur in ACADEMY_KEYS)}>AI Academy</a>
-          <div class="dd-menu">
-            <a href="/ai-classes">AI Academy<small>{esc(Z('AI and marketing courses, no coding needed', 'AI 与营销课程，不用写程序'))}</small></a>
-            <hr>
-            <a class="dd-hl" href="/membership">Academy Plans<small>{esc(Z('Online RM250/month or RM2,500/year · Offline RM1,500', '线上 RM250/月 或 RM2,500/年 · 线下 RM1,500'))}</small></a>
-          </div>
-        </div>
+        <a href="/ai-classes"{on(cur in ACADEMY_KEYS)}>AI Academy</a>
         {t_desk}
         <a href="/insights"{on(cur == 'insights')}>Insights</a>
         <a href="/portfolio"{on(cur == 'portfolio')}>Portfolio</a>'''
@@ -143,7 +136,7 @@ def nav(cur, slug='', rg=None):
     # /ai-video is no longer in the nav, the footer or the home page; the page itself stays reachable by URL.
     sub = [(cur == 'home', '/', 'Home'), None,
            (cur == 'services', '/marketing-services', 'Services'),
-           (cur == 'ai', '/ai-classes', 'AI Academy'), (cur == 'member', '/membership', 'Academy Plans'),
+           (cur in ACADEMY_KEYS, '/ai-classes', 'AI Academy'),
            (cur == 'insights', '/insights', 'Insights'), (cur == 'portfolio', '/portfolio', 'Portfolio')]
     subs = '\n        '.join(t_tab if s is None else f'<a href="{s[1]}"{on(s[0])}>{s[2]}</a>' for s in sub)
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -211,7 +204,6 @@ FOOT = f'''<footer class="foot">
     <div class="foot-links">
       <a href="/marketing-services">Services</a>
       <a href="/ai-classes">AI Academy</a>
-      <a href="/membership">Academy Plans</a>
       <span class="foot-grp" role="group" aria-label="AI Tools"><a class="foot-grp-h" href="/ai-tools">AI Tools</a><a href="/scan-buddy">Scan Buddy</a><a href="/ai-tools#chat-buddy">Chat Buddy</a><a href="/ai-tools#client-buddy">Client Buddy</a></span>
       <a href="/scan-buddy/reseller">Reseller</a>
       <a href="/tools/google-review-qr">Free QR generator</a>
@@ -706,9 +698,9 @@ INDEX = [
         ('Websites & landing pages', '/marketing-services#more'),
     ]),
     ('Training', [
-        ('Digital marketing course', '/ai-classes#marketing'),
-        ('Facebook ads course', '/ai-classes#marketing'),
-        ('TikTok ads course', '/ai-classes#marketing'),
+        ('Digital marketing course', '/ai-classes#curriculum'),
+        ('Facebook ads course', '/ai-classes#curriculum'),
+        ('TikTok ads course', '/ai-classes#curriculum'),
         ('AI course, no coding', '/ai-classes'),
         ('Corporate AI & marketing training', '/ai-classes'),
         (Z('AI Academy plans and prices', 'AI 学院配套与价格'), '/membership'),
@@ -1013,27 +1005,6 @@ dfy_body = f'''{hero([("Home", "/"), ("Services", "")], 'Your marketing, <span c
 
 {cta('Ready to hand it over?', 'Tell us your goal and budget range. We will build a customized plan.', 'WhatsApp Us for a Customized Package', "Hi, I'd like a customized package!")}'''
 
-# =================================================================== MARKETING WITH AI (inside the AI Academy)
-# The Marketing Academy was closed (owner): /marketing-classes redirects to /ai-classes. Its methods are summed up in one
-# small section on the AI Academy page. No separate course, module list, price or promise for marketing.
-MKT_ROWS = [(Z('Meta ads', 'Meta 广告'), Z('Facebook and Instagram ads, from setup to reading the numbers', 'Facebook 和 Instagram 广告，从设置到看懂数据')),
-            (Z('Content', '内容'), Z('Posts, short videos and captions for TikTok, Instagram and Xiaohongshu', 'TikTok、Instagram 和小红书的贴文、短视频和文案')),
-            (Z('SEO and AEO', 'SEO 与 AEO'), Z('Get found on Google and in AI answers', '让顾客在 Google 和 AI 回答里找到你')),
-            (Z('WhatsApp marketing', 'WhatsApp 营销'), Z('Ads that open WhatsApp, and fast replies', '打开 WhatsApp 的广告，以及快速回复')),
-            (Z('Customer follow-up', '顾客跟进'), Z('Follow up every enquiry and bring customers back', '跟进每一个询问，让顾客回头'))]
-
-
-def ai_marketing(rg=None):
-    """One small section on the AI Academy page: the marketing methods, done with AI."""
-    li = ''.join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in MKT_ROWS)
-    return f'''    <section class="tile tile-raise" id="marketing">
-      <div class="wrap">
-        {head(esc(Z('Marketing,', '用 AI')) + ' <span class="accent">' + esc(Z('with AI.', '做营销。')) + '</span>', esc(Z('Also in the AI Academy', 'AI 学院里也教')), esc(Z('AI can do all of this with you. You learn how, inside the AI Academy.', '这些 AI 都能帮你做，你在 AI 学院里学会怎么用。')))}
-        <ul class="mkt-ai" data-rv>{li}</ul>
-      </div>
-    </section>'''
-
-
 # =================================================================== AI CLASSES
 AI_MODS = [
     ('Know your AI tools', 'Start here. ChatGPT, Claude and Gemini: what each is best at, free versus paid, and how to give AI the context, examples and checks that turn generic text into usable work.', 'Your own prompt library and a brand-voice assistant.', ['ChatGPT', 'Claude', 'Gemini', 'Perplexity']),
@@ -1044,16 +1015,50 @@ AI_MODS = [
     ('AI system flow', 'Let work run without you: AI auto-replies on WhatsApp and Instagram, a lead system that follows up, and posting to every platform at once.', 'One working flow, from enquiry to follow-up.', ['n8n', 'Make', 'ManyChat', 'WhatsApp Business', 'Meta Business Suite']),
     ('AI marketing', 'Research, personas, content calendars, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading performance data with AI.', 'A 30-day AI marketing plan for your business.', ['Claude', 'ChatGPT', 'Advantage+', 'GA4']),
 ]
-AI_FAQ = [
-    ('Do I need coding experience to join the AI course?', 'No coding at all. If you can use WhatsApp and a browser, you can follow along. AI does the technical parts and we explain every step in plain language.'),
-    ('Which AI tools for marketing do you teach?', 'ChatGPT, Claude and Gemini, plus the AI video, design, website and automation tools around them. We teach the method first, because tools change every month.'),
-    ('Can you run AI training for our whole company in Malaysia?', 'Yes. We train teams and departments of any size, with examples built on your industry, products and data rules, so staff use AI on real work from day one.'),
-    (Z('What does the learning promise cover?', '学会保证包含什么？'), Z('It is for Masterclass students. Attend both classes and complete the practice tasks. If you still cannot do it yourself, we arrange a free retake of the next Masterclass intake or one-to-one coaching with a trainer, until you can. See our Terms for details.', '学会保证适用于大师班学员。两堂课都出席、完成练习，如果还是没办法自己做出来，我们会安排免费重上下一期大师班，或由导师一对一辅导，直到你学会为止。详情请看条款。')),
-    (Z('How do I join the AI course, and what does it cost?', '怎么报名 AI 课程？多少钱？'), Z('The AI course runs inside the TCM AI Academy. Learn online or offline. ' + acad_line(MY) + '. On Monthly, each paid month unlocks the next stage of courses. On Yearly and the Masterclass, every course is open.',
-       'AI 课程在 TCM AI 学院里上，可以选线上或线下。' + acad_line(MY, True) + '。月付每成功付款 1 个月解锁下一阶段课程，年付和大师班则开放全部课程。')),
-    (Z('Do you still teach marketing?', '还有教营销吗？'), Z('Yes, inside the AI Academy: how to use AI for Meta ads, content, SEO and AEO, WhatsApp marketing and customer follow-up. There is no separate marketing course any more.',
-       '有，在 AI 学院里教：怎样用 AI 做 Meta 广告、内容、SEO 与 AEO、WhatsApp 营销和顾客跟进。不再另外开营销课程。')),
-]
+def ai_course_faq(rg=None):
+    """The 10 questions on the AI Academy page (Malaysia and Singapore), chosen from what people search about AI
+    courses (Google Ads keyword data, Dec 2026: "ai course malaysia", "ai course online", "ai training malaysia",
+    "ai marketing", "ai course for beginners", "claude ai course", "ai 课程" ...). Answer first, 2-4 short sentences,
+    only true facts. Closed by default (accordion); every question is in the FAQPage JSON-LD."""
+    rg = rg or MY
+    A, M, c, sg = rg.acad, rg.mc, rg.cur, rg is not MY
+    where, where_zh = ('Singapore', '新加坡') if sg else ('Malaysia', '马来西亚')
+    sgd = (' All prices are in Singapore dollars.', '所有价格都以新加坡元计算。') if sg else ('', '')
+    return [
+        (Z(f'How much does an AI course in {where} cost at TCM?', f'{where_zh}的 AI 课程多少钱？'),
+         Z(f"Online, AI Academy Monthly is {c}{A['m']} a month and Yearly is {c}{A['ytotal']} a year, both with every system included. Offline, the Masterclass is {c}{M['price']} in one payment, or {c}{M['duo']} for two with the two-person pass. Yearly saves {c}{A['save']} against 12 monthly payments.{sgd[0]}",
+           f"线上：AI 学院月付每月 {c}{A['m']}，年付每年 {c}{A['ytotal']}，两者都包含全部系统。线下：大师班 {c}{M['price']} 一次付清，二人同行两人 {c}{M['duo']}。年付比 12 次月付省 {c}{A['save']}。{sgd[1]}")),
+        (Z('Do I need to know coding to learn AI?', '学 AI 需要会写程序吗？'),
+         Z('No. If you can use WhatsApp and a browser, you can follow the course. We start from zero and explain every step in plain words, so it suits complete beginners.',
+           '不需要。会用 WhatsApp 和浏览器就能跟上。我们从零开始，每一步都用简单的话讲解，完全零基础也可以学。')),
+        (Z('Online or offline AI course: which should I choose?', '线上还是线下 AI 课程，我该选哪个？'),
+         Z('Choose online to learn on your own time: Monthly to start small, or Yearly to open every course at once (the best value). Choose offline if you learn best face to face: the Masterclass has 2 classes with a trainer in the room, then 3 months online. Coming with someone? Take the two-person pass.',
+           '想用自己的时间学，选线上：月付轻松开始，年付一次开放全部课程，最划算。想面对面学，选线下：大师班有 2 堂和导师面对面的课，接着 3 个月线上学习。两个人一起来，就选二人同行。')),
+        (Z('How does the online AI course work?', '线上 AI 课程怎么上？'),
+         Z(f"You watch short video lessons on your own time and join a live class with Q&A every month. On Monthly, each paid month opens the next stage of courses, and from month {A['stages'] + 1} every video is open. On Yearly, every course is open from day one for 12 months. Access lasts while your subscription is active.",
+           f"用自己的时间看短视频课程，每月还有一堂可以提问的直播课。月付每付款 1 个月开放下一阶段，第 {A['stages'] + 1} 个月起全部视频开放。年付第一天就开放全部课程，为期 12 个月。订阅有效期间都可以使用。")),
+        (Z('What is the offline AI Masterclass?', '线下 AI 大师班是什么？'),
+         Z(f"Two in-person classes of {M['hours']} hours each within one month, with a trainer in the room. After that you get {M['months']} months online: every course, a monthly livestream for Masterclass students, and Scan Buddy, Chat Buddy and Client Buddy. A class opens at 20 students; we then confirm the venue and dates with your class on WhatsApp.",
+           f"1 个月内 2 堂线下课，每堂 {M['hours']} 小时，导师在现场教。之后有 {M['months']} 个月线上学习：全部课程、每月一场大师班学员专属直播，以及 Scan Buddy、Chat Buddy 和 Client Buddy。满 20 人开班，届时我们会通过 WhatsApp 和你这一班确认上课地点与日期。")),
+        (Z('Do you teach ChatGPT, Claude and Gemini?', '课程有教 ChatGPT、Claude 和 Gemini 吗？'),
+         Z('Yes. The first module compares ChatGPT, Claude and Gemini: what each is best at, free versus paid, and how to write prompts that give usable work. The other modules use them with AI video, graphics, website and automation tools. We teach the method first, because tools change every month.',
+           '有。第一个单元比较 ChatGPT、Claude 和 Gemini：各自擅长什么、免费版和付费版的分别，以及怎样写出真正能用的 prompt。其他单元再把它们和 AI 视频、设计、网站与自动化工具一起用。我们先教方法，因为工具每个月都在变。')),
+        (Z('Can I learn AI marketing in the course?', '可以学用 AI 做营销吗？'),
+         Z('Yes. The AI marketing module covers research, customer personas, content calendars, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading results with AI. You finish with a 30-day AI marketing plan for your own business.',
+           '可以。AI 营销单元教你做市场研究、顾客画像、内容日历、AI 广告活动（Advantage+、Smart+、Performance Max），以及用 AI 看懂成效数据。学完你会有一份自己生意的 30 天 AI 营销计划。')),
+        (Z('Can you run AI training for our company team?', '可以为我们公司的团队做 AI 培训吗？'),
+         Z('Yes. We train teams and departments, with examples built on your industry, products and data rules. WhatsApp us with your team size and goals, and we suggest a plan.',
+           '可以。我们为团队和部门做培训，例子根据你的行业、产品和资料规定来设计。WhatsApp 告诉我们团队人数和目标，我们会建议合适的安排。')),
+        (Z('What if I cannot learn it?', '学不会怎么办？'),
+         Z('The Masterclass comes with a learning promise. Attend both classes and do the practice tasks; if you still cannot do it, we arrange a free retake or one-to-one coaching until you can. See our Terms for the conditions.',
+           '大师班有学会保证。两堂课都出席、完成练习，如果还是不会，我们会安排免费重上或一对一辅导，直到你学会为止。条件请看条款。')),
+        (Z('Can I cancel or get a refund?', '可以取消或退款吗？'),
+         Z('Yes. Monthly and Yearly have no lock-in: cancel anytime, and you keep access until the end of the period you paid for. The Masterclass is one payment: a class opens at 20 students, and if no class opens within 90 days of your payment, you get a full refund.',
+           '可以。月付和年付没有绑约，随时可以取消，已付款的期间结束前仍可使用。大师班是一次付清：满 20 人开班，付款后 90 天内没开班，全额退款。')),
+    ]
+
+
+AI_FAQ = ai_course_faq(MY)
 ai_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Course', 'name': 'AI Classes: AI Video, Graphics, Captions, Websites & Automation',
      'description': 'Hands-on AI classes in Malaysia, no coding needed: ChatGPT, Claude and Gemini, AI video, AI graphics, AI websites and SEO, AI captions, AI automation and AI marketing.',
@@ -1259,8 +1264,6 @@ ai_body = f'''{ai_banner(MY, [("Home", "/"), ("AI Academy", "")], esc(Z('AI Cour
 {ai_who()}
 
 {ai_curriculum()}
-
-{ai_marketing()}
 
 {module_samples()}
 {ai_how()}
@@ -1821,7 +1824,7 @@ POST_CTA = {
             Z('Meta ads, content, SEO and AEO, WhatsApp marketing and customer follow-up: AI can help with all of it, and the AI Academy shows you how.',
               'Meta 广告、内容、SEO 与 AEO、WhatsApp 营销和顾客跟进：AI 都能帮你做，AI 学院教你怎么用。'),
             Z('AI Academy from RM' + str(ACAD['m']) + ' a month.', 'AI 学院每月 RM' + str(ACAD['m']) + ' 起。'),
-            [('/ai-classes#marketing', Z('See the AI Academy', '了解 AI 学院')),
+            [('/ai-classes#curriculum', Z('See the AI Academy', '了解 AI 学院')),
              ('/membership', Z('AI Academy plans and prices', 'AI 学院配套与价格'))]),
 }
 ARTICLE_CTA = {
@@ -2030,7 +2033,7 @@ def build_seo_files(pages):
 - Online, AI Academy Monthly: RM{ACAD['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {ACAD['stages']}); from month {ACAD['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
 - Online, AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
-- Offline, Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {MC['months']} months of Scan Buddy, Chat Buddy and Client Buddy. Course notes, prompt templates and checklists are kept for life; the online access and the systems end after the {MC['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
+- Offline, Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {MC['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {MC['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
 - Offline, two-person pass: RM{MC['duo']} for two Masterclass seats in one payment (save RM{MC['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
 - Chat Buddy uses the customer's own Twilio and Meta accounts; message fees are paid by the customer directly.
 - Scan Buddy: see the Scan Buddy section below.
@@ -2056,7 +2059,7 @@ Visitors in Singapore use the pages under {SITE}sg, where every price is in Sing
 - Online, AI Academy Monthly (Singapore): S${SG.acad['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {SG.acad['stages']}); from month {SG.acad['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
 - Online, AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
-- Offline, Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {SG.mc['months']} months of Scan Buddy, Chat Buddy and Client Buddy. Course notes, prompt templates and checklists are kept for life; the online access and the systems end after the {SG.mc['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
+- Offline, Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {SG.mc['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {SG.mc['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
 - Offline, two-person pass (Singapore): S${SG.mc['duo']} for two Masterclass seats in one payment (save S${SG.mc['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
 - Chat Buddy uses the customer's own Twilio and Meta accounts; message fees are paid by the customer directly.
 - Scan Buddy (Singapore): S${SGS['m']} a month; S${SGS['hf']} every 6 months (about S${SGS['hper']} a month, normally S${SGS['hfull']}, save S${SGS['hsave']}; comes with the members' WhatsApp Community and 2 free table QR stands); or S${SGS['yf']} a year (about S${SGS['yper']} a month, normally S${SGS['full']}, save S${SGS['save']}; comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training). Singapore has no shop video shoot or video promotion. Also included in the AI Academy (online, while subscribed) and the Masterclass (3 months). Cancel anytime.
@@ -2240,7 +2243,6 @@ ty_body = f'''    <section class="hero ty">
           <div class="ty-class" id="ty-class" hidden>
             <p class="ty-class-k">Your in-person class · <span lang="zh-Hans" class="nb">你的线下班</span></p>
             <p class="ty-class-n"><b id="ty-class-en"></b><span id="ty-class-zh" lang="zh-Hans"></span></p>
-            <div class="ty-class-bar" aria-hidden="true"><i id="ty-class-bar"></i></div>
             <dl class="ty-class-d" id="ty-class-d" hidden><dt>Date · <span lang="zh-Hans">日期</span></dt><dd id="ty-class-date"></dd><dt>Venue · <span lang="zh-Hans">地点</span></dt><dd id="ty-class-venue"></dd></dl>
             <a class="ty-class-wa" id="ty-class-wa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span><b id="ty-class-wa-en"></b><small id="ty-class-wa-zh" lang="zh-Hans"></small></span></a>
             <p class="ty-class-h" id="ty-class-h"></p>
@@ -2340,16 +2342,14 @@ ty_body = f'''    <section class="hero ty">
         show('active');
         setTimeout(function () {{ focusBtn($('ty-login')); }}, 400);
       }}
-      // Masterclass: the class the payment joined, how full it is, and the WhatsApp waiting group (the class group once
+      // Masterclass: the class the payment joined (no head count: the owner shows no sign-up numbers), and the WhatsApp waiting group (the class group once
       // the class is confirmed). Links are shown only when they are WhatsApp or Scan Buddy links.
       function cohort(k) {{
         var box = $('ty-class');
         if (!box || !k || !(k.seq > 0) || !(k.min > 0)) return;
         var ok = k.status === 'confirmed';
-        var full = k.count >= k.min;
-        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : full ? 'Class ' + k.seq + ': ' + k.count + ' joined, enough to start. We are confirming the dates.' : 'Class ' + k.seq + ': ' + k.count + '/' + k.min + ' joined. It starts once ' + k.min + ' have joined.';
-        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : full ? '第 ' + k.seq + ' 班：已报 ' + k.count + ' 人，已达开班人数，正在确认日期' : '第 ' + k.seq + ' 班：已报 ' + k.count + '/' + k.min + '，满 ' + k.min + ' 人开班';
-        $('ty-class-bar').style.width = Math.max(4, Math.min(100, Math.round(k.count / k.min * 100))) + '%';
+        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : 'Class ' + k.seq + ': it starts once it has ' + k.min + ' students. We confirm the dates with you on WhatsApp.';
+        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : '第 ' + k.seq + ' 班：满 ' + k.min + ' 人开班，我们会通过 WhatsApp 和你确认日期';
         if (ok && (k.class_date || k.venue)) {{ $('ty-class-date').textContent = k.class_date || ''; $('ty-class-venue').textContent = k.venue || ''; $('ty-class-d').hidden = false; }}
         var wa = ok ? k.group_url : k.waiting_url, a = $('ty-class-wa');
         if (typeof wa === 'string' && /^https:\\/\\/(chat\\.whatsapp\\.com|wa\\.me|(www\\.)?whatsapp\\.com)\\//.test(wa)) {{
