@@ -120,8 +120,7 @@ def webinar_body():
         msg=Z('Hi, I signed up for the free AI marketing sharing session.', '你好，我报名了免费 AI 营销分享会。'),
         sess=Z('Session', '场次'), nm=Z('Name', '名字'),
         cls_k=Z('Want to go further?', '想学得更深入？'), cls_t=Z('In-person AI class', '线下 AI 实战班'),
-        cls_n=Z('Next class: {x}/{min} joined. It starts once {min} have joined.', '下一班已报 {x}/{min}，满 {min} 人开班。'), cls_a=Z('See the Masterclass', '了解大师班'),
-        cls_f=Z('Next class: {x} joined, enough to start. Dates are being confirmed; you can still join.', '下一班已报 {x} 人，已达开班人数，正在确认日期，现在仍可报名。'),
+        cls_a=Z('See the Masterclass', '了解大师班'),
     ).items()}
     learn = ''.join(f'<div class="wb-card" data-rv><div class="wb-card-img"><img src="{WB_LEARN_IMG[k][0]}" alt="{esc(WB_LEARN_IMG[k][1])}" width="{WB_LEARN_IMG[k][2]}" height="{WB_LEARN_IMG[k][3]}" loading="lazy"></div><div class="wb-card-body"><i>{_wb_ic(k)}</i><h3>{esc(t)}</h3><p>{esc(d)}</p></div></div>' for k, t, d in WB_LEARN)
     def _pt(a, hl, b):
@@ -165,8 +164,8 @@ def webinar_body():
               <li><b>3</b><div><strong>{L['s3']}</strong><a class="btn btn-ghost btn-sm wb-conf" href="#" target="_blank" rel="noopener">{L['conf']}</a></div></li>
             </ol>
           </div>
-          <a class="wb-class" href="/ai-classes#ways" data-cohort="my" data-l-cohort="{L['cls_n']}" data-l-cohort-full="{L['cls_f']}" hidden>
-            <span class="wb-class-k">{L['cls_k']}</span><b>{L['cls_t']}</b><span class="wb-class-n" data-cohort-out></span><span class="wb-class-a">{L['cls_a']} {ARROW}</span>
+          <a class="wb-class" href="/ai-classes#ways">
+            <span class="wb-class-k">{L['cls_k']}</span><b>{L['cls_t']}</b><span class="wb-class-a">{L['cls_a']} {ARROW}</span>
           </a>'''
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in WB_FAQ)
     return f'''    <section class="wb-hero">
