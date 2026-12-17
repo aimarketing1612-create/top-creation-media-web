@@ -14,7 +14,14 @@
   var API = (LOCAL ? 'http://' + location.hostname + ':8787' : (D.api || '')).replace(/\/+$/, '');
 
   // Upcoming sessions in Malaysia time (UTC+8), whatever the visitor's own time zone.
+  // The worker's own list (/public/funnel.json webinar.sessions, in ms) wins when it has one: it knows the one-off
+  // sessions and the first-session date. Without it the page works the sessions out from weekday + time as before.
+  var liveList = null;
   function sessions() {
+    if (liveList && liveList.length) {
+      var ok = liveList.filter(function (t) { return t - Date.now() >= 2 * 3600e3; }).slice(0, show);
+      if (ok.length) return ok;
+    }
     var out = [], now = Date.now(), MY = 8 * 3600e3;
     var my = new Date(now + MY); // "wall clock" in Malaysia, read with UTC getters
     for (var i = 0; out.length < show && i < 70; i++) {
@@ -51,6 +58,7 @@
         var w = d && d.webinar;
         if (w && /^\d\d:\d\d$/.test(w.time) && w.weekday >= 0 && w.weekday <= 6) {
           wd = +w.weekday; hm = w.time.split(':'); mins = +w.minutes || mins; show = +w.show || show;
+          if (Array.isArray(w.sessions)) liveList = w.sessions.map(Number).filter(function (t) { return isFinite(t) && t > 0; });
           if (!done || done.hidden) draw(sessions());
         }
         return d;
