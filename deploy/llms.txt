@@ -110,6 +110,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas](https://www.topcreationmedia.com/scan-buddy/spa): Google review QR code for spas and massage shops in Malaysia: guests scan at reception after the session, review in 4 languages, join a stamp card. RM99/month.
 - [Google Review QR Code for Retail Shops](https://www.topcreationmedia.com/scan-buddy/retail): Google review QR code for retail shops in Malaysia: shoppers scan at the cashier or on the bag, review your shop and join a digital stamp card. RM99/month.
 - [AI & Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia: Google reviews, Claude AI, Meta Ads, marketing costs, ChatGPT vs Gemini, AEO and GEO.
+- [Google Business Profile Malaysia: Setup Guide (2026)](https://www.topcreationmedia.com/insights/google-business-profile-malaysia): Google Business Profile for Malaysian and Singapore shops: what it is, free setup in 7 steps, how to get verified, and the mistakes that get a profile suspended.
+- [Canva AI for Business: What It Does & How to Use It](https://www.topcreationmedia.com/insights/canva-ai-for-business): Canva AI explained for business owners in Malaysia and Singapore: what its AI tools do, 5 marketing uses, a prompt to copy, and what to check before you post.
 - [What is NotebookLM? How to Use It for Business](https://www.topcreationmedia.com/insights/what-is-notebooklm): NotebookLM explained for business owners: what it does, how it differs from ChatGPT and Gemini, 5 marketing uses, how to start and whether it is free.
 - [What is Perplexity AI? Free vs Pro & How to Use It](https://www.topcreationmedia.com/insights/what-is-perplexity-ai): Perplexity AI explained for business owners: how it differs from ChatGPT, free vs Pro, 5 marketing research tasks to try, and how to get your business cited.
 - [AI Course Singapore: How to Choose One (2026 Guide)](https://www.topcreationmedia.com/insights/ai-course-singapore): Choosing an AI course in Singapore? A plain checklist: who it is for, hands-on practice, tools taught, class format, support, price and funding checks.
@@ -143,6 +145,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas (中文)](https://www.topcreationmedia.com/zh/scan-buddy/spa)
 - [Google Review QR Code for Retail Shops (中文)](https://www.topcreationmedia.com/zh/scan-buddy/retail)
 - [AI & Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [Google Business Profile Malaysia: Setup Guide (2026) (中文)](https://www.topcreationmedia.com/zh/insights/google-business-profile-malaysia)
+- [Canva AI for Business: What It Does & How to Use It (中文)](https://www.topcreationmedia.com/zh/insights/canva-ai-for-business)
 - [What is NotebookLM? How to Use It for Business (中文)](https://www.topcreationmedia.com/zh/insights/what-is-notebooklm)
 - [What is Perplexity AI? Free vs Pro & How to Use It (中文)](https://www.topcreationmedia.com/zh/insights/what-is-perplexity-ai)
 - [AI Course Singapore: How to Choose One (2026 Guide) (中文)](https://www.topcreationmedia.com/zh/insights/ai-course-singapore)
