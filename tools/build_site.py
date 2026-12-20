@@ -192,6 +192,8 @@ def region_switch(slug):
 def foot(slug='', rg=None):
     sg = rg is not None and rg.key == 'sg'
     f = FOOT_SG if sg else FOOT
+    if sg and slug in ('sg/ai-classes',):  # no Malaysia switch or geo banner on this page
+        return f.replace('<!--region-->', '', 1)
     return f.replace('<!--region-->', region_switch(slug), 1)
 
 
