@@ -74,8 +74,13 @@ FOOT_SG = f'''<footer class="foot">
   <a class="wa-float" href="{wa(SG_HI)}" onclick="{CONV}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="{WA_PATH}"/></svg></a>'''
 
 
+NO_SWITCH = {'sg/ai-classes'}  # Singapore pages that must not offer the Malaysia edition (ads land here)
+
+
 def edition_bar(slug, cls='rise'):
     """The line at the top of every Singapore page: which edition this is, and the way to the Malaysian one."""
+    if slug in NO_SWITCH:
+        return f'<p class="edbar {cls}">{FLAGS["sg"]}<b>Singapore edition</b><span>Prices in S$</span></p>'
     return (f'<p class="edbar {cls}">{FLAGS["sg"]}<b>Singapore edition</b><span>Prices in S$</span>'
             f'<a href="{other_edition(slug)}">{FLAGS["my"]}Malaysia edition</a></p>')
 
