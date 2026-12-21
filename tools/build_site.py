@@ -1060,6 +1060,9 @@ def ai_course_faq(rg=None):
         (Z('Can I cancel or get a refund?', '可以取消或退款吗？'),
          Z('Yes. Monthly and Yearly have no lock-in: cancel anytime, and you keep access until the end of the period you paid for. The Masterclass is one payment: a class opens at 20 students, and if no class opens within 90 days of your payment, you get a full refund.',
            '可以。月付和年付没有绑约，随时可以取消，已付款的期间结束前仍可使用。大师班是一次付清：满 20 人开班，付款后 90 天内没开班，全额退款。')),
+        (Z(f'Is there an AI class for beginners in {where}?', f'{where_zh}有适合零基础的 AI 课程吗？'),
+         Z(f'Yes. Our AI Academy is an AI class built for complete beginners in {where}, online or offline. You learn ChatGPT, Claude and Gemini first, then AI video, graphics, websites and automation, using your own business as the practice example. No coding is needed.',
+           f'有。TCM AI 学院就是为{where_zh}零基础学员设计的 AI 课程，可以线上学，也可以线下学。先学 ChatGPT、Claude 和 Gemini，再学 AI 视频、设计、网站和自动化，并用你自己的生意来练习。不需要会写程序。')),
     ]
 
 
@@ -2097,9 +2100,9 @@ PAGES = [
     ('marketing-services.html', 'marketing-services', 'SEO, Social Media & Ads Agency Malaysia | Top Creation Media',
      'SEO and social media agency in Malaysia and Singapore: Facebook, Instagram, TikTok Live, Google SEO & Ads, Xiaohongshu, video, livestream and KOL, done for you.',
      'services', dfy_ld, dfy_body, ()),
-    ('ai-classes.html', 'ai-classes', Z('AI Course Malaysia | AI Training, No Coding Needed | TCM', '马来西亚 AI 课程 | 零基础 AI 培训，不用写程序 | TCM'),
-     Z('AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM' + str(ACAD['m']) + '/month. Learn-it guarantee.',
-       '马来西亚 AI 课程，零基础、不用写程序：ChatGPT、Claude、Gemini、AI 视频、设计、网站与自动化。每月 RM' + str(ACAD['m']) + ' 起，保证教到你会。'),
+    ('ai-classes.html', 'ai-classes', Z('AI Class & AI Course Malaysia | No Coding Needed | TCM', '马来西亚 AI 课程与 AI Class | 零基础 AI 培训，不用写程序 | TCM'),
+     Z('AI class and AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM' + str(ACAD['m']) + '/month. Learn-it guarantee.',
+       '马来西亚 AI 课程（AI class），零基础、不用写程序：ChatGPT、Claude、Gemini、AI 视频、设计、网站与自动化。每月 RM' + str(ACAD['m']) + ' 起，保证教到你会。'),
      'ai', ai_ld, ai_body, ()),
     ('portfolio.html', 'portfolio', Z('Portfolio | Video, Ads & KOL Work in Malaysia | TCM', '作品集 | 马来西亚与新加坡的视频、广告与 KOL 案例 | TCM'),
      'See Top Creation Media work: short-form videos, ad results dashboards and brand projects for clients across Malaysia and Singapore.',
