@@ -162,7 +162,7 @@ def nav(cur, slug='', rg=None):
 # ---------------------------------------------------------------- editions (Malaysia RM / Singapore S$)
 # A Singapore page and its Malaysian twin point at each other (region switch, hreflang, geo banner).
 # Pages without a twin lead to the other edition's front page.
-SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy'}
+SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy', 'terms': 'sg/terms'}
 MY_TWIN = {v: k for k, v in SG_TWIN.items()}
 FLAGS = {
     'sg': '<svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>',
@@ -259,7 +259,7 @@ def og_key(slug):
     if slug.endswith('scan-buddy/reseller'):   # the unlisted reseller pages share the Scan Buddy card
         return 'sg-scan-buddy' if is_sg(slug) else 'scan-buddy'
     if is_sg(slug):   # Singapore cards carry S$ prices
-        return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy'}[slug]
+        return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy', 'sg/terms': 'sg'}[slug]
     if slug.endswith('scan-buddy') or slug.startswith(('scan-buddy/', 'tools/')):   # industry pages and the free QR tool
         return 'scan-buddy'
     if slug == 'membership':
@@ -2446,3 +2446,7 @@ if __name__ == '__main__':
     mark_sb_pay()
     sb_flag_h1()
     polish_pages()
+    # Singapore price guard (tools/sg_guard.py): browser guard on every Malaysian price page, the geo redirects in
+    # vercel.json, and the coverage and Singapore-clean checks. Last, so it sees every page as it is deployed.
+    import sg_guard
+    sg_guard.apply(OUT, ROOT, pay_my=[u for u in PAY.values() if u])

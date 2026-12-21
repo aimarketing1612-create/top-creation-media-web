@@ -122,15 +122,32 @@ TERMS = [
 ]
 
 
-def terms_body():
-    toc = ''.join(f'<li><a href="#{k}">{esc(t)}</a></li>' for k, t, _ in TERMS)
+# The Singapore terms (/sg/terms): the same terms with the Singapore prices only (S$), so a visitor in Singapore
+# never sees the ringgit prices. The Malaysian /terms keeps both price lists.
+TERMS_SG = [s for s in TERMS if s[0] not in ('prices', 'singapore')]
+TERMS_SG.insert(1, ('prices', Z('Products and prices', '产品与价格'), [
+    Z('These prices are for customers in Singapore and are paid in Singapore dollars (SGD).',
+      '以下价格适用于新加坡的客户，并以新加坡元（SGD）付款。')] + _terms_acad(SG) + [
+    Z('The Scan Buddy access that comes with the AI Academy and the Masterclass is the Scan Buddy subscription itself. The bonuses of the Scan Buddy 6-month and yearly plans (table QR stands, shop video shoot and promotion) belong to shops that buy those Scan Buddy plans.',
+      'AI 学院和大师班所包含的 Scan Buddy，是 Scan Buddy 订阅本身。Scan Buddy 半年和年付配套的福利（桌面二维码立牌、店铺视频拍摄与推广）只属于购买这些 Scan Buddy 配套的商家。'),
+    Z(f'Scan Buddy: S${SG.sb["m"]} a month, S${SG.sb["hf"]} every 6 months, or S${SG.sb["yf"]} a year.', f'Scan Buddy：每月 S${SG.sb["m"]}，每 6 个月 S${SG.sb["hf"]}，或每年 S${SG.sb["yf"]}。'),
+    Z('Scan Buddy price changes: existing subscribers keep the price they subscribed at for as long as their subscription stays active. New subscribers pay the current price. If a subscription is cancelled and later restarted, the current price at the time of re-subscribing applies.',
+      'Scan Buddy 价格调整：现有订阅者只要订阅不中断，就一直保持订阅时的价格。新订阅者按当时的价格付款。如果取消订阅后再重新订阅，以重新订阅时的价格为准。'),
+    Z('Marketing services (social media, ads, video and others) follow the quotation or invoice we send you.',
+      '营销服务（社交媒体、广告、视频等）以我们发出的报价单或发票为准。'),
+]))
+
+
+def terms_body(sections=None, home='/'):
+    sections = TERMS if sections is None else sections
+    toc = ''.join(f'<li><a href="#{k}">{esc(t)}</a></li>' for k, t, _ in sections)
     secs = []
-    for i, (k, t, paras) in enumerate(TERMS, 1):
+    for i, (k, t, paras) in enumerate(sections, 1):
         ps = ''.join(f'<li>{esc(p)}</li>' for p in paras)
         secs.append(f'<section class="terms-sec" id="{k}"><h2><span>{i:02d}</span>{esc(t)}</h2><ul>{ps}</ul></section>')
     return f'''    <section class="hero terms-hero">
       <div class="wrap">
-        <div class="crumbs rise"><a href="/">{esc(Z('Home', '首页'))}</a> / {esc(Z('Terms', '条款'))}</div>
+        <div class="crumbs rise"><a href="{home}">{esc(Z('Home', '首页'))}</a> / {esc(Z('Terms', '条款'))}</div>
         <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('Terms &', '条款与'))} <span class="accent">{esc(Z('payment policy', '付款政策'))}</span></h1>
         <p class="lede rise" style="animation-delay:.15s">{esc(Z('What you pay, how to cancel anytime, and our Masterclass learning promise.', '你付什么、怎么随时取消，以及大师班的学会保证。'))}</p>
         <div class="terms-key rise" style="animation-delay:.25s">

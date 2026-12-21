@@ -356,11 +356,9 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     for (const bad of ['/membership', '/ai-classes', '/scan-buddy', '/ai-tools', '/ai-video'].flatMap(h => [h, '/zh' + h]))
       check(!hrefs.some(h => h.split('#')[0] === bad && !/\/sg\//.test(h)) || bad === pre + MYOF(p0), `${p} links to the Malaysian page ${bad}`);
     check(!hrefs.some(h => myLinks.includes(h)), `${p} reuses a Malaysian (MYR) payment link`);
-    // region switch: this edition is marked, the other one leads to the twin page
-    const here = await page.getAttribute('.region a[aria-current]', 'data-edition');
-    const there = await page.getAttribute('.region a[data-edition=my]', 'href');
-    check(here === 'sg' && there === pre + MYOF(p0) || (there === '/zh/' && pre + MYOF(p0) === '/zh/'), `${p} region switch: current=${here}, Malaysia -> ${there}`);
-    check(await page.locator('.edbar a[href="' + there + '"]').count() === 1, `${p} has no edition line at the top`);
+    // Singapore pages never lead to the Malaysia edition (no region switch, no link in the edition line): S$ only
+    check(await page.locator('.region').count() === 0, `${p} still has the region switch`);
+    check(await page.locator('.edbar').count() === 1 && await page.locator('.edbar a').count() === 0, `${p} edition line missing or links to Malaysia`);
   }
   function MYOF(p0) { return p0 === '/sg' ? '/' : p0.slice(3); }
   // hreflang is reciprocal: every page a cluster names carries the same cluster
@@ -391,14 +389,15 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       else check(/^https:\/\/wa\.me\/60127816121\?text=/.test(h) && decodeURIComponent(h).includes('S$'), `${p} plan ${k} has no payment link and no WhatsApp fallback (${h})`);
     });
   }
-  // geo banner: offered once, never a redirect, and a dismissal is remembered
+  // geo banner on a Malaysian page without prices: offered once, never a redirect, and a dismissal is remembered.
+  // (Malaysian price pages send a visitor in Singapore to the Singapore page instead: tools/test_sg_guard.js)
   GEO = 'SG';
   const gctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const g = await gctx.newPage();
-  await g.goto(BASE + '/membership');
+  await g.goto(BASE + '/marketing-services');
   await g.locator('.geo').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
-  check(new URL(g.url()).pathname === '/membership', 'geo: a Singapore visitor was redirected');
-  check(await g.locator('.geo a').getAttribute('href').catch(() => '') === '/sg/membership', 'geo: no banner to /sg/membership for a Singapore visitor');
+  check(new URL(g.url()).pathname === '/marketing-services', 'geo: a Singapore visitor was redirected from a page without prices');
+  check(await g.locator('.geo a').getAttribute('href').catch(() => '') === '/sg', 'geo: no banner to /sg for a Singapore visitor');
   await g.locator('.geo-x').click().catch(() => {});
   await g.reload();
   await g.waitForTimeout(600);
@@ -411,65 +410,24 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const gctx2 = await browser.newContext({ ...devices['iPhone 13'] });
   const g2 = await gctx2.newPage();
   await g2.goto(BASE + '/sg/scan-buddy');
-  await g2.locator('.geo').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
-  check(await g2.locator('.geo a').getAttribute('href').catch(() => '') === '/scan-buddy', 'geo: no banner to /scan-buddy for a Malaysian visitor on /sg/scan-buddy');
+  await g2.waitForTimeout(800);
+  check(await g2.locator('.geo').count() === 0, 'geo: a Malaysian visitor on /sg/scan-buddy is offered the Malaysia edition (Singapore pages never link to it)');
   check(await g2.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'geo: banner causes sideways scroll on a phone');
   await gctx2.close();
-  // Scan Buddy for a visitor in Singapore: the Malaysian pages (EN, /zh, /ms) always swap in S$ prices and S$ payment
-  // links, with no way back to ringgit (a "Show Malaysia prices" flag left by the old version changes nothing), and
-  // the Singapore copy is English or Chinese, never Malay (the /ms page swaps in the English one, lang="en").
+  // Scan Buddy for a visitor in Singapore: the Malaysian pages (EN, /zh, /ms) are replaced by the Singapore page
+  // (S$ only, English or Chinese, never Malay), keeping the query (a reseller code or an ad tag).
   GEO = 'SG';
-  for (const [p, lang] of [['/scan-buddy', 'en'], ['/zh/scan-buddy', 'zh'], ['/ms/scan-buddy', 'en']]) {
-    for (const stale of [false, true]) {
-      const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
-      if (stale) await c.addInitScript(() => { try { localStorage.setItem('tcm-sb-my', '1'); } catch (e) {} });
-      const sp = await c.newPage();
-      await sp.goto(BASE + p + (p === '/ms/scan-buddy' ? '?rs=R7K2QH' : ''));
-      const tag = `${p} (SG${stale ? ', old tcm-sb-my flag' : ''})`;
-      const ok = await sp.locator('#sb-plans-in.sbp-in-sg').waitFor({ state: 'attached', timeout: 5000 }).then(() => true, () => false);
-      check(ok, `${tag}: the S$ plans were not swapped in`);
-      if (!ok) { await c.close(); continue; }
-      const st = await sp.evaluate(() => ({
-        cur: document.documentElement.getAttribute('data-sb-cur'),
-        pay: [...document.querySelectorAll('a[data-sb-pay]')].map(a => [a.href, a.getAttribute('data-cur')]),
-        note: (document.querySelector('.sbp-sg') || {}).textContent || '',
-        go: [...document.querySelectorAll('.sbp-sg a')].map(a => a.getAttribute('href')),
-        btns: document.querySelectorAll('.sbp-sg button, [data-sb-my]').length,
-        lang: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => { const e = document.getElementById(id); return e ? (e.closest('[lang]') || document.documentElement).lang : ''; }),
-        swapped: ['sb-cta', 'sb-launch', 'sb-plans-in'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
-        sgText: ['sb-plans-in', 'sb-price-card', 'offers'].map(id => (document.getElementById(id) || {}).textContent || '').join(' '),
-        yb: document.querySelectorAll('#sb-plans-in .plan-y .ybonus-list li').length,
-        rs: (document.querySelector('#plans .rs-note') || {}).textContent || '',
-        geo: document.querySelectorAll('.geo').length,
-        bm: document.querySelectorAll('.sbx-langs a[hreflang="ms"]:not([aria-current])').length,
-        flag: localStorage.getItem('tcm-sb-my'),
-        offers: (document.getElementById('offers') || {}).innerText || '',
-        cards: document.querySelectorAll('#offers .sbo-grid-1 > .sbo-card').length,
-        rslLinks: document.querySelectorAll('a[href*="/reseller"]').length,
-      }));
-      check(st.cur === 'sgd', `${tag}: page not marked as S$`);
-      check(st.pay.length >= 3 && st.pay.every(([h, cu]) => cu === 'SGD' && h.startsWith('https://buy.stripe.com/')), `${tag}: a Scan Buddy payment link is not an S$ Stripe link (${st.pay.map(x => x[1])})`);
-      check(!/RM\s?\d/.test(st.swapped), `${tag}: the swapped hero or plans still show RM`);
-      const sgPage = lang === 'zh' ? '/zh/sg/scan-buddy' : '/sg/scan-buddy';
-      check(st.go.length === 1 && st.go[0] === sgPage, `${tag}: the Singapore note does not offer exactly one link, to ${sgPage} (${st.go})`);
-      check(st.btns === 0 && !/Malaysia prices|马来西亚价格|harga Malaysia/i.test(st.note), `${tag}: the Singapore note still offers Malaysia prices`);
-      check(st.geo === 0, `${tag}: the geo banner is shown on top of the swapped prices`);
-      check(st.flag === null, `${tag}: the old tcm-sb-my flag was not cleared`);
-      check(st.bm === 0, `${tag}: the language row still offers the Malay page to a visitor in Singapore`);
-      check(st.cards === 1 && !/reseller|代理|penjual semula|refer|推荐商家/i.test(st.offers), `${tag}: the Offers still show the reseller programme or the referral (${st.cards} boxes)`);
-      check(st.rslLinks === 0, `${tag}: a link to the reseller programme is still shown (${st.rslLinks})`);
-      const shoot = st.sgText.match(/.{0,40}(video shoot|shop video|video promotion|by arrangement|店铺视频|推广视频|拍摄|另行安排|penggambaran|promosi video).{0,20}/i);
-      check(!shoot && st.yb === 3, `${tag}: the S$ plans, price card or Offers still offer the shop video shoot (${st.yb} bonuses): "${shoot && shoot[0].replace(/\s+/g, ' ')}"`);
-      if (lang === 'zh') check(st.note.includes('你在新加坡') && st.lang.every(l => /^zh/.test(l)), `${tag}: the Singapore note or prices are not in Chinese`);
-      else check(st.note.includes('You are in Singapore') && st.lang.every(l => l === 'en'), `${tag}: the Singapore note or prices are not in English (lang ${st.lang})`);
-      check(!/Anda di Singapura|Harga Singapura|Bulanan|Tahunan|sebulan|Buka halaman|Tunjuk harga/.test(st.note + st.swapped), `${tag}: Malay text in the Singapore note or prices`);
-      if (p === '/ms/scan-buddy') {
-        check(st.pay.every(([h]) => h.endsWith('client_reference_id=rs_R7K2QH')), `${tag}: the S$ links lost the reseller reference (${st.pay.map(x => x[0])})`);
-        check(st.rs.startsWith('Referred by reseller R7K2QH'), `${tag}: the reseller note is not in English (${st.rs})`);
-        check(await sp.evaluate(() => document.documentElement.lang) === 'ms' && new URL(sp.url()).pathname === '/ms/scan-buddy', `${tag}: the Malay page was redirected or lost its language`);
-      }
-      await c.close();
-    }
+  for (const [p, to] of [['/scan-buddy', '/sg/scan-buddy'], ['/zh/scan-buddy', '/zh/sg/scan-buddy'], ['/ms/scan-buddy', '/sg/scan-buddy']]) {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const sp = await c.newPage();
+    await sp.goto(BASE + p + '?rs=R7K2QH').catch(() => {});
+    for (let i = 0; i < 50 && new URL(sp.url()).pathname !== to; i++) await sp.waitForTimeout(100);
+    const u = new URL(sp.url());
+    check(u.pathname === to && u.search === '?rs=R7K2QH', `${p} (SG): ended on ${u.pathname}${u.search}, not ${to}?rs=R7K2QH`);
+    await sp.waitForLoadState('load').catch(() => {});
+    const text = await sp.evaluate(() => document.documentElement.outerHTML).catch(() => '');
+    check(!/RM\s?\d|MYR/.test(text), `${p} (SG): ringgit on the page the visitor ends on`);
+    await c.close();
   }
   {   // JavaScript off: the static page, in ringgit, even for a visitor in Singapore
     const c = await browser.newContext({ javaScriptEnabled: false });
