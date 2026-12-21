@@ -766,6 +766,42 @@
       "permanent": false
     },
     {
+      "source": "/marketing-services",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/marketing-services",
+      "permanent": false
+    },
+    {
+      "source": "/marketing-services/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/marketing-services",
+      "permanent": false
+    },
+    {
+      "source": "/marketing-services.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/marketing-services",
+      "permanent": false
+    },
+    {
       "source": "/membership",
       "has": [
         {
@@ -1855,6 +1891,42 @@
         }
       ],
       "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/marketing-services",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/marketing-services",
+      "permanent": false
+    },
+    {
+      "source": "/zh/marketing-services/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/marketing-services",
+      "permanent": false
+    },
+    {
+      "source": "/zh/marketing-services.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/marketing-services",
       "permanent": false
     },
     {

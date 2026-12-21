@@ -28,6 +28,7 @@ GUARD_EN = {
     '': 'sg',
     'ai-tools': 'sg',
     'ai-classes': 'sg/ai-classes',
+    'marketing-services': 'sg/marketing-services',   # done-for-you packages in RM (tools/blocks_dfy.py)
     'membership': 'sg/membership',
     'scan-buddy': 'sg/scan-buddy',
     'scan-buddy/restaurant': 'sg/scan-buddy',

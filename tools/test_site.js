@@ -394,9 +394,9 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   GEO = 'SG';
   const gctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const g = await gctx.newPage();
-  await g.goto(BASE + '/marketing-services');
+  await g.goto(BASE + '/portfolio');   // /marketing-services shows RM prices since the done-for-you packages: it is guarded now
   await g.locator('.geo').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
-  check(new URL(g.url()).pathname === '/marketing-services', 'geo: a Singapore visitor was redirected from a page without prices');
+  check(new URL(g.url()).pathname === '/portfolio', 'geo: a Singapore visitor was redirected from a page without prices');
   check(await g.locator('.geo a').getAttribute('href').catch(() => '') === '/sg', 'geo: no banner to /sg for a Singapore visitor');
   await g.locator('.geo-x').click().catch(() => {});
   await g.reload();
@@ -517,7 +517,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const OLD_SG_YEARLY = '28E3cwg5O3Dkao36V2abK0f';   // the withdrawn S$1,188 link
   const isWa = (h, amount) => /^https:\/\/wa\.me\/60127816121\?text=/.test(h) && decodeURIComponent(h).includes(amount);
   const OLD_NAME = /TCM Membership|the Membership|Course \+ Live|Live Class|TCM 会员|课程＋直播|线下实战班|Keahlian TCM|Kelas Live/;
-  const OLD_PRICE = /RM\s?350(?![\d,])|RM\s?2,288|RM\s?4,200|S\$\s?150(?![\d,])|S\$\s?1,500|S\$\s?800(?![\d,])|S\$\s?100(?![\d,])/;   // S$988 left this list: it is now the Singapore 二人同行 (two-person pass) price
+  const OLD_PRICE = /RM\s?350(?![\d,])|RM\s?2,288|RM\s?4,200|S\$\s?150(?![\d,])|S\$\s?100(?![\d,])/;   // S$988 left this list: it is now the Singapore 二人同行 (two-person pass) price. S$800 and S$1,500 left it too: they are now the Singapore done-for-you prices (Meta / Instagram ads, SEO + Google Ads)
   const NEVER = /full course library|unlimited|完整课程库|无限/i;   // the monthly plan unlocks in stages: nothing may promise everything
   // The one allowed use: the Masterclass's own months (owner's wording), never the monthly plan.
   const MC_UNLIMITED = /所有录影、\s*直播、\s*更新\s*无限看/g;
@@ -851,6 +851,75 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       await fp.close();
     }
     await fctx.close();
+  }
+
+  // Done-for-you (代运营) pricing: /marketing-services in RM and /sg/marketing-services in S$ (tools/blocks_dfy.py).
+  // Prices, minimum terms, no other edition's currency, the short nav label, hreflang, JSON-LD currency, FAQ, phone layout.
+  {
+    GEO = '';
+    const DFY = { my: { cur: 'RM', iso: 'MYR', price: ['2,500', '1,500', '8,000', '2,500'], place: /Malaysia|马来西亚/ },
+                  sg: { cur: 'S$', iso: 'SGD', price: ['800', '600', '5,000', '1,500'], place: /Singapore|新加坡/ } };
+    for (const [w, h] of [[390, 844], [1280, 900]]) {
+      const dctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
+      for (const [p, rg] of [['/marketing-services', 'my'], ['/zh/marketing-services', 'my'], ['/sg/marketing-services', 'sg'], ['/zh/sg/marketing-services', 'sg']]) {
+        const d = DFY[rg], zh = p.startsWith('/zh'), tag = `${p} [${w}px]`;
+        const dp = await dctx.newPage();
+        const errs = [];
+        dp.on('pageerror', e => errs.push(e.message));
+        const res = await dp.goto(BASE + p, { waitUntil: 'load' });
+        await dp.waitForFunction(() => !document.documentElement.hasAttribute('data-geo-hold'), null, { timeout: 4000 }).catch(() => {});
+        check(res.status() === 200 && new URL(dp.url()).pathname === p, `${tag} status ${res.status()} at ${dp.url()}`);
+        check(errs.length === 0, `${tag} JS errors: ${errs.join(' | ')}`);
+        check(await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${tag} sideways scroll`);
+        check(await dp.locator('h1').count() === 1, `${tag} needs exactly one h1`);
+        const cards = await dp.$$eval('.dfy-card', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-price').innerText.replace(/\s+/g, ''), term: c.querySelector('.dfy-term').innerText.trim(), ticks: c.querySelectorAll('.ticks li').length,
+          wa: decodeURIComponent(c.querySelector('a.dfy-btn').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
+        check(cards.map(c => c.key).join() === 'meta,gads,web,seo', `${tag} packages are "${cards.map(c => c.key).join()}"`);
+        cards.forEach((c, i) => {
+          check(c.price.startsWith(d.cur + d.price[i]), `${tag} ${c.key} price is "${c.price}", expected ${d.cur}${d.price[i]}`);
+          check(/^https:\/\/wa\.me\/60127816121\?text=/.test(c.wa) && c.wa.includes(d.cur + d.price[i]) && d.place.test(c.wa) && !/video call|视频通话|视讯/i.test(c.wa), `${tag} ${c.key} WhatsApp text does not name the price and the edition (${c.wa})`);
+          check(c.ticks >= 3, `${tag} ${c.key} lists only ${c.ticks} included lines`);
+        });
+        check(/3/.test(cards[0].term) && /3/.test(cards[1].term) && /6/.test(cards[3].term), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
+        // phone: the four cards stack in one column; desktop: two groups side by side, rows aligned
+        if (w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} cards do not stack in one column`);
+        else check(cards[0].y === cards[2].y && cards[1].y === cards[3].y && cards[2].x > cards[0].x + cards[0].w, `${tag} the two groups are not side by side with aligned rows`);
+        const text = await dp.evaluate(() => document.body.innerText), html = await dp.content();
+        if (rg === 'sg') check(!/RM\s?\d|MYR/.test(html), `${tag} Singapore page contains ringgit`);
+        else check(!/S\$\s?\d|SGD/.test(html), `${tag} Malaysian page contains Singapore dollars`);
+        check(!/HRDC|HRD Corp/i.test(html), `${tag} mentions HRDC`);
+        check(/directly to Meta|直接付给 Meta/.test(text), `${tag} does not say who pays the ad spend`);
+        const ld = (await dp.$$eval('script[type="application/ld+json"]', ss => ss.map(x => x.textContent))).join('');
+        check(/"Service"/.test(ld) && /"FAQPage"/.test(ld) && (ld.match(new RegExp('"priceCurrency": ?"' + d.iso + '"', 'g')) || []).length === 4 && !ld.includes(rg === 'sg' ? 'MYR' : 'SGD'), `${tag} JSON-LD is not a Service with four ${d.iso} offers and a FAQ`);
+        const alts = (await dp.$$eval('link[rel=alternate]', ls => ls.map(l => l.hreflang + ' ' + new URL(l.href).pathname))).sort().join();
+        check(alts === 'en /marketing-services,en-SG /sg/marketing-services,x-default /marketing-services,zh-Hans /zh/marketing-services,zh-SG /zh/sg/marketing-services', `${tag} hreflang is "${alts}"`);
+        if (rg === 'sg') check((await dp.$$eval('a[href]', as => as.map(a => a.getAttribute('href')))).every(hf => !/^\/(zh\/)?marketing-services/.test(hf)), `${tag} links to the Malaysian price page`);
+        // nav: the short label sits in the Services menu (Malaysia); nothing in the header runs off the screen
+        if (rg === 'my') {
+          const lab = await dp.$$eval('.nav-links .dd-menu a.dd-dfy', as => as.map(a => [a.getAttribute('href'), a.firstChild.textContent.trim()]));
+          check(lab.length === 1 && lab[0][0] === (zh ? '/zh' : '') + '/marketing-services#packages' && lab[0][1] === (zh ? '代运营' : 'Done-for-you'), `${tag} the Services menu has no short done-for-you label (${JSON.stringify(lab)})`);
+          if (w === 1280) {
+            await dp.locator('.nav-links .dd > a').first().hover();
+            const box = await dp.locator('.nav-links .dd-menu a.dd-dfy').boundingBox();
+            check(box && box.x >= 0 && box.x + box.width <= w, `${tag} the done-for-you menu row is not visible in the open Services menu`);
+            await dp.mouse.move(5, 700);
+          }
+        }
+        const nav = await dp.evaluate(() => { const r = document.querySelector('.nav-in').getBoundingClientRect(); const kids = [...document.querySelectorAll('.nav-in > *, .nav-links > *')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().right); return [Math.round(r.right), Math.round(Math.max(...kids))]; });
+        check(nav[0] <= w && nav[1] <= w, `${tag} the header runs off the screen (${nav})`);
+        check(await dp.locator(`.subnav a[aria-current="page"], .nav-links a[aria-current="page"]`).count() >= 1, `${tag} no nav item is marked as the current page`);
+        // FAQ: closed by default, opens on tap, and the page's FAQPage JSON-LD has the same number of questions
+        const fq = await dp.evaluate(() => { const ds = [...document.querySelectorAll('.faq details')]; const l = [...document.querySelectorAll('script[type="application/ld+json"]')].map(x => x.textContent).join(''); return { n: ds.length, open: ds.filter(x => x.open).length, ld: (l.match(/"@type": ?"Question"/g) || []).length }; });
+        check(fq.n >= 8 && fq.open === 0 && fq.ld === fq.n, `${tag} FAQ should be closed questions that match JSON-LD (${JSON.stringify(fq)})`);
+        const first = dp.locator('.faq details').first();
+        await first.locator('summary').click();
+        await dp.waitForTimeout(400);
+        check(await first.evaluate(x => x.open) && await first.locator('p').isVisible(), `${tag} FAQ does not open`);
+        if (w === 390) for (const x of await dp.evaluate(overflowScan)) check(false, `${tag} text overflow (${x.kind}, ${x.px}px): ${x.el} "${x.text}"`);
+        await dp.close();
+      }
+      await dctx.close();
+    }
   }
 
   await browser.close();
