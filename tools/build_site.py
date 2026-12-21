@@ -1913,7 +1913,7 @@ insights_ld = {'@context': 'https://schema.org', '@graph': [
      'description': INS.INDEX['desc'], 'inLanguage': ['en', 'zh-Hans'],
      'blogPost': [{'@type': 'BlogPosting', 'headline': a['h1'], 'url': SITE + 'insights/' + a['slug'], 'datePublished': _adate(a)} for a in INS.ARTICLES]}]}
 
-AI_GUIDE_SLUGS = ['chatgpt-vs-gemini-vs-claude', 'what-is-an-ai-agent', 'what-is-n8n', 'what-is-claude-ai', 'canva-ai-for-business', 'what-is-notebooklm', 'what-is-perplexity-ai', 'what-is-aeo-geo']
+AI_GUIDE_SLUGS = ['chatgpt-vs-gemini-vs-claude', 'what-is-an-ai-agent', 'what-is-n8n', 'what-is-claude-ai', 'canva-ai-for-business', 'what-is-notebooklm']
 _PILL = 'display:inline-block;font-size:.9rem;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(138,107,255,.16);color:#CFC4FF;border:1px solid rgba(138,107,255,.35);text-decoration:none'
 _ai_pills = ''.join(f'<a href="/insights/{o["slug"]}" style="{_PILL}">{esc(o["short"])}</a>' for sl in AI_GUIDE_SLUGS for o in INS.ARTICLES if o['slug'] == sl)
 ai_body = ai_body.replace('<!--AI_GUIDES-->', f'''    <section class="tile" style="padding-top:36px;padding-bottom:36px">
