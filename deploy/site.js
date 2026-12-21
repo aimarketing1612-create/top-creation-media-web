@@ -813,6 +813,62 @@
     }
   }
 
+  // ---- Funnel tracking for the pages that sell (AI Academy, Scan Buddy, plans, AI tools): which sections people reach,
+  // how far they scroll, how long they stay, and which payment / WhatsApp buttons they press. Each event fires once
+  // per page view, so the numbers read as "visitors who did X". Sent to GA4 and Meta; nothing is sent to our own server.
+  if (/ai-classes|scan-buddy|membership|ai-tools|ai-video/.test(location.pathname)) {
+    var fired = {};
+    var ping = function (name, params, fbName) {
+      var key = name + '|' + (params && (params.section || params.depth || params.seconds || '') || '');
+      if (fired[key]) return; fired[key] = 1;
+      if (window.gtag) gtag('event', name, params || {});
+      if (window.fbq && fbName) fbq('trackCustom', fbName, params || {});
+    };
+    // Sections reached (the first 40% of a section on screen counts as seen).
+    if (hasIO) {
+      var secIO = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          secIO.unobserve(e.target);
+          ping('section_view', { section: e.target.id });
+        });
+      }, { rootMargin: '0px 0px -35% 0px' });
+      [].forEach.call(document.querySelectorAll('main section[id], section[id]'), function (el) { secIO.observe(el); });
+    }
+    // Scroll depth.
+    var depths = [25, 50, 75, 100];
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h <= 0) return;
+      var pct = Math.min(100, Math.round(window.scrollY / h * 100));
+      depths.forEach(function (d) { if (pct >= d - (d === 100 ? 3 : 0)) ping('scroll_depth', { depth: d }, d === 50 || d === 100 ? 'Scroll' + d : null); });
+    }, { passive: true });
+    // Time on page, counting only while the tab is visible.
+    var seen = 0;
+    setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      seen += 5;
+      if (seen === 30 || seen === 60 || seen === 120) ping('engaged_time', { seconds: seen }, seen === 60 ? 'Engaged60s' : null);
+    }, 5000);
+    // Button presses. Payment links also keep their own begin_checkout / InitiateCheckout (see the link markup).
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var sec = a.closest('section[id]');
+      var where = sec ? sec.id : 'page';
+      var card = a.closest('.card, .plan, article, li');
+      var h = card && card.querySelector('h2, h3, h4');
+      var label = (h ? h.textContent : a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (/buy\.stripe\.com/.test(href)) {
+        if (window.gtag) gtag('event', 'select_item', { item_list_name: where, item_name: label });
+      } else if (/wa\.me|whatsapp/.test(href)) {
+        if (window.gtag) gtag('event', 'whatsapp_click', { section: where, link_text: label });
+        if (window.fbq) fbq('track', 'Contact');
+      }
+    }, true);
+  }
+
   // ---- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
