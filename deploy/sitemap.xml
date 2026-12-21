@@ -145,6 +145,8 @@
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.topcreationmedia.com/terms"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.topcreationmedia.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://www.topcreationmedia.com/sg/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://www.topcreationmedia.com/zh/sg/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/terms"/>
   </url>
   <url>
@@ -152,6 +154,8 @@
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.topcreationmedia.com/terms"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.topcreationmedia.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://www.topcreationmedia.com/sg/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://www.topcreationmedia.com/zh/sg/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/terms"/>
   </url>
   <url>
@@ -321,6 +325,24 @@
     <xhtml:link rel="alternate" hreflang="en-SG" href="https://www.topcreationmedia.com/sg/scan-buddy"/>
     <xhtml:link rel="alternate" hreflang="zh-SG" href="https://www.topcreationmedia.com/zh/sg/scan-buddy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/scan-buddy"/>
+  </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/sg/terms</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.topcreationmedia.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.topcreationmedia.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://www.topcreationmedia.com/sg/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://www.topcreationmedia.com/zh/sg/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/terms"/>
+  </url>
+  <url>
+    <loc>https://www.topcreationmedia.com/zh/sg/terms</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.topcreationmedia.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.topcreationmedia.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://www.topcreationmedia.com/sg/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://www.topcreationmedia.com/zh/sg/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/terms"/>
   </url>
   <url>
     <loc>https://www.topcreationmedia.com/insights</loc>

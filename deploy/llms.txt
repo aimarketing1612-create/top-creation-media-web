@@ -73,6 +73,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [AI Course Singapore](https://www.topcreationmedia.com/sg/ai-classes) (中文: https://www.topcreationmedia.com/zh/sg/ai-classes): AI course in Singapore for business owners and teams: 7 hands-on modules, no coding. AI Academy from S$98/month, or the Masterclass at S$588.
 - [AI Academy Singapore](https://www.topcreationmedia.com/sg/membership) (中文: https://www.topcreationmedia.com/zh/sg/membership): TCM AI Academy in Singapore dollars. Online: Monthly S$98 or Yearly S$888, with every system. Offline: Masterclass S$588. Compare the plans.
 - [Google Review QR Code Singapore](https://www.topcreationmedia.com/sg/scan-buddy) (中文: https://www.topcreationmedia.com/zh/sg/scan-buddy): Google review QR code for shops in Singapore: real Google, Xiaohongshu and Facebook reviews, followers and a stamp card in one Scan Buddy QR. S$50/month.
+- [Terms & Payment Policy](https://www.topcreationmedia.com/sg/terms) (中文: https://www.topcreationmedia.com/zh/sg/terms): Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling and learning promise.
 
 ### Singapore FAQ
 - **Can I pay in Singapore dollars?** Yes. Every plan on this page is charged in Singapore dollars, by credit or debit card through Stripe. You never pay in another currency.
