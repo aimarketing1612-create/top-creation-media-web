@@ -1130,7 +1130,8 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 
 {faq_section(AI_FAQ, 'tile-raise')}
 
-{cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}'''
+{cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}
+<!--AI_GUIDES-->'''
 
 # =================================================================== PORTFOLIO
 pf_ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Portfolio — Top Creation Media',
@@ -1755,6 +1756,16 @@ insights_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'Blog', '@id': SITE + 'insights#blog', 'name': 'TCM Insights', 'url': SITE + 'insights', 'publisher': {'@id': ORG_ID},
      'description': INS.INDEX['desc'], 'inLanguage': ['en', 'zh-Hans'],
      'blogPost': [{'@type': 'BlogPosting', 'headline': a['h1'], 'url': SITE + 'insights/' + a['slug'], 'datePublished': _adate(a)} for a in INS.ARTICLES]}]}
+
+AI_GUIDE_SLUGS = ['chatgpt-vs-gemini-vs-claude', 'what-is-an-ai-agent', 'what-is-n8n', 'what-is-claude-ai']
+_PILL = 'display:inline-block;font-size:.9rem;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(138,107,255,.16);color:#CFC4FF;border:1px solid rgba(138,107,255,.35);text-decoration:none'
+_ai_pills = ''.join(f'<a href="/insights/{o["slug"]}" style="{_PILL}">{esc(o["short"])}</a>' for sl in AI_GUIDE_SLUGS for o in INS.ARTICLES if o['slug'] == sl)
+ai_body = ai_body.replace('<!--AI_GUIDES-->', f'''    <section class="tile" style="padding-top:36px;padding-bottom:36px">
+      <div style="max-width:900px;margin:0 auto;text-align:center" data-rv>
+        <p style="margin:0 0 14px;font-weight:700;opacity:.8">{esc(Z('Free AI guides', '免费 AI 指南'))}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">{_ai_pills}</div>
+      </div>
+    </section>''')
 
 INSIGHT_PAGES = [('insights.html', 'insights', INS.INDEX['title'], INS.INDEX['desc'], 'insights', insights_ld, insights_body, ())] + [
     (f'insights/{a["slug"]}.html', f'insights/{a["slug"]}', a['title'], a['desc'], 'insights', article_ld(a), article_body(a), ()) for a in INS.ARTICLES]
