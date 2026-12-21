@@ -1130,6 +1130,12 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 
 {faq_section(AI_FAQ, 'tile-raise')}
 
+    <section class="tile tile-raise" style="padding-top:40px;padding-bottom:40px">
+      <div style="max-width:900px;margin:0 auto">
+        <aside class="post-tip post-see"><p><b>{esc(Z('Free AI guides:', '免费 AI 指南：'))}</b> <a href="/insights/chatgpt-vs-gemini-vs-claude">{esc(Z('ChatGPT vs Gemini vs Claude', 'ChatGPT、Gemini 与 Claude 比较'))}</a> · <a href="/insights/what-is-claude-ai">{esc(Z('What is Claude AI?', '什么是 Claude AI？'))}</a> · <a href="/insights/what-is-an-ai-agent">{esc(Z('What is an AI agent?', '什么是 AI agent？'))}</a> · <a href="/insights/what-is-n8n">{esc(Z('What is n8n?', '什么是 n8n？'))}</a></p></aside>
+      </div>
+    </section>
+
 {cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}'''
 
 # =================================================================== PORTFOLIO
