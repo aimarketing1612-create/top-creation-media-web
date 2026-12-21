@@ -14,7 +14,10 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'deploy')
 SITE = 'https://www.topcreationmedia.com/'  # main domain; topcreation.media redirects here (deploy/vercel.json)
-TRACK = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
+TRACK_RAW = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
+# GA4 Measurement ID (G-XXXXXXXXXX) from GA4 > Admin > Data streams. Empty = GA4 not installed yet.
+GA4_ID = ''
+TRACK = TRACK_RAW.replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
 
 PHONE = '60127816121'
 CONV = "if (window.gtag) gtag('event', 'conversion', {'send_to':'AW-18334047674/RhA_CIXz2OIcELq7raZE'});"
