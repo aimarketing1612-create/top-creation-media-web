@@ -1130,9 +1130,8 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 
 {faq_section(AI_FAQ, 'tile-raise')}
 
-<!--AI_GUIDES-->
-
-{cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}'''
+{cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}
+<!--AI_GUIDES-->'''
 
 # =================================================================== PORTFOLIO
 pf_ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Portfolio — Top Creation Media',
