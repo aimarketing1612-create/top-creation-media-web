@@ -16,7 +16,7 @@ OUT = os.path.join(ROOT, 'deploy')
 SITE = 'https://www.topcreationmedia.com/'  # main domain; topcreation.media redirects here (deploy/vercel.json)
 TRACK_RAW = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
 # GA4 Measurement ID (G-XXXXXXXXXX) from GA4 > Admin > Data streams. Empty = GA4 not installed yet.
-GA4_ID = ''
+GA4_ID = 'G-Q0LX91CEJ6'
 TRACK = TRACK_RAW.replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
 
 PHONE = '60127816121'
