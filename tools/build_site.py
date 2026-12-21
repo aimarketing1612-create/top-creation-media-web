@@ -1758,11 +1758,14 @@ insights_ld = {'@context': 'https://schema.org', '@graph': [
      'description': INS.INDEX['desc'], 'inLanguage': ['en', 'zh-Hans'],
      'blogPost': [{'@type': 'BlogPosting', 'headline': a['h1'], 'url': SITE + 'insights/' + a['slug'], 'datePublished': _adate(a)} for a in INS.ARTICLES]}]}
 
-AI_GUIDE_SLUGS = ['chatgpt-vs-gemini-vs-claude', 'what-is-an-ai-agent', 'what-is-n8n']
-_ai_cards = ''.join(_card(o) for sl in AI_GUIDE_SLUGS for o in INS.ARTICLES if o['slug'] == sl)
-ai_body = ai_body.replace('<!--AI_GUIDES-->', f'''    <section class="tile">
-      {head(esc(Z('Free AI guides for business owners', '写给老板的免费 AI 指南')), esc(Z('Insights', '文章')))}
-      <div class="post-grid">{_ai_cards}</div>
+AI_GUIDE_SLUGS = ['chatgpt-vs-gemini-vs-claude', 'what-is-an-ai-agent', 'what-is-n8n', 'what-is-claude-ai']
+_PILL = 'display:inline-block;font-size:.9rem;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(138,107,255,.16);color:#CFC4FF;border:1px solid rgba(138,107,255,.35);text-decoration:none'
+_ai_pills = ''.join(f'<a href="/insights/{o["slug"]}" style="{_PILL}">{esc(o["short"])}</a>' for sl in AI_GUIDE_SLUGS for o in INS.ARTICLES if o['slug'] == sl)
+ai_body = ai_body.replace('<!--AI_GUIDES-->', f'''    <section class="tile" style="padding-top:36px;padding-bottom:36px">
+      <div style="max-width:900px;margin:0 auto;text-align:center" data-rv>
+        <p style="margin:0 0 14px;font-weight:700;opacity:.8">{esc(Z('Free AI guides', '免费 AI 指南'))}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">{_ai_pills}</div>
+      </div>
     </section>''')
 
 INSIGHT_PAGES = [('insights.html', 'insights', INS.INDEX['title'], INS.INDEX['desc'], 'insights', insights_ld, insights_body, ())] + [
