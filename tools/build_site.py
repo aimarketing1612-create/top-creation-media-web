@@ -14,7 +14,10 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'deploy')
 SITE = 'https://www.topcreationmedia.com/'  # main domain; topcreation.media redirects here (deploy/vercel.json)
-TRACK = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
+TRACK_RAW = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
+# GA4 Measurement ID (G-XXXXXXXXXX) from GA4 > Admin > Data streams. Empty = GA4 not installed yet.
+GA4_ID = 'G-Q0LX91CEJ6'
+TRACK = TRACK_RAW.replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
 
 PHONE = '60127816121'
 CONV = "if (window.gtag) gtag('event', 'conversion', {'send_to':'AW-18334047674/RhA_CIXz2OIcELq7raZE'});"
@@ -2116,12 +2119,13 @@ ty_body = f'''    <section class="hero ty">
     (function () {{
       var id = new URLSearchParams(location.search).get('session_id');
       if (!id || !/^cs_[A-Za-z0-9_]+$/.test(id)) return;
+      var live = /^cs_live_/.test(id); // Stripe test-mode sessions (cs_test_) are never reported as purchases.
       var ref = id.slice(-10), a = document.getElementById('ty-wa'), box = document.getElementById('ty-ref');
       if (a) a.href = a.href + encodeURIComponent(' Order ref: ' + ref);
       if (box) {{ box.querySelector('code').textContent = ref; box.hidden = false; }}
       // Count each Stripe payment once for ads (refreshing the page does not count it again).
       var seen; try {{ seen = localStorage.getItem('tcm-paid-' + ref); localStorage.setItem('tcm-paid-' + ref, '1'); }} catch (e) {{}}
-      if (seen) return;
+      if (seen || !live) return;
       // Currency: Stripe's redirect does not say what was paid, so it is the currency of the payment link this
       // browser tapped in the last 2 days (site.js keeps it as tcm-cur: MYR or SGD). Unknown: no currency is sent.
       var cur = null;
