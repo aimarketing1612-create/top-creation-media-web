@@ -16,7 +16,7 @@ PRIVACY = [
           '新加坡的客户：我们也会按照新加坡《个人资料保护法》（PDPA）处理你的个人资料。本页说明的选择和权利同样适用于你，联络方式也一样：WhatsApp +60 12-781 6121。'),
     ]),
     ('collect', Z('What we collect', '我们收集什么'), [
-        Z('Website visitors: pages you view, your device and browser, and rough location, through Google Analytics and the Meta Pixel. If you WhatsApp us, we see your name, number and messages.',
+        Z('Website visitors: pages you view, your device and browser, and rough location, through Google Analytics and the Meta Pixel. If you fill in a form on our site, the Meta Pixel may send your contact details to Meta in encrypted (hashed) form so that our ads can be measured and matched. If you WhatsApp us, we see your name, number and messages.',
           '网站访客：你浏览的页面、设备与浏览器，以及大概位置（通过 Google Analytics 和 Meta Pixel）。如果你 WhatsApp 我们，我们会看到你的名字、号码和信息。'),
         Z('Free sharing session sign-ups: your name, WhatsApp number and email, with the consent you tick on the form. We use them to send the session link and reminders, and to tell you about TCM classes.',
           '免费分享会报名：你的名字、WhatsApp 号码和电邮，以及你在表格上勾选的同意。我们用来发送分享会链接和提醒，并向你介绍 TCM 的课程。'),
