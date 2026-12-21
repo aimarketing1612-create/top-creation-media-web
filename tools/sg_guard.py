@@ -61,6 +61,7 @@ ALLOW = {
     'webinar': '"RM0 free to join": the free webinar, no TCM price',
     'zh/webinar': '"RM0 free to join": the free webinar, no TCM price',
 }
+RM_CARDS = {'membership', 'membership-zh', 'scan-buddy', 'scan-buddy-zh', 'scan-buddy-ms'}
 # Files that are not pages: reported, never redirected.
 ALLOW_FILES = {
     'llms.txt': 'plain-text summary for AI assistants (llmstxt.org); it labels the ringgit prices "Malaysia" and links the '
@@ -149,7 +150,7 @@ def head_snippet(to):
             'if(c==="SG"){go();return}if(c!==null||!window.fetch)return;'
             'd.setAttribute("data-geo-hold","");t=setTimeout(lift,1500);'
             'window.__tcmGeo=fetch("/api/geo",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){'
-            'var k=j&&typeof j.country==="string"?j.country.toUpperCase().slice(0,2):"";try{sessionStorage.setItem("tcm-geo",k)}catch(e){}'
+            'var k=j&&typeof j.country==="string"?j.country.toUpperCase().slice(0,2):"";if(j)try{sessionStorage.setItem("tcm-geo",k)}catch(e){}'
             'if(k==="SG")go();else lift();return k},function(){lift();return ""})'
             '})(document.documentElement,' + json.dumps(to) + ')</script>\n  ')
 
@@ -219,6 +220,15 @@ def apply(out, root, pay_my=()):
         p = os.path.join(out, name)
         if os.path.exists(p) and RM_RE.search(open(p, encoding='utf8').read()):
             rows.append(('/' + name, '-', 'allowed file: ' + why))
+    # share-preview cards that print an RM price: only guarded pages may use them (checked by eye: membership.jpg
+    # says RM350/RM3,000, scan-buddy.jpg says RM99)
+    for rel in files:
+        slug = slug_of(rel)
+        if is_sg_slug(slug) or slug in gm:
+            continue
+        m = re.search(r'og:image" content="[^"]*/og/([\w-]+)\.jpg', open(os.path.join(out, rel), encoding='utf8').read())
+        if m and m.group(1) in RM_CARDS:
+            errors.append(f'/{slug} is open to Singapore but its share card {m.group(1)}.jpg shows an RM price')
     errors += check_sg_clean(out, files, gm, pay_my)
     n = write_vercel([os.path.join(out, 'vercel.json'), os.path.join(root, 'vercel.json')])
     print('Singapore price guard:')

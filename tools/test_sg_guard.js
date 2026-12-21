@@ -158,6 +158,20 @@ const visibleRM = page => page.evaluate(() => {
       }
       await c.close();
     }
+    // an error answer (500) is not cached for the session: the next guarded page asks again and still redirects
+    {
+      const c = await ctx(browser, 'SG');
+      const q = await c.newPage();
+      let n = 0;
+      await q.route('**/api/geo', r => (++n === 1 ? r.fulfill({ status: 500, body: 'x' }) : r.fulfill({ json: { country: 'SG' } })));
+      await q.goto(BASE + '/membership');
+      await q.waitForTimeout(400);
+      check(new URL(q.url()).pathname === '/membership', `geo 500: redirected on a failed answer (${q.url()})`);
+      await q.goto(BASE + '/ai-classes');
+      for (let i = 0; i < 50 && new URL(q.url()).pathname !== '/sg/ai-classes'; i++) await q.waitForTimeout(100);
+      check(new URL(q.url()).pathname === '/sg/ai-classes', `geo 500 then SG: ended on ${q.url()}, not /sg/ai-classes`);
+      await c.close();
+    }
     // JavaScript off (the server layer's job): the static page, nothing hidden
     {
       const c = await browser.newContext({ javaScriptEnabled: false });

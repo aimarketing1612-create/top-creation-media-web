@@ -577,7 +577,7 @@
     if (!sw && !sgTo) return;
     fetch('/api/geo', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var c = d && typeof d.country === 'string' ? d.country.toUpperCase() : '';
-      set(sessionStorage, 'tcm-geo', c);
+      if (d) set(sessionStorage, 'tcm-geo', c);   // an error answer is not cached: the next page asks again
       show(c);
     }).catch(function () {});
   })();
