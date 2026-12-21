@@ -52,6 +52,8 @@ GUARD_EN = {
     'insights/meta-ads-manager-guide': 'sg/ai-classes',
     'insights/canva-ai-for-business': 'sg/ai-classes',
     'insights/what-is-an-ai-agent': 'sg/ai-classes',
+    'insights/whatsapp-chatbot-malaysia': 'sg/ai-classes',
+    'insights/ai-automation-small-business-malaysia': 'sg/ai-classes',
     'insights/what-is-n8n': 'sg/ai-classes',
     'insights/google-business-profile-malaysia': 'sg/scan-buddy',
 }
