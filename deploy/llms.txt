@@ -110,6 +110,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas](https://www.topcreationmedia.com/scan-buddy/spa): Google review QR code for spas and massage shops in Malaysia: guests scan at reception after the session, review in 4 languages, join a stamp card. RM99/month.
 - [Google Review QR Code for Retail Shops](https://www.topcreationmedia.com/scan-buddy/retail): Google review QR code for retail shops in Malaysia: shoppers scan at the cashier or on the bag, review your shop and join a digital stamp card. RM99/month.
 - [AI & Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia: Google reviews, Claude AI, Meta Ads, marketing costs, ChatGPT vs Gemini, AEO and GEO.
+- [What is n8n? Business Automation for Beginners](https://www.topcreationmedia.com/insights/what-is-n8n): n8n explained for business owners in Malaysia and Singapore: what it does, 5 tasks to automate, how to build your first workflow, and what to check first.
+- [What is an AI Agent? Plain Guide for Business](https://www.topcreationmedia.com/insights/what-is-an-ai-agent): AI agent explained for business owners in Malaysia and Singapore: how it differs from a chatbot, 5 jobs it can do, how to try one safely and where it goes wrong.
 - [Google Business Profile Malaysia: Setup Guide (2026)](https://www.topcreationmedia.com/insights/google-business-profile-malaysia): Google Business Profile for Malaysian and Singapore shops: what it is, free setup in 7 steps, how to get verified, and the mistakes that get a profile suspended.
 - [Canva AI for Business: What It Does & How to Use It](https://www.topcreationmedia.com/insights/canva-ai-for-business): Canva AI explained for business owners in Malaysia and Singapore: what its AI tools do, 5 marketing uses, a prompt to copy, and what to check before you post.
 - [What is NotebookLM? How to Use It for Business](https://www.topcreationmedia.com/insights/what-is-notebooklm): NotebookLM explained for business owners: what it does, how it differs from ChatGPT and Gemini, 5 marketing uses, how to start and whether it is free.
@@ -145,6 +147,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas (中文)](https://www.topcreationmedia.com/zh/scan-buddy/spa)
 - [Google Review QR Code for Retail Shops (中文)](https://www.topcreationmedia.com/zh/scan-buddy/retail)
 - [AI & Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [What is n8n? Business Automation for Beginners (中文)](https://www.topcreationmedia.com/zh/insights/what-is-n8n)
+- [What is an AI Agent? Plain Guide for Business (中文)](https://www.topcreationmedia.com/zh/insights/what-is-an-ai-agent)
 - [Google Business Profile Malaysia: Setup Guide (2026) (中文)](https://www.topcreationmedia.com/zh/insights/google-business-profile-malaysia)
 - [Canva AI for Business: What It Does & How to Use It (中文)](https://www.topcreationmedia.com/zh/insights/canva-ai-for-business)
 - [What is NotebookLM? How to Use It for Business (中文)](https://www.topcreationmedia.com/zh/insights/what-is-notebooklm)
