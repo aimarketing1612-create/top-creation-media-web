@@ -1681,6 +1681,7 @@ POST_CTA = {
              ('/membership', Z('AI Academy plans and prices', 'AI 学院配套与价格'))]),
 }
 ARTICLE_CTA = {
+    'whatsapp-chatbot-malaysia': 'ai', 'ai-automation-small-business-malaysia': 'ai',
     'what-is-n8n': 'ai', 'what-is-an-ai-agent': 'ai',
     'google-business-profile-malaysia': 'scan', 'canva-ai-for-business': 'ai',
     'get-more-google-reviews-malaysia': 'scan', 'google-review-qr-code': 'scan', 'digital-stamp-card-malaysia': 'scan',
