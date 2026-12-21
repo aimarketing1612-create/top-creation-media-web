@@ -702,6 +702,23 @@
     plans.parentNode.insertBefore(note, plans);
   }
 
+  // ---- Ads signal: a visitor reached the AI Academy price section (counted once per visit, even without a purchase).
+  var ways = document.getElementById('ways');
+  if (ways && hasIO && /ai-classes/.test(location.pathname)) {
+    var seenWays = false;
+    try { seenWays = sessionStorage.getItem('tcm-ways') === '1'; } catch (x) {}
+    if (!seenWays) {
+      var waysIO = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        waysIO.disconnect();
+        try { sessionStorage.setItem('tcm-ways', '1'); } catch (x) {}
+        if (window.gtag) gtag('event', 'view_item_list', { item_list_name: 'AI Academy plans' });
+        if (window.fbq) fbq('track', 'ViewContent', { content_name: 'AI Academy plans' });
+      }, { rootMargin: '0px 0px -35% 0px' });
+      waysIO.observe(ways);
+    }
+  }
+
   // ---- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
