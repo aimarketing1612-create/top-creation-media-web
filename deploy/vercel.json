@@ -216,6 +216,42 @@
       "permanent": false
     },
     {
+      "source": "/insights/canva-ai-for-business",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/canva-ai-for-business/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/canva-ai-for-business.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/insights/chatgpt-vs-gemini-vs-claude",
       "has": [
         {
@@ -313,6 +349,42 @@
     },
     {
       "source": "/insights/get-more-google-reviews-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/insights/google-business-profile-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/insights/google-business-profile-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/insights/google-business-profile-malaysia.html",
       "has": [
         {
           "type": "header",
@@ -468,6 +540,42 @@
       "permanent": false
     },
     {
+      "source": "/insights/what-is-an-ai-agent",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/what-is-an-ai-agent/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/what-is-an-ai-agent.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/insights/what-is-claude-ai",
       "has": [
         {
@@ -529,6 +637,42 @@
     },
     {
       "source": "/insights/what-is-heygen.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/what-is-n8n",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/what-is-n8n/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/what-is-n8n.html",
       "has": [
         {
           "type": "header",
@@ -1164,6 +1308,42 @@
       "permanent": false
     },
     {
+      "source": "/zh/insights/canva-ai-for-business",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/canva-ai-for-business/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/canva-ai-for-business.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/zh/insights/chatgpt-vs-gemini-vs-claude",
       "has": [
         {
@@ -1261,6 +1441,42 @@
     },
     {
       "source": "/zh/insights/get-more-google-reviews-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/google-business-profile-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/google-business-profile-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/google-business-profile-malaysia.html",
       "has": [
         {
           "type": "header",
@@ -1416,6 +1632,42 @@
       "permanent": false
     },
     {
+      "source": "/zh/insights/what-is-an-ai-agent",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/what-is-an-ai-agent/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/what-is-an-ai-agent.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/zh/insights/what-is-claude-ai",
       "has": [
         {
@@ -1477,6 +1729,42 @@
     },
     {
       "source": "/zh/insights/what-is-heygen.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/what-is-n8n",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/what-is-n8n/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/what-is-n8n.html",
       "has": [
         {
           "type": "header",

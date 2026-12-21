@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>什么是 n8n？新手生意自动化入门 | TCM</title>
+  <meta name="description" content="写给马来西亚与新加坡老板的 n8n 说明：它能做什么、5 个可以自动化的工作、怎样建立第一个流程，以及开始前要检查什么。">
+  <meta name="theme-color" content="#07051A">
+  <link rel="canonical" href="https://www.topcreationmedia.com/zh/insights/what-is-n8n">
+  <link rel="alternate" hreflang="en" href="https://www.topcreationmedia.com/insights/what-is-n8n">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.topcreationmedia.com/zh/insights/what-is-n8n">
+  <link rel="alternate" hreflang="x-default" href="https://www.topcreationmedia.com/insights/what-is-n8n">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Top Creation Media">
+  <meta property="og:title" content="什么是 n8n？新手生意自动化入门 | TCM">
+  <meta property="og:description" content="写给马来西亚与新加坡老板的 n8n 说明：它能做什么、5 个可以自动化的工作、怎样建立第一个流程，以及开始前要检查什么。">
+  <meta property="og:url" content="https://www.topcreationmedia.com/zh/insights/what-is-n8n">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.topcreationmedia.com/assets/og/insights-zh.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="什么是 n8n？新手生意自动化入门 | TCM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="什么是 n8n？新手生意自动化入门 | TCM">
+  <meta name="twitter:description" content="写给马来西亚与新加坡老板的 n8n 说明：它能做什么、5 个可以自动化的工作、怎样建立第一个流程，以及开始前要检查什么。">
+  <meta name="twitter:image" content="https://www.topcreationmedia.com/assets/og/insights-zh.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/app/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/app/favicon-48.png">
+  <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest-zh.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TCM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;family=Unbounded:wght@700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;family=Unbounded:wght@700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" media="print" onload="this.media=&#x27;all&#x27;">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;family=Unbounded:wght@700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
+  <meta name="tcm-sg-to" content="/zh/sg/ai-classes">
+  <style>.rmp{display:contents}html[data-geo-hold] .rmp,html[data-geo-hold] .plan-price{visibility:hidden}</style>
+  <script>(function(d,to){var c=null,t;try{c=sessionStorage.getItem("tcm-geo")}catch(e){}function go(){d.setAttribute("data-geo-hold","");window.__tcmSgGo=1;location.replace(to+location.search+location.hash)}function lift(){clearTimeout(t);d.removeAttribute("data-geo-hold")}if(c==="SG"){go();return}if(c!==null||!window.fetch)return;d.setAttribute("data-geo-hold","");t=setTimeout(lift,1500);window.__tcmGeo=fetch("/api/geo",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){var k=j&&typeof j.country==="string"?j.country.toUpperCase().slice(0,2):"";if(j)try{sessionStorage.setItem("tcm-geo",k)}catch(e){}if(k==="SG")go();else lift();return k},function(){lift();return ""})})(document.documentElement,"/zh/sg/ai-classes")</script>
+  <link rel="stylesheet" href="/site.css">
+  <script>document.documentElement.className='js';setTimeout(function(){if(!window.__tcm)document.documentElement.className=''},4000)</script>
+  <!-- Google tag (gtag.js) and Meta Pixel. Events are queued straight away; the two libraries
+       load after the page has rendered (or on the first tap, scroll or key press), so they
+       never slow down the first paint. Nothing is lost: the queues are sent as soon as they load. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18334047674');
+    gtag('config', 'G-Q0LX91CEJ6');
+    !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1157108977284418');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, ev = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+      function load(){
+        if (done) return; done = true;
+        ['https://www.googletagmanager.com/gtag/js?id=AW-18334047674', 'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(u){
+          var s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s);
+        });
+      }
+      function soon(){ setTimeout(load, 1200); }
+      if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
+      ev.forEach(function(e){ window.addEventListener(e, load, { once: true, passive: true }); });
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.topcreationmedia.com/insights/what-is-n8n#article", "headline": "What is n8n? How to automate your business tasks without coding", "description": "写给马来西亚与新加坡老板的 n8n 说明：它能做什么、5 个可以自动化的工作、怎样建立第一个流程，以及开始前要检查什么。", "url": "https://www.topcreationmedia.com/zh/insights/what-is-n8n", "mainEntityOfPage": "https://www.topcreationmedia.com/insights/what-is-n8n", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "en", "image": "https://www.topcreationmedia.com/assets/tcm-logo.jpg", "keywords": "n8n, Automation, AI tools", "author": {"@id": "https://www.topcreationmedia.com/#org"}, "publisher": {"@id": "https://www.topcreationmedia.com/#org"}, "isPartOf": {"@id": "https://www.topcreationmedia.com/insights#blog"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "n8n 免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "n8n 可以按它自己的授权条款装在你自己的服务器上，也有收费的云端服务。价格和条款会变动，请看 n8n 官方的价格与授权页面。"}}, {"@type": "Question", "name": "我需要会写程序吗？", "acceptedAnswer": {"@type": "Answer", "text": "简单的流程不需要，因为是用可视化的方式建立。有些进阶步骤会用到一点程序或 API，那时有懂技术的人帮忙会比较好。"}}, {"@type": "Question", "name": "n8n、Zapier 还是 Make，该选哪个？", "acceptedAnswer": {"@type": "Answer", "text": "三个都能自动化常见的工作。用各自的免费选项，各试做同一个真实任务，选团队最容易维护的那一个。"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.topcreationmedia.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "文章", "item": "https://www.topcreationmedia.com/zh/insights"}, {"@type": "ListItem", "position": 3, "name": "什么是 n8n？", "item": "https://www.topcreationmedia.com/zh/insights/what-is-n8n"}]}]}</script>
+</head>
+<body>
+  <noscript><img height="1" width="1" alt="" style="display:none" src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="nav">
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <div class="nav-in">
+      <a class="brand" href="/zh/" aria-label="Top Creation Media 首页"><img src="/assets/tcm-wordmark-400.webp" alt="TCM Top Creation Media" width="400" height="167" fetchpriority="high"></a>
+      <nav class="nav-links" aria-label="主菜单">
+        <div class="dd">
+          <a href="/zh/marketing-services">服务</a>
+          <div class="dd-menu">
+            <a class="dd-row" href="/zh/marketing-services#facebook"><img src="/assets/brands/meta.svg" alt="" width="18" height="18" decoding="async">Facebook 与 Instagram</a>
+            <a class="dd-row" href="/zh/marketing-services#tiktok"><img src="/assets/brands/tiktok.svg" alt="" width="18" height="18" decoding="async">TikTok</a>
+            <a class="dd-row" href="/zh/marketing-services#xiaohongshu"><img src="/assets/brands/xiaohongshu.svg" alt="" width="18" height="18" decoding="async">小红书</a>
+            <a class="dd-row" href="/zh/marketing-services#google"><img src="/assets/brands/google.svg" alt="" width="18" height="18" decoding="async">Google SEO 与广告</a>
+            <hr>
+            <a href="/zh/marketing-services#more">AI 视频制作</a>
+            <a href="/zh/marketing-services#more">网站与落地页</a>
+            <a href="/zh/marketing-services#more">视频、直播、KOL 与活动</a>
+          </div>
+        </div>
+        <a href="/zh/ai-classes">AI 学院</a>
+        <div class="dd dd-tools">
+          <a role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu" data-tools-btn>AI 工具</a>
+          <div class="dd-menu tm-menu" id="tools-menu">
+            <a class="tm-row" href="/zh/scan-buddy"><b>Scan Buddy</b><small>好评、粉丝与集章卡二维码</small><em class="tm-st">已上线</em></a><a class="tm-row" href="/zh/ai-tools#chat-buddy"><b>Chat Buddy</b><small>WhatsApp 自动回复</small><em class="tm-st tm-early">优先体验</em></a><a class="tm-row" href="/zh/ai-tools#client-buddy"><b>Client Buddy</b><small>客户名单与跟进提醒</small><em class="tm-st tm-early">优先体验</em></a><hr><a class="tm-all" href="/zh/ai-tools">全部 AI 工具 →</a>
+          </div>
+        </div>
+        <a href="/zh/insights" aria-current="page">文章</a>
+        <a href="/zh/portfolio">作品集</a>
+        <a class="lang" href="/insights/what-is-n8n" hreflang="en" lang="en" data-lang-switch aria-label="English / 中文">EN</a>
+        <a class="btn btn-primary btn-sm" href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E5%AE%9A%E5%88%B6%E9%85%8D%E5%A5%97%EF%BC%81" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;conversion&#x27;, {&#x27;send_to&#x27;:&#x27;AW-18334047674/RhA_CIXz2OIcELq7raZE&#x27;});" target="_blank" rel="noopener"><svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg>WhatsApp 我们</a>
+      </nav>
+    </div>
+    <nav class="subnav" aria-label="页面"><div class="subnav-in">
+        <a href="/zh/">首页</a>
+        <a class="sn-tools" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="tools-sheet" data-tools-btn>AI 工具</a>
+        <a href="/zh/marketing-services">服务</a>
+        <a href="/zh/ai-classes">AI 学院</a>
+        <a href="/zh/insights" aria-current="page">文章</a>
+        <a href="/zh/portfolio">作品集</a>
+    </div></nav>
+    <div class="tsheet" id="tools-sheet" hidden><p class="tsheet-h"><span class="nb">AI 工具</span></p><a class="tm-row tsheet-row" href="/zh/scan-buddy"><b>Scan Buddy</b><small>好评、粉丝与集章卡二维码</small><em class="tm-st">已上线</em></a><a class="tm-row tsheet-row" href="/zh/ai-tools#chat-buddy"><b>Chat Buddy</b><small>WhatsApp 自动回复</small><em class="tm-st tm-early">优先体验</em></a><a class="tm-row tsheet-row" href="/zh/ai-tools#client-buddy"><b>Client Buddy</b><small>客户名单与跟进提醒</small><em class="tm-st tm-early">优先体验</em></a><a class="tm-all" href="/zh/ai-tools">全部 AI 工具 →</a></div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero post-hero">
+      <svg class="arches arches-side" viewbox="0 0 740 320" fill="none" aria-hidden="true" focusable="false" data-rv><defs><lineargradient id="tcm-line" gradientunits="userSpaceOnUse" x1="0" y1="0" x2="740" y2="0"><stop offset="0" stop-color="#9327D2"/><stop offset=".5" stop-color="#5271E9"/><stop offset="1" stop-color="#2DB9DB"/></lineargradient></defs><g class="arches-base" stroke="url(#tcm-line)"><path pathlength="1" style="--d:0" d="M40 320V170A110 110 0 0 1 260 170V320"/><path pathlength="1" style="--d:90" d="M72 320V170A78 78 0 0 1 228 170V320"/><path pathlength="1" style="--d:180" d="M260 320V170A110 110 0 0 1 480 170V320"/><path pathlength="1" style="--d:270" d="M292 320V170A78 78 0 0 1 448 170V320"/><path pathlength="1" style="--d:360" d="M480 320V170A110 110 0 0 1 700 170V320"/><path pathlength="1" style="--d:450" d="M512 320V170A78 78 0 0 1 668 170V320"/></g><g class="arches-glint"><path pathlength="1" style="--d:0" d="M40 320V170A110 110 0 0 1 260 170V320"/><path pathlength="1" style="--d:700" d="M260 320V170A110 110 0 0 1 480 170V320"/><path pathlength="1" style="--d:1400" d="M480 320V170A110 110 0 0 1 700 170V320"/></g></svg>
+      <div class="crumbs rise"><a href="/zh/">首页</a> / <a href="/zh/insights">文章</a> / 什么是 n8n？</div>
+      
+      <h1 class="h1 rise" style="animation-delay:.05s"><span class="nb">什么是 n8n<span class="hp">？</span></span> <span class="accent"><span class="nb">不用写程序<span class="hp">，</span></span> 怎样把生意里的重复工作自动化</span></h1>
+      
+      <p class="lede rise" style="animation-delay:.2s"><span class="nb">每个生意都有重复的小工作：</span><span class="nb">把新客户抄进表格、</span><span class="nb">发提醒、</span><span class="nb">把同一则消息贴到三个地方。</span>n8n 是一个替你做这些事的工具。<span class="nb">以下说明它是什么，</span><span class="nb">以及怎样开始。</span></p>
+      
+      <div class="post-meta rise" style="animation-delay:.3s"><span><span>更新于</span> <time datetime="2026-12-21">2026 年 12 月 21 日</time></span><span>3 <span>分钟阅读</span></span><span>Top Creation Media 团队</span></div>
+    </section>
+    <section class="tile post-wrap">
+      <article class="post">
+          <div class="post-tldr" data-rv><b>快速回答</b><p>n8n 是一个工作流程自动化工具。<span class="nb">你把 Gmail、</span><span class="nb">Google 表格、</span>网站表单或 WhatsApp 等应用连起来，<span class="nb">再设一条规则，</span><span class="nb">例如：</span><span class="nb">有新询问进来时，</span><span class="nb">存进表格并通知团队。</span><span class="nb">它用可视化编辑器，</span><span class="nb">很多简单流程不用写程序，</span>也能调用 AI 模型来读文字或写文字。<span class="nb">你可以用 n8n 的云端服务，</span><span class="nb">也可以装在自己的服务器上。</span></p></div>
+          <h2 class="post-h2"><span class="nb">什么是 n8n<span class="hp">？</span></span></h2>
+          <p><span class="nb">n8n 里的流程是一连串的步骤。</span><span class="nb">第一步是触发条件，</span><span class="nb">例如有新表单提交，</span><span class="nb">或每天早上的固定时间。</span><span class="nb">接着是动作，</span><span class="nb">例如新增一行资料、</span><span class="nb">发电邮，</span><span class="nb">或请 AI 模型总结一则消息。</span><span class="nb">你在屏幕上把一个个方块连起来，</span><span class="nb">就建好了流程。</span></p>
+          <p><span class="nb">大家常把它和 Zapier、</span><span class="nb">Make 拿来比较，</span><span class="nb">三者的作用相似。</span><span class="nb">n8n 的特点是控制权更大，</span><span class="nb">包括可以自己架设，</span><span class="nb">但这也表示设置比较多。</span><span class="nb">方案、</span><span class="nb">使用上限和授权条款会变动，</span>决定之前请先看 n8n 官方的价格和授<span class="nb">权页面。</span></p>
+          <h2 class="post-h2">可以自动化的 5 个生意工作</h2>
+          <ol class="post-list"><li><b><span class="nb">保存每个新客户资料。</span></b><span class="nb">有人填写网站或广告表单时，</span><span class="nb">自动加进 Google 表格，</span><span class="nb">并通知销售团队。</span></li><li><b><span class="nb">发送跟进提醒。</span></b><span class="nb">如果两天都没人回复，</span><span class="nb">提醒团队去联络这位客户。</span></li><li><b><span class="nb">用 AI 总结询问。</span></b>让 AI 模型读完一则长的客户消息，<span class="nb">写成两行摘要给团队。</span></li><li><b><span class="nb">重复发布内容。</span></b>把新文章变成社交媒体的文案草稿，<span class="nb">由你检查后再发。</span></li><li><b><span class="nb">每日报告。</span></b><span class="nb">从表格收集昨天的数字，</span><span class="nb">每天早上发一条简短消息。</span></li></ol>
+          <aside class="post-offer" data-rv>
+            <p class="post-offer-k"><span class="nb">TCM AI 学院</span></p>
+            <h3 class="h3">在我们的马来西亚 AI 课程里动手学会</h3>
+            <p><span class="nb">7 个实战单元，</span><span class="nb">不用写程序：</span><span class="nb">ChatGPT、</span><span class="nb">Claude 和 Gemini，</span><span class="nb">AI 视频、</span><span class="nb">设计、</span><span class="nb">文案、</span><span class="nb">网站和自动化，</span><span class="nb">全部用你自己的生意来练习。</span><b><span class="nb">AI 学院每月 <span class="rmp">RM250</span> 起。</span></b></p>
+            <div class="post-offer-go"><a class="btn btn-primary btn-sm" href="/zh/ai-classes">查看马来西亚 AI 课程<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="post-offer-l" href="/zh/membership">AI 学院配套与价格<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </aside>
+          <h2 class="post-h2">5 步建立你的第一个流程</h2>
+          <ol class="post-list"><li><b><span class="nb">选一个最烦人的工作。</span></b><span class="nb">选一件至少每星期都要做、</span><span class="nb">步骤很清楚的事。</span></li><li><b><span class="nb">先把步骤写在纸上。</span></b><span class="nb">什么触发，</span><span class="nb">接着发生什么。</span><span class="nb">如果你没办法简单讲清楚，</span><span class="nb">就先别自动化。</span></li><li><b><span class="nb">打开 n8n，</span><span class="nb">加入触发条件。</span></b><span class="nb">例如 Google 表格新增一行。</span></li><li><b><span class="nb">加入动作，</span><span class="nb">用假资料测试。</span></b><span class="nb">不要先拿真实客户来测试。</span></li><li><b><span class="nb">启用，</span><span class="nb">并观察一个星期。</span></b><span class="nb">查看运行记录，</span><span class="nb">才知道哪里出错。</span></li></ol>
+          <h2 class="post-h2"><span class="nb">自动化之前要检查</span></h2>
+          <ul class="post-list"><li><b><span class="nb">客户资料。</span></b><span class="nb">电话号码和消息属于个人资料。</span><span class="nb">要清楚流程把资料存在哪里、</span><span class="nb">谁能看到，</span>并遵守马来西亚或新加坡的个人资料保护法。</li><li><b><span class="nb">消息规定。</span></b> WhatsApp 对商业消息有自己的规定。<span class="nb">自动给顾客发消息之前，</span>请先读 WhatsApp Business 的官方政策。</li><li><b><span class="nb">AI 写的内容要有人检查。</span></b><span class="nb">让 AI 起草，</span><span class="nb">但凡是发给顾客的内容，</span><span class="nb">都要由人批准。</span></li></ul>
+          <aside class="post-tip post-see"><p><b><span class="nb">消息该让哪个 AI 来写？</span></b> <a href="/zh/insights/chatgpt-vs-gemini-vs-claude"><span class="nb">阅读：</span><span class="nb">ChatGPT、</span><span class="nb">Gemini 与 Claude 的商用比较</span><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></aside>
+          <aside class="post-tip"><p><span class="nb">从小处开始。</span><span class="nb">一个每周帮你省 30 分钟、</span><span class="nb">又稳定的流程，</span>比十个复杂又容易坏的流程更<span class="nb">有价值。</span></p></aside>
+          <div class="post-next post-offer" data-rv>
+            <h2 class="h3"><span class="nb">动手学会自动化</span></h2>
+            <p>我们的 AI 学院实战教你 ChatGPT、<span class="nb">Claude 和 Gemini，</span><span class="nb">接着是 AI 视频、</span><span class="nb">设计、</span><span class="nb">网站和自动化，</span><span class="nb">零编程基础。</span></p>
+            <div class="post-offer-go"><a class="btn btn-primary" href="/zh/ai-classes">了解 AI 学院<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="post-offer-l" href="/zh/membership">AI 学院配套与价格<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+      </article>
+    </section>
+    <section class="tile tile-dark">
+      <div style="max-width:900px;margin:0 auto">
+        <div class="sec-head" style="margin-bottom:48px"><div data-rv><div class="eyebrow">常见问题</div><h2 class="h2"><span class="nb">常见问题</span></h2></div></div>
+        <div class="faq" data-rv>
+        <details><summary>n8n 免费吗？</summary><p>n8n 可以按它自己的授权条款装在你自己的服务器上，<span class="nb">也有收费的云端服务。</span><span class="nb">价格和条款会变动，</span>请看 n8n 官方的价格与授<span class="nb">权页面。</span></p></details>
+        <details><summary>我需要会写程序吗？</summary><p><span class="nb">简单的流程不需要，</span><span class="nb">因为是用可视化的方式建立。</span>有些进阶步骤会用到一点程序或 API，<span class="nb">那时有懂技术的人帮忙会比较好。</span></p></details>
+        <details><summary>n8n、Zapier 还是 Make，该选哪个？</summary><p><span class="nb">三个都能自动化常见的工作。</span><span class="nb">用各自的免费选项，</span><span class="nb">各试做同一个真实任务，</span><span class="nb">选团队最容易维护的那一个。</span></p></details>
+      </div>
+      </div>
+    </section>
+    <section class="tile">
+      <div class="sec-head"><div data-rv><div class="eyebrow">文章</div><h2 class="h2"><span class="nb">继续阅读</span></h2></div></div>
+      <div class="post-grid"><a class="post-card" href="/zh/insights/what-is-an-ai-agent" data-rv>
+          <div class="post-tags"><span>AI agent</span><span>自动化</span><span>AI 工具</span></div>
+          <h3 class="h3"><span class="nb">什么是 AI agent<span class="hp">？</span></span></h3>
+          <p><span class="nb">AI agent 是什么、</span><span class="nb">和聊天机器人有什么不同、</span><span class="nb">能做的 5 项工作、</span><span class="nb">怎样安全试用，</span><span class="nb">以及哪里容易出错。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/google-business-profile-malaysia" data-rv>
+          <div class="post-tags"><span>Google 商家资料</span><span>Google 地图</span><span>本地 SEO</span></div>
+          <h3 class="h3">Google 商家资料指南</h3>
+          <p><span class="nb">Google 商家资料是什么、</span><span class="nb">免费设置的 7 个步骤、</span><span class="nb">验证怎么做，</span><span class="nb">以及会让资料被停用的错误。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/canva-ai-for-business" data-rv>
+          <div class="post-tags"><span>Canva</span><span>AI 设计</span><span>AI 工具</span></div>
+          <h3 class="h3"><span class="nb">Canva AI 商用指南</span></h3>
+          <p><span class="nb">Canva AI 能做什么、</span><span class="nb">5 个营销用法、</span><span class="nb">一段可套用的提示词，</span><span class="nb">以及发布前要检查什么。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/what-is-notebooklm" data-rv>
+          <div class="post-tags"><span>NotebookLM</span><span>Google</span><span>AI 工具</span></div>
+          <h3 class="h3">什么是 NotebookLM<span class="hp">？</span></h3>
+          <p><span class="nb">NotebookLM 是什么、</span><span class="nb">和 ChatGPT、</span><span class="nb">Gemini 有什么不同、</span><span class="nb">5 个营销用法、</span><span class="nb">怎样开始，</span><span class="nb">以及是不是免费。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/what-is-perplexity-ai" data-rv>
+          <div class="post-tags"><span>Perplexity</span><span>AI 工具</span><span>AEO</span></div>
+          <h3 class="h3">什么是 Perplexity AI<span class="hp">？</span></h3>
+          <p><span class="nb">Perplexity 是什么、</span><span class="nb">和 ChatGPT 有什么不同、</span><span class="nb">免费版与 Pro 的分别、</span><span class="nb">5 个调研任务，</span><span class="nb">以及怎样让你的生意被引用。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/ai-course-singapore" data-rv>
+          <div class="post-tags"><span>AI 课程</span><span>新加坡</span><span>AI 培训</span></div>
+          <h3 class="h3">在新加坡怎样选 AI 课程</h3>
+          <p>在新加坡选 AI 课程的白话清单：<span class="nb">练习、</span><span class="nb">工具、</span><span class="nb">上课方式、</span><span class="nb">课后支援、</span><span class="nb">价格和津贴查证。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/get-more-google-reviews-malaysia" data-rv>
+          <div class="post-tags"><span>Google 评价</span><span>本地 SEO</span><span>马来西亚</span></div>
+          <h3 class="h3">在马来西亚怎样获得更多 Google 评价</h3>
+          <p><span class="nb">Google 允许和禁止什么、</span><span class="nb">7 个实用步骤、</span><span class="nb">员工话术，</span>以及为什么用奖励换评价会适<span class="nb">得其反。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/google-review-qr-code" data-rv>
+          <div class="post-tags"><span>Google 评价</span><span>二维码</span><span>本地 SEO</span></div>
+          <h3 class="h3"><span class="nb">Google 好评二维码</span></h3>
+          <p><span class="nb">怎么运作、</span><span class="nb">4 个步骤做出来、</span>二维码与 NFC 卡和评价工具的比较，<span class="nb">以及放在哪里。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/digital-stamp-card-malaysia" data-rv>
+          <div class="post-tags"><span>会员忠诚度</span><span>集章卡</span><span>马来西亚</span></div>
+          <h3 class="h3">咖啡店与店家的电子集章卡</h3>
+          <p><span class="nb">纸本与电子比较、</span><span class="nb">5 个设置步骤、</span><span class="nb">防止盖章滥用、</span><span class="nb">PDPA 基本要点，</span><span class="nb">以及让奖励和评价分开。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/what-is-heygen" data-rv>
+          <div class="post-tags"><span>HeyGen</span><span>AI 视频</span><span>AI 数字人</span></div>
+          <h3 class="h3"><span class="nb">什么是 HeyGen<span class="hp">？</span></span></h3>
+          <p><span class="nb">HeyGen 能做什么、</span>6 个步骤做出第一支 AI 数字人视频、<span class="nb">脚本提示词，</span><span class="nb">以及要注意的地方。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/what-is-claude-ai" data-rv>
+          <div class="post-tags"><span>Claude</span><span>AI</span><span>营销</span></div>
+          <h3 class="h3">什么是 Claude AI<span class="hp">？</span></h3>
+          <p><span class="nb">Claude 是什么、</span><span class="nb">免费版能做什么、</span><span class="nb">什么时候值得升级 Pro，</span>以及今天就能试的 5 个营<span class="nb">销任务。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/meta-ads-manager-guide" data-rv>
+          <div class="post-tags"><span>Meta 广告</span><span>Facebook</span><span>Instagram</span></div>
+          <h3 class="h3">Meta 广告管理工具指南</h3>
+          <p><span class="nb">账户设置、</span><span class="nb">选对目标、</span><span class="nb">受众、</span><span class="nb">WhatsApp 广告、</span><span class="nb">预算，</span><span class="nb">以及最浪费钱的错误。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/marketing-cost-malaysia" data-rv>
+          <div class="post-tags"><span>营销预算</span><span>SEO</span><span>马来西亚</span></div>
+          <h3 class="h3"><span class="nb">马来西亚营销费用</span></h3>
+          <p><span class="nb">视频、</span><span class="nb">社交媒体、</span><span class="nb">WhatsApp 自动回复、</span><span class="nb">网站、</span>SEO 与个人品牌的马来西亚真实价格，<span class="nb">以及改用 AI 自己做要花多少。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/chatgpt-vs-gemini-vs-claude" data-rv>
+          <div class="post-tags"><span>ChatGPT</span><span>Gemini</span><span>Claude</span></div>
+          <h3 class="h3"><span class="nb">ChatGPT<span class="hp">、</span></span> Gemini 与 Claude 比较</h3>
+          <p><span class="nb">每个 AI 最擅长什么、</span><span class="nb">15 分钟选出适合你的那个，</span><span class="nb">以及怎样安全处理公司资料。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/what-is-aeo-geo" data-rv>
+          <div class="post-tags"><span>AEO</span><span>GEO</span><span>SEO</span></div>
+          <h3 class="h3">什么是 AEO 和 GEO<span class="hp">？</span></h3>
+          <p><span class="nb">ChatGPT、</span>Gemini 和 Google AI 摘要怎样选择推荐对象，<span class="nb">以及成为答案的 7 个步骤。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a><a class="post-card" href="/zh/insights/kling-ai-veo-3-product-video" data-rv>
+          <div class="post-tags"><span>Kling AI</span><span>Veo 3</span><span>AI 视频</span></div>
+          <h3 class="h3">用 Kling AI 和 Veo 3 做产品视频</h3>
+          <p>从一张产品照片到短视频广告的 6 个步骤，<span class="nb">附可以直接复制的提示词模板。</span></p>
+          <span class="post-more">阅读全文<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a></div>
+    </section>
+    <section class="cta" id="contact">
+      <svg class="arches arches-centre" viewbox="0 0 740 320" fill="none" aria-hidden="true" focusable="false" data-rv><defs><lineargradient id="tcm-line" gradientunits="userSpaceOnUse" x1="0" y1="0" x2="740" y2="0"><stop offset="0" stop-color="#9327D2"/><stop offset=".5" stop-color="#5271E9"/><stop offset="1" stop-color="#2DB9DB"/></lineargradient></defs><g class="arches-base" stroke="url(#tcm-line)"><path pathlength="1" style="--d:0" d="M40 320V170A110 110 0 0 1 260 170V320"/><path pathlength="1" style="--d:90" d="M72 320V170A78 78 0 0 1 228 170V320"/><path pathlength="1" style="--d:180" d="M260 320V170A110 110 0 0 1 480 170V320"/><path pathlength="1" style="--d:270" d="M292 320V170A78 78 0 0 1 448 170V320"/><path pathlength="1" style="--d:360" d="M480 320V170A110 110 0 0 1 700 170V320"/><path pathlength="1" style="--d:450" d="M512 320V170A78 78 0 0 1 668 170V320"/></g><g class="arches-glint"><path pathlength="1" style="--d:0" d="M40 320V170A110 110 0 0 1 260 170V320"/><path pathlength="1" style="--d:700" d="M260 320V170A110 110 0 0 1 480 170V320"/><path pathlength="1" style="--d:1400" d="M480 320V170A110 110 0 0 1 700 170V320"/></g></svg>
+      <h2 class="h2" data-rv><span class="nb">不知道从哪里开始<span class="hp">？</span></span> <span class="accent"><span class="nb">问我们</span></span></h2>
+      <p class="lede" data-rv><span class="nb">告诉我们你的生意情况，</span><span class="nb">我们会建议最适合的下一步：</span><span class="nb">服务、</span><span class="nb">课程或工具。</span></p>
+      <div class="btn-row" data-rv><a class="btn btn-primary btn-lg" href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E7%9C%8B%E4%BA%86%E4%BD%A0%E4%BB%AC%E7%9A%84%E6%96%87%E7%AB%A0%EF%BC%8C%E6%83%B3%E9%97%AE%E4%B8%80%E4%B8%AA%E9%97%AE%E9%A2%98%E3%80%82" target="_blank" rel="noopener">WhatsApp 我们</a></div>
+      <div class="cta-meta" data-rv><span>马来西亚 · 新加坡 · 美国</span><span>自有视频与直播工作室</span><span>English · 中文 · Bahasa</span></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="/assets/tcm-wordmark-400.webp" alt="" width="400" height="167" loading="lazy" decoding="async" style="width:auto;height:30px">
+      <span>© <span id="year">2026</span> Top Creation Media（202303107067）· 策略。执行。成长。</span>
+    </div>
+    <div class="foot-links">
+      <a href="/zh/marketing-services">服务</a>
+      <a href="/zh/ai-classes">AI 学院</a>
+      <span class="foot-grp" role="group" aria-label="AI 工具"><a class="foot-grp-h" href="/zh/ai-tools">AI 工具</a><a href="/zh/scan-buddy">Scan Buddy</a><a href="/zh/ai-tools#chat-buddy">Chat Buddy</a><a href="/zh/ai-tools#client-buddy">Client Buddy</a></span>
+      <a href="/zh/scan-buddy/reseller">代理计划</a>
+      <a href="/zh/tools/google-review-qr">免费二维码生成器</a>
+      <a href="/zh/portfolio">作品集</a>
+      <a href="/zh/insights">文章</a>
+      <a href="/zh/terms">条款</a>
+      <a href="/zh/privacy">隐私</a>
+      <a href="https://www.facebook.com/topcreationmedia" target="_blank" rel="noopener" aria-label="Facebook：Top Creation Media（在新标签页打开）">Facebook</a>
+      <a href="https://www.instagram.com/topcreationmedia/" target="_blank" rel="noopener" aria-label="Instagram：Top Creation Media（在新标签页打开）">Instagram</a>
+      <a href="https://www.tiktok.com/@topcreationmedia" target="_blank" rel="noopener" aria-label="TikTok：Top Creation Media（在新标签页打开）">TikTok</a>
+      <a href="https://wa.me/60127816121" target="_blank" rel="noopener" aria-label="WhatsApp：Top Creation Media（在新标签页打开）">WhatsApp</a>
+    </div>
+    <nav class="region" aria-label="国家版本" data-edition="my" data-geo-to="/sg" data-l-geo="你在新加坡。这一页的价格以马币计算。" data-l-geo-go="查看新币价格" data-l-geo-x="关闭"><span class="region-k">版本</span><a href="/zh/sg" data-edition="sg"><svg class="flag" viewbox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>新加坡</a><a href="/zh/insights/what-is-n8n" data-edition="my" aria-current="true"><svg class="flag" viewbox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><clippath id="fl-my"><rect width="24" height="16" rx="2.5"/></clippath><g clip-path="url(#fl-my)"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2.3H0zM0 4.6h24v2.3H0zM0 9.2h24v2.3H0zM0 13.8h24V16H0z" fill="#CC0001"/><rect width="12" height="9.2" fill="#010066"/><circle cx="4.6" cy="4.6" r="2.7" fill="#FFCC00"/><circle cx="5.5" cy="4.6" r="2.3" fill="#010066"/><path d="M8.6 2.6l.5 1.4 1.5-.4-.9 1.2.9 1.2-1.5-.4-.5 1.4-.5-1.4-1.5.4.9-1.2-.9-1.2 1.5.4z" fill="#FFCC00"/></g></svg>马来西亚</a></nav>
+  </footer>
+  <a class="wa-float" href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E6%9B%B4%E5%A4%9A%EF%BC%81" onclick="if (window.gtag) gtag(&#x27;event&#x27;, &#x27;conversion&#x27;, {&#x27;send_to&#x27;:&#x27;AW-18334047674/RhA_CIXz2OIcELq7raZE&#x27;});" target="_blank" rel="noopener" aria-label="在 WhatsApp 和我们聊天"><svg width="30" height="30" viewbox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg></a>
+
+  <script src="/site-media.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>
