@@ -160,7 +160,7 @@ SG = Region(key='sg', cur='S$', iso='SGD', pre='/sg', lang='en-SG', acad=ACAD_SG
                      sb_y=Z(f"Hi, I'm in Singapore. I'd like to subscribe to Scan Buddy, yearly plan (S${SB_SG['yf']}/year).", f"你好，我在新加坡，想订阅 Scan Buddy 年付配套（每年 S${SB_SG['yf']}）。")))
 
 
-def guarantee(subject=''):
+def guarantee(subject='', rg=None):   # rg=SG links the Singapore terms (/sg/terms)
     steps = [Z('Join both Masterclass classes', '大师班两堂课都出席'), Z('Do the practice tasks', '完成练习任务'), Z('Still stuck? Free retake or 1-to-1 coaching', '还是不会？免费重上或一对一辅导')]
     li = ''.join(f'<li><b>{i}</b><span>{esc(t)}</span></li>' for i, t in enumerate(steps, 1))
     if subject == 'lessons':   # the plans page: the promise belongs to the Masterclass; the monthly plan is cancel-anytime
@@ -177,7 +177,7 @@ def guarantee(subject=''):
           <h2 class="h2">{esc(Z('Cannot learn it?', '学不会？'))} <span class="accent">{esc(Z('We teach you again.', '我们再教到你会。'))}</span></h2>
           <p class="lede">{esc(lede)}</p>
           <ol class="promise-steps">{li}</ol>
-          <p class="promise-terms">{esc(Z('For Masterclass students. Terms apply.', '适用于大师班学员，须符合条款。'))} <a href="/terms#promise">{esc(Z('See the terms', '查看条款'))}</a></p>
+          <p class="promise-terms">{esc(Z('For Masterclass students. Terms apply.', '适用于大师班学员，须符合条款。'))} <a href="{'/sg/terms' if rg is SG else '/terms'}#promise">{esc(Z('See the terms', '查看条款'))}</a></p>
         </div>
       </div>
     </section>'''
@@ -481,7 +481,7 @@ def plans_terms(rg, privacy=False, keys=('sb_m', 'sb_y')):
         portal = ''
         lead = (Z('Prices in Singapore dollars · The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·') if sg else
                 Z('The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·'))
-    return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="/terms">{esc(Z("Terms", "条款"))}</a>{pv}{portal}</p>'
+    return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="{'/sg/terms' if sg else '/terms'}">{esc(Z("Terms", "条款"))}</a>{pv}{portal}</p>'
 
 
 def sb_plans_inner(rg, swap=False):

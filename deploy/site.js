@@ -521,10 +521,18 @@
   // A visitor in Singapore always gets S$: there is no way back to ringgit (the old "Show Malaysia prices"
   // choice and its tcm-sb-my flag are gone, and a flag left by the old version is cleared and ignored).
   // Singapore is English and Chinese only: the Malay page carries English Singapore templates (lang="en").
+  // Singapore price guard (tools/sg_guard.py): a Malaysian page with ringgit prices names its Singapore twin in
+  // <meta name="tcm-sg-to">. The inline script in <head> already replaces the page for a visitor in Singapore;
+  // this is the second check, on the same answer (window.__tcmGeo or the session's 'tcm-geo').
+  var sgTo = document.querySelector('meta[name="tcm-sg-to"]');
+  function sgGuard(c) {
+    if (c === 'SG' && sgTo) { if (!window.__tcmSgGo) location.replace(sgTo.getAttribute('content') + location.search + location.hash); return true; }
+    return false;
+  }
   (function () {
     var sw = document.querySelector('.region[data-edition]');
-    if (!sw || !window.fetch) return;
-    var here = sw.getAttribute('data-edition'), KEY = 'tcm-geo-x-' + here;
+    if (!window.fetch) return;
+    var here = sw ? sw.getAttribute('data-edition') : '', KEY = 'tcm-geo-x-' + here;
     function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
     function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
     try { localStorage.removeItem('tcm-sb-my'); } catch (e) {}
@@ -554,6 +562,7 @@
       return true;
     }
     function show(country) {
+      if (sgGuard(country) || !sw) return;
       var want = country === 'SG' ? 'sg' : country === 'MY' ? 'my' : '';
       if (want === 'sg' && here === 'my' && sgSwap()) return;
       if (!want || want === here || document.querySelector('.geo') || get(localStorage, KEY)) return;
@@ -576,9 +585,11 @@
     }
     var known = get(sessionStorage, 'tcm-geo');
     if (known !== null) { show(known); return; }
+    if (window.__tcmGeo) { window.__tcmGeo.then(show).catch(function () {}); return; }   // asked already by the <head> guard
+    if (!sw && !sgTo) return;
     fetch('/api/geo', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var c = d && typeof d.country === 'string' ? d.country.toUpperCase() : '';
-      set(sessionStorage, 'tcm-geo', c);
+      if (d) set(sessionStorage, 'tcm-geo', c);   // an error answer is not cached: the next page asks again
       show(c);
     }).catch(function () {});
   })();

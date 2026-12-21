@@ -62,7 +62,7 @@ FOOT_SG = f'''<footer class="foot">
       <a href="/marketing-services">Services</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
-      <a href="/terms">Terms</a>
+      <a href="/sg/terms">Terms</a>
       <a href="/privacy">Privacy</a>
       <a href="https://www.facebook.com/topcreationmedia" target="_blank" rel="noopener" aria-label="Facebook: Top Creation Media (opens in a new tab)">Facebook</a>
       <a href="https://www.instagram.com/topcreationmedia/" target="_blank" rel="noopener" aria-label="Instagram: Top Creation Media (opens in a new tab)">Instagram</a>
@@ -245,7 +245,7 @@ def sg_hub_body():
     why = ''.join(f'<div class="sgx-why-row" data-rv>{icon(ic)}<div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div></div>' for ic, t, d in SG_WHY)
     return f'''    <section class="sgx-hero">
       <div class="sgx-hero-in">
-        <div class="crumbs rise"><a href="/">Home</a> / Singapore</div>
+        <div class="crumbs rise"><a href="/sg">Home</a> / Singapore</div>
         {edition_bar('sg')}
         <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('AI marketing, made for', 'AI 营销，'))} <span class="accent">{esc(Z('Singapore businesses.', '为新加坡企业而设。'))}</span></h1>
         <p class="lede rise" style="animation-delay:.15s">{esc(Z('Learn AI online month by month, get every course for a year, join a Masterclass in person, or put one QR code on your counter for more reviews. Every price on these pages is in Singapore dollars.', '在线上一个月一个月学 AI、一次拿到一整年的全部课程、到现场上大师班，或在柜台放一个二维码收集更多好评。这些页面的所有价格都以新加坡元计算。'))}</p>
@@ -348,7 +348,7 @@ def sg_mem_body():
 
 {mem_why()}
 
-{guarantee('lessons')}
+{guarantee('lessons', SG)}
 
 {faq_section(SG_MEM_FAQ, 'tile-raise')}
 
@@ -400,7 +400,7 @@ def sg_ai_body():
 
 {learn_ways(SG)}
 
-{guarantee('AI classes')}
+{guarantee('AI classes', SG)}
 
 {faq_section(SG_AI_FAQ, 'tile-raise')}
 
@@ -433,6 +433,8 @@ SG_PAGES = [
     ('sg/membership.html', 'sg/membership', SG_MEM_TITLE, SG_MEM_DESC, 'sg-mem', sg_mem_ld, sg_mem_body(), ()),
     ('sg/scan-buddy.html', 'sg/scan-buddy', SG_SB_TITLE, SG_SB_DESC, 'sg-scan',
      {'@context': 'https://schema.org', '@graph': [SG_SB_APP, PROVIDER, sb_howto_ld(SG), faq_ld(sb_faq_items(SG))]}, sg_sb_body(), ()),
+    # Terms with the Singapore prices only (the Malaysian /terms lists both editions): tools/blocks_terms.py
+    ('sg/terms.html', 'sg/terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(TERMS_SG, home='/sg'), ()),
 ]
 
 # The Insights article "AI courses in Singapore" quotes the Masterclass price: stop the build if the two drift apart.

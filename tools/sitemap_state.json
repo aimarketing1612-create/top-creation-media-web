@@ -96,7 +96,7 @@
   "2026-12-21"
  ],
  "ms/scan-buddy.html": [
-  "88666d227988da87a69e64924b073ae8eac39ca7",
+  "9d60ab6c0616883d709886c058663852c1fd397f",
   "2026-12-21"
  ],
  "ms/scan-buddy/reseller.html": [
@@ -112,7 +112,7 @@
   "2026-12-21"
  ],
  "scan-buddy.html": [
-  "65fa2f5ce39fd4f8a29575f257343e5262cf7f3a",
+  "ba22abf9e9e299a52ec5cb89a4fc00270d6013af",
   "2026-12-21"
  ],
  "scan-buddy/car-wash.html": [
@@ -140,27 +140,31 @@
   "2026-12-21"
  ],
  "sg.html": [
-  "a825207909b84ef48fda72e5d92ca955d62d7913",
+  "d37bc759879796869e2f8177ba195fcf497683f0",
   "2026-12-21"
  ],
  "sg/ai-classes.html": [
-  "3f5c0fa23487294f3dca43da61907b5c0ea03f1e",
+  "6e403131a0748856b87732836defe1f7616fb86c",
   "2026-12-21"
  ],
  "sg/membership.html": [
-  "e2e7450ca4636d3cd5d30ef490ea31b5c5901d56",
+  "4730b95507d2017d44334bdf640d7007c633c025",
   "2026-12-21"
  ],
  "sg/scan-buddy.html": [
-  "41c0ed658b5fa5d808cf5c820147ffe3c0a1a9ac",
+  "6ff6fe7ea91762f48902de5a1ed808a82991178a",
   "2026-12-21"
  ],
  "sg/scan-buddy/reseller.html": [
   "464623824045a7675c702023a67a4c456300d10c",
   "2026-12-06"
  ],
+ "sg/terms.html": [
+  "0d897d4c3f4d25ad2ad9025edce6683bf655f7bb",
+  "2026-12-21"
+ ],
  "terms.html": [
-  "40a06d2a409eb1d608b7142d93dc1184df0be603",
+  "ebd454d3330ce58ec8139377b42d113922151562",
   "2026-12-21"
  ],
  "tools/google-review-qr.html": [
@@ -276,7 +280,7 @@
   "2026-12-21"
  ],
  "zh/scan-buddy.html": [
-  "e3934bd86a107b7ff48841c4c98686b827ba7634",
+  "54caef7fd69ac1ff756a2a19c2f764ef198d8f1e",
   "2026-12-21"
  ],
  "zh/scan-buddy/car-wash.html": [
@@ -304,27 +308,31 @@
   "2026-12-21"
  ],
  "zh/sg.html": [
-  "f643c556e6a4f96d605ce512df7de6ed2c79dba2",
+  "fcf7becf8be93df7eb75597ac5150932b9cca04d",
   "2026-12-21"
  ],
  "zh/sg/ai-classes.html": [
-  "bb902e05488e26cdacfe2cac295a05d1c38a0e2b",
+  "29c35f698a7aaf3735e25e7228195cfc15bffed8",
   "2026-12-21"
  ],
  "zh/sg/membership.html": [
-  "750dc78a778e428b4eb14bbf3c6e7542ff704563",
+  "ae7d172d56b027b4985b2b11444f9c4dc16e0100",
   "2026-12-21"
  ],
  "zh/sg/scan-buddy.html": [
-  "8cf0a52ead3c3ceb246a5287fd41f57d01dceb31",
+  "9525c1ea4e0beb99d7410506075cd66d651d9efb",
   "2026-12-21"
  ],
  "zh/sg/scan-buddy/reseller.html": [
   "d4a59c1733b2a904bc10c669bd7a663cfdd61adb",
   "2026-12-06"
  ],
+ "zh/sg/terms.html": [
+  "cfa6b4519429470fbc2856d8b615ff9a4ec9f10f",
+  "2026-12-21"
+ ],
  "zh/terms.html": [
-  "b50a483718cd6b8fadec2e151520349dfb97fd21",
+  "e046b82ef2217531573b1706c83ef912269fbdaf",
   "2026-12-21"
  ],
  "zh/tools/google-review-qr.html": [
