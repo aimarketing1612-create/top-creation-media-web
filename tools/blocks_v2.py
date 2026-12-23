@@ -93,9 +93,15 @@ ACAD_SG = dict(m=_SG_A_M, y=_SG_A_Y, ytotal=f'{_SG_A_Y:,}', full=f'{_SG_A_M * 12
 MC_SG = dict(price='588', months=3, classes=2, hours=3, duo='988', duo_full='1,176', duo_save=188)
 
 
+# 2026-12-23: course plans (AI Academy Monthly/Yearly, Masterclass, two-person pass) no longer send visitors straight to
+# Stripe checkout: it did not convert. Their buttons open WhatsApp with the plan already written, and the free webinar is
+# the first step. The Stripe Payment Links above stay in PAY / PAY_SG untouched; delete a key here to switch one back on.
+COURSE_CHECKOUT_OFF = ('acad_m', 'acad_y', 'mc', 'mc_duo')
+
+
 def _links(pay):
     """The payment links that really exist: a PENDING slot counts as empty, so its button opens WhatsApp."""
-    return {k: ('' if v == PENDING else v) for k, v in pay.items()}
+    return {k: ('' if v == PENDING or k in COURSE_CHECKOUT_OFF else v) for k, v in pay.items()}
 
 
 class Region:
@@ -449,7 +455,8 @@ def plans_terms(rg, privacy=False, keys=('sb_m', 'sb_y')):
         lead = (Z('Prices in Singapore dollars · Some buttons pay by card through Stripe · The others open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 部分按钮通过 Stripe 刷卡付款 · 其他按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·') if sg else
                 Z('Some buttons pay by card through Stripe · The others open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '部分按钮通过 Stripe 刷卡付款 · 其他按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·'))
     else:
-        portal = ''
+        if not any(k in COURSE_CHECKOUT_OFF for k in keys):
+            portal = ''   # existing students of the course plans keep their "Manage my subscription" link
         lead = (Z('Prices in Singapore dollars · The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '价格以新加坡元计算 · 按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·') if sg else
                 Z('The buttons open WhatsApp, where we arrange payment with you · Cancel subscriptions anytime ·', '按钮会打开 WhatsApp，由我们和你安排付款 · 订阅随时可取消 ·'))
     return f'<p class="plans-terms" data-rv>{esc(lead)} <a href="{'/sg/terms' if sg else '/terms'}">{esc(Z("Terms", "条款"))}</a>{pv}{portal}</p>'
