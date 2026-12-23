@@ -119,8 +119,12 @@
 
     // A real sign-up (Lead / generate_lead) only when the worker saved it. The WhatsApp fallback is a separate, unconfirmed event.
     if (server) {
-      if (window.fbq) try { fbq('track', 'Lead'); } catch (x) {}
-      if (window.gtag) try { gtag('event', 'generate_lead', { event_category: 'webinar' }); } catch (x) {}
+      // Only a NEW sign-up counts as a Lead. The worker says fresh:false when the same number signed up again for the
+      // same session (it only updated the row), so the ad numbers are people, not submissions. An older worker sends no flag.
+      if (server.fresh !== false) {
+        if (window.fbq) try { fbq('track', 'Lead'); } catch (x) {}
+        if (window.gtag) try { gtag('event', 'generate_lead', { event_category: 'webinar' }); } catch (x) {}
+      }
     } else {
       if (window.fbq) try { fbq('trackCustom', 'WebinarWhatsAppFallback'); } catch (x) {}
       if (window.gtag) try { gtag('event', 'webinar_whatsapp_fallback', { event_category: 'webinar' }); } catch (x) {}
