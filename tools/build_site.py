@@ -2060,6 +2060,8 @@ SB_REGISTER = 'https://scan.topcreationmedia.com/merchant/register'
 SB_LOGIN = 'https://scan.topcreationmedia.com/merchant/login'
 TY_SHOP = '<path d="M4 10h16M5 10l1.5-5h11L19 10M5 10v9h14v-9M10 19v-5h4v5"/>'
 SB_CLAIM = 'https://scan.topcreationmedia.com/stripe/claim?session_id='
+# Google Ads conversion "Scan Buddy · Purchase": AW-18334047674/<label>. Empty = not wired.
+GADS_SB_SEND_TO = 'AW-18334047674/JO4ICJKg7MMdELq7raZE'
 # Plan keys returned by Scan Buddy's /stripe/claim, shown above the code.
 TY_PLANS = json.dumps({
     'sb_monthly': ['Scan Buddy monthly', 'Scan Buddy 月付'],
@@ -2271,12 +2273,22 @@ ty_body = f'''    <section class="hero ty">
         if (k.duo && more) {{ $('ty-class-duo').href = more; $('ty-class-duo').hidden = false; }}
         box.hidden = false;
       }}
+      // Google Ads conversion for Scan Buddy purchases only: a live Stripe session whose plan is sb_*. One count per
+      // payment (the Stripe session id is the transaction id, and the browser remembers it). The amount is not known here.
+      function adsConv(d) {{
+        var TO = '{GADS_SB_SEND_TO}';
+        if (!TO || !/^cs_live_/.test(id) || !/^sb_/.test(d.plan || '') || !window.gtag) return;
+        try {{ if (localStorage.getItem('tcm-gads-' + ref)) return; localStorage.setItem('tcm-gads-' + ref, '1'); }} catch (e) {{}}
+        // No value is sent: the conversion action's default value (MYR 99) applies, since Stripe's redirect has no amount.
+        gtag('event', 'conversion', {{ send_to: TO, transaction_id: id }});
+      }}
       function poll() {{
         tries++;
         fetch(API + encodeURIComponent(id), {{ cache: 'no-store', credentials: 'omit' }})
           .then(function (r) {{ if (!r.ok) throw new Error('http ' + r.status); return r.json(); }})
           .then(function (d) {{
             if (d && d.cohort) cohort(d.cohort);
+            if (d && (d.status === 'ready' || d.status === 'claimed' || d.status === 'extended')) adsConv(d);
             if (d && d.status === 'ready') return ready(d);
             if (d && (d.status === 'claimed' || d.status === 'extended')) return active(d);
             if (d && d.status === 'waiting' && tries < MAX) return setTimeout(poll, 2000);
