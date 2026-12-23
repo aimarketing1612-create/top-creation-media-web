@@ -1152,11 +1152,17 @@ def ai_plans_compact():
 
 def ai_glance():
     """Four short facts right under the hero, so a visitor knows what this is within a few seconds."""
-    rows = [('AI content', 'Videos, posters and captions made with AI.'),
-            ('AI ads and marketing', 'AI-powered ad campaigns, content plans, and reading your results.'),
-            ('Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.'),
-            ('Online or in person', 'Learn online at your own pace, or in a live class with a trainer.')]
-    cells = ''.join(f'<div class="glance-i" data-rv><b>{esc(t)}</b><span>{esc(d)}</span></div>' for t, d in rows)
+    ic = {
+        'content': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
+        'ads': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14V10l11-5v14z"/><path d="M15 9.5a3 3 0 010 5M7 15l1 4h2l-1-4"/></svg>',
+        'web': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+        'how': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+    }
+    rows = [('content', 'AI content', 'Videos, posters and captions made with AI.', ''),
+            ('ads', 'AI ads', "AI sets up and runs your Meta and Google ads for you. You don't need to touch anything.", '<span class="gl-chips"><i>Meta Ads</i><i>Google Ads</i></span>'),
+            ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', ''),
+            ('how', 'Online or in person', 'Learn online at your own pace, or in a live class with a trainer.', '')]
+    cells = ''.join(f'<div class="glance-i gl-{k}" data-rv><i class="gl-ic">{ic[k]}</i><b>{esc(t)}</b><span>{esc(d)}</span>{x}</div>' for k, t, d, x in rows)
     return f'    <section class="tile tile-raise glance-s"><div class="wrap"><div class="glance">{cells}</div></div></section>'
 
 
