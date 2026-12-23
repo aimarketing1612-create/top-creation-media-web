@@ -876,6 +876,7 @@ home_body = f'''    <section class="hero">
             <p class="way-d">Learn every setting, hands-on, from account setup to scaling. Save on agency fees and skip the costly trial and error.</p>
             {ticks(['Every platform, from A to Z', 'Practise on your own business', 'Templates and checklists you keep', "Can't learn it? We teach you again"])}
             <a class="btn btn-primary" href="/ai-classes">See the Academy</a>
+            <a class="btn btn-ghost" href="/webinar">Join the free AI session</a>
           </div>
         </div>
       </div>

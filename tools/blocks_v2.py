@@ -650,7 +650,7 @@ def acad_cards(rg=None, offers=True):
             <div class="plan-top"><span class="plan-name">{esc(name)}</span><span class="plan-flag">{esc(flag)}</span></div>
             <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
             <p class="pc-for">{esc(lead)}</p>
-            <div class="apl"><p class="apl-h">{esc(t["get"])}</p><ul class="ticks">{g}</ul></div>
+            <details class="apl"><summary class="apl-h">{esc(t["get"])}</summary><ul class="ticks">{g}</ul></details>
             {_btn(rg, pay, label, kind)}{_secure(rg, pay)}
             <p class="ap-fine">{esc(fine)}</p>
           </div>'''

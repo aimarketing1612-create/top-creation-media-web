@@ -12,8 +12,8 @@
   "2026-12-21"
  ],
  "index.html": [
-  "c438580289f7c73201a24ca4e28c7bb3d0cafeef",
-  "2026-12-21"
+  "c3ac2e6bae33b5b697646c4648a3bcdb347f67c7",
+  "2026-12-23"
  ],
  "insights.html": [
   "9b5cc634e51047e09787775f259a6e1b0ecdd146",
@@ -104,7 +104,7 @@
   "2026-12-21"
  ],
  "membership.html": [
-  "2a462ea95ff713ec35680f5716e29070d0a33415",
+  "51ab0bed4cb1723df0b273df6471705eb5bc9cf5",
   "2026-12-23"
  ],
  "ms/scan-buddy.html": [
@@ -156,11 +156,11 @@
   "2026-12-23"
  ],
  "sg/ai-classes.html": [
-  "391698e3074d9f180180077a7093109bdc098525",
+  "a775945c27db12fc59b0ec0f79c02a4d6f8772f2",
   "2026-12-23"
  ],
  "sg/membership.html": [
-  "629a3d6f158502c947a6812085a6160aaae25bb0",
+  "db341dca12aebf39c5bd52a7c263601546a3e789",
   "2026-12-23"
  ],
  "sg/scan-buddy.html": [
@@ -184,8 +184,8 @@
   "2026-12-21"
  ],
  "webinar.html": [
-  "fe7162bd1dece10fa3702ebb47467275f8d2770b",
-  "2026-12-21"
+  "3c0c94eec8c4bb841c206f30f7523e7028928557",
+  "2026-12-23"
  ],
  "zh/ai-classes.html": [
   "ac8deaa5552484083ddfbe39d750b45d65feaa03",
@@ -200,8 +200,8 @@
   "2026-12-21"
  ],
  "zh/index.html": [
-  "d8a1887aec7e03533f7a79f4630e3478d271da48",
-  "2026-12-21"
+  "531d85c5602ecdadcda36796fbd1b518776f5b01",
+  "2026-12-23"
  ],
  "zh/insights.html": [
   "9d9cf22579456c490f391d6c416f34d01496d3a6",
@@ -292,7 +292,7 @@
   "2026-12-21"
  ],
  "zh/membership.html": [
-  "c0401bf6cbdefed81bbde5f49013019dbe38a327",
+  "439a165c57444805e544affcf0d4e4869dfde955",
   "2026-12-23"
  ],
  "zh/portfolio.html": [
@@ -336,11 +336,11 @@
   "2026-12-23"
  ],
  "zh/sg/ai-classes.html": [
-  "2eba607ec3c9c5200d187edde88c8ffd2503d3ff",
+  "bd66dcdd0b07093b81a3d05e0f1fce672d325aca",
   "2026-12-23"
  ],
  "zh/sg/membership.html": [
-  "66ceb4495f460b32742dedf1b0cd9ef38f63ebe3",
+  "bd2ca94ed7f847aee22797566697647b1d7af53b",
   "2026-12-23"
  ],
  "zh/sg/scan-buddy.html": [
@@ -364,7 +364,7 @@
   "2026-12-21"
  ],
  "zh/webinar.html": [
-  "e7475b92732a3f182e1184b87290b64bc475277c",
-  "2026-12-21"
+  "9fc618efb7b87c7280161d489e19178a630845a3",
+  "2026-12-23"
  ]
 }
