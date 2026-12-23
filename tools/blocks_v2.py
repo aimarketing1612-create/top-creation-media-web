@@ -325,7 +325,8 @@ def module_samples(rg=None):
         f'''<div class="smp-card" data-rv><h3 class="smp-t">{esc(t)}</h3><dl class="kv">{"".join(f"<dt>{esc(k)}</dt><dd>{esc(L(v))}</dd>" for k, v in rows)}</dl></div>''' for t, rows in PLAN_SAMPLES) + '</div>'
     panels = [('s-tools', Z('AI tools', 'AI 工具'), chat), ('s-video', Z('AI video', 'AI 视频'), f'<div class="samples">{av_figs()}</div>'),
               ('s-graphics', Z('AI graphics', 'AI 设计'), _imgs(POSTERS, 'g3 posters')), ('s-web', Z('AI website', 'AI 网站'), _imgs(SITES, 'g3 sites')),
-              ('s-captions', Z('AI captions', 'AI 文案'), caps), ('s-flow', Z('AI system flow', 'AI 自动化'), _imgs(FLOWS, 'g3 flowimgs')), ('s-marketing', Z('AI marketing', 'AI 营销'), plans)]
+              ('s-captions', Z('AI captions', 'AI 文案'), caps), ('s-flow', Z('AI system flow', 'AI 自动化'), _imgs(FLOWS, 'g3 flowimgs')), ('s-marketing', Z('AI marketing & ads', 'AI 营销与广告'), plans)]
+    panels.insert(0, panels.pop())   # marketing and ads first, so the page does not read as video only
     return f'''    <section class="tile tile-dark" id="samples">
       <div class="wrap">
         {head(esc(Z('See what you will', '看看你将会')) + ' <span class="accent">' + esc(Z('make in class.', '在课堂上做出什么。')) + '</span>', esc(Z('Sample work', '作品样本')), esc(Z('Three samples from every module. All of it was made with AI.', '每个单元 3 个样本，全部用 AI 完成。')), style='margin-bottom:40px')}
@@ -455,7 +456,7 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>{f'<p class="pc-for">{esc(lead)}</p>' if lead else ''}
             <div class="plan-price"><span class="plan-cur">{rg.cur}</span><span class="plan-num">{price}</span><span class="plan-unit">{esc(unit)}</span>{eq}</div>{f'<p class="plan-sub">{sub}</p>' if sub else ''}
             <p class="plan-note">{note}</p>{pre}
-            {ticks(feats)}{extra}
+            {f'<details class="plan-feats"><summary>{esc(Z("What is included", "包含什么"))}</summary>{ticks(feats)}</details>' if len(feats) > 3 else ticks(feats)}{f'<details class="plan-feats"><summary>{esc(Z("See the bonuses", "查看专属福利"))}</summary>{extra}</details>' if extra else ''}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
           </div>'''
 
@@ -506,10 +507,10 @@ def sb_plans_inner(rg, swap=False):
     sub = lambda total, per: f'<b>{c}{total}</b> {esc(per)}'
     mid = '\n          ' + sb_stands_html(bt) + '\n          '   # the stand showcase, full width under the three cards
     if sg:
-        sec_head = head(esc(Z('Three ways to pay,', '三种付法，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
+        sec_head = head(esc(Z('Three ways to pay,', '三种付法，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan is the full Scan Buddy, with all 8 features. Pay for 6 months or a year to pay less each month and get the bonuses. Scan Buddy only: Chat Buddy and Client Buddy are not included.', '每个配套都是完整的 Scan Buddy，包含全部 8 项功能。付半年或一年，每月更便宜，还有专属福利。只含 Scan Buddy，不包含 Chat Buddy 和 Client Buddy。')))
         half_note = Z('Yearly members get 5 stands plus live training.', '年付送 5 个立牌，还有直播教学。')   # Singapore: no shop video, ever
     else:
-        sec_head = head(esc(Z('Three ways to pay.', '三种付法，')) + ' <span class="accent">' + esc(Z('The longer, the less each month.', '越长越省。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
+        sec_head = head(esc(Z('Three ways to pay.', '三种付法，')) + ' <span class="accent">' + esc(Z('The longer, the less each month.', '越长越省。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan is the full Scan Buddy, with all 8 features. Pay for 6 months or a year to pay less each month and get the bonuses. Scan Buddy only: Chat Buddy and Client Buddy are not included.', '每个配套都是完整的 Scan Buddy，包含全部 8 项功能。付半年或一年，每月更便宜，还有专属福利。只含 Scan Buddy，不包含 Chat Buddy 和 Client Buddy。')))
         half_note = Z('Yearly members get 5 stands plus a shop video.', '年付送 5 个立牌，还有店铺视频。')
     half_t = dict(h=Z('6-month bonuses', '半年专属福利'), items=[('chat', Z("Members' WhatsApp Community", '会员 WhatsApp 社群'), next(x for x in bt['items'] if x[0] == 'chat')[2]), ('stand', Z('2 table QR stands, free', '免费送 2 个桌面二维码立牌'), next(x for x in bt['items'] if x[0] == 'stand')[2])],
                   note=half_note)
@@ -533,6 +534,7 @@ def sb_plans_inner(rg, swap=False):
           {cards}
         </div>
         {plans_terms(rg, keys=('sb_m', 'sb_h', 'sb_y'))}
+        <div class="after-pay" data-rv><b>{esc(Z('After you pay', '付款之后'))}</b><ol><li>{esc(Z('Your invite code shows on screen right away.', '邀请码马上显示在画面上。'))}</li><li>{esc(Z('Register your shop. We approve it, usually within one working day.', '登记你的店，我们一般一个工作日内审核通过。'))}</li><li>{esc(Z('Add your links, then download your QR poster.', '填写平台链接，然后下载你的二维码海报。'))}</li></ol></div>
         <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>
@@ -625,9 +627,9 @@ def acad_text(rg):
         c_btn=Z('Join the Masterclass', '报名大师班'),
         d_name=Z('Two-person pass', '二人同行'),
         d_flag=Z(f"Save {c}{M['duo_save']} for two", f"两人省 {c}{M['duo_save']}"),
-        d_lead=Z('The Masterclass for two people, in one payment.', '两个人一起上大师班，一次付清。'),
+        d_lead=Z('In-person, like the Masterclass: two people in the same class, one payment. Not an online-only pass.', '线下上课，和大师班一样：两个人上同一班，一次付清。不是纯线上配套。'),
         d_unit=Z('for two, one payment', '两人，一次付清'),
-        d_get=[Z('Two seats in the same Masterclass', '同一班大师班的两个名额'),
+        d_get=[Z('Two seats in the same in-person Masterclass', '同一班线下大师班的两个名额'),
                Z('Each person gets everything in the Masterclass card', '每人都得到大师班的全部内容')],
         d_fine=Z("The class opens at 20 students. No class within 90 days: full refund. Send us the second person's details within 30 days.", '满 20 人开班，90 天内没开班全额退款。付款后 30 天内提供第二位学员资料。'),
         d_btn=Z('Join as two', '二人同行报名'),

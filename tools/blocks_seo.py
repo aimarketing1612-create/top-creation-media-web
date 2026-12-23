@@ -9,7 +9,7 @@
 
 SB_PRICE_LINE = Z('RM' + str(SB['m']) + ' a month, RM' + SB['hf'] + ' every 6 months (save RM' + str(SB['hsave']) + '), or RM' + SB['yf'] + ' a year (save RM' + str(SB['save']) + ').',
                   '每月 RM' + str(SB['m']) + '，每 6 个月 RM' + SB['hf'] + '（省 RM' + str(SB['hsave']) + '），或每年 RM' + SB['yf'] + '（省 RM' + str(SB['save']) + '）。')
-SB_PRICE_NOTE = Z('Every plan has every feature. Cancel anytime.', '每个配套都包含全部功能，随时可以取消。')
+SB_PRICE_NOTE = Z('Every plan is the full Scan Buddy. Cancel anytime.', '每个配套都是完整的 Scan Buddy，随时可以取消。')
 SB_RULE = Z('Rewards are for visits, never for reviews. Google does not allow incentives for reviews, so Scan Buddy keeps the two completely apart.',
             '奖励只给到店消费，从不用来换评价。Google 禁止以奖励换评价，所以 Scan Buddy 把两者完全分开。')
 
