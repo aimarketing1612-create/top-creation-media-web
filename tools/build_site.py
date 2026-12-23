@@ -1021,7 +1021,7 @@ AI_MODS = [
     ('AI website builder & AI SEO', 'Plan a page, write the copy and build the website with AI, publish it on your own domain, then get it found on Google and in AI answers.', 'A landing page, live and search-ready.', ['Claude', 'Lovable', 'Vercel', 'Search Console']),
     ('AI captions: hook, body, CTA', 'Write captions that stop the scroll: a hook in the first line, a body that builds desire, and a call to action that gets the click, in seconds.', 'A caption formula and 30 days of captions.', ['ChatGPT', 'Claude', 'Gemini']),
     ('AI system flow', 'Let work run without you: AI auto-replies on WhatsApp and Instagram, a lead system that follows up, and posting to every platform at once.', 'One working flow, from enquiry to follow-up.', ['n8n', 'Make', 'ManyChat', 'WhatsApp Business', 'Meta Business Suite']),
-    ('AI marketing', 'Research, personas, content calendars, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading performance data with AI.', 'A 30-day AI marketing plan for your business.', ['Claude', 'ChatGPT', 'Advantage+', 'GA4']),
+    ('AI marketing & ads', 'Research, personas, content calendars, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading performance data with AI.', 'A 30-day AI marketing plan for your business.', ['Claude', 'ChatGPT', 'Advantage+', 'GA4']),
 ]
 def ai_course_faq(rg=None):
     """The 10 questions on the AI Academy page (Malaysia and Singapore), chosen from what people search about AI
@@ -1033,6 +1033,12 @@ def ai_course_faq(rg=None):
     where, where_zh = ('Singapore', '新加坡') if sg else ('Malaysia', '马来西亚')
     sgd = (' All prices are in Singapore dollars.', '所有价格都以新加坡元计算。') if sg else ('', '')
     return [
+        (Z('Is this only about making AI videos?', '这门课只是教做 AI 视频吗？'),
+         Z('No. AI video is one of seven modules. You also learn AI graphics, captions, websites and SEO, automation on WhatsApp and Instagram, and AI marketing with ads: content plans, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading the results.',
+           '不是。AI 视频只是 7 个单元之一。你还会学 AI 设计、文案、网站与 SEO、WhatsApp 和 Instagram 自动化，以及 AI 营销与广告：内容规划、AI 驱动的广告投放（Advantage+、Smart+、Performance Max）和看懂投放数据。')),
+        (Z('Is the two-person pass only for offline?', '二人同行只限线下吗？'),
+         Z(f"Yes. The two-person pass is the in-person Masterclass for two people in the same class, {c}{M['duo']} in one payment. There is no online-only two-person plan. Online, AI Academy Monthly and Yearly are for one person.",
+           f"是的。二人同行就是两个人上同一班线下大师班，一次付清 {c}{M['duo']}。目前没有纯线上的二人配套，线上的月付和年付是一人使用。")),
         (Z(f'How much does an AI course in {where} cost at TCM?', f'{where_zh}的 AI 课程多少钱？'),
          Z(f"Online, AI Academy Monthly is {c}{A['m']} a month and Yearly is {c}{A['ytotal']} a year, both with every system included. Offline, the Masterclass is {c}{M['price']} in one payment, or {c}{M['duo']} for two with the two-person pass. Yearly saves {c}{A['save']} against 12 monthly payments.{sgd[0]}",
            f"线上：AI 学院月付每月 {c}{A['m']}，年付每年 {c}{A['ytotal']}，两者都包含全部系统。线下：大师班 {c}{M['price']} 一次付清，二人同行两人 {c}{M['duo']}。年付比 12 次月付省 {c}{A['save']}。{sgd[1]}")),
@@ -1092,11 +1098,33 @@ def ai_who(photo=None):
     </section>'''
 
 
+AI_MOD_ROWS = [
+    ('Know your AI tools', 'ChatGPT, Claude and Gemini: which to use when, and how to get results you can use.', 'Your own prompt library and a brand-voice assistant.'),
+    ('AI video', 'Edit and generate product videos and short clips, with subtitles and voice in English, 中文 and Bahasa.', 'A product video and a set of vertical shorts.'),
+    ('AI graphics', 'Posters, product photos and carousels without a designer, kept on-brand.', 'A poster set and a carousel for your next campaign.'),
+    ('AI website builder & AI SEO', 'Build and publish a website with AI, then get found on Google and in AI answers.', 'A landing page, live and search-ready.'),
+    ('AI captions: hook, body, CTA', 'Write captions that stop the scroll and get the click, in seconds.', 'A caption formula and 30 days of captions.'),
+    ('AI system flow', 'Auto-reply on WhatsApp and Instagram, follow up every lead, post to every platform at once.', 'One working flow, from enquiry to follow-up.'),
+    ('AI marketing & ads', 'Research customers, plan content, run AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and read the results with AI.', 'A 30-day AI marketing plan and an ad campaign plan.'),
+]
+
+
+def ai_mod_rows():
+    """The seven modules, always visible: one line on what you learn and one on what you make."""
+    mk = esc('You make')
+    out = []
+    for i, (t, d, m) in enumerate(AI_MOD_ROWS, 1):
+        ads = ' amod-ads' if i == 7 else ''
+        flag = f'<span class="amod-flag">{esc("Ads")}</span>' if i == 7 else ''
+        out.append(f'<div class="amod{ads}" data-rv><div class="amod-n">{i:02d}</div><div class="amod-b"><h3 class="amod-t">{esc(t)}{flag}</h3><p class="amod-d">{esc(d)}</p><p class="amod-m"><b>{mk}</b> {esc(m)}</p></div></div>')
+    return '        <div class="amods">' + '\n          '.join(out) + '</div>'
+
+
 def ai_curriculum():
     return f'''    <section class="tile tile-dark" id="curriculum">
       <div class="wrap">
         {head('Seven modules. Take one, or all', 'Curriculum', 'Every module ends with something you made, for your own business.')}
-{modules_compact(AI_MODS)}
+{ai_mod_rows()}
       </div>
     </section>'''
 
@@ -1106,12 +1134,12 @@ def ai_plans_compact():
     written, and the full cards and comparison live on /membership."""
     rg = MY
     A, M, c = rg.acad, rg.mc, rg.cur
-    rows = [('Online · Monthly', f"{c}{A['m']}/month", 'Every system from day one. Courses open stage by stage.', 'acad_m'),
-            ('Online · Yearly', f"{c}{A['ytotal']}/year", 'Everything unlocked from day one. Best value.', 'acad_y'),
-            ('Offline · Masterclass', f"{c}{M['price']} one-off", f"{M['classes']} in-person classes with a trainer, plus {M['months']} months online.", 'mc'),
-            ('Offline · For two', f"{c}{M['duo']} for two", 'The Masterclass for you and a partner.', 'mc_duo')]
-    cards = ''.join(f'''<div class="pc" data-rv><b class="pc-n">{esc(n)}</b><span class="pc-p">{esc(pr)}</span><p>{esc(d)}</p>
-            <a class="btn btn-ghost btn-sm" href="{rg.link(k, rg.msg[k])}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>''' for n, pr, d, k in rows)
+    rows = [('Online · Monthly', 'Online', f"{c}{A['m']}/month", 'Every system from day one. Courses open stage by stage, with a live class every month.', 'Best for: learning at your own pace, one stage at a time.', 'acad_m'),
+            ('Online · Yearly', 'Online', f"{c}{A['ytotal']}/year", 'Every course unlocked from day one, plus every system and a live class every month.', 'Best for: learning everything fast. Best value.', 'acad_y'),
+            ('Offline · Masterclass', 'In person', f"{c}{M['price']} one-off", f"{M['classes']} in-person classes of {M['hours']} hours with a trainer, then {M['months']} months online.", 'Best for: learning face to face with a trainer.', 'mc'),
+            ('Offline · Two-person pass', 'In person', f"{c}{M['duo']} for two", 'The same in-person Masterclass for two people in one class, one payment. Not an online-only pass.', 'Best for: you and a partner or colleague.', 'mc_duo')]
+    cards = ''.join(f'''<div class="pc" data-rv><b class="pc-n">{esc(n)}</b><span class="pc-tag">{esc(tag)}</span><span class="pc-p">{esc(pr)}</span><p>{esc(d)}</p><p class="pc-for2">{esc(fr)}</p>
+            <a class="btn btn-ghost btn-sm" href="{rg.link(k, rg.msg[k])}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>''' for n, tag, pr, d, fr, k in rows)
     return f'''    <section class="tile tile-dark" id="ways">
       <div class="wrap">
         {head('Learn online <span class="accent">or offline.</span>', 'Plans and prices', 'Not sure which one? Join the free session first, or ask us on WhatsApp. We will help you choose.')}
@@ -1124,10 +1152,10 @@ def ai_plans_compact():
 
 def ai_glance():
     """Four short facts right under the hero, so a visitor knows what this is within a few seconds."""
-    rows = [('What you learn', 'Use AI for video, graphics, captions, websites and automation.'),
-            ('Who it is for', 'Business owners, teams and beginners. No coding needed.'),
-            ('How you learn', 'Online at your own pace, or in a live class with a trainer.'),
-            ('First step', 'Join our free 60-minute online session, then choose.')]
+    rows = [('AI content', 'Videos, posters and captions made with AI.'),
+            ('AI ads and marketing', 'AI-powered ad campaigns, content plans, and reading your results.'),
+            ('Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.'),
+            ('Online or in person', 'Learn online at your own pace, or in a live class with a trainer.')]
     cells = ''.join(f'<div class="glance-i" data-rv><b>{esc(t)}</b><span>{esc(d)}</span></div>' for t, d in rows)
     return f'    <section class="tile tile-raise glance-s"><div class="wrap"><div class="glance">{cells}</div></div></section>'
 
@@ -1146,8 +1174,8 @@ def ai_how():
 
 
 ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malaysia:', '马来西亚 AI 课程：')) + ' <span class="accent">' + esc(Z('No Coding Needed', '零基础也能学')) + '</span>',
-       esc(Z('A hands-on AI course in Malaysia for business owners and teams. AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
-             '这是一门为马来西亚老板和团队而设的 AI 课程，全程动手实战。AI 已经在帮企业更聪明地工作，取代繁琐的人工作业。学会用它做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。')),
+       esc(Z('Learn to use AI for marketing, not just video. Make videos, graphics and captions, build a website, run ads and automate follow-ups. Hands-on, for business owners and teams in Malaysia. No coding, no tech background.',
+             '学会用 AI 做营销，不只是做视频：做视频、设计和文案，建网站，投广告，自动跟进顾客。全程动手实战，为马来西亚的老板和团队而设。不需要写程序，也不需要科技背景。')),
        btns(('Join the free AI session', '/webinar'), ('See what you learn', '#curriculum')),
        switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow=esc(Z('AI Academy · AI classes', 'AI 学院 · AI 课程')),
        slogan=esc(Z('Let AI do the work. You run the show.', '让 AI 做事，你来掌控全局。')))}

@@ -296,7 +296,8 @@ def module_samples(rg=None):
         f'''<div class="smp-card" data-rv><h3 class="smp-t">{esc(t)}</h3><dl class="kv">{"".join(f"<dt>{esc(k)}</dt><dd>{esc(L(v))}</dd>" for k, v in rows)}</dl></div>''' for t, rows in PLAN_SAMPLES) + '</div>'
     panels = [('s-tools', Z('AI tools', 'AI 工具'), chat), ('s-video', Z('AI video', 'AI 视频'), f'<div class="samples">{av_figs()}</div>'),
               ('s-graphics', Z('AI graphics', 'AI 设计'), _imgs(POSTERS, 'g3 posters')), ('s-web', Z('AI website', 'AI 网站'), _imgs(SITES, 'g3 sites')),
-              ('s-captions', Z('AI captions', 'AI 文案'), caps), ('s-flow', Z('AI system flow', 'AI 自动化'), _imgs(FLOWS, 'g3 flowimgs')), ('s-marketing', Z('AI marketing', 'AI 营销'), plans)]
+              ('s-captions', Z('AI captions', 'AI 文案'), caps), ('s-flow', Z('AI system flow', 'AI 自动化'), _imgs(FLOWS, 'g3 flowimgs')), ('s-marketing', Z('AI marketing & ads', 'AI 营销与广告'), plans)]
+    panels.insert(0, panels.pop())   # marketing and ads first, so the page does not read as video only
     return f'''    <section class="tile tile-dark" id="samples">
       <div class="wrap">
         {head(esc(Z('See what you will', '看看你将会')) + ' <span class="accent">' + esc(Z('make in class.', '在课堂上做出什么。')) + '</span>', esc(Z('Sample work', '作品样本')), esc(Z('Three samples from every module. All of it was made with AI.', '每个单元 3 个样本，全部用 AI 完成。')), style='margin-bottom:40px')}
@@ -597,9 +598,9 @@ def acad_text(rg):
         c_btn=Z('Join the Masterclass', '报名大师班'),
         d_name=Z('Two-person pass', '二人同行'),
         d_flag=Z(f"Save {c}{M['duo_save']} for two", f"两人省 {c}{M['duo_save']}"),
-        d_lead=Z('The Masterclass for two people, in one payment.', '两个人一起上大师班，一次付清。'),
+        d_lead=Z('In-person, like the Masterclass: two people in the same class, one payment. Not an online-only pass.', '线下上课，和大师班一样：两个人上同一班，一次付清。不是纯线上配套。'),
         d_unit=Z('for two, one payment', '两人，一次付清'),
-        d_get=[Z('Two seats in the same Masterclass', '同一班大师班的两个名额'),
+        d_get=[Z('Two seats in the same in-person Masterclass', '同一班线下大师班的两个名额'),
                Z('Each person gets everything in the Masterclass card', '每人都得到大师班的全部内容')],
         d_fine=Z("The class opens at 20 students. No class within 90 days: full refund. Send us the second person's details within 30 days.", '满 20 人开班，90 天内没开班全额退款。付款后 30 天内提供第二位学员资料。'),
         d_btn=Z('Join as two', '二人同行报名'),
