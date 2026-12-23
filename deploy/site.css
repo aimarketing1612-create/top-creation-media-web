@@ -4009,3 +4009,19 @@ details.plan-feats[open]>summary::after{content:"\2212"}
 @media(max-width:800px){.amods{grid-template-columns:1fr}.amod{padding:16px 18px;gap:12px}}
 .pc-tag{align-self:flex-start;font:700 11px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:#CFC4FF}
 .pc-for2{font-size:14.5px;color:#CFC4FF}
+
+/* AI course page: the four headline boxes, neon outlines; the ads box is the big one */
+.glance{grid-template-columns:1fr 1.5fr 1fr 1fr;gap:16px;align-items:stretch}
+.glance-i{position:relative;--neon:#22D3EE;border:1.5px solid var(--neon);background:linear-gradient(160deg,rgba(255,255,255,.05),var(--card));box-shadow:0 0 0 1px rgba(255,255,255,.04),0 0 18px color-mix(in srgb,var(--neon) 45%,transparent),inset 0 0 22px color-mix(in srgb,var(--neon) 14%,transparent);display:flex;flex-direction:column;gap:6px}
+.gl-content{--neon:#22D3EE}.gl-web{--neon:#3B8BFF}.gl-how{--neon:#F472B6}.gl-ads{--neon:#C084FC}
+.gl-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:6px;border:1.5px solid var(--neon);box-shadow:0 0 14px color-mix(in srgb,var(--neon) 55%,transparent)}
+.gl-ic svg{width:22px;height:22px;fill:none;stroke:var(--neon);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.glance-i b{color:var(--neon)}
+.glance-i span{color:var(--ink)}
+.gl-ads{border-width:2px;background:linear-gradient(160deg,rgba(192,132,252,.22),rgba(34,211,238,.08) 60%,var(--card));box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 30px rgba(192,132,252,.6),0 0 60px rgba(34,211,238,.25),inset 0 0 30px rgba(192,132,252,.2)}
+.gl-ads b{font-size:15px}
+.gl-ads span{font-size:18px;font-weight:600;line-height:1.45}
+.gl-chips{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.gl-chips i{font:700 12px 'Outfit',var(--font);letter-spacing:.08em;font-style:normal;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid #C084FC;color:#fff;background:rgba(192,132,252,.2)}
+@media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gl-ads{grid-column:1/-1;order:-1}}
+@media(max-width:520px){.glance{grid-template-columns:1fr}}
