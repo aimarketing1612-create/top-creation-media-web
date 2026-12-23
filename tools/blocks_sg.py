@@ -386,7 +386,7 @@ def sg_ai_body():
     top = top.replace('<h1 class="h1 rise"', edition_bar('sg/ai-classes') + '\n      <h1 class="h1 rise"', 1)
     return f'''{top}
 
-{ai_glance()}
+{ai_glance(True)}
 
 {module_samples(SG)}
 
