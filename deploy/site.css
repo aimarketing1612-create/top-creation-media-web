@@ -3970,3 +3970,16 @@ details.apl[open]>summary::after{content:"\2212"}
   .index{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
 }
 @media (max-width:700px){.mvp .photo:has(.photo-ph){display:none}}
+/* Home "Our MVP": the photo slots are still empty placeholders, so hide them until real photos arrive */
+.mvp .photo:has(.photo-ph){display:none}
+.mvp .split:has(.photo-ph){grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;gap:20px}
+
+/* Scan Buddy on phones: the 4 customer steps and the staff tips scroll sideways, the feature tiles sit 2 across */
+@media (max-width:700px){
+  .sbx-steps,.sbx-tips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .sbx-steps>*,.sbx-tips>*{flex:0 0 82%;scroll-snap-align:start}
+  .sbx-staff-photos{grid-template-columns:1fr 1fr;gap:10px}
+  .sbx-staff-photos figcaption{padding:10px 12px;font-size:14px}
+}
+@media (max-width:700px){.sbf-art{display:none}.sbf .ico{margin-bottom:6px}}
+@media (max-width:700px){.sbx-timeline .rmp{display:none}}
