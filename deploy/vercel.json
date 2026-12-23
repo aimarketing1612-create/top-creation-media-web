@@ -360,6 +360,42 @@
       "permanent": false
     },
     {
+      "source": "/insights/facebook-ads-vs-google-ads-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/facebook-ads-vs-google-ads-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/facebook-ads-vs-google-ads-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/insights/get-more-google-reviews-malaysia",
       "has": [
         {
@@ -1521,6 +1557,42 @@
         }
       ],
       "destination": "/zh/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/facebook-ads-vs-google-ads-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/facebook-ads-vs-google-ads-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/facebook-ads-vs-google-ads-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
       "permanent": false
     },
     {

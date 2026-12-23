@@ -111,6 +111,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas](https://www.topcreationmedia.com/scan-buddy/spa): Google review QR code for spas and massage shops in Malaysia: guests scan at reception after the session, review in 4 languages, join a stamp card. RM99/month.
 - [Google Review QR Code for Retail Shops](https://www.topcreationmedia.com/scan-buddy/retail): Google review QR code for retail shops in Malaysia: shoppers scan at the cashier or on the bag, review your shop and join a digital stamp card. RM99/month.
 - [AI & Marketing Guides for Business](https://www.topcreationmedia.com/insights): Practical AI and marketing guides for business owners in Malaysia: Google reviews, Claude AI, Meta Ads, marketing costs, ChatGPT vs Gemini, AEO and GEO.
+- [Facebook Ads vs Google Ads for Small Business](https://www.topcreationmedia.com/insights/facebook-ads-vs-google-ads-malaysia): Facebook (Meta) ads or Google ads? How each works, who each suits, and how to choose when your budget is small. For Malaysian and Singapore businesses.
 - [WhatsApp Chatbot for Business Malaysia (2026)](https://www.topcreationmedia.com/insights/whatsapp-chatbot-malaysia): WhatsApp chatbot for Malaysian and Singapore businesses: the 3 levels from free auto-replies to the API, what a bot should and should not answer, and a safe way to start.
 - [AI Automation for Small Business Malaysia](https://www.topcreationmedia.com/insights/ai-automation-small-business-malaysia): AI automation for small businesses in Malaysia and Singapore: how to pick the first task, a simple time-saving test, 6 tasks worth automating and 3 that are not.
 - [What is n8n? Business Automation for Beginners](https://www.topcreationmedia.com/insights/what-is-n8n): n8n explained for business owners in Malaysia and Singapore: what it does, 5 tasks to automate, how to build your first workflow, and what to check first.
@@ -150,6 +151,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Google Review QR Code for Spas (中文)](https://www.topcreationmedia.com/zh/scan-buddy/spa)
 - [Google Review QR Code for Retail Shops (中文)](https://www.topcreationmedia.com/zh/scan-buddy/retail)
 - [AI & Marketing Guides for Business (中文)](https://www.topcreationmedia.com/zh/insights)
+- [Facebook Ads vs Google Ads for Small Business (中文)](https://www.topcreationmedia.com/zh/insights/facebook-ads-vs-google-ads-malaysia)
 - [WhatsApp Chatbot for Business Malaysia (2026) (中文)](https://www.topcreationmedia.com/zh/insights/whatsapp-chatbot-malaysia)
 - [AI Automation for Small Business Malaysia (中文)](https://www.topcreationmedia.com/zh/insights/ai-automation-small-business-malaysia)
 - [What is n8n? Business Automation for Beginners (中文)](https://www.topcreationmedia.com/zh/insights/what-is-n8n)
