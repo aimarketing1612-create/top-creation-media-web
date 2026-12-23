@@ -4025,3 +4025,31 @@ details.plan-feats[open]>summary::after{content:"\2212"}
 .gl-chips i{font:700 12px 'Outfit',var(--font);letter-spacing:.08em;font-style:normal;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid #C084FC;color:#fff;background:rgba(192,132,252,.2)}
 @media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gl-ads{grid-column:1/-1;order:-1}}
 @media(max-width:520px){.glance{grid-template-columns:1fr}}
+
+/* AI course page headline boxes v2: numbered, bigger titles, link to the samples below */
+.glance{grid-template-columns:repeat(3,1fr);gap:18px}
+.glance-i{padding:26px 26px 22px;gap:8px}
+.glance-i .gl-n{position:absolute;top:16px;right:20px;font:800 40px/1 'Outfit',var(--font);color:transparent;-webkit-text-stroke:1.5px var(--neon);opacity:.85;letter-spacing:.02em;text-shadow:0 0 14px color-mix(in srgb,var(--neon) 60%,transparent)}
+.gl-t{font-family:'Outfit',var(--font);font-weight:800;font-size:clamp(23px,2vw,28px);line-height:1.15;color:#fff;margin:2px 0 0;text-shadow:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent)}
+.gl-d{font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:0}
+.gl-ads{grid-column:1/-1;padding:32px 34px 26px}
+.gl-ads .gl-t{font-size:clamp(30px,3.4vw,44px)}
+.gl-ads .gl-d{font-size:clamp(18px,1.6vw,22px);font-weight:600;color:#fff;max-width:34ch}
+.gl-ads .gl-n{font-size:56px;top:20px;right:26px}
+.gl-link{margin-top:auto;padding-top:10px;font:700 14px 'Outfit',var(--font);letter-spacing:.06em;color:var(--neon);text-decoration:none}
+.gl-link em{font-style:normal;display:inline-block;transition:transform .2s}
+.gl-link:hover em{transform:translateY(3px)}
+.gl-ads .gl-link{margin-top:10px}
+html[lang^="zh"] .gl-t{letter-spacing:.02em}
+html[lang^="zh"] .gl-d{font-size:17.5px;line-height:1.65}
+html[lang^="zh"] .gl-link{letter-spacing:.02em}
+@media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gl-ads{order:0}}
+@media(max-width:620px){.glance{grid-template-columns:1fr}.glance-i{padding:20px 20px 18px}.gl-ads{padding:24px 22px 20px}.gl-ads .gl-n{font-size:44px}.glance-i .gl-n{font-size:32px}.gl-t{max-width:78%}}
+/* Sample tabs carry the colour of the headline box they belong to */
+#samples [role="tab"]{position:relative}
+#t-s-marketing{box-shadow:inset 0 -2px 0 #C084FC}
+#t-s-video,#t-s-graphics,#t-s-captions,#t-s-tools{box-shadow:inset 0 -2px 0 #22D3EE}
+#t-s-web,#t-s-flow{box-shadow:inset 0 -2px 0 #3B8BFF}
+.smp-legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 18px;font-size:14px;color:var(--ink-3)}
+.smp-legend i{font-style:normal;display:inline-flex;align-items:center;gap:7px}
+.smp-legend i::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c)}

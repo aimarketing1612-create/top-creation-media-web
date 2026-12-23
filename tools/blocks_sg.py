@@ -386,12 +386,15 @@ def sg_ai_body():
     top = top.replace('<h1 class="h1 rise"', edition_bar('sg/ai-classes') + '\n      <h1 class="h1 rise"', 1)
     return f'''{top}
 
-{ai_who(banner('mem-class', Z('Marketing trainer teaching a full class of students how to use AI', '营销导师在教一整班学员使用 AI')))}
+{ai_glance()}
+
+{module_samples(SG)}
 
 {ai_curriculum()}
 
-{module_samples(SG)}
 {ai_how()}
+
+{ai_who(banner('mem-class', Z('Marketing trainer teaching a full class of students how to use AI', '营销导师在教一整班学员使用 AI')))}
 
 {learn_ways(SG)}
 
