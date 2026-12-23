@@ -384,19 +384,18 @@ def sg_ai_body():
                           '学会用 AI 做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。AI 学院每月 S$' + str(SGA['m']) + ' 起，或报名大师班 S$' + SGK['price'] + '：两堂线下课，接着 3 个月线上学习。')),
                     esc(Z('AI Academy · Singapore', 'AI 学院 · 新加坡')),
                     [(Z('See the plans and prices', '查看配套与价格'), '#ways'), ('See the 7 modules', '#curriculum')],
-                    top=edition_bar('sg/ai-classes'), below=f'<p class="sgx-when rise" style="animation-delay:.3s">{esc(SG_VENUE)}</p>')
+                    top=edition_bar('sg/ai-classes'), below=f'<p class="sgx-when rise" style="animation-delay:.3s">{esc(SG_VENUE)}</p>', live_section=False)
     return f'''{top}
 
-{ai_who(banner('mem-class', Z('Marketing trainer teaching a full class of students how to use AI', '营销导师在教一整班学员使用 AI')))}
+{ai_glance()}
+
+{module_samples(SG)}
 
 {ai_curriculum()}
 
-{module_samples(SG)}
 {ai_how()}
 
-{ai_unlock(SG)}
-
-{ai_live(SG)}
+{ai_who(banner('mem-class', Z('Marketing trainer teaching a full class of students how to use AI', '营销导师在教一整班学员使用 AI')))}
 
 {learn_ways(SG)}
 

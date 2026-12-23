@@ -1152,18 +1152,22 @@ def ai_plans_compact():
 
 
 def ai_glance():
-    """Four short facts right under the hero, so a visitor knows what this is within a few seconds."""
+    """The four headline boxes under the hero. Each is numbered and links to its samples (tab) or to the plans."""
     ic = {
-        'content': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
         'ads': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14V10l11-5v14z"/><path d="M15 9.5a3 3 0 010 5M7 15l1 4h2l-1-4"/></svg>',
+        'content': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
         'web': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
         'how': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
     }
-    rows = [('content', 'AI content', 'Videos, posters and captions made with AI.', ''),
-            ('ads', 'AI ads', "AI sets up and runs your Meta and Google ads for you. You don't need to touch anything.", '<span class="gl-chips"><i>Meta Ads</i><i>Google Ads</i></span>'),
-            ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', ''),
-            ('how', 'Online or in person', 'Learn online at your own pace, or in a live class with a trainer.', '')]
-    cells = ''.join(f'<div class="glance-i gl-{k}" data-rv><i class="gl-ic">{ic[k]}</i><b>{esc(t)}</b><span>{esc(d)}</span>{x}</div>' for k, t, d, x in rows)
+    rows = [('ads', 'AI ads', "AI sets up and runs your Meta and Google ads for you. You don't need to touch anything.", '<span class="gl-chips"><i>Meta Ads</i><i>Google Ads</i></span>', 's-marketing', 'See ad samples'),
+            ('content', 'AI content', 'Videos, posters and captions made with AI.', '', 's-video', 'See content samples'),
+            ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', '', 's-web', 'See website samples'),
+            ('how', 'Online or in person', 'Learn online at your own pace, or in a live class with a trainer.', '', '', 'See the plans')]
+    cells = ''
+    for i, (k, t, d, x, tab, link) in enumerate(rows, 1):
+        href = f'#samples" data-tab="{tab}' if tab else '#ways'
+        cells += (f'<div class="glance-i gl-{k}" data-rv><span class="gl-n">{i:02d}</span><i class="gl-ic">{ic[k]}</i>'
+                  f'<h3 class="gl-t">{esc(t)}</h3><p class="gl-d">{esc(d)}</p>{x}<a class="gl-link" href="{href}">{esc(link)} <em aria-hidden="true">&darr;</em></a></div>')
     return f'    <section class="tile tile-raise glance-s"><div class="wrap"><div class="glance">{cells}</div></div></section>'
 
 
@@ -1339,13 +1343,13 @@ ai_body = f'''{ai_banner(MY, [("Home", "/"), ("AI Academy", "")], esc(Z('AI Cour
 
 {ai_glance()}
 
+{module_samples()}
+
 {ai_curriculum()}
 
 {ai_how()}
 
 {ai_who()}
-
-{module_samples()}
 
 {guarantee('AI classes')}
 
