@@ -518,12 +518,15 @@ def faq_section(items, cls='tile-dark', title='Questions, answered.'):
     </section>'''
 
 
-def cta(h2, lede, label, msg):
+def cta(h2, lede, label, msg, first=None):
+    """first=(label, href): a lead button before the WhatsApp one (the free session on the AI course page)."""
+    lead = f'<a class="btn btn-primary btn-lg" href="{first[1]}">{esc(first[0])}</a>' if first else ''
+    wcls = 'btn-ghost' if first else 'btn-primary'
     return f'''    <section class="cta" id="contact">
       {arches('arches-centre')}
       <h2 class="h2" data-rv>{h2}</h2>
       <p class="lede" data-rv>{lede}</p>
-      <div class="btn-row" data-rv><a class="btn btn-primary btn-lg" href="{wa(msg)}" target="_blank" rel="noopener">{esc(label)}</a></div>
+      <div class="btn-row" data-rv>{lead}<a class="btn {wcls} btn-lg" href="{wa(msg)}" target="_blank" rel="noopener">{esc(label)}</a></div>
       <div class="cta-meta" data-rv><span>Malaysia · Singapore · USA</span><span>In-house video &amp; livestream studio</span><span>English · 中文 · Bahasa</span></div>
     </section>'''
 
@@ -1074,15 +1077,15 @@ ai_ld = {'@context': 'https://schema.org', '@graph': [
 
 # Sections shared by the Malaysian AI Academy page and the Singapore one (tools/blocks_sg.py)
 def ai_who(photo=None):
-    photo = photo or banner('training', 'Team learning AI and marketing tools in a hands-on workshop')
+    photo = photo or ''
     return f'''    <section class="tile tile-raise">
       <div class="wrap">
-        {head('Save costs, or earn from it', 'Who it is for')}
+        {head('Who is this for?', 'Who it is for')}
         {photo}
         <div class="cols">
-          <div class="col" data-rv><div class="col-t">Business owners</div><p class="col-d">Stop paying thousands to outsource what AI can do in a few clicks. One person can now run a whole marketing operation.</p></div>
-          <div class="col" data-rv><div class="col-t">Teams &amp; companies</div><p class="col-d">Replace repetitive manual work with AI flows, so your people spend time on what grows the business.</p></div>
-          <div class="col" data-rv><div class="col-t">Freelancers &amp; beginners</div><p class="col-d">Build skills businesses pay for: AI video, graphics, captions and automation. A new income stream starts here.</p></div>
+          <div class="col" data-rv><div class="col-t">Business owners</div><p class="col-d">Do your own marketing with AI, instead of paying to outsource it.</p></div>
+          <div class="col" data-rv><div class="col-t">Teams &amp; companies</div><p class="col-d">Let AI handle repetitive work, so your people focus on growth.</p></div>
+          <div class="col" data-rv><div class="col-t">Freelancers &amp; beginners</div><p class="col-d">Learn skills businesses pay for: AI video, graphics and automation.</p></div>
         </div>
       </div>
     </section>'''
@@ -1092,9 +1095,40 @@ def ai_curriculum():
     return f'''    <section class="tile tile-dark" id="curriculum">
       <div class="wrap">
         {head('Seven modules. Take one, or all', 'Curriculum', 'Every module ends with something you made, for your own business.')}
-{modules(AI_MODS)}
+{modules_compact(AI_MODS)}
       </div>
     </section>'''
+
+
+def ai_plans_compact():
+    """Short price list for the AI course page. Plans are not bought here: each button opens WhatsApp with the plan
+    written, and the full cards and comparison live on /membership."""
+    rg = MY
+    A, M, c = rg.acad, rg.mc, rg.cur
+    rows = [('Online · Monthly', f"{c}{A['m']}/month", 'Every system from day one. Courses open stage by stage.', 'acad_m'),
+            ('Online · Yearly', f"{c}{A['ytotal']}/year", 'Everything unlocked from day one. Best value.', 'acad_y'),
+            ('Offline · Masterclass', f"{c}{M['price']} one-off", f"{M['classes']} in-person classes with a trainer, plus {M['months']} months online.", 'mc'),
+            ('Offline · For two', f"{c}{M['duo']} for two", 'The Masterclass for you and a partner.', 'mc_duo')]
+    cards = ''.join(f'''<div class="pc" data-rv><b class="pc-n">{esc(n)}</b><span class="pc-p">{esc(pr)}</span><p>{esc(d)}</p>
+            <a class="btn btn-ghost btn-sm" href="{rg.link(k, rg.msg[k])}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>''' for n, pr, d, k in rows)
+    return f'''    <section class="tile tile-dark" id="ways">
+      <div class="wrap">
+        {head('Learn online <span class="accent">or offline.</span>', 'Plans and prices', 'Not sure which one? Join the free session first, or ask us on WhatsApp. We will help you choose.')}
+        <div class="pcs">{cards}</div>
+        <div class="btn-row" data-rv style="margin-top:28px"><a class="btn btn-primary" href="/webinar">Join the free AI session</a><a class="btn btn-ghost" href="/membership#compare">Compare the plans</a></div>
+        <p class="plans-terms" data-rv>Cancel subscriptions anytime · <a href="/terms">Terms</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Manage my subscription</a></p>
+      </div>
+    </section>'''
+
+
+def ai_glance():
+    """Four short facts right under the hero, so a visitor knows what this is within a few seconds."""
+    rows = [('What you learn', 'Use AI for video, graphics, captions, websites and automation.'),
+            ('Who it is for', 'Business owners, teams and beginners. No coding needed.'),
+            ('How you learn', 'Online at your own pace, or in a live class with a trainer.'),
+            ('First step', 'Join our free 60-minute online session, then choose.')]
+    cells = ''.join(f'<div class="glance-i" data-rv><b>{esc(t)}</b><span>{esc(d)}</span></div>' for t, d in rows)
+    return f'    <section class="tile tile-raise glance-s"><div class="wrap"><div class="glance">{cells}</div></div></section>'
 
 
 def ai_how():
@@ -1113,24 +1147,27 @@ def ai_how():
 ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malaysia:', '马来西亚 AI 课程：')) + ' <span class="accent">' + esc(Z('No Coding Needed', '零基础也能学')) + '</span>',
        esc(Z('A hands-on AI course in Malaysia for business owners and teams. AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
              '这是一门为马来西亚老板和团队而设的 AI 课程，全程动手实战。AI 已经在帮企业更聪明地工作，取代繁琐的人工作业。学会用它做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。')),
-       btns(('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')),
+       btns(('Join the free AI session', '/webinar'), ('See what you learn', '#curriculum')),
        switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow=esc(Z('AI Academy · AI classes', 'AI 学院 · AI 课程')),
        slogan=esc(Z('Let AI do the work. You run the show.', '让 AI 做事，你来掌控全局。')))}
 
-{ai_who()}
+{ai_glance()}
 
 {ai_curriculum()}
 
-{module_samples()}
 {ai_how()}
+
+{ai_who()}
+
+{module_samples()}
 
 {guarantee('AI classes')}
 
-{member_band()}
+{ai_plans_compact()}
 
 {faq_section(AI_FAQ, 'tile-raise')}
 
-{cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}
+{cta('Not sure where to start?', 'Join the free 60-minute online session, or tell us about your business and we will point you to the right module.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!", first=('Join the free AI session', '/webinar'))}
 <!--AI_GUIDES-->'''
 
 # =================================================================== PORTFOLIO
