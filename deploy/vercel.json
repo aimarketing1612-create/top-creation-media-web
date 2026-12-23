@@ -216,6 +216,42 @@
       "permanent": false
     },
     {
+      "source": "/insights/ai-automation-small-business-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/ai-automation-small-business-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/ai-automation-small-business-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/insights/canva-ai-for-business",
       "has": [
         {
@@ -321,6 +357,42 @@
         }
       ],
       "destination": "/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/insights/facebook-ads-vs-google-ads-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/facebook-ads-vs-google-ads-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/facebook-ads-vs-google-ads-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
       "permanent": false
     },
     {
@@ -745,6 +817,42 @@
     },
     {
       "source": "/insights/what-is-perplexity-ai.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/whatsapp-chatbot-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/whatsapp-chatbot-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/whatsapp-chatbot-malaysia.html",
       "has": [
         {
           "type": "header",
@@ -1308,6 +1416,42 @@
       "permanent": false
     },
     {
+      "source": "/zh/insights/ai-automation-small-business-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/ai-automation-small-business-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/ai-automation-small-business-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/zh/insights/canva-ai-for-business",
       "has": [
         {
@@ -1413,6 +1557,42 @@
         }
       ],
       "destination": "/zh/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/facebook-ads-vs-google-ads-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/facebook-ads-vs-google-ads-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/facebook-ads-vs-google-ads-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
       "permanent": false
     },
     {
@@ -1837,6 +2017,42 @@
     },
     {
       "source": "/zh/insights/what-is-perplexity-ai.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/whatsapp-chatbot-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/whatsapp-chatbot-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/whatsapp-chatbot-malaysia.html",
       "has": [
         {
           "type": "header",
