@@ -301,6 +301,7 @@ def module_samples(rg=None):
     return f'''    <section class="tile tile-dark" id="samples">
       <div class="wrap">
         {head(esc(Z('See what you will', '看看你将会')) + ' <span class="accent">' + esc(Z('make in class.', '在课堂上做出什么。')) + '</span>', esc(Z('Sample work', '作品样本')), esc(Z('Three samples from every module. All of it was made with AI.', '每个单元 3 个样本，全部用 AI 完成。')), style='margin-bottom:40px')}
+<div class="smp-legend"><i style="--c:#C084FC">{esc(Z('AI ads', 'AI 广告'))}</i><i style="--c:#22D3EE">{esc(Z('AI content', 'AI 内容'))}</i><i style="--c:#3B8BFF">{esc(Z('Websites and automation', '网站与自动化'))}</i></div>
 {tabs('Sample work by module', panels)}
       </div>
     </section>
