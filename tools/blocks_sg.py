@@ -387,7 +387,7 @@ def sg_ai_body():
                     top=edition_bar('sg/ai-classes'), below=f'<p class="sgx-when rise" style="animation-delay:.3s">{esc(SG_VENUE)}</p>', live_section=False)
     return f'''{top}
 
-{ai_glance()}
+{ai_glance(True)}
 
 {module_samples(SG)}
 

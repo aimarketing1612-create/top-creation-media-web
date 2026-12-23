@@ -1151,23 +1151,28 @@ def ai_plans_compact():
     </section>'''
 
 
-def ai_glance():
-    """The four headline boxes under the hero. Each is numbered and links to its samples (tab) or to the plans."""
-    ic = {
-        'ads': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14V10l11-5v14z"/><path d="M15 9.5a3 3 0 010 5M7 15l1 4h2l-1-4"/></svg>',
-        'content': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
-        'web': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
-        'how': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
-    }
-    rows = [('ads', 'AI ads', "AI sets up and runs your Meta and Google ads for you. You don't need to touch anything.", '<span class="gl-chips"><i>Meta Ads</i><i>Google Ads</i></span>', 's-marketing', 'See ad samples'),
-            ('content', 'AI content', 'Videos, posters and captions made with AI.', '', 's-video', 'See content samples'),
-            ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', '', 's-web', 'See website samples'),
-            ('how', 'Online or in person', 'Learn online at your own pace, or in a live class with a trainer.', '', '', 'See the plans')]
+def ai_glance(sg=False):
+    """Four headline boxes under the hero. Quiet cards: a real photo or screenshot from the site, a small number, a
+    big title, one or two lines, and a link to the samples (or the plans). Only the AI ads box gets a thin gradient line."""
+    def img(name, alt, w, h):
+        return f'<img src="/assets/{name}-640.webp" srcset="/assets/{name}-640.webp 640w, /assets/{name}.webp 1600w" sizes="(max-width:700px) 92vw, 33vw" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+    rows = [('ads', 'AI ads', "AI sets up and runs your Meta and Google ads for you. You don't need to touch anything.", 's-marketing', 'See ad samples',
+             img('meta-dashboard', 'A Meta Ads Manager dashboard with campaign results', 1665, 945), 'A real Meta Ads Manager dashboard from our campaign work.'),
+            ('content', 'AI content', 'Videos, posters and captions made with AI.', 's-video', 'See content samples',
+             img('samples/poster-boba', 'AI-made poster for a bubble tea promotion', 640, 803), ''),
+            ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', 's-web', 'See website samples',
+             img('samples/site-skin', 'AI-made sample home page for a skincare brand', 640, 400), ''),
+            ('how', 'Online or in person', 'Learn online at your own pace, or in a live class with a trainer.', '', 'See the plans',
+             img('img/mem-class', 'Marketing trainer teaching a full class of students', 640, 359), '')]
     cells = ''
-    for i, (k, t, d, x, tab, link) in enumerate(rows, 1):
+    for i, (k, t, d, tab, link, im, cap) in enumerate(rows, 1):
         href = f'#samples" data-tab="{tab}' if tab else '#ways'
-        cells += (f'<div class="glance-i gl-{k}" data-rv><span class="gl-n">{i:02d}</span><i class="gl-ic">{ic[k]}</i>'
-                  f'<h3 class="gl-t">{esc(t)}</h3><p class="gl-d">{esc(d)}</p>{x}<a class="gl-link" href="{href}">{esc(link)} <em aria-hidden="true">&darr;</em></a></div>')
+        capx = f'<figcaption>{esc(cap)}</figcaption>' if cap else ''
+        if sg and k == 'ads':   # the Meta dashboard shows RM amounts: no picture on the Singapore page
+            im = capx = ''
+        cells += (f'<article class="gl gl-{k}" data-rv>' + (f'<figure class="gl-fig">{im}{capx}</figure>' if im else '') +
+                  f'<div class="gl-body"><span class="gl-n">{i:02d}</span><h3 class="gl-t">{esc(t)}</h3><p class="gl-d">{esc(d)}</p>'
+                  f'<a class="gl-link" href="{href}">{esc(link)} <em aria-hidden="true">&rarr;</em></a></div></article>')
     return f'    <section class="tile tile-raise glance-s"><div class="wrap"><div class="glance">{cells}</div></div></section>'
 
 

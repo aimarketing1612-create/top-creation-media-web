@@ -4103,13 +4103,6 @@ html[lang^="zh"] .apg2 .ap-fine{font-size:15px}
 .apg2 .plan>.btn{margin-top:auto}
 
 /* AI course page: four quick facts under the hero */
-.glance-s{padding-top:40px;padding-bottom:40px}
-.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.glance-i{padding:20px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
-.glance-i b{display:block;font:700 13px 'Outfit',var(--font);letter-spacing:.14em;text-transform:uppercase;color:#9FD8FF;margin-bottom:8px}
-.glance-i span{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
-@media(max-width:900px){.glance{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.glance{grid-template-columns:1fr}.glance-i{padding:16px 18px}}
 
 /* AI course page: compact plan list */
 .pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -4182,45 +4175,37 @@ details.plan-feats[open]>summary::after{content:"\2212"}
 .pc-for2{font-size:14.5px;color:#CFC4FF}
 
 /* AI course page: the four headline boxes, neon outlines; the ads box is the big one */
-.glance{grid-template-columns:1fr 1.5fr 1fr 1fr;gap:16px;align-items:stretch}
-.glance-i{position:relative;--neon:#22D3EE;border:1.5px solid var(--neon);background:linear-gradient(160deg,rgba(255,255,255,.05),var(--card));box-shadow:0 0 0 1px rgba(255,255,255,.04),0 0 18px color-mix(in srgb,var(--neon) 45%,transparent),inset 0 0 22px color-mix(in srgb,var(--neon) 14%,transparent);display:flex;flex-direction:column;gap:6px}
-.gl-content{--neon:#22D3EE}.gl-web{--neon:#3B8BFF}.gl-how{--neon:#F472B6}.gl-ads{--neon:#C084FC}
-.gl-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:6px;border:1.5px solid var(--neon);box-shadow:0 0 14px color-mix(in srgb,var(--neon) 55%,transparent)}
-.gl-ic svg{width:22px;height:22px;fill:none;stroke:var(--neon);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.glance-i b{color:var(--neon)}
-.glance-i span{color:var(--ink)}
-.gl-ads{border-width:2px;background:linear-gradient(160deg,rgba(192,132,252,.22),rgba(34,211,238,.08) 60%,var(--card));box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 30px rgba(192,132,252,.6),0 0 60px rgba(34,211,238,.25),inset 0 0 30px rgba(192,132,252,.2)}
-.gl-ads b{font-size:15px}
-.gl-ads span{font-size:18px;font-weight:600;line-height:1.45}
-.gl-chips{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.gl-chips i{font:700 12px 'Outfit',var(--font);letter-spacing:.08em;font-style:normal;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid #C084FC;color:#fff;background:rgba(192,132,252,.2)}
-@media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gl-ads{grid-column:1/-1;order:-1}}
-@media(max-width:520px){.glance{grid-template-columns:1fr}}
 
 /* AI course page headline boxes v2: numbered, bigger titles, link to the samples below */
-.glance{grid-template-columns:repeat(3,1fr);gap:18px}
-.glance-i{padding:26px 26px 22px;gap:8px}
-.glance-i .gl-n{position:absolute;top:16px;right:20px;font:800 40px/1 'Outfit',var(--font);color:transparent;-webkit-text-stroke:1.5px var(--neon);opacity:.85;letter-spacing:.02em;text-shadow:0 0 14px color-mix(in srgb,var(--neon) 60%,transparent)}
-.gl-t{font-family:'Outfit',var(--font);font-weight:800;font-size:clamp(23px,2vw,28px);line-height:1.15;color:#fff;margin:2px 0 0;text-shadow:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent)}
-.gl-d{font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:0}
-.gl-ads{grid-column:1/-1;padding:32px 34px 26px}
-.gl-ads .gl-t{font-size:clamp(30px,3.4vw,44px)}
-.gl-ads .gl-d{font-size:clamp(18px,1.6vw,22px);font-weight:600;color:#fff;max-width:34ch}
-.gl-ads .gl-n{font-size:56px;top:20px;right:26px}
-.gl-link{margin-top:auto;padding-top:10px;font:700 14px 'Outfit',var(--font);letter-spacing:.06em;color:var(--neon);text-decoration:none}
-.gl-link em{font-style:normal;display:inline-block;transition:transform .2s}
-.gl-link:hover em{transform:translateY(3px)}
-.gl-ads .gl-link{margin-top:10px}
-html[lang^="zh"] .gl-t{letter-spacing:.02em}
-html[lang^="zh"] .gl-d{font-size:17.5px;line-height:1.65}
-html[lang^="zh"] .gl-link{letter-spacing:.02em}
-@media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}.gl-ads{order:0}}
-@media(max-width:620px){.glance{grid-template-columns:1fr}.glance-i{padding:20px 20px 18px}.gl-ads{padding:24px 22px 20px}.gl-ads .gl-n{font-size:44px}.glance-i .gl-n{font-size:32px}.gl-t{max-width:78%}}
 /* Sample tabs carry the colour of the headline box they belong to */
-#samples [role="tab"]{position:relative}
-#t-s-marketing{box-shadow:inset 0 -2px 0 #C084FC}
-#t-s-video,#t-s-graphics,#t-s-captions,#t-s-tools{box-shadow:inset 0 -2px 0 #22D3EE}
-#t-s-web,#t-s-flow{box-shadow:inset 0 -2px 0 #3B8BFF}
-.smp-legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 18px;font-size:14px;color:var(--ink-3)}
-.smp-legend i{font-style:normal;display:inline-flex;align-items:center;gap:7px}
-.smp-legend i::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c)}
+
+/* AI course page: four headline cards. Quiet, type-led, real pictures. Thin gradient line on the ads card only. */
+.glance-s{padding-top:56px;padding-bottom:56px}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gl{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+.gl-fig{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#120B2B}
+.gl-fig img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gl-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.85);background:linear-gradient(to top,rgba(14,8,36,.9),transparent)}
+.gl-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}
+.gl-n{font:700 13px 'Outfit',var(--font);letter-spacing:.16em;color:#B79CFF}
+.gl-t{font-family:'Outfit',var(--font);font-weight:700;font-size:clamp(22px,1.9vw,27px);line-height:1.18;letter-spacing:-.01em;color:#fff;margin:0}
+.gl-d{font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0}
+.gl-link{margin-top:auto;padding-top:8px;font:600 15px 'Outfit',var(--font);color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);align-self:flex-start;padding-bottom:2px}
+.gl-link:hover{border-color:#fff}
+.gl-link em{font-style:normal}
+/* AI ads: wide card, text left, real dashboard right, thin gradient line */
+.gl-ads{grid-column:1/-1;flex-direction:row-reverse;background:#241A5A;border-color:rgba(255,255,255,.18)}
+.gl-ads .gl-fig{flex:1.15;aspect-ratio:auto;min-height:300px}
+.gl-ads .gl-fig img{object-position:left top}
+.gl-ads .gl-body{flex:1;justify-content:center;padding:36px 38px;gap:12px}
+.gl-ads .gl-t{font-size:clamp(34px,3.6vw,50px);line-height:1.05}
+.gl-ads .gl-d{font-size:clamp(18px,1.6vw,21px);color:#fff;max-width:30ch}
+.gl-ads .gl-n{color:#B79CFF}
+html[lang^="zh"] .gl-t{letter-spacing:.01em}
+html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
+@media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.glance{grid-template-columns:1fr;gap:16px}.gl-ads{flex-direction:column}.gl-ads .gl-fig{aspect-ratio:16/9;min-height:0}.gl-ads .gl-body{padding:22px}.gl-ads .gl-t{font-size:32px}.gl-body{padding:18px 20px 20px}}
+.gl-content .gl-fig img{object-position:center 30%}
+.gl-fig figcaption{font-size:12px;padding:26px 14px 9px}
+
+.gl-ads:not(:has(.gl-fig)) .gl-body{padding:32px 38px}.gl-ads:not(:has(.gl-fig)) .gl-d{max-width:46ch}
