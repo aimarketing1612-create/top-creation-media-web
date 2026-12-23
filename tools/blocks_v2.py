@@ -426,7 +426,7 @@ def price_plan(name, price, unit, note, feats, msg, label, flag='', best=False, 
             <div class="plan-top"><span class="plan-name">{esc(name)}</span>{fl}</div>{f'<p class="pc-for">{esc(lead)}</p>' if lead else ''}
             <div class="plan-price"><span class="plan-cur">{rg.cur}</span><span class="plan-num">{price}</span><span class="plan-unit">{esc(unit)}</span>{eq}</div>{f'<p class="plan-sub">{sub}</p>' if sub else ''}
             <p class="plan-note">{note}</p>{pre}
-            {ticks(feats)}{extra}
+            {f'<details class="plan-feats"><summary>{esc(Z("What is included", "包含什么"))}</summary>{ticks(feats)}</details>' if len(feats) > 3 else ticks(feats)}{f'<details class="plan-feats"><summary>{esc(Z("See the bonuses", "查看专属福利"))}</summary>{extra}</details>' if extra else ''}
             <a class="btn {'btn-primary' if best else 'btn-ghost'}" href="{href}" onclick="{track}" target="_blank" rel="noopener">{esc(label)}</a>{secure}
           </div>'''
 
@@ -477,10 +477,10 @@ def sb_plans_inner(rg, swap=False):
     sub = lambda total, per: f'<b>{c}{total}</b> {esc(per)}'
     mid = '\n          ' + sb_stands_html(bt) + '\n          '   # the stand showcase, full width under the three cards
     if sg:
-        sec_head = head(esc(Z('Three ways to pay,', '三种付法，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
+        sec_head = head(esc(Z('Three ways to pay,', '三种付法，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan is the full Scan Buddy, with all 8 features. Pay for 6 months or a year to pay less each month and get the bonuses. Scan Buddy only: Chat Buddy and Client Buddy are not included.', '每个配套都是完整的 Scan Buddy，包含全部 8 项功能。付半年或一年，每月更便宜，还有专属福利。只含 Scan Buddy，不包含 Chat Buddy 和 Client Buddy。')))
         half_note = Z('Yearly members get 5 stands plus live training.', '年付送 5 个立牌，还有直播教学。')   # Singapore: no shop video, ever
     else:
-        sec_head = head(esc(Z('Three ways to pay.', '三种付法，')) + ' <span class="accent">' + esc(Z('The longer, the less each month.', '越长越省。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan has every feature. Pay for 6 months or a year to pay less each month and get the bonuses.', '每个配套都包含全部功能。付半年或一年，每月更便宜，还有专属福利。')))
+        sec_head = head(esc(Z('Three ways to pay.', '三种付法，')) + ' <span class="accent">' + esc(Z('The longer, the less each month.', '越长越省。')) + '</span>', esc(Z('Scan Buddy plans', 'Scan Buddy 配套')), esc(Z('Every plan is the full Scan Buddy, with all 8 features. Pay for 6 months or a year to pay less each month and get the bonuses. Scan Buddy only: Chat Buddy and Client Buddy are not included.', '每个配套都是完整的 Scan Buddy，包含全部 8 项功能。付半年或一年，每月更便宜，还有专属福利。只含 Scan Buddy，不包含 Chat Buddy 和 Client Buddy。')))
         half_note = Z('Yearly members get 5 stands plus a shop video.', '年付送 5 个立牌，还有店铺视频。')
     half_t = dict(h=Z('6-month bonuses', '半年专属福利'), items=[('chat', Z("Members' WhatsApp Community", '会员 WhatsApp 社群'), next(x for x in bt['items'] if x[0] == 'chat')[2]), ('stand', Z('2 table QR stands, free', '免费送 2 个桌面二维码立牌'), next(x for x in bt['items'] if x[0] == 'stand')[2])],
                   note=half_note)
@@ -504,6 +504,7 @@ def sb_plans_inner(rg, swap=False):
           {cards}
         </div>
         {plans_terms(rg, keys=('sb_m', 'sb_h', 'sb_y'))}
+        <div class="after-pay" data-rv><b>{esc(Z('After you pay', '付款之后'))}</b><ol><li>{esc(Z('Your invite code shows on screen right away.', '邀请码马上显示在画面上。'))}</li><li>{esc(Z('Register your shop. We approve it, usually within one working day.', '登记你的店，我们一般一个工作日内审核通过。'))}</li><li>{esc(Z('Add your links, then download your QR poster.', '填写平台链接，然后下载你的二维码海报。'))}</li></ol></div>
         <div class="apply"{'' if swap else ' data-rv'}>
           <div class="apply-qr">{qr}</div>
           <div><b>{esc(Z('Apply as a merchant', '申请成为商家'))}</b><span>{esc(Z('Already have your invite code? Scan the QR code or tap the button to create your Scan Buddy account.', '已经有邀请码？扫描二维码或点击按钮，建立你的 Scan Buddy 账户。'))}</span></div>

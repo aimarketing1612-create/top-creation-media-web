@@ -790,3 +790,8 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* Plan details (what is included, bonuses) stay open on wide screens and fold on phones */
+(function () {
+  if (window.innerWidth > 700) document.querySelectorAll('details.plan-feats,details.apl').forEach(function (d) { d.open = true; });
+})();
