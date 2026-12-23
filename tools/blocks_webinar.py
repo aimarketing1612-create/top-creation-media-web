@@ -173,9 +173,9 @@ def webinar_body():
       <div class="wb-grid">
         <div class="wb-copy">
           <div class="crumbs rise"><a href="/">Home</a> / {esc(Z('Free sharing session', '免费分享会'))}</div>
-          <div class="eyebrow rise">{esc(Z('Free online session · Every week · Google Meet · Live Q&A', '免费线上分享会 · 每周一场 · Google Meet · 真人问答'))}</div>
+          <div class="eyebrow rise">{esc(Z('Free online session · Google Meet', '免费线上分享会 · Google Meet'))}</div>
           <h1 class="h1 rise wb-h1" style="animation-delay:.05s">{esc(Z('Use AI to make content and follow up customers.', '用 AI 做内容、跟进顾客，'))} <span class="accent">{esc(Z('Then get more reviews with one QR code.', '再用一个 QR 码多拿好评。'))}</span></h1>
-          <p class="lede rise" style="animation-delay:.15s">{esc(Z('One free hour. First, a live demo of how business owners use AI to make posts and reply to customers on WhatsApp. Then see how Scan Buddy turns happy customers into Google reviews and members, with one QR code at the counter, and the 30-day routine we suggest. Bring your questions.', '免费一个小时。先现场示范老板们怎样用 AI 做贴文、在 WhatsApp 回复顾客；再看 Scan Buddy 怎样用柜台上的一个 QR 码，让满意的顾客留下 Google 好评、加入会员，以及我们建议的 30 天做法。有问题现场问。'))}</p>
+          <p class="lede rise" style="animation-delay:.15s">{esc(Z('One free hour, online. See how business owners use AI to make posts and reply to customers, then how one QR code brings Google reviews and members.', '免费一个小时，线上进行。看老板们怎样用 AI 做贴文、回复顾客，再看一个 QR 码怎样带来 Google 好评和会员。'))}</p>
           <ul class="wb-facts rise" style="animation-delay:.25s">
             <li><b>60</b><span>{esc(Z('minutes', '分钟'))}</span></li><li><b>RM0</b><span>{esc(Z('free to join', '免费参加'))}</span></li><li><b>Q&amp;A</b><span>{esc(Z('with our team', '导师真人答疑'))}</span></li>
           </ul>
