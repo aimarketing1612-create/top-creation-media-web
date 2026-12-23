@@ -3983,3 +3983,15 @@ details.apl[open]>summary::after{content:"\2212"}
 }
 @media (max-width:700px){.sbf-art{display:none}.sbf .ico{margin-bottom:6px}}
 @media (max-width:700px){.sbx-timeline .rmp{display:none}}
+
+/* Scan Buddy plans: feature lists open on tap on phones, the "After you pay" strip */
+details.plan-feats>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
+details.plan-feats>summary::-webkit-details-marker{display:none}
+details.plan-feats>summary::after{content:"+";font-size:20px;line-height:1}
+details.plan-feats[open]>summary::after{content:"\2212"}
+.after-pay{margin:26px auto 0;max-width:900px;padding:20px 24px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.after-pay b{display:block;font:700 13px 'Outfit',var(--font);letter-spacing:.14em;text-transform:uppercase;color:#9FD8FF;margin-bottom:10px}
+.after-pay ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;counter-reset:ap;margin:0;padding:0}
+.after-pay li{counter-increment:ap;position:relative;padding-left:34px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.after-pay li::before{content:counter(ap);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:#fff;font-size:13px;font-weight:700}
+@media(max-width:700px){.after-pay ol{grid-template-columns:1fr}.sbx-start-visual{display:none}.sbx-timeline li{padding:14px 16px}}
