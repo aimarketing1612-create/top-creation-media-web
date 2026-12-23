@@ -3995,3 +3995,17 @@ details.plan-feats[open]>summary::after{content:"\2212"}
 .after-pay li{counter-increment:ap;position:relative;padding-left:34px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
 .after-pay li::before{content:counter(ap);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:#fff;font-size:13px;font-weight:700}
 @media(max-width:700px){.after-pay ol{grid-template-columns:1fr}.sbx-start-visual{display:none}.sbx-timeline li{padding:14px 16px}}
+
+/* AI course page: the seven modules, always visible */
+.amods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.amod{display:flex;gap:16px;padding:20px 22px;border-radius:var(--r-card);background:var(--card);border:1px solid rgba(255,255,255,.1)}
+.amod-n{font:800 15px 'Outfit',var(--font);letter-spacing:.14em;color:#9FD8FF;padding-top:3px}
+.amod-t{font-family:'Outfit',var(--font);font-size:clamp(19px,1.6vw,22px);line-height:1.25;color:var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.amod-d{margin-top:6px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.amod-m{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.amod-m b{color:#CFC4FF;font-weight:700}
+.amod-flag{font:700 11px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--btn);color:#fff}
+.amod-ads{grid-column:1/-1;border-color:rgba(168,85,247,.55);background:linear-gradient(135deg,rgba(168,85,247,.18),var(--card))}
+@media(max-width:800px){.amods{grid-template-columns:1fr}.amod{padding:16px 18px;gap:12px}}
+.pc-tag{align-self:flex-start;font:700 11px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:#CFC4FF}
+.pc-for2{font-size:14.5px;color:#CFC4FF}
