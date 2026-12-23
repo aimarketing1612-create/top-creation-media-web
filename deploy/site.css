@@ -3949,3 +3949,24 @@ html[lang^="zh"] .apg2 .ap-fine{font-size:15px}
 .pc .btn{align-self:flex-start;margin-top:8px}
 @media(max-width:1000px){.pcs{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pcs{grid-template-columns:1fr}}
+
+/* Plan cards: "What you get" opens on tap (keeps the cards short) */
+details.apl>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.apl>summary::-webkit-details-marker{display:none}
+details.apl>summary::after{content:"+";font-size:20px;line-height:1;color:var(--acc,#9FD8FF)}
+details.apl[open]>summary::after{content:"\2212"}
+/* Phones: the comparison table repeats the cards, and sample work scrolls sideways instead of stacking */
+@media (max-width:700px){
+  #compare{display:none}
+  #samples .smp-grid.g3:not(.posters):not(.sites):not(.flowimgs){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  #samples .smp-grid.g3:not(.posters):not(.sites):not(.flowimgs)>*{flex:0 0 84%;scroll-snap-align:start}
+}
+
+/* Phones: long grids scroll sideways instead of stacking into a very long page */
+@media (max-width:700px){
+  .team-grid,.gallery:not(#gallery){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .team-grid>*,.gallery:not(#gallery)>*{flex:0 0 78%;scroll-snap-align:start}
+  .mvp .split{padding:28px 0;gap:20px}
+  .index{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+}
+@media (max-width:700px){.mvp .photo:has(.photo-ph){display:none}}
