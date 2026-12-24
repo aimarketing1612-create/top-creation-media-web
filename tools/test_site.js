@@ -884,11 +884,13 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         // one tappable row per service, closed until tapped, one under the other, each its own colour
         check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
         check(await dp.locator('.dfy-row[open]').count() === 0, `${tag} a row is open before it is tapped`);
-        const bgs = await dp.$$eval('.dfy-row>summary', ss => ss.map(s => getComputedStyle(s).backgroundImage));
+        const bgs = await dp.$$eval('.dfy-row', ds => ds.map(d => getComputedStyle(d).borderTopColor));
         check(new Set(bgs).size === 4, `${tag} two services share a colour`);
         await dp.locator('#pkg-web>summary').click();
+        await dp.locator('#pkg-web .ticks').waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});   // the row opens with a short transition
         check(await dp.locator('#pkg-web .ticks').isVisible() && await dp.locator('#pkg-meta .ticks').isHidden(), `${tag} tapping Website does not open only its own list`);
         await dp.evaluate(() => document.querySelectorAll('.dfy-row').forEach(d => { d.open = true; d.removeAttribute('name'); }));
+        await dp.waitForTimeout(700);
         const text = await dp.evaluate(() => document.body.innerText), html = await dp.content();
         if (rg === 'sg') check(!/RM\s?\d|MYR/.test(html), `${tag} Singapore page contains ringgit`);
         else check(!/S\$\s?\d|SGD/.test(html), `${tag} Malaysian page contains Singapore dollars`);
