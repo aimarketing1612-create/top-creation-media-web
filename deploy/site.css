@@ -4199,44 +4199,49 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 .btn-ask{display:block;text-align:center;padding:17px 24px;border-radius:999px;font-weight:700;font-size:17px;color:#e8fdff;background:rgba(34,211,238,.08);border:2px solid #22d3ee;box-shadow:0 0 14px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.25),inset 0 0 12px rgba(34,211,238,.18);text-shadow:0 0 8px rgba(34,211,238,.6);transition:background .2s,box-shadow .2s}
 .btn-ask:hover{background:rgba(34,211,238,.18);box-shadow:0 0 20px rgba(34,211,238,.8),0 0 46px rgba(34,211,238,.35),inset 0 0 14px rgba(34,211,238,.25)}
 
-/* Done-for-you packages: one tappable row per service, every service its own colour (owner): Meta blue, Google cyan,
-   website yellow, SEO pink. Ready for later: TikTok black + red, Xiaohongshu red. */
-.dfy-rows{display:grid;gap:16px;max-width:920px;margin:0 auto}
-.dfy-row{--a:#2F6BFF;--b:#1746C9;--t:#fff;--in:#0C1F57;--k:#9CC3FF;border-radius:24px;overflow:hidden;background:var(--in);box-shadow:0 18px 40px -26px var(--a)}
-.dfy-row[data-pkg=gads]{--a:#1FD3DA;--b:#0AA3B5;--t:#02262C;--in:#06333E;--k:#7DEFF3}
-.dfy-row[data-pkg=web]{--a:#FFD83D;--b:#FFB414;--t:#2B1B00;--in:#3B2B07;--k:#FFE07A}
-.dfy-row[data-pkg=seo]{--a:#F0479A;--b:#C41E74;--t:#fff;--in:#4A0F30;--k:#FFA3CF}
-.dfy-row[data-pkg=tiktok]{--a:#0B0B0F;--b:#E3123A;--t:#fff;--in:#0E0E13;--k:#FF8096}
-.dfy-row[data-pkg=xhs]{--a:#FF2E4D;--b:#C90F2B;--t:#fff;--in:#4A0A16;--k:#FF9AA6}
-.dfy-row>summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto 28px;gap:4px 16px;align-items:center;min-height:92px;padding:16px 22px;cursor:pointer;list-style:none;color:var(--t);background:linear-gradient(100deg,var(--a),var(--b))}
+/* Done-for-you packages: one tappable neon row per service, every service its own colour (owner): Meta blue, Google cyan,
+   website yellow, SEO pink. Ready for later: TikTok black + red, Xiaohongshu red. Titles and prices use Smiley Sans
+   (atelier-anchor, SIL OFL 1.1), a small subset: a new service name may need new characters added to the subset. */
+@font-face{font-family:'Smiley DFY';src:url('/assets/fonts/smiley-dfy.woff2') format('woff2');font-display:swap}
+.dfy-rows{display:grid;gap:22px;max-width:920px;margin:0 auto}
+.dfy-row{--n:#3E8BFF;--in:#071233;--ink-on:#fff;border-radius:22px;border:2px solid var(--n);background:var(--in);box-shadow:0 0 22px -4px var(--n),inset 0 0 26px -16px var(--n);transition:box-shadow .3s var(--ease)}
+.dfy-row[data-pkg=gads]{--n:#19F0F5;--in:#04222B;--ink-on:#00262B}
+.dfy-row[data-pkg=web]{--n:#FFE81A;--in:#221C02;--ink-on:#261F00}
+.dfy-row[data-pkg=seo]{--n:#FF3D9E;--in:#2B0519;--ink-on:#2B0016}
+.dfy-row[data-pkg=tiktok]{--n:#FF1F47;--in:#050506;--ink-on:#fff}
+.dfy-row[data-pkg=xhs]{--n:#FF5A3C;--in:#2B0804;--ink-on:#2B0500}
+.dfy-row:hover,.dfy-row[open]{box-shadow:0 0 38px -2px var(--n),inset 0 0 34px -16px var(--n)}
+.dfy-row>summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto 24px;gap:4px 20px;align-items:center;min-height:104px;padding:18px 26px;cursor:pointer;list-style:none;color:#fff}
 .dfy-row>summary::-webkit-details-marker{display:none}
-.dfy-row>summary:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:24px}
-.dfy-row-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.24)}
-.dfy-row-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dfy-row-n,.dfy-row-p{display:grid;gap:3px;min-width:0}
-.dfy-row-n strong{font-size:22px;line-height:1.25;font-weight:800;color:inherit}
-.dfy-row small{font-size:15px;font-weight:600;line-height:1.35;color:inherit;opacity:.92}
+.dfy-row>summary:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:20px}
+.dfy-row-ic svg{display:block;width:44px;height:44px;fill:none;stroke:var(--n);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px var(--n))}
+.dfy-row-n,.dfy-row-p{display:grid;gap:6px;min-width:0}
+.dfy-row-n strong,.dfy-row-p b{font-family:'Smiley DFY','Outfit',var(--font);font-weight:400;color:#fff}
+.dfy-row-n strong{font-size:34px;line-height:1.1;letter-spacing:.01em}
+.dfy-row small{font-size:16px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.84)}
 .dfy-row-p{text-align:right;justify-items:end}
-.dfy-row-p b{font-family:'Outfit',var(--font);font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums}
-.dfy-row-x{width:13px;height:13px;margin:-6px auto 0;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.dfy-row-p b{font-size:50px;line-height:.95;white-space:nowrap;color:var(--n);text-shadow:0 0 18px color-mix(in srgb,var(--n) 60%,transparent)}
+.dfy-row-x{width:13px;height:13px;margin:-6px auto 0;border-right:3px solid var(--n);border-bottom:3px solid var(--n);transform:rotate(45deg);transition:transform .25s var(--ease)}
 .dfy-row[open] .dfy-row-x{transform:rotate(225deg);margin-top:6px}
-.dfy-row-in{padding:26px 28px 24px}
-.dfy-row-l{margin:0 0 18px;font-size:19px;line-height:1.6;font-weight:700;color:#fff}
+.dfy-row-in{margin:0 26px;padding:24px 0 26px;border-top:1.5px solid color-mix(in srgb,var(--n) 45%,transparent)}
+.dfy-row-l{margin:0 0 20px;font-size:19px;line-height:1.6;font-weight:700;color:#fff}
 .dfy-row .ticks{display:grid;gap:14px;margin:0;padding:0;list-style:none}
-.dfy-row .ticks li{position:relative;padding-left:38px;font-size:18px;line-height:1.6;color:#fff}
-.dfy-row .ticks li::before{content:"";position:absolute;left:4px;top:.38em;width:18px;height:10px;border:0;border-left:3.5px solid var(--k);border-bottom:3.5px solid var(--k);border-radius:1px;background:none;transform:rotate(-45deg);opacity:1;animation:none}
-.dfy-row .dfy-row-b{width:100%;min-height:58px;margin-top:26px;font-size:17.5px;font-weight:800;background:linear-gradient(100deg,var(--a),var(--b));color:var(--t);box-shadow:none}
-.dfy-row .dfy-row-b:hover{color:var(--t);filter:brightness(1.08)}
+.dfy-row .ticks li{position:relative;padding-left:36px;font-size:18px;line-height:1.6;color:#fff}
+.dfy-row .ticks li::before{content:"";position:absolute;left:2px;top:.4em;width:17px;height:9px;border:0;border-left:3px solid var(--n);border-bottom:3px solid var(--n);border-radius:1px;background:none;transform:rotate(-45deg);opacity:1;animation:none}
+.dfy-row .dfy-row-b{width:100%;min-height:58px;margin-top:28px;font-size:17.5px;font-weight:800;background:var(--n);color:var(--ink-on);box-shadow:0 0 24px -6px var(--n)}
+.dfy-row[data-pkg=meta] .dfy-row-b{background:#1F63E0}
+.dfy-row .dfy-row-b:hover{color:var(--ink-on);filter:brightness(1.08)}
 .dfy-row-b svg{flex:none}
-.dfy-row-f{margin:16px 0 0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.82)}
+.dfy-row-f{margin:18px 0 0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.8)}
 @media (min-width:760px){.dfy-row .ticks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}.dfy-row .dfy-row-b{width:auto;min-width:320px}}
 @media (max-width:600px){
-  .dfy-row>summary{grid-template-columns:44px minmax(0,1fr) 22px;gap:8px 12px;padding:16px 16px 18px}
-  .dfy-row-ic{width:44px;height:44px;border-radius:14px}.dfy-row-ic svg{width:24px;height:24px}
-  .dfy-row-n strong{font-size:19.5px}
+  .dfy-rows{gap:20px}
+  .dfy-row>summary{grid-template-columns:36px minmax(0,1fr) 20px;gap:10px 14px;padding:20px 18px}
+  .dfy-row-ic{align-self:start}.dfy-row-ic svg{width:36px;height:36px}
+  .dfy-row-n strong{font-size:29px}
   .dfy-row-x{grid-column:3;grid-row:1}
-  .dfy-row-p{grid-column:2/-1;grid-row:2;display:flex;align-items:baseline;gap:8px;text-align:left}
-  .dfy-row-p b{font-size:34px}
-  .dfy-row-in{padding:22px 18px 20px}
+  .dfy-row-p{grid-column:2/-1;grid-row:2;display:flex;align-items:baseline;gap:10px;text-align:left}
+  .dfy-row-p b{font-size:46px}
+  .dfy-row-in{margin:0 18px;padding:20px 0 22px}
 }
-@media (prefers-reduced-motion:reduce){.dfy-row-x{transition:none}}
+@media (prefers-reduced-motion:reduce){.dfy-row,.dfy-row-x{transition:none}}
