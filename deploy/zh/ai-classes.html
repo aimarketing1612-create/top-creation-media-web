@@ -288,6 +288,21 @@
       </div>
     </section>
 
+    <section class="tile tile-raise" id="reserve">
+      <div class="wrap">
+        <div class="sec-head"><div data-rv><div class="eyebrow">先问清楚</div><h2 class="h2"><span class="nb">还没准备好付款<span class="hp">？</span></span></h2></div><p class="lede" data-rv style="margin-top:18px"><span class="nb">留下资料，</span>我们在 WhatsApp 回复你上课日期和付<span class="nb">款链接。</span></p></div>
+        <form class="rsv" data-rv data-wa="https://wa.me/60127816121" onsubmit="return false">
+          <span class="rsv-t" hidden>你好，我是 {name}（{industry}）。我想报名：{plan}。请把详情发给我。</span><span class="rsv-x" hidden>请填写你的名字。</span>
+          <label>你的名字<input name="n" autocomplete="name" required maxlength="60"></label>
+          <label>你的生意或行业<input name="i" maxlength="60"></label>
+          <label>你有兴趣的配套<select name="p"><option value="AI Academy Yearly (RM1,888)">AI 学院年付 · <span class="rmp">RM1,888</span></option><option value="AI Academy Monthly (RM250)">AI 学院月付 · <span class="rmp">RM250</span></option><option value="Offline Masterclass (RM1,500)">线下大师班 · <span class="rmp">RM1,500</span></option><option value="Two-person pass (RM2,500)">二人同行 · <span class="rmp">RM2,500</span></option></select></label>
+          <button class="btn btn-primary btn-lg" type="submit">用 WhatsApp 发送</button>
+          <p class="rsv-e" hidden></p>
+        </form>
+        <script>(function(){var f=document.querySelector('form.rsv');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.n.value.trim();var er=f.querySelector('.rsv-e');if(!n){er.textContent=f.querySelector('.rsv-x').textContent;er.hidden=false;f.n.focus();return}er.hidden=true;var t=f.querySelector('.rsv-t').textContent.replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{plan}',f.p.value);try{if(window.gtag)gtag('event','course_reserve_click',{plan:f.p.value});if(window.fbq)fbq('trackCustom','CourseReserveClick')}catch(x){}window.open(f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>
+      </div>
+    </section>
+
     <section class="tile tile-dark safe-s"><div class="wrap"><div class="safe"><div class="safe-i" data-rv><b>安心付款</b><span>你的卡资料只交给付款服务 Stripe，不会经过我们。</span></div><div class="safe-i" data-rv><b>正规公司</b><span>Top Creation Media，马来西亚注册公司（SSM 202303107067）。</span></div><div class="safe-i" data-rv><b>真人回复</b><span>付款前有疑问？WhatsApp 我们，真人回复。</span></div></div></div></section>
 
     <section class="tile tile-raise">

@@ -1230,6 +1230,37 @@ def ai_dates():
     </section>'''
 
 
+for _en, _zh in [('Not ready to pay yet?', '还没准备好付款？'), ('Leave your details and we reply on WhatsApp with the dates and the payment link.', '留下资料，我们在 WhatsApp 回复你上课日期和付款链接。'),
+                 ('Your name', '你的名字'), ('Your business or industry', '你的生意或行业'), ('Plan you are interested in', '你有兴趣的配套'),
+                 ('Send on WhatsApp', '用 WhatsApp 发送'), ('Please add your name.', '请填写你的名字。'),
+                 ('Hi, I am {name} ({industry}). I would like to join: {plan}. Please send me the details.', '你好，我是 {name}（{industry}）。我想报名：{plan}。请把详情发给我。')]:
+    Z(_en, _zh)
+
+
+def ai_reserve():
+    """Short form (nothing is stored): the button opens WhatsApp with the person's details written in, so the owner gets
+    the number and can reply with the payment link. The Stripe buttons above stay for people ready to pay."""
+    A, M, c = MY.acad, MY.mc, MY.cur
+    plans = [('AI Academy Yearly', 'AI 学院年付', f"{c}{A['ytotal']}"), ('AI Academy Monthly', 'AI 学院月付', f"{c}{A['m']}"),
+             ('Offline Masterclass', '线下大师班', f"{c}{M['price']}"), ('Two-person pass', '二人同行', f"{c}{M['duo']}")]
+    opts = ''.join(f'<option value="{esc(Z(n, z))} ({pr})">{esc(Z(n + " · " + pr, z + " · " + pr))}</option>' for n, z, pr in plans)
+    tpl = esc(Z('Hi, I am {name} ({industry}). I would like to join: {plan}. Please send me the details.', '你好，我是 {name}（{industry}）。我想报名：{plan}。请把详情发给我。'))
+    return f'''    <section class="tile tile-raise" id="reserve">
+      <div class="wrap">
+        {head(esc(Z('Not ready to pay yet?', '还没准备好付款？')), esc(Z('Ask first', '先问清楚')), esc(Z('Leave your details and we reply on WhatsApp with the dates and the payment link.', '留下资料，我们在 WhatsApp 回复你上课日期和付款链接。')))}
+        <form class="rsv" data-rv data-wa="https://wa.me/{PHONE}" onsubmit="return false">
+          <span class="rsv-t" hidden>{tpl}</span><span class="rsv-x" hidden>{esc(Z('Please add your name.', '请填写你的名字。'))}</span>
+          <label>{esc(Z('Your name', '你的名字'))}<input name="n" autocomplete="name" required maxlength="60"></label>
+          <label>{esc(Z('Your business or industry', '你的生意或行业'))}<input name="i" maxlength="60"></label>
+          <label>{esc(Z('Plan you are interested in', '你有兴趣的配套'))}<select name="p">{opts}</select></label>
+          <button class="btn btn-primary btn-lg" type="submit">{esc(Z('Send on WhatsApp', '用 WhatsApp 发送'))}</button>
+          <p class="rsv-e" hidden></p>
+        </form>
+        <script>(function(){{var f=document.querySelector('form.rsv');if(!f)return;f.addEventListener('submit',function(e){{e.preventDefault();var n=f.n.value.trim();var er=f.querySelector('.rsv-e');if(!n){{er.textContent=f.querySelector('.rsv-x').textContent;er.hidden=false;f.n.focus();return}}er.hidden=true;var t=f.querySelector('.rsv-t').textContent.replace('{{name}}',n).replace('{{industry}}',f.i.value.trim()||'-').replace('{{plan}}',f.p.value);try{{if(window.gtag)gtag('event','course_reserve_click',{{plan:f.p.value}});if(window.fbq)fbq('trackCustom','CourseReserveClick')}}catch(x){{}}window.open(f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener')}})}})();</script>
+      </div>
+    </section>'''
+
+
 def ai_join_section():
     return f'''    <section class="tile tile-raise" id="join">
       <div class="wrap">
@@ -1270,6 +1301,8 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 {member_band()}
 
 {ai_join_section()}
+
+{ai_reserve()}
 
 {ai_safe()}
 

@@ -288,6 +288,21 @@
       </div>
     </section>
 
+    <section class="tile tile-raise" id="reserve">
+      <div class="wrap">
+        <div class="sec-head"><div data-rv><div class="eyebrow">Ask first</div><h2 class="h2">Not ready to pay yet?</h2></div><p class="lede" data-rv style="margin-top:18px">Leave your details and we reply on WhatsApp with the dates and the payment link.</p></div>
+        <form class="rsv" data-rv data-wa="https://wa.me/60127816121" onsubmit="return false">
+          <span class="rsv-t" hidden>Hi, I am {name} ({industry}). I would like to join: {plan}. Please send me the details.</span><span class="rsv-x" hidden>Please add your name.</span>
+          <label>Your name<input name="n" autocomplete="name" required maxlength="60"></label>
+          <label>Your business or industry<input name="i" maxlength="60"></label>
+          <label>Plan you are interested in<select name="p"><option value="AI Academy Yearly (RM1,888)">AI Academy Yearly · <span class="rmp">RM1,888</span></option><option value="AI Academy Monthly (RM250)">AI Academy Monthly · <span class="rmp">RM250</span></option><option value="Offline Masterclass (RM1,500)">Offline Masterclass · <span class="rmp">RM1,500</span></option><option value="Two-person pass (RM2,500)">Two-person pass · <span class="rmp">RM2,500</span></option></select></label>
+          <button class="btn btn-primary btn-lg" type="submit">Send on WhatsApp</button>
+          <p class="rsv-e" hidden></p>
+        </form>
+        <script>(function(){var f=document.querySelector('form.rsv');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.n.value.trim();var er=f.querySelector('.rsv-e');if(!n){er.textContent=f.querySelector('.rsv-x').textContent;er.hidden=false;f.n.focus();return}er.hidden=true;var t=f.querySelector('.rsv-t').textContent.replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{plan}',f.p.value);try{if(window.gtag)gtag('event','course_reserve_click',{plan:f.p.value});if(window.fbq)fbq('trackCustom','CourseReserveClick')}catch(x){}window.open(f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>
+      </div>
+    </section>
+
     <section class="tile tile-dark safe-s"><div class="wrap"><div class="safe"><div class="safe-i" data-rv><b>Safe to pay</b><span>Your card details go to Stripe, the payment service, not to us.</span></div><div class="safe-i" data-rv><b>Real company</b><span>Top Creation Media, registered in Malaysia (SSM 202303107067).</span></div><div class="safe-i" data-rv><b>A person answers</b><span>Questions before you pay? WhatsApp us and a real person replies.</span></div></div></div></section>
 
     <section class="tile tile-raise">

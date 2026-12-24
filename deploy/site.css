@@ -4264,3 +4264,11 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 .safe-i span{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .safe-s{padding-top:0}
 @media(max-width:800px){.dates,.safe{grid-template-columns:1fr}.dt-l li{grid-template-columns:78px 1fr}}
+
+/* AI course: ask-first form (opens WhatsApp) */
+.rsv{max-width:560px;margin:0 auto;display:grid;gap:14px;padding:26px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.rsv label{display:grid;gap:6px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.rsv input,.rsv select{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);color:var(--ink)}
+.rsv input:focus,.rsv select:focus{outline:2px solid #22d3ee;outline-offset:1px}
+.rsv .btn{justify-self:stretch;text-align:center}
+.rsv-e{color:#ffb4c4;font-size:14.5px}
