@@ -106,12 +106,7 @@ def dfy_sections(rg):
     """Chooser, packages, how to start and the report: the same structure in both editions."""
     sg, c = rg is SG, rg.cur
     pk = dfy_packages(rg)
-    def group(gid, cls, ic, k, t, d):
-        cards = '\n            '.join(dfy_card(rg, p) for p in pk if p[0] == gid)
-        return f'''<div class="apg-col {cls}" role="group" aria-labelledby="dfy-{gid}-h">
-            <div class="apg-head" data-rv><span class="apg-ic">{DFY_IC[ic]}</span><div><span class="apg-k">{esc(k)}</span><h3 class="apg-t" id="dfy-{gid}-h">{esc(t)}</h3><p class="apg-d">{esc(d)}</p></div></div>
-            {cards}
-          </div>'''
+    all_cards = '\n          '.join(dfy_card(rg, p) for p in pk)   # phone order; on desktop three in a row and the website card across the full width
     steps = [(Z('WhatsApp us', 'WhatsApp 我们'), Z('Tell us about your business and the package you are looking at.', '告诉我们你的生意，以及你在看哪个配套。')),
              (Z('Get your quotation', '收到报价单'), Z('It lists the scope, the minimum term and the price.', '报价单会列明服务范围、最少合约期和价格。')),
              (Z('We start', '开始做'), Z('Once you confirm the quotation, our team starts the work.', '你确认报价单后，我们的团队就开始做。'))]
@@ -149,9 +144,8 @@ def dfy_sections(rg):
       <div class="wrap">
         {head(esc(Z('Four packages.', '四个配套，')) + ' <span class="accent">' + esc(Z('Clear prices.', '价格讲清楚。')) + '</span>', esc(DFY_NAV_SUB), esc(Z('Take one, or more than one. Each package has its own fee and its own minimum term.', '可以只选一个，也可以选几个。每个配套有自己的收费和最少合约期。')), style='margin-bottom:32px')}
         <p class="dfy-spend" data-rv>{DFY_IC['coin']}<span><b>{esc(Z('Ad spend is separate.', '广告费另计。'))}</b> {esc(Z('You pay Meta and Google directly for your ad spend. It is not part of our fee.', '投放广告的费用由你直接付给 Meta 和 Google，不包含在我们的收费里。'))}</span></p>
-        <div class="apg aps apg2">
-          {group('ads', 'dfy-g', 'ads', Z('Ads', '广告'), Z('We run your ads', '广告交给我们投放'), Z('Meta, Instagram and Google.', 'Meta、Instagram 和 Google。'))}
-          {group('web', 'dfy-g', 'web', Z('Website & SEO', '网站与 SEO'), Z('Your website and search', '网站与搜索交给我们'), Z('A new website with a year of SEO, or SEO with Google Ads for the site you have.', '新网站连一年 SEO，或帮你现有的网站做 SEO 加 Google 广告。'))}
+        <div class="apg2 dfy-4">
+          {all_cards}
         </div>
         <p class="dfy-note" data-rv>{esc(Z('Results depend on your market, so we do not guarantee a number. Anything not written here is listed on your quotation.', '成效取决于市场，所以我们不保证数字。这里没写到的细节，都会在报价单上列明。'))}</p>
       </div>
