@@ -981,7 +981,7 @@ DFY_FAQ = [
     ('Can you handle marketing for a franchise with many outlets?', 'Yes. One brand standard and shared content for the group, local campaigns per outlet, and a report that compares every branch.'),
     ('Do you also do branding?', 'Yes. Logo, visual identity, positioning and brand guidelines, so every post, ad and outlet looks like one brand.'),
 ]
-DFY_ALL_FAQ = dfy_price_faq(MY)   # the owner's ten questions; the five earlier ones (DFY_FAQ) are no longer shown
+DFY_ALL_FAQ = dfy_price_faq(MY)   # the fourteen questions; the five earlier ones (DFY_FAQ) are no longer shown
 dfy_ld = dfy_service_ld(MY, 'marketing-services', DFY_ALL_FAQ)
 dfy_ld['@graph'][0]['areaServed'] = ['MY', 'SG']
 
@@ -2038,7 +2038,7 @@ PAGES = [
     ('index.html', '', Z('Digital Marketing Agency Malaysia | Top Creation Media', '马来西亚数码营销公司 | Top Creation Media'),
      'Digital marketing agency in Malaysia and Singapore: SEO, social media, Google & Meta ads, TikTok, Xiaohongshu, KOL and video, plus AI training for your team.',
      'home', home_ld, home_body, ('/portfolio-data.js',)),
-    ('marketing-services.html', 'marketing-services', 'SEO, Social Media & Ads Agency Malaysia | Top Creation Media',
+    ('marketing-services.html', 'marketing-services', 'Marketing Services Malaysia | SEO, Ads & Website | TCM',
      MY_DFY_DESC, 'services', dfy_ld, dfy_body, ()),
     ('ai-classes.html', 'ai-classes', Z('AI Class & AI Course Malaysia | No Coding Needed | TCM', '马来西亚 AI 课程与 AI Class | 零基础 AI 培训，不用写程序 | TCM'),
      Z('AI class and AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM' + str(ACAD['m']) + '/month. Learn-it guarantee.',

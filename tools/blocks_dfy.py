@@ -193,7 +193,7 @@ def dfy_hero(rg):
       {arches('arches-side')}
       <div class="crumbs rise">{crumb}</div>
       {edition_bar(rg.pre.strip('/') + '/marketing-services') if sg else ''}
-      <div class="eyebrow rise">{esc(Z('Marketing services · Done-for-you', '营销服务 · 代运营'))}</div>
+      <div class="eyebrow rise">{esc(Z('Marketing services in Singapore · Done-for-you', '新加坡营销服务 · 代运营') if sg else Z('Marketing services in Malaysia · Done-for-you', '马来西亚营销服务 · 代运营'))}</div>
       <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z("Don't want to learn it?", '不想学？'))} <span class="accent">{esc(Z('We do it for you.', '交给我们做。'))}</span></h1>
       <p class="lede rise" style="animation-delay:.2s">{esc(lede)}</p>
       <div class="btn-row rise" style="animation-delay:.35s">
@@ -205,7 +205,7 @@ def dfy_hero(rg):
 
 
 def dfy_price_faq(rg):
-    """The ten questions of one edition (DFY_FAQ_MY / DFY_FAQ_SG at the end of this file)."""
+    """The fourteen questions of one edition (DFY_FAQ_MY / DFY_FAQ_SG at the end of this file)."""
     return DFY_FAQ_SG if rg is SG else DFY_FAQ_MY
 
 
@@ -214,7 +214,7 @@ def dfy_faq_section(rg, cls='tile-raise'):
     rows = '\n'.join(f'        <details><summary><h3 class="faq-q">{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in dfy_price_faq(rg))
     return f'''    <section class="tile {cls}" id="faq">
       <div style="max-width:900px;margin:0 auto">
-        {head('Questions, answered.', 'FAQ', style='margin-bottom:48px')}
+        {head(esc(Z('Marketing services in Singapore:', '新加坡营销服务：') if rg is SG else Z('Marketing services in Malaysia:', '马来西亚营销服务：')) + ' <span class="accent">' + esc(Z('your questions, answered.', '常见问题')) + '</span>', 'FAQ', style='margin-bottom:48px')}
         <div class="faq" data-rv>
 {rows}
       </div>
@@ -246,7 +246,7 @@ def dfy_cta(rg):
 
 
 # ---- Singapore page: the pricing page only (no client results, no Malaysian platform sections)
-SG_DFY_TITLE = Z('Marketing Services Singapore | Ads, Website & SEO | TCM', '新加坡营销代运营 | 广告、网站与 SEO | TCM')
+SG_DFY_TITLE = Z('Marketing Services Singapore | Ads, Website & SEO | TCM', '新加坡营销服务 | 广告、网站与 SEO 代运营 | TCM')
 SG_DFY_DESC = Z(f'Done-for-you marketing for Singapore businesses, in S$: Meta & Instagram ads S${DFY_PRICE["sg"]["meta"]}/month, Google Ads S${DFY_PRICE["sg"]["gads"]}/month, '
                 f'website with a year of SEO S${DFY_PRICE["sg"]["web"]} for the first year, SEO + Google Ads S${DFY_PRICE["sg"]["seo"]}/month.',
                 f'给新加坡企业的营销代运营，以新币计价：Meta / Instagram 广告每月 S${DFY_PRICE["sg"]["meta"]}、Google 广告每月 S${DFY_PRICE["sg"]["gads"]}、'
@@ -277,13 +277,29 @@ def sg_dfy_body():
 {dfy_cta(SG)}'''
 
 
-# ---- FAQ: owner-approved copy (Dec 2026), used word for word in the accordion and in FAQPage JSON-LD.
+# ---- FAQ: Dec 2026; the price questions match what people search (website / SEO / Google Ads cost + country); market ranges come from published agency price guides, used word for word in the accordion and in FAQPage JSON-LD.
 # Malaysia wording and RM on /marketing-services, Singapore wording and S$ on /sg/marketing-services. Never mix them.
 DFY_FAQ_MY = [
+    (Z('What marketing services do you offer for small businesses in Malaysia?',
+       '你们给马来西亚的中小企业提供哪些营销服务？'),
+     Z('Four packages, and you can take one or several: Facebook and Instagram ads at RM2,800 a month, Google Ads at RM1,500 a month, SEO with Google Ads at RM2,500 a month, and a new website with a full year of SEO at RM12,000 for the first year. The work is done for you by our team, and you get a report every month. If you would rather learn to do it yourself, we also teach it in our AI Academy.',
+       '一共四个配套，可以只选一个，也可以选几个：Facebook / Instagram 广告每月 RM2,800、Google 广告每月 RM1,500、SEO + Google 广告每月 RM2,500，以及新网站连一整年 SEO，第一年 RM12,000。全部由我们的团队替你做，每个月都有报告。如果你想自己学会，我们的 AI 学院也有教。')),
     (Z('How much does Facebook and Instagram ads management cost in Malaysia?',
        '在马来西亚找人代操 Facebook / Instagram 广告，一个月大概要多少钱？'),
      Z('Malaysian agencies typically charge RM1,000–3,500 a month in management fees, and some add 15–20% of your ad spend on top. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is RM2,800 a month and includes ads management, account management, and every month 4 videos (AI videos included), 2 sets of graphic posters and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
        '马来西亚广告公司的管理费，一般在每月 RM1,000–3,500 之间，有些还会另外收广告费的 15–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 RM2,800，包含广告管理、账号管理，以及每个月 4 支视频（含 AI 视频）、2 套海报设计和一份报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上。每个月做什么，都会写在报价单上，你可以逐项对照。')),
+    (Z('How much does Google Ads management cost in Malaysia?',
+       '马来西亚的 Google 广告代投放，一个月大概要多少钱？'),
+     Z('Agencies in Malaysia commonly quote around RM1,500–5,000 a month to manage Google Ads, and the ad spend you pay Google is on top. Our Google Ads package is RM1,500 a month with a monthly report and a 3-month minimum. When you compare quotations, check whether the management fee is fixed or a percentage of your ad spend, and whether the ad account belongs to you.',
+       '马来西亚的广告公司，Google 广告管理费一般报价在每月 RM1,500–5,000 左右，付给 Google 的广告费另计。我们的 Google 广告配套是每月 RM1,500，每个月有报告，最少 3 个月。比较报价的时候，记得看清楚管理费是固定的，还是按广告费抽百分比，还有广告账号是不是属于你。')),
+    (Z('How much do SEO services cost in Malaysia?',
+       '马来西亚做 SEO，一个月大概要多少钱？'),
+     Z('SEO packages for small and medium businesses in Malaysia are commonly quoted at around RM1,500–5,000 a month, and more when Google Ads is bundled in, depending on how competitive your industry is and how much content is included. Ours is RM2,500 a month and covers 15 articles a month, SEO, AEO and GEO, Google Ads management and a monthly report, with a 6-month minimum. Nobody can guarantee the number one spot on Google, so be careful with anyone who promises it.',
+       '马来西亚中小企业的 SEO 配套，一般报价在每月 RM1,500–5,000 左右，加上 Google 广告通常更高，要看你的行业竞争多大、包含多少内容。我们的是每月 RM2,500，包含每月 15 篇文章、SEO、AEO、GEO、Google 广告管理和每月报告，最少 6 个月。没有人可以保证 Google 第一名，有人这样承诺的话要小心。')),
+    (Z('How much does a website cost in Malaysia?',
+       '在马来西亚做一个网站大概要多少钱？'),
+     Z('A basic company website in Malaysia is commonly quoted at around RM2,000–8,000 for the build, and from RM8,000 up for a multi-page custom design, with hosting, content and SEO usually charged separately. Our package is RM12,000 for the first year and includes a template designed in your brand colours, 5 to 8 tabs, domain, hosting, SSL and a full year of SEO with 8 articles a month, which is 96 articles. It takes about 2 to 3 months. From the second year it is RM6,000 a year. If you only need a simple page and no SEO, a cheaper website may suit you better.',
+       '马来西亚一般的公司网站，制作费的报价大约在 RM2,000–8,000，多分页、专属设计的通常由 RM8,000 起，主机、内容和 SEO 通常另外收费。我们的配套第一年是 RM12,000，包含用你品牌颜色设计的模板、5 至 8 个分页、域名、主机、SSL，以及一整年 SEO，每月 8 篇文章，一年共 96 篇。大约 2 至 3 个月完成，第二年起每年 RM6,000。如果你只需要一个简单的页面，不需要 SEO，比较便宜的网站可能更适合你。')),
     (Z('Is ad spend separate? How much should I budget for ads?',
        '广告费要另外付吗？要准备多少广告预算？'),
      Z('Yes. Ad spend is what you pay Meta or Google, charged directly to your own ad account. It does not pass through us and is not part of our fee. How much you need depends on your industry, price point and goal. With too little budget, ads cannot gather enough data to improve. Before we start, we give you a recommended budget for your business and you decide. You can see where every ringgit goes in your own ad account at any time.',
@@ -322,10 +338,26 @@ DFY_FAQ_MY = [
        '一般是你自己或你的团队回复客人。如果想节省时间，可以搭配我们自己的 Chat Buddy：它在你自己的 WhatsApp 号码上自动回复常见问题，跟进没回复的客人，并记下客人是从哪个广告进来的，让你看到哪个广告真的带来成交。这个不包含在代运营套餐里，需要的话请先问我们。')),
 ]
 DFY_FAQ_SG = [
+    (Z('What marketing services do you offer for small businesses in Singapore?',
+       '你们给新加坡的中小企业提供哪些营销服务？'),
+     Z('Four packages, and you can take one or several: Facebook and Instagram ads at S$850 a month, Google Ads at S$600 a month, SEO with Google Ads at S$1,500 a month, and a new website with a full year of SEO at S$6,800 for the first year. The work is done for you by our team, and you get a report every month. If you would rather learn to do it yourself, we also teach it in our AI Academy.',
+       '一共四个配套，可以只选一个，也可以选几个：Facebook / Instagram 广告每月 S$850、Google 广告每月 S$600、SEO + Google 广告每月 S$1,500，以及新网站连一整年 SEO，第一年 S$6,800。全部由我们的团队替你做，每个月都有报告。如果你想自己学会，我们的 AI 学院也有教。')),
     (Z('How much does Facebook and Instagram ads management cost in Singapore?',
        '在新加坡找人代操 Facebook / Instagram 广告，一个月大概要多少钱？'),
      Z('For Singapore SMEs, Facebook ads management typically costs S$1,000–3,000 a month, and some agencies charge 10–20% of ad spend instead. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is S$850 a month and includes ads management, account management, and every month 4 edited videos (you film, we give you ideas and scripts), 2 AI videos, 2 sets of graphic posters and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
        '新加坡中小企业的 Facebook 广告管理费，一般在每月 S$1,000–3,000 之间，有些公司也会收广告费的 10–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 S$850，包含广告管理、账号管理，以及每个月 4 支剪辑视频（由你拍摄，我们提供想法和剧本）、2 支 AI 视频、2 套海报设计和一份报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上。每个月做什么，都会写在报价单上，你可以逐项对照。')),
+    (Z('How much does Google Ads management cost in Singapore?',
+       '新加坡的 Google 广告代投放，一个月大概要多少钱？'),
+     Z('Agencies in Singapore commonly quote around S$500–3,000 a month to manage Google Ads, and the ad spend you pay Google is on top. Our Google Ads package is S$600 a month with a monthly report and a 3-month minimum. When you compare quotations, check whether the management fee is fixed or a percentage of your ad spend, and whether the ad account belongs to you.',
+       '新加坡的广告公司，Google 广告管理费一般报价在每月 S$500–3,000 左右，付给 Google 的广告费另计。我们的 Google 广告配套是每月 S$600，每个月有报告，最少 3 个月。比较报价的时候，记得看清楚管理费是固定的，还是按广告费抽百分比，还有广告账号是不是属于你。')),
+    (Z('How much do SEO services cost in Singapore?',
+       '新加坡做 SEO，一个月大概要多少钱？'),
+     Z('SEO packages for small and medium businesses in Singapore are commonly quoted at around S$500–3,000 a month, depending on how competitive your industry is and how much content is included. Ours is S$1,500 a month and covers 15 articles a month, SEO, AEO and GEO, Google Ads management and a monthly report, with a 6-month minimum. Nobody can guarantee the number one spot on Google, so be careful with anyone who promises it.',
+       '新加坡中小企业的 SEO 配套，一般报价在每月 S$500–3,000 左右，要看你的行业竞争多大、包含多少内容。我们的是每月 S$1,500，包含每月 15 篇文章、SEO、AEO、GEO、Google 广告管理和每月报告，最少 6 个月。没有人可以保证 Google 第一名，有人这样承诺的话要小心。')),
+    (Z('How much does a website cost in Singapore?',
+       '在新加坡做一个网站大概要多少钱？'),
+     Z('A basic company website in Singapore is commonly quoted at around S$2,000–8,000 for the build, with hosting, content and SEO usually charged separately. Our package is S$6,800 for the first year and includes a template designed in your brand colours, 5 to 8 tabs, domain, hosting, SSL and a full year of SEO with 8 articles a month, which is 96 articles. It takes about 2 to 3 months. From the second year it is S$3,000 a year. If you only need a simple page and no SEO, a cheaper website may suit you better.',
+       '新加坡一般的公司网站，制作费的报价大约在 S$2,000–8,000，主机、内容和 SEO 通常另外收费。我们的配套第一年是 S$6,800，包含用你品牌颜色设计的模板、5 至 8 个分页、域名、主机、SSL，以及一整年 SEO，每月 8 篇文章，一年共 96 篇。大约 2 至 3 个月完成，第二年起每年 S$3,000。如果你只需要一个简单的页面，不需要 SEO，比较便宜的网站可能更适合你。')),
     (Z('Is ad spend separate? How much should I budget for ads?',
        '广告费要另外付吗？要准备多少广告预算？'),
      Z('Yes. Ad spend is what you pay Meta or Google, charged directly to your own ad account. It does not pass through us and is not part of our fee. Competition is stronger in Singapore and clicks cost more, so a very small budget makes it hard to gather enough data to improve. Before we start, we give you a recommended budget for your industry and goal, and you decide. You can see where every dollar goes in your own ad account at any time.',
