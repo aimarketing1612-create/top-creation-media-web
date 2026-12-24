@@ -51,6 +51,7 @@
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
     fbq('init', '1157108977284418');
+    fbq('init', '1163897009697671');
     fbq('track', 'PageView');
     (function(){
       var done = false, ev = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
@@ -67,7 +68,7 @@
   </script>
   </head>
 <body>
-  <noscript><img height="1" width="1" alt="" style="display:none" src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>
+  <noscript><img height="1" width="1" alt="" style="display:none" src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript><noscript><img height="1" width="1" alt="" style="display:none" src="https://www.facebook.com/tr?id=1163897009697671&amp;ev=PageView&amp;noscript=1"></noscript>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <div class="progress" aria-hidden="true"><i></i></div>
@@ -300,12 +301,22 @@
         if (k.duo && more) { $('ty-class-duo').href = more; $('ty-class-duo').hidden = false; }
         box.hidden = false;
       }
+      // Google Ads conversion for Scan Buddy purchases only: a live Stripe session whose plan is sb_*. One count per
+      // payment (the Stripe session id is the transaction id, and the browser remembers it). The amount is not known here.
+      function adsConv(d) {
+        var TO = 'AW-18334047674/JO4ICJKg7MMdELq7raZE';
+        if (!TO || !/^cs_live_/.test(id) || !/^sb_/.test(d.plan || '') || !window.gtag) return;
+        try { if (localStorage.getItem('tcm-gads-' + ref)) return; localStorage.setItem('tcm-gads-' + ref, '1'); } catch (e) {}
+        // No value is sent: the conversion action's default value (MYR 99) applies, since Stripe's redirect has no amount.
+        gtag('event', 'conversion', { send_to: TO, transaction_id: id });
+      }
       function poll() {
         tries++;
         fetch(API + encodeURIComponent(id), { cache: 'no-store', credentials: 'omit' })
           .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
           .then(function (d) {
             if (d && d.cohort) cohort(d.cohort);
+            if (d && (d.status === 'ready' || d.status === 'claimed' || d.status === 'extended')) adsConv(d);
             if (d && d.status === 'ready') return ready(d);
             if (d && (d.status === 'claimed' || d.status === 'extended')) return active(d);
             if (d && d.status === 'waiting' && tries < MAX) return setTimeout(poll, 2000);

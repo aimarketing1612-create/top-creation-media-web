@@ -51,8 +51,11 @@ GUARD_EN = {
     'insights/kling-ai-veo-3-product-video': 'sg/ai-classes',
     'insights/marketing-cost-malaysia': 'sg/ai-classes',
     'insights/meta-ads-manager-guide': 'sg/ai-classes',
+    'insights/facebook-ads-vs-google-ads-malaysia': 'sg/ai-classes',
     'insights/canva-ai-for-business': 'sg/ai-classes',
     'insights/what-is-an-ai-agent': 'sg/ai-classes',
+    'insights/whatsapp-chatbot-malaysia': 'sg/ai-classes',
+    'insights/ai-automation-small-business-malaysia': 'sg/ai-classes',
     'insights/what-is-n8n': 'sg/ai-classes',
     'insights/google-business-profile-malaysia': 'sg/scan-buddy',
 }

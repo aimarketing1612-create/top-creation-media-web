@@ -45,17 +45,17 @@ def dfy_packages(rg):
         return Z(f"Hi, I'd like the {en} package ({c}{price}{unit_en}, {place_en}).", f'你好，我想了解{zh}配套（{unit_zh}{c}{price}，{place_zh}）。')
     ads_mgmt = Z('Facebook and Instagram ads management', 'Facebook 与 Instagram 广告投放管理')
     acct = Z('Account management', '账号管理')
-    posters = Z('2 sets of graphic posters', '2 套平面海报')
+    posters = Z('2 sets of graphic posters every month', '每月 2 套平面海报')
     if sg:
         meta_for = Z('Facebook and Instagram ads, with video editing, AI videos and posters.', 'Facebook 和 Instagram 广告，连视频剪辑、AI 视频和海报一起做。')
-        meta_ticks = [ads_mgmt, acct, Z('4 edited videos: you film, we edit', '4 支视频剪辑：你拍摄，我们剪辑'),
-                      Z('Ideas and scripts for your filming', '提供拍摄点子和剧本'), Z('2 AI videos', '2 支 AI 视频'), posters, DFY_REPORT]
+        meta_ticks = [ads_mgmt, acct, Z('4 edited videos every month: you film, we edit', '每月 4 支视频剪辑：你拍摄，我们剪辑'),
+                      Z('Ideas and scripts for your filming', '提供拍摄点子和剧本'), Z('2 AI videos every month', '每月 2 支 AI 视频'), posters, DFY_REPORT]
         web_ticks = [Z('Website built and launched for you', '网站制作并上线'), Z('Pages and features listed on your quotation', '页数和功能在报价单上列明'),
                      Z('Timeline listed on your quotation', '完成时间在报价单上列明'),
                      Z('Ready for the SEO + Google Ads package after launch', '上线后可接着做 SEO + Google 广告配套')]
     else:
         meta_for = Z('Facebook and Instagram ads, with the videos and posters to run them.', 'Facebook 和 Instagram 广告，连投放用的视频和海报一起做。')
-        meta_ticks = [ads_mgmt, acct, Z('4 videos (real person + AI)', '4 支视频（真人 + AI）'), posters, DFY_REPORT]
+        meta_ticks = [ads_mgmt, acct, Z('4 videos every month (real person + AI)', '每月 4 支视频（真人 + AI）'), posters, DFY_REPORT]
         web_ticks = [Z('Website built and launched for you', '网站制作并上线'), Z('Ready in about 2 to 3 months', '大约 2 至 3 个月完成'),
                      Z('Pages and features listed on your quotation', '页数和功能在报价单上列明'),
                      Z('Ready for the SEO + Google Ads package after launch', '上线后可接着做 SEO + Google 广告配套')]
@@ -280,8 +280,8 @@ def sg_dfy_body():
 DFY_FAQ_MY = [
     (Z('How much does Facebook and Instagram ads management cost in Malaysia?',
        '在马来西亚找人代操 Facebook / Instagram 广告，一个月大概要多少钱？'),
-     Z('Malaysian agencies typically charge RM1,000–3,500 a month in management fees, and some add 15–20% of your ad spend on top. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is RM2,500 a month and includes ads management, account management, 4 videos (real person + AI), 2 sets of graphic posters and a monthly report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting, and spend our time on strategy and checking, which is why we cost less than a traditional agency. Everything we do each month is listed in the quotation, so you can compare line by line.',
-       '马来西亚广告公司的管理费，一般在每月 RM1,000–3,500 之间，有些还会另外收广告费的 15–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 RM2,500，包含广告管理、账号管理、4 支视频（真人 + AI）、2 套海报设计和每月报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上，所以价钱比传统广告公司低，但每个月做什么，都会写在报价单上，你可以逐项对照。')),
+     Z('Malaysian agencies typically charge RM1,000–3,500 a month in management fees, and some add 15–20% of your ad spend on top. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is RM2,500 a month and includes ads management, account management, and every month 4 videos (real person + AI), 2 sets of graphic posters and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
+       '马来西亚广告公司的管理费，一般在每月 RM1,000–3,500 之间，有些还会另外收广告费的 15–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 RM2,500，包含广告管理、账号管理，以及每个月 4 支视频（真人 + AI）、2 套海报设计和一份报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上。每个月做什么，都会写在报价单上，你可以逐项对照。')),
     (Z('Is ad spend separate? How much should I budget for ads?',
        '广告费要另外付吗？要准备多少广告预算？'),
      Z('Yes. Ad spend is what you pay Meta or Google, charged directly to your own ad account. It does not pass through us and is not part of our fee. How much you need depends on your industry, price point and goal. With too little budget, ads cannot gather enough data to improve. Before we start, we give you a recommended budget for your business and you decide. You can see where every ringgit goes in your own ad account at any time.',
@@ -308,8 +308,8 @@ DFY_FAQ_MY = [
        '已经有网站可以直接开始，你只要给我们网站后台的权限（例如 WordPress），让我们发布文章，我们会先看一下网站的速度和手机版有没有问题。如果还没有网站，要先有网站才能做 SEO，可以选我们的网站方案：RM8,000，大约 2–3 个月做好上线。SEO + SEM 方案是每月 RM2,500，包含每月 15 篇文章、Google 广告管理和报告，最少 6 个月，有没有在我们这里建网站都可以。')),
     (Z('Do I have to film the videos myself?',
        '视频需要我自己拍吗？'),
-     Z('The Malaysia Meta package includes 4 videos (real person + AI), produced by us. We need your product, shop or service material and information; we plan what to show and say for your business, then make short videos that fit Facebook and Instagram. We will confirm exactly how the filming works with you before we start.',
-       '马来西亚的 Meta 方案包含 4 支视频（真人 + AI），由我们制作。需要你提供产品、店面或服务的素材和资料，我们会根据你的生意，设计怎么拍、怎么说，再做成适合 Facebook 和 Instagram 的短视频。具体的拍摄方式，我们会在开始前和你确认。')),
+     Z('The Malaysia Meta package includes 4 videos every month (real person + AI), produced by us. We need your product, shop or service material and information; we plan what to show and say for your business, then make short videos that fit Facebook and Instagram. We will confirm exactly how the filming works with you before we start.',
+       '马来西亚的 Meta 方案每个月包含 4 支视频（真人 + AI），由我们制作。需要你提供产品、店面或服务的素材和资料，我们会根据你的生意，设计怎么拍、怎么说，再做成适合 Facebook 和 Instagram 的短视频。具体的拍摄方式，我们会在开始前和你确认。')),
     (Z('What is the minimum term, and what is in the monthly report?',
        '最少要签多久？每个月会收到什么报告？'),
      Z('Ads packages have a 3-month minimum because ads need time to learn and be adjusted; the SEO package has a 6-month minimum because SEO needs time. Every month you get a report showing what we did, how much was spent on ads, how many clicks and enquiries came in, and the plan for next month. We do not guarantee rankings or sales numbers because results depend on the market, but every figure is laid out clearly so you can see where the money went and what came back. Payment terms and details are written in the quotation.',
@@ -322,8 +322,8 @@ DFY_FAQ_MY = [
 DFY_FAQ_SG = [
     (Z('How much does Facebook and Instagram ads management cost in Singapore?',
        '在新加坡找人代操 Facebook / Instagram 广告，一个月大概要多少钱？'),
-     Z('For Singapore SMEs, Facebook ads management typically costs S$1,000–3,000 a month, and some agencies charge 10–20% of ad spend instead. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is S$800 a month and includes ads management, account management, 4 edited videos (you film, we give you ideas and scripts), 2 AI videos, 2 sets of graphic posters and a monthly report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting, and spend our time on strategy and checking, which is why we cost less than a traditional agency. Everything we do each month is listed in the quotation, so you can compare line by line.',
-       '新加坡中小企业的 Facebook 广告管理费，一般在每月 S$1,000–3,000 之间，有些公司也会收广告费的 10–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 S$800，包含广告管理、账号管理、4 支剪辑视频（由你拍摄，我们提供想法和剧本）、2 支 AI 视频、2 套海报设计和每月报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上，所以价钱比传统广告公司低，但每个月做什么，都会写在报价单上，你可以逐项对照。')),
+     Z('For Singapore SMEs, Facebook ads management typically costs S$1,000–3,000 a month, and some agencies charge 10–20% of ad spend instead. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is S$800 a month and includes ads management, account management, and every month 4 edited videos (you film, we give you ideas and scripts), 2 AI videos, 2 sets of graphic posters and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
+       '新加坡中小企业的 Facebook 广告管理费，一般在每月 S$1,000–3,000 之间，有些公司也会收广告费的 10–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 S$800，包含广告管理、账号管理，以及每个月 4 支剪辑视频（由你拍摄，我们提供想法和剧本）、2 支 AI 视频、2 套海报设计和一份报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上。每个月做什么，都会写在报价单上，你可以逐项对照。')),
     (Z('Is ad spend separate? How much should I budget for ads?',
        '广告费要另外付吗？要准备多少广告预算？'),
      Z('Yes. Ad spend is what you pay Meta or Google, charged directly to your own ad account. It does not pass through us and is not part of our fee. Competition is stronger in Singapore and clicks cost more, so a very small budget makes it hard to gather enough data to improve. Before we start, we give you a recommended budget for your industry and goal, and you decide. You can see where every dollar goes in your own ad account at any time.',
@@ -350,8 +350,8 @@ DFY_FAQ_SG = [
        '已经有网站可以直接开始，你只要给我们网站后台的权限（例如 WordPress），让我们发布文章，我们会先看一下网站的速度和手机版有没有问题。如果还没有网站，要先有网站才能做 SEO，可以选我们的网站方案：S$5,000，大约 2–3 个月做好上线。SEO + SEM 方案是每月 S$1,500，包含每月 15 篇文章、Google 广告管理和报告，最少 6 个月。')),
     (Z('Do I have to film the videos myself?',
        '视频需要我自己拍吗？'),
-     Z('For the Singapore Meta package, yes: you film on your phone and we give you the ideas and scripts, telling you what to shoot and say, then edit them into 4 videos that fit Facebook and Instagram. You also get 2 AI-made videos that need no filming from you.',
-       '新加坡的 Meta 方案，视频由你自己用手机拍摄就可以，我们提供想法和剧本，告诉你拍什么、怎么说，再帮你剪辑成适合 Facebook 和 Instagram 的 4 支视频。另外还有 2 支 AI 制作的视频，不用你拍。')),
+     Z('For the Singapore Meta package, yes: you film on your phone and we give you the ideas and scripts, telling you what to shoot and say, then edit them into 4 videos a month that fit Facebook and Instagram. You also get 2 AI-made videos a month that need no filming from you.',
+       '新加坡的 Meta 方案，视频由你自己用手机拍摄就可以，我们提供想法和剧本，告诉你拍什么、怎么说，再帮你剪辑成适合 Facebook 和 Instagram 的视频，每个月 4 支。另外每个月还有 2 支 AI 制作的视频，不用你拍。')),
     (Z('What is the minimum term, and what is in the monthly report?',
        '最少要签多久？每个月会收到什么报告？'),
      Z('Ads packages have a 3-month minimum because ads need time to learn and be adjusted; the SEO package has a 6-month minimum because SEO needs time. Every month you get a report showing what we did, how much was spent on ads, how many clicks and enquiries came in, and the plan for next month. We do not guarantee rankings or sales numbers because results depend on the market, but every figure is laid out clearly so you can see where the money went and what came back. Payment terms and details are written in the quotation.',

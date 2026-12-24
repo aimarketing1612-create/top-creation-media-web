@@ -4086,3 +4086,115 @@ html[lang^="zh"] .dfy-rep-card p{font-size:17.5px;line-height:1.7}
 @media (max-width:480px){.dfy-hero .eyebrow{font-size:12px;letter-spacing:.12em}html[lang^="zh"] .dfy-hero .eyebrow{font-size:14px;letter-spacing:.2em}}
 /* FAQ questions that are also headings (done-for-you pages): the h3 looks exactly like the summary text */
 .faq summary h3.faq-q{flex:1;min-width:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;text-wrap:pretty}
+/* AI course page: four quick facts under the hero */
+
+/* AI course page: compact plan list */
+.pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.pc-n{font:700 13px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;color:#9FD8FF}
+.pc-p{font:800 26px 'Outfit',var(--font);color:var(--ink)}
+.pc p{font-size:15px;line-height:1.5;color:var(--ink-2);flex:1}
+.pc .btn{align-self:flex-start;margin-top:8px}
+@media(max-width:1000px){.pcs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pcs{grid-template-columns:1fr}}
+
+/* Plan cards: "What you get" opens on tap (keeps the cards short) */
+details.apl>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.apl>summary::-webkit-details-marker{display:none}
+details.apl>summary::after{content:"+";font-size:20px;line-height:1;color:var(--acc,#9FD8FF)}
+details.apl[open]>summary::after{content:"\2212"}
+/* Phones: the comparison table repeats the cards, and sample work scrolls sideways instead of stacking */
+@media (max-width:700px){
+  #compare{display:none}
+  #samples .smp-grid.g3:not(.posters):not(.sites):not(.flowimgs){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  #samples .smp-grid.g3:not(.posters):not(.sites):not(.flowimgs)>*{flex:0 0 84%;scroll-snap-align:start}
+}
+
+/* Phones: long grids scroll sideways instead of stacking into a very long page */
+@media (max-width:700px){
+  .team-grid,.gallery:not(#gallery){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .team-grid>*,.gallery:not(#gallery)>*{flex:0 0 78%;scroll-snap-align:start}
+  .mvp .split{padding:28px 0;gap:20px}
+  .index{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+}
+@media (max-width:700px){.mvp .photo:has(.photo-ph){display:none}}
+/* Home "Our MVP": the photo slots are still empty placeholders, so hide them until real photos arrive */
+.mvp .photo:has(.photo-ph){display:none}
+.mvp .split:has(.photo-ph){grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;gap:20px}
+
+/* Scan Buddy on phones: the 4 customer steps and the staff tips scroll sideways, the feature tiles sit 2 across */
+@media (max-width:700px){
+  .sbx-steps,.sbx-tips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .sbx-steps>*,.sbx-tips>*{flex:0 0 82%;scroll-snap-align:start}
+  .sbx-staff-photos{grid-template-columns:1fr 1fr;gap:10px}
+  .sbx-staff-photos figcaption{padding:10px 12px;font-size:14px}
+}
+@media (max-width:700px){.sbf-art{display:none}.sbf .ico{margin-bottom:6px}}
+@media (max-width:700px){.sbx-timeline .rmp{display:none}}
+
+/* Scan Buddy plans: feature lists open on tap on phones, the "After you pay" strip */
+details.plan-feats>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
+details.plan-feats>summary::-webkit-details-marker{display:none}
+details.plan-feats>summary::after{content:"+";font-size:20px;line-height:1}
+details.plan-feats[open]>summary::after{content:"\2212"}
+.after-pay{margin:26px auto 0;max-width:900px;padding:20px 24px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.after-pay b{display:block;font:700 13px 'Outfit',var(--font);letter-spacing:.14em;text-transform:uppercase;color:#9FD8FF;margin-bottom:10px}
+.after-pay ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;counter-reset:ap;margin:0;padding:0}
+.after-pay li{counter-increment:ap;position:relative;padding-left:34px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.after-pay li::before{content:counter(ap);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:#fff;font-size:13px;font-weight:700}
+@media(max-width:700px){.after-pay ol{grid-template-columns:1fr}.sbx-start-visual{display:none}.sbx-timeline li{padding:14px 16px}}
+
+/* AI course page: the seven modules, always visible */
+.amods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.amod{display:flex;gap:16px;padding:20px 22px;border-radius:var(--r-card);background:var(--card);border:1px solid rgba(255,255,255,.1)}
+.amod-n{font:800 15px 'Outfit',var(--font);letter-spacing:.14em;color:#9FD8FF;padding-top:3px}
+.amod-t{font-family:'Outfit',var(--font);font-size:clamp(19px,1.6vw,22px);line-height:1.25;color:var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.amod-d{margin-top:6px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.amod-m{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.amod-m b{color:#CFC4FF;font-weight:700}
+.amod-flag{font:700 11px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--btn);color:#fff}
+.amod-ads{grid-column:1/-1;border-color:rgba(168,85,247,.55);background:linear-gradient(135deg,rgba(168,85,247,.18),var(--card))}
+@media(max-width:800px){.amods{grid-template-columns:1fr}.amod{padding:16px 18px;gap:12px}}
+.pc-tag{align-self:flex-start;font:700 11px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:#CFC4FF}
+.pc-for2{font-size:14.5px;color:#CFC4FF}
+
+/* AI course page: the four headline boxes, neon outlines; the ads box is the big one */
+
+/* AI course page headline boxes v2: numbered, bigger titles, link to the samples below */
+/* Sample tabs carry the colour of the headline box they belong to */
+
+/* AI course page: four headline cards. Quiet, type-led, real pictures. Thin gradient line on the ads card only. */
+.glance-s{padding-top:56px;padding-bottom:56px}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gl{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+.gl-fig{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#120B2B}
+.gl-fig img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gl-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.85);background:linear-gradient(to top,rgba(14,8,36,.9),transparent)}
+.gl-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}
+.gl-n{font:700 13px 'Outfit',var(--font);letter-spacing:.16em;color:#B79CFF}
+.gl-t{font-family:'Outfit',var(--font);font-weight:700;font-size:clamp(22px,1.9vw,27px);line-height:1.18;letter-spacing:-.01em;color:#fff;margin:0}
+.gl-d{font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0}
+.gl-link{margin-top:auto;padding-top:8px;font:600 15px 'Outfit',var(--font);color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);align-self:flex-start;padding-bottom:2px}
+.gl-link:hover{border-color:#fff}
+.gl-link em{font-style:normal}
+/* AI ads: wide card, text left, real dashboard right, thin gradient line */
+.gl-ads{grid-column:1/-1;flex-direction:row-reverse;background:#241A5A;border-color:rgba(255,255,255,.18)}
+.gl-ads .gl-fig{flex:1.15;aspect-ratio:auto;min-height:300px}
+.gl-ads .gl-fig img{object-position:left top}
+.gl-ads .gl-body{flex:1;justify-content:center;padding:36px 38px;gap:12px}
+.gl-ads .gl-t{font-size:clamp(34px,3.6vw,50px);line-height:1.05}
+.gl-ads .gl-d{font-size:clamp(18px,1.6vw,21px);color:#fff;max-width:30ch}
+.gl-ads .gl-n{color:#B79CFF}
+html[lang^="zh"] .gl-t{letter-spacing:.01em}
+html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
+@media(max-width:1000px){.glance{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.glance{grid-template-columns:1fr;gap:16px}.gl-ads{flex-direction:column}.gl-ads .gl-fig{aspect-ratio:16/9;min-height:0}.gl-ads .gl-body{padding:22px}.gl-ads .gl-t{font-size:32px}.gl-body{padding:18px 20px 20px}}
+.gl-content .gl-fig img{object-position:center 30%}
+.gl-fig figcaption{font-size:12px;padding:26px 14px 9px}
+
+.gl-ads:not(:has(.gl-fig)) .gl-body{padding:32px 38px}.gl-ads:not(:has(.gl-fig)) .gl-d{max-width:46ch}
+
+/* Plans: long cyan button for visitors who want to ask first */
+.ask-row{max-width:1100px;margin:28px auto 0}
+.btn-ask{display:block;text-align:center;padding:17px 24px;border-radius:999px;font-weight:700;font-size:17px;color:#e8fdff;background:rgba(34,211,238,.08);border:2px solid #22d3ee;box-shadow:0 0 14px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.25),inset 0 0 12px rgba(34,211,238,.18);text-shadow:0 0 8px rgba(34,211,238,.6);transition:background .2s,box-shadow .2s}
+.btn-ask:hover{background:rgba(34,211,238,.18);box-shadow:0 0 20px rgba(34,211,238,.8),0 0 46px rgba(34,211,238,.35),inset 0 0 14px rgba(34,211,238,.25)}

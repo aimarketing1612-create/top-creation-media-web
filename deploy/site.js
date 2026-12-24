@@ -790,3 +790,18 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* Plan details (what is included, bonuses) stay open on wide screens and fold on phones */
+(function () {
+  if (window.innerWidth > 700) document.querySelectorAll('details.plan-feats,details.apl').forEach(function (d) { d.open = true; });
+})();
+
+/* Headline boxes on the AI course page: open the matching sample tab, then scroll to it */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-tab]');
+    if (!a) return;
+    var t = document.getElementById('t-' + a.getAttribute('data-tab'));
+    if (t) t.click();
+  });
+})();

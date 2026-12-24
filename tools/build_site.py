@@ -14,10 +14,13 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'deploy')
 SITE = 'https://www.topcreationmedia.com/'  # main domain; topcreation.media redirects here (deploy/vercel.json)
+# Second Meta Pixel (TCM Studio business, used by the TCM Marketing ad account) next to the first. fbq('track') then
+# sends every event to both pixels once. Empty = not wired.
+PIXEL2 = '1163897009697671'
 TRACK_RAW = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
 # GA4 Measurement ID (G-XXXXXXXXXX) from GA4 > Admin > Data streams. Empty = GA4 not installed yet.
 GA4_ID = 'G-Q0LX91CEJ6'
-TRACK = TRACK_RAW.replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
+TRACK = TRACK_RAW.replace('__PIXEL2_INIT__', ("    fbq('init', '%s');" % PIXEL2) if PIXEL2 else '').replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
 
 PHONE = '60127816121'
 CONV = "if (window.gtag) gtag('event', 'conversion', {'send_to':'AW-18334047674/RhA_CIXz2OIcELq7raZE'});"
@@ -250,7 +253,9 @@ MS_ALT = {'scan-buddy': 'ms/scan-buddy'}
 # Web fonts load without blocking the first paint (display=swap shows text in a system font meanwhile).
 FONTS = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap'
 TRACK_NOSCRIPT = ('<noscript><img height="1" width="1" alt="" style="display:none" '
-                  'src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>')
+                  'src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>' +
+                  ('<noscript><img height="1" width="1" alt="" style="display:none" '
+                   'src="https://www.facebook.com/tr?id=%s&amp;ev=PageView&amp;noscript=1"></noscript>' % PIXEL2 if PIXEL2 else ''))
 
 
 # Bump when a share image is redrawn: WhatsApp and Facebook keep the old picture for an unchanged URL.
@@ -521,12 +526,15 @@ def faq_section(items, cls='tile-dark', title='Questions, answered.'):
     </section>'''
 
 
-def cta(h2, lede, label, msg):
+def cta(h2, lede, label, msg, first=None):
+    """first=(label, href): a lead button before the WhatsApp one (the free session on the AI course page)."""
+    lead = f'<a class="btn btn-primary btn-lg" href="{first[1]}">{esc(first[0])}</a>' if first else ''
+    wcls = 'btn-ghost' if first else 'btn-primary'
     return f'''    <section class="cta" id="contact">
       {arches('arches-centre')}
       <h2 class="h2" data-rv>{h2}</h2>
       <p class="lede" data-rv>{lede}</p>
-      <div class="btn-row" data-rv><a class="btn btn-primary btn-lg" href="{wa(msg)}" target="_blank" rel="noopener">{esc(label)}</a></div>
+      <div class="btn-row" data-rv>{lead}<a class="btn {wcls} btn-lg" href="{wa(msg)}" target="_blank" rel="noopener">{esc(label)}</a></div>
       <div class="cta-meta" data-rv><span>Malaysia · Singapore · USA</span><span>In-house video &amp; livestream studio</span><span>English · 中文 · Bahasa</span></div>
     </section>'''
 
@@ -876,6 +884,7 @@ home_body = f'''    <section class="hero">
             <p class="way-d">Learn every setting, hands-on, from account setup to scaling. Save on agency fees and skip the costly trial and error.</p>
             {ticks(['Every platform, from A to Z', 'Practise on your own business', 'Templates and checklists you keep', "Can't learn it? We teach you again"])}
             <a class="btn btn-primary" href="/ai-classes">See the Academy</a>
+            <a class="btn btn-ghost" href="/webinar">Join the free AI session</a>
           </div>
         </div>
       </div>
@@ -1014,7 +1023,7 @@ AI_MODS = [
     ('AI website builder & AI SEO', 'Plan a page, write the copy and build the website with AI, publish it on your own domain, then get it found on Google and in AI answers.', 'A landing page, live and search-ready.', ['Claude', 'Lovable', 'Vercel', 'Search Console']),
     ('AI captions: hook, body, CTA', 'Write captions that stop the scroll: a hook in the first line, a body that builds desire, and a call to action that gets the click, in seconds.', 'A caption formula and 30 days of captions.', ['ChatGPT', 'Claude', 'Gemini']),
     ('AI system flow', 'Let work run without you: AI auto-replies on WhatsApp and Instagram, a lead system that follows up, and posting to every platform at once.', 'One working flow, from enquiry to follow-up.', ['n8n', 'Make', 'ManyChat', 'WhatsApp Business', 'Meta Business Suite']),
-    ('AI marketing', 'Research, personas, content calendars, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading performance data with AI.', 'A 30-day AI marketing plan for your business.', ['Claude', 'ChatGPT', 'Advantage+', 'GA4']),
+    ('AI marketing & ads', 'Research, personas, content calendars, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading performance data with AI.', 'A 30-day AI marketing plan for your business.', ['Claude', 'ChatGPT', 'Advantage+', 'GA4']),
 ]
 def ai_course_faq(rg=None):
     """The 10 questions on the AI Academy page (Malaysia and Singapore), chosen from what people search about AI
@@ -1026,9 +1035,15 @@ def ai_course_faq(rg=None):
     where, where_zh = ('Singapore', '新加坡') if sg else ('Malaysia', '马来西亚')
     sgd = (' All prices are in Singapore dollars.', '所有价格都以新加坡元计算。') if sg else ('', '')
     return [
+        (Z('Is this only about making AI videos?', '这门课只是教做 AI 视频吗？'),
+         Z('No. AI video is one of seven modules. You also learn AI graphics, captions, websites and SEO, automation on WhatsApp and Instagram, and AI marketing with ads: content plans, AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and reading the results.',
+           '不是。AI 视频只是 7 个单元之一。你还会学 AI 设计、文案、网站与 SEO、WhatsApp 和 Instagram 自动化，以及 AI 营销与广告：内容规划、AI 驱动的广告投放（Advantage+、Smart+、Performance Max）和看懂投放数据。')),
+        (Z('Is the two-person pass only for offline?', '二人同行只限线下吗？'),
+         Z(f"Yes. The two-person pass is the in-person Masterclass for two people in the same class, {c}{M['duo']} in one payment. There is no online-only two-person plan. Online, AI Academy Monthly and Yearly are for one person.",
+           f"是的。二人同行就是两个人上同一班线下大师班，一次付清 {c}{M['duo']}。目前没有纯线上的二人配套，线上的月付和年付是一人使用。")),
         (Z(f'How much does an AI course in {where} cost at TCM?', f'{where_zh}的 AI 课程多少钱？'),
-         Z(f"Online, AI Academy Monthly is {c}{A['m']} a month and Yearly is {c}{A['ytotal']} a year, both with every system included. Offline, the Masterclass is {c}{M['price']} in one payment, or {c}{M['duo']} for two with the two-person pass. Yearly saves {c}{A['save']} against 12 monthly payments.{sgd[0]}",
-           f"线上：AI 学院月付每月 {c}{A['m']}，年付每年 {c}{A['ytotal']}，两者都包含全部系统。线下：大师班 {c}{M['price']} 一次付清，二人同行两人 {c}{M['duo']}。年付比 12 次月付省 {c}{A['save']}。{sgd[1]}")),
+         Z(f"Online, AI Academy Monthly is {c}{A['m']} a month and Yearly is {c}{A['ytotal']} a year, both with every system included. Offline, the Masterclass is {c}{M['price']} in one payment, or {c}{M['duo']} for two with the two-person pass. Yearly saves {c}{A['save']:,} against 12 monthly payments.{sgd[0]}",
+           f"线上：AI 学院月付每月 {c}{A['m']}，年付每年 {c}{A['ytotal']}，两者都包含全部系统。线下：大师班 {c}{M['price']} 一次付清，二人同行两人 {c}{M['duo']}。年付比 12 次月付省 {c}{A['save']:,}。{sgd[1]}")),
         (Z('Do I need to know coding to learn AI?', '学 AI 需要会写程序吗？'),
          Z('No. If you can use WhatsApp and a browser, you can follow the course. We start from zero and explain every step in plain words, so it suits complete beginners.',
            '不需要。会用 WhatsApp 和浏览器就能跟上。我们从零开始，每一步都用简单的话讲解，完全零基础也可以学。')),
@@ -1071,27 +1086,95 @@ ai_ld = {'@context': 'https://schema.org', '@graph': [
 
 # Sections shared by the Malaysian AI Academy page and the Singapore one (tools/blocks_sg.py)
 def ai_who(photo=None):
-    photo = photo or banner('training', 'Team learning AI and marketing tools in a hands-on workshop')
+    photo = photo or ''
     return f'''    <section class="tile tile-raise">
       <div class="wrap">
-        {head('Save costs, or earn from it', 'Who it is for')}
+        {head('Who is this for?', 'Who it is for')}
         {photo}
         <div class="cols">
-          <div class="col" data-rv><div class="col-t">Business owners</div><p class="col-d">Stop paying thousands to outsource what AI can do in a few clicks. One person can now run a whole marketing operation.</p></div>
-          <div class="col" data-rv><div class="col-t">Teams &amp; companies</div><p class="col-d">Replace repetitive manual work with AI flows, so your people spend time on what grows the business.</p></div>
-          <div class="col" data-rv><div class="col-t">Freelancers &amp; beginners</div><p class="col-d">Build skills businesses pay for: AI video, graphics, captions and automation. A new income stream starts here.</p></div>
+          <div class="col" data-rv><div class="col-t">Business owners</div><p class="col-d">Do your own marketing with AI, instead of paying to outsource it.</p></div>
+          <div class="col" data-rv><div class="col-t">Teams &amp; companies</div><p class="col-d">Let AI handle repetitive work, so your people focus on growth.</p></div>
+          <div class="col" data-rv><div class="col-t">Freelancers &amp; beginners</div><p class="col-d">Learn skills businesses pay for: AI video, graphics and automation.</p></div>
         </div>
       </div>
     </section>'''
+
+
+AI_MOD_ROWS = [
+    ('Know your AI tools', 'ChatGPT, Claude and Gemini: which to use when, and how to get results you can use.', 'Your own prompt library and a brand-voice assistant.'),
+    ('AI video', 'Edit and generate product videos and short clips, with subtitles and voice in English, 中文 and Bahasa.', 'A product video and a set of vertical shorts.'),
+    ('AI graphics', 'Posters, product photos and carousels without a designer, kept on-brand.', 'A poster set and a carousel for your next campaign.'),
+    ('AI website builder & AI SEO', 'Build and publish a website with AI, then get found on Google and in AI answers.', 'A landing page, live and search-ready.'),
+    ('AI captions: hook, body, CTA', 'Write captions that stop the scroll and get the click, in seconds.', 'A caption formula and 30 days of captions.'),
+    ('AI system flow', 'Auto-reply on WhatsApp and Instagram, follow up every lead, post to every platform at once.', 'One working flow, from enquiry to follow-up.'),
+    ('AI marketing & ads', 'Research customers, plan content, run AI-powered ad campaigns (Advantage+, Smart+, Performance Max) and read the results with AI.', 'A 30-day AI marketing plan and an ad campaign plan.'),
+]
+
+
+def ai_mod_rows():
+    """The seven modules, always visible: one line on what you learn and one on what you make."""
+    mk = esc('You make')
+    out = []
+    for i, (t, d, m) in enumerate(AI_MOD_ROWS, 1):
+        ads = ' amod-ads' if i == 7 else ''
+        flag = f'<span class="amod-flag">{esc("Ads")}</span>' if i == 7 else ''
+        out.append(f'<div class="amod{ads}" data-rv><div class="amod-n">{i:02d}</div><div class="amod-b"><h3 class="amod-t">{esc(t)}{flag}</h3><p class="amod-d">{esc(d)}</p><p class="amod-m"><b>{mk}</b> {esc(m)}</p></div></div>')
+    return '        <div class="amods">' + '\n          '.join(out) + '</div>'
 
 
 def ai_curriculum():
     return f'''    <section class="tile tile-dark" id="curriculum">
       <div class="wrap">
         {head('Seven modules. Take one, or all', 'Curriculum', 'Every module ends with something you made, for your own business.')}
-{modules(AI_MODS)}
+{ai_mod_rows()}
       </div>
     </section>'''
+
+
+def ai_plans_compact():
+    """Short price list for the AI course page. Plans are not bought here: each button opens WhatsApp with the plan
+    written, and the full cards and comparison live on /membership."""
+    rg = MY
+    A, M, c = rg.acad, rg.mc, rg.cur
+    rows = [('Online · Monthly', 'Online', f"{c}{A['m']}/month", 'Every system from day one. Courses open stage by stage, with a live class every month.', 'Best for: learning at your own pace, one stage at a time.', 'acad_m'),
+            ('Online · Yearly', 'Online', f"{c}{A['ytotal']}/year", 'Every course unlocked from day one, plus every system and a live class every month.', 'Best for: learning everything fast. Best value.', 'acad_y'),
+            ('Offline · Masterclass', 'In person', f"{c}{M['price']} one-off", f"{M['classes']} in-person classes of {M['hours']} hours with a trainer, then {M['months']} months online.", 'Best for: learning face to face with a trainer.', 'mc'),
+            ('Offline · Two-person pass', 'In person', f"{c}{M['duo']} for two", 'The same in-person Masterclass for two people in one class, one payment. Not an online-only pass.', 'Best for: you and a partner or colleague.', 'mc_duo')]
+    cards = ''.join(f'''<div class="pc" data-rv><b class="pc-n">{esc(n)}</b><span class="pc-tag">{esc(tag)}</span><span class="pc-p">{esc(pr)}</span><p>{esc(d)}</p><p class="pc-for2">{esc(fr)}</p>
+            <a class="btn btn-ghost btn-sm" href="{rg.link(k, rg.msg[k])}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>''' for n, tag, pr, d, fr, k in rows)
+    return f'''    <section class="tile tile-dark" id="ways">
+      <div class="wrap">
+        {head('Learn online <span class="accent">or offline.</span>', 'Plans and prices', 'Not sure which one? Join the free session first, or ask us on WhatsApp. We will help you choose.')}
+        <div class="pcs">{cards}</div>
+        <div class="btn-row" data-rv style="margin-top:28px"><a class="btn btn-primary" href="/webinar">Join the free AI session</a><a class="btn btn-ghost" href="/membership#compare">Compare the plans</a></div>
+        <p class="plans-terms" data-rv>Cancel subscriptions anytime · <a href="/terms">Terms</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Manage my subscription</a></p>
+      </div>
+    </section>'''
+
+
+def ai_glance(sg=False):
+    """Four headline boxes under the hero. Quiet cards: a real photo or screenshot from the site, a small number, a
+    big title, one or two lines, and a link to the samples (or the plans). Only the AI ads box gets a thin gradient line."""
+    def img(name, alt, w, h):
+        return f'<img src="/assets/{name}-640.webp" srcset="/assets/{name}-640.webp 640w, /assets/{name}.webp 1600w" sizes="(max-width:700px) 92vw, 33vw" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+    rows = [('ads', 'AI ads', "AI sets up and runs your Meta and Google ads for you. You don't need to touch anything.", 's-marketing', 'See ad samples',
+             img('meta-dashboard', 'A Meta Ads Manager dashboard with campaign results', 1665, 945), 'A real Meta Ads Manager dashboard from our campaign work.'),
+            ('content', 'AI content', 'Videos, posters and captions made with AI.', 's-video', 'See content samples',
+             img('samples/poster-boba', 'AI-made poster for a bubble tea promotion', 640, 803), ''),
+            ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', 's-web', 'See website samples',
+             img('samples/site-skin', 'AI-made sample home page for a skincare brand', 640, 400), ''),
+            ('how', 'Online or in person', 'Learn online at your own pace, or in a live class with a trainer.', '', 'See the plans',
+             img('img/mem-class', 'Marketing trainer teaching a full class of students', 640, 359), '')]
+    cells = ''
+    for i, (k, t, d, tab, link, im, cap) in enumerate(rows, 1):
+        href = f'#samples" data-tab="{tab}' if tab else '#ways'
+        capx = f'<figcaption>{esc(cap)}</figcaption>' if cap else ''
+        if sg and k == 'ads':   # the Meta dashboard shows RM amounts: no picture on the Singapore page
+            im = capx = ''
+        cells += (f'<article class="gl gl-{k}" data-rv>' + (f'<figure class="gl-fig">{im}{capx}</figure>' if im else '') +
+                  f'<div class="gl-body"><span class="gl-n">{i:02d}</span><h3 class="gl-t">{esc(t)}</h3><p class="gl-d">{esc(d)}</p>'
+                  f'<a class="gl-link" href="{href}">{esc(link)} <em aria-hidden="true">&rarr;</em></a></div></article>')
+    return f'    <section class="tile tile-raise glance-s"><div class="wrap"><div class="glance">{cells}</div></div></section>'
 
 
 def ai_how():
@@ -1108,18 +1191,21 @@ def ai_how():
 
 
 ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malaysia:', '马来西亚 AI 课程：')) + ' <span class="accent">' + esc(Z('No Coding Needed', '零基础也能学')) + '</span>',
-       esc(Z('A hands-on AI course in Malaysia for business owners and teams. AI already helps businesses work smarter and replace complex manual tasks. Learn to use it for video, graphics, captions, websites and automation. No coding, no tech background.',
-             '这是一门为马来西亚老板和团队而设的 AI 课程，全程动手实战。AI 已经在帮企业更聪明地工作，取代繁琐的人工作业。学会用它做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。')),
-       btns(('Join the next class', wa("Hi, I'd like to join the AI classes!")), ('See the 7 modules', '#curriculum')),
+       esc(Z('Learn to use AI for marketing, not just video. Make videos, graphics and captions, build a website, run ads and automate follow-ups. Hands-on, for business owners and teams in Malaysia. No coding, no tech background.',
+             '学会用 AI 做营销，不只是做视频：做视频、设计和文案，建网站，投广告，自动跟进顾客。全程动手实战，为马来西亚的老板和团队而设。不需要写程序，也不需要科技背景。')),
+       btns(('Join the free AI session', '/webinar'), ('See what you learn', '#curriculum')),
        switch('ai') + video('ai', 'AI Classes introduction video'), eyebrow=esc(Z('AI Academy · AI classes', 'AI 学院 · AI 课程')),
        slogan=esc(Z('Let AI do the work. You run the show.', '让 AI 做事，你来掌控全局。')))}
 
-{ai_who()}
+{ai_glance()}
+
+{module_samples()}
 
 {ai_curriculum()}
 
-{module_samples()}
 {ai_how()}
+
+{ai_who()}
 
 {guarantee('AI classes')}
 
@@ -1127,7 +1213,7 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 
 {faq_section(AI_FAQ, 'tile-raise')}
 
-{cta('Ready to put AI to work?', 'Tell us about your business and we will point you to the right modules.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!")}
+{cta('Not sure where to start?', 'Join the free 60-minute online session, or tell us about your business and we will point you to the right module.', 'WhatsApp Us About the AI Classes', "Hi, I'd like to know more about the AI classes!", first=('Join the free AI session', '/webinar'))}
 <!--AI_GUIDES-->'''
 
 # =================================================================== PORTFOLIO
@@ -1678,12 +1764,13 @@ POST_CTA = {
              ('/membership', Z('AI Academy plans and prices', 'AI 学院配套与价格'))]),
 }
 ARTICLE_CTA = {
+    'whatsapp-chatbot-malaysia': 'ai', 'ai-automation-small-business-malaysia': 'ai',
     'what-is-n8n': 'ai', 'what-is-an-ai-agent': 'ai',
     'google-business-profile-malaysia': 'scan', 'canva-ai-for-business': 'ai',
     'get-more-google-reviews-malaysia': 'scan', 'google-review-qr-code': 'scan', 'digital-stamp-card-malaysia': 'scan',
     'what-is-notebooklm': 'ai', 'what-is-perplexity-ai': 'ai', 'what-is-heygen': 'ai', 'what-is-claude-ai': 'ai', 'chatgpt-vs-gemini-vs-claude': 'ai',
     'kling-ai-veo-3-product-video': 'ai', 'marketing-cost-malaysia': 'ai', 'ai-course-singapore': 'ai-sg',
-    'meta-ads-manager-guide': 'mkt',
+    'meta-ads-manager-guide': 'mkt', 'facebook-ads-vs-google-ads-malaysia': 'mkt',
 }
 
 
@@ -1895,7 +1982,7 @@ def build_seo_files(pages):
 - Two ways to work with TCM: Done-For-You marketing services, or learn it yourself in the TCM AI Academy (AI and marketing courses; the separate Marketing Academy was closed and its courses are now part of the AI Academy)
 - TCM AI Academy (replaces the earlier TCM Membership, Course + Live and Live Class): learn online or offline.
 - Online, AI Academy Monthly: RM{ACAD['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {ACAD['stages']}); from month {ACAD['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
-- Online, AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
+- Online, AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']:,} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
 - Offline, Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {MC['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {MC['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
 - Offline, two-person pass: RM{MC['duo']} for two Masterclass seats in one payment (save RM{MC['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
@@ -1921,7 +2008,7 @@ def build_seo_files(pages):
 ## Singapore edition (prices in Singapore dollars, SGD)
 Visitors in Singapore use the pages under {SITE}sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
 - Online, AI Academy Monthly (Singapore): S${SG.acad['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {SG.acad['stages']}); from month {SG.acad['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
-- Online, AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
+- Online, AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']:,} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
 - Offline, Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {SG.mc['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {SG.mc['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
 - Offline, two-person pass (Singapore): S${SG.mc['duo']} for two Masterclass seats in one payment (save S${SG.mc['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
@@ -1970,8 +2057,8 @@ PAGES = [
      'Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.',
      'aivideo', {'@context': 'https://schema.org', '@graph': [AV_APP, faq_ld(AV_FAQ)]}, av_body, ()),
     ('membership.html', 'membership', Z('AI Academy Malaysia | Online & Offline Plans | TCM', '马来西亚 AI 课程配套 | 线上与线下 | TCM AI 学院'),
-     Z('AI Academy Malaysia. Online: Monthly RM250 or Yearly RM2,500, with Scan Buddy, Chat Buddy and Client Buddy. Offline: Masterclass RM1,500. See the plans.',
-       '马来西亚 AI 课程配套。线上：TCM AI 学院月付 RM250 或年付 RM2,500，含 Scan Buddy、Chat Buddy 和 Client Buddy。线下：大师班 RM1,500。立即查看。'),
+     Z('AI Academy Malaysia. Online: Monthly RM250 or Yearly RM1,888, with Scan Buddy, Chat Buddy and Client Buddy. Offline: Masterclass RM1,500. See the plans.',
+       '马来西亚 AI 课程配套。线上：TCM AI 学院月付 RM250 或年付 RM1,888，含 Scan Buddy、Chat Buddy 和 Client Buddy。线下：大师班 RM1,500。立即查看。'),
      'member', mem_ld, mem_body, ()),
 ] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
       ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),
@@ -2019,6 +2106,8 @@ SB_REGISTER = 'https://scan.topcreationmedia.com/merchant/register'
 SB_LOGIN = 'https://scan.topcreationmedia.com/merchant/login'
 TY_SHOP = '<path d="M4 10h16M5 10l1.5-5h11L19 10M5 10v9h14v-9M10 19v-5h4v5"/>'
 SB_CLAIM = 'https://scan.topcreationmedia.com/stripe/claim?session_id='
+# Google Ads conversion "Scan Buddy · Purchase": AW-18334047674/<label>. Empty = not wired.
+GADS_SB_SEND_TO = 'AW-18334047674/JO4ICJKg7MMdELq7raZE'
 # Plan keys returned by Scan Buddy's /stripe/claim, shown above the code.
 TY_PLANS = json.dumps({
     'sb_monthly': ['Scan Buddy monthly', 'Scan Buddy 月付'],
@@ -2230,12 +2319,22 @@ ty_body = f'''    <section class="hero ty">
         if (k.duo && more) {{ $('ty-class-duo').href = more; $('ty-class-duo').hidden = false; }}
         box.hidden = false;
       }}
+      // Google Ads conversion for Scan Buddy purchases only: a live Stripe session whose plan is sb_*. One count per
+      // payment (the Stripe session id is the transaction id, and the browser remembers it). The amount is not known here.
+      function adsConv(d) {{
+        var TO = '{GADS_SB_SEND_TO}';
+        if (!TO || !/^cs_live_/.test(id) || !/^sb_/.test(d.plan || '') || !window.gtag) return;
+        try {{ if (localStorage.getItem('tcm-gads-' + ref)) return; localStorage.setItem('tcm-gads-' + ref, '1'); }} catch (e) {{}}
+        // No value is sent: the conversion action's default value (MYR 99) applies, since Stripe's redirect has no amount.
+        gtag('event', 'conversion', {{ send_to: TO, transaction_id: id }});
+      }}
       function poll() {{
         tries++;
         fetch(API + encodeURIComponent(id), {{ cache: 'no-store', credentials: 'omit' }})
           .then(function (r) {{ if (!r.ok) throw new Error('http ' + r.status); return r.json(); }})
           .then(function (d) {{
             if (d && d.cohort) cohort(d.cohort);
+            if (d && (d.status === 'ready' || d.status === 'claimed' || d.status === 'extended')) adsConv(d);
             if (d && d.status === 'ready') return ready(d);
             if (d && (d.status === 'claimed' || d.status === 'extended')) return active(d);
             if (d && d.status === 'waiting' && tries < MAX) return setTimeout(poll, 2000);
