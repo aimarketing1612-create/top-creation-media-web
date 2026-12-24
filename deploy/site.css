@@ -4245,3 +4245,22 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
   .dfy-row-in{margin:0 18px;padding:20px 0 22px}
 }
 @media (prefers-reduced-motion:reduce){.dfy-row,.dfy-row-x{transition:none}}
+
+/* AI course landing: class dates, safe-to-pay row */
+.dates{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;max-width:1000px;margin:0 auto}
+.dt{padding:28px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.dt-off{border-color:rgba(255,120,150,.35)}
+.dt-on{border-color:rgba(80,190,255,.35)}
+.dt-k{font:700 13px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;color:#FFB4C4}
+.dt-on .dt-k{color:#9FD8FF}
+.dt-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.dt-l li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:16.5px;line-height:1.5}
+.dt-l b{color:var(--ink-3);font-weight:600}
+.dt-l span{color:var(--ink);font-weight:600}
+.dt-n,.dt-p{margin-top:16px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.safe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.safe-i{padding:18px 20px;border-radius:var(--r-card);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.safe-i b{display:block;font:700 15px 'Outfit',var(--font);color:#9FE8D0;margin-bottom:6px}
+.safe-i span{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.safe-s{padding-top:0}
+@media(max-width:800px){.dates,.safe{grid-template-columns:1fr}.dt-l li{grid-template-columns:78px 1fr}}
