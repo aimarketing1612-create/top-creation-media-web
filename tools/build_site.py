@@ -1046,8 +1046,8 @@ def ai_course_faq(rg=None):
          Z(f"Yes. The two-person pass is the in-person Masterclass for two people in the same class, {c}{M['duo']} in one payment. There is no online-only two-person plan. Online, AI Academy Monthly and Yearly are for one person.",
            f"是的。二人同行就是两个人上同一班线下大师班，一次付清 {c}{M['duo']}。目前没有纯线上的二人配套，线上的月付和年付是一人使用。")),
         (Z(f'How much does an AI course in {where} cost at TCM?', f'{where_zh}的 AI 课程多少钱？'),
-         Z(f"Online, AI Academy Monthly is {c}{A['m']} a month and Yearly is {c}{A['ytotal']} a year, both with every system included. Offline, the Masterclass is {c}{M['price']} in one payment, or {c}{M['duo']} for two with the two-person pass. Yearly saves {c}{A['save']} against 12 monthly payments.{sgd[0]}",
-           f"线上：AI 学院月付每月 {c}{A['m']}，年付每年 {c}{A['ytotal']}，两者都包含全部系统。线下：大师班 {c}{M['price']} 一次付清，二人同行两人 {c}{M['duo']}。年付比 12 次月付省 {c}{A['save']}。{sgd[1]}")),
+         Z(f"Online, AI Academy Monthly is {c}{A['m']} a month and Yearly is {c}{A['ytotal']} a year, both with every system included. Offline, the Masterclass is {c}{M['price']} in one payment, or {c}{M['duo']} for two with the two-person pass. Yearly saves {c}{A['save']:,} against 12 monthly payments.{sgd[0]}",
+           f"线上：AI 学院月付每月 {c}{A['m']}，年付每年 {c}{A['ytotal']}，两者都包含全部系统。线下：大师班 {c}{M['price']} 一次付清，二人同行两人 {c}{M['duo']}。年付比 12 次月付省 {c}{A['save']:,}。{sgd[1]}")),
         (Z('Do I need to know coding to learn AI?', '学 AI 需要会写程序吗？'),
          Z('No. If you can use WhatsApp and a browser, you can follow the course. We start from zero and explain every step in plain words, so it suits complete beginners.',
            '不需要。会用 WhatsApp 和浏览器就能跟上。我们从零开始，每一步都用简单的话讲解，完全零基础也可以学。')),
@@ -2134,7 +2134,7 @@ def build_seo_files(pages):
 - Two ways to work with TCM: Done-For-You marketing services, or learn it yourself in the TCM AI Academy (AI and marketing courses; the separate Marketing Academy was closed and its courses are now part of the AI Academy)
 - TCM AI Academy (replaces the earlier TCM Membership, Course + Live and Live Class): learn online or offline.
 - Online, AI Academy Monthly: RM{ACAD['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {ACAD['stages']}); from month {ACAD['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
-- Online, AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
+- Online, AI Academy Yearly: RM{ACAD['ytotal']} a year (saves RM{ACAD['save']:,} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
 - Offline, Masterclass: RM{MC['price']}, one payment. One month with {MC['classes']} in-person classes of {MC['hours']} hours each, plus {MC['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {MC['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {MC['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
 - Offline, two-person pass: RM{MC['duo']} for two Masterclass seats in one payment (save RM{MC['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
@@ -2160,7 +2160,7 @@ def build_seo_files(pages):
 ## Singapore edition (prices in Singapore dollars, SGD)
 Visitors in Singapore use the pages under {SITE}sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
 - Online, AI Academy Monthly (Singapore): S${SG.acad['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {SG.acad['stages']}); from month {SG.acad['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
-- Online, AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
+- Online, AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']:,} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
 - Offline, Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {SG.mc['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {SG.mc['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
 - Offline, two-person pass (Singapore): S${SG.mc['duo']} for two Masterclass seats in one payment (save S${SG.mc['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
@@ -2210,8 +2210,8 @@ PAGES = [
      'Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.',
      'aivideo', {'@context': 'https://schema.org', '@graph': [AV_APP, faq_ld(AV_FAQ)]}, av_body, ()),
     ('membership.html', 'membership', Z('AI Academy Malaysia | Online & Offline Plans | TCM', '马来西亚 AI 课程配套 | 线上与线下 | TCM AI 学院'),
-     Z('AI Academy Malaysia. Online: Monthly RM250 or Yearly RM2,500, with Scan Buddy, Chat Buddy and Client Buddy. Offline: Masterclass RM1,500. See the plans.',
-       '马来西亚 AI 课程配套。线上：TCM AI 学院月付 RM250 或年付 RM2,500，含 Scan Buddy、Chat Buddy 和 Client Buddy。线下：大师班 RM1,500。立即查看。'),
+     Z('AI Academy Malaysia. Online: Monthly RM250 or Yearly RM1,888, with Scan Buddy, Chat Buddy and Client Buddy. Offline: Masterclass RM1,500. See the plans.',
+       '马来西亚 AI 课程配套。线上：TCM AI 学院月付 RM250 或年付 RM1,888，含 Scan Buddy、Chat Buddy 和 Client Buddy。线下：大师班 RM1,500。立即查看。'),
      'member', mem_ld, mem_body, ()),
 ] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
       ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),

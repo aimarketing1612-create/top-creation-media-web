@@ -52,7 +52,7 @@ def kwh(s):
 # The owner cancelled every referral reward and the alumni price: only the two-person pass remains.
 # Chat Buddy and Client Buddy are in early access: never a date, a result or a price for them.
 # People who bought before the change keep what they were given.
-_A_M, _A_Y = 250, 2500
+_A_M, _A_Y = 250, 1888
 ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', full=f'{_A_M * 12:,}', save=_A_M * 12 - _A_Y, per=round(_A_Y / 12), stages=6)
 # duo = 二人同行 (two seats, one payment)
 MC = dict(price='1,500', months=3, classes=2, hours=3, duo='2,500', duo_full='3,000', duo_save=500)
@@ -69,7 +69,7 @@ PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy
        'sb_h': 'https://buy.stripe.com/bJeeVebPyehY7bRfryabK0q',    # Scan Buddy RM499 / 6 months
        'sb_y': 'https://buy.stripe.com/fZu14odXGfm2dAf5QYabK0p',    # Scan Buddy RM899 / year
        'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
-       'acad_y': 'https://buy.stripe.com/8x25kEg5OehY9jZbbiabK0j',   # AI Academy Yearly RM2,500 / year (price_1Ulya4J0GzGgth7b8p0JOIvv)
+       'acad_y': 'https://buy.stripe.com/7sY6oIcTC8XE3ZFbbiabK0w',   # AI Academy Yearly RM1,888 / year (price_1Uq6nNJ0GzGgth7bORi3bgvw, plink_1Uq6nUJ0GzGgth7bwoowjKir). 2026-12-24: replaced RM2,500 (price_1Ulya4J0GzGgth7b8p0JOIvv, 8x25kEg5OehY9jZbbiabK0j; still active for existing subscribers)
        'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l',       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
        'mc_duo': 'https://buy.stripe.com/eVqfZiaLu3Dkbs72EMabK0s'}   # Masterclass 二人同行 RM2,500 one-off, two seats (price_1UmxMeJ0GzGgth7br1qSgR0l)
 # Unlisted (not on the site): Masterclass 6-month extension RM1,250 https://buy.stripe.com/8x2fZidXG8XE0NtenuabK0n
@@ -609,7 +609,7 @@ def acad_text(rg):
         m_fine=on_fine,
         m_btn=Z('Join monthly', '报名月付'),
         y_lead=Z('Everything from day one, for 12 months.', '第一天就开放全部，为期 12 个月。'),
-        y_flag=Z(f"Save {c}{A['save']}", f"省 {c}{A['save']}"),
+        y_flag=Z(f"Save {c}{A['save']:,}", f"省 {c}{A['save']:,}"),
         y_best=Z('Best value', '最划算'),
         y_get=[Z('Every course from day one, new courses included', '第一天就开放全部课程，新课程也包含在内'),
                sys3('for 12 months', '整整 12 个月'),
@@ -770,8 +770,8 @@ def acad_faq(rg=None):
     n = A['stages']
     return [
         (Z('How much is the TCM AI Academy?', 'TCM AI 学院的 AI 课程多少钱？'),
-         Z(f"You can learn online or offline. {acad_line(rg)}. Paying yearly saves {c}{A['save']} against 12 monthly payments ({c}{A['full']}).",
-           f"可以选线上或线下。{acad_line(rg, True)}。年付比 12 次月付（{c}{A['full']}）省 {c}{A['save']}。")),
+         Z(f"You can learn online or offline. {acad_line(rg)}. Paying yearly saves {c}{A['save']:,} against 12 monthly payments ({c}{A['full']}).",
+           f"可以选线上或线下。{acad_line(rg, True)}。年付比 12 次月付（{c}{A['full']}）省 {c}{A['save']:,}。")),
         (Z('How does AI Academy Monthly work?', 'AI 学院月付是怎么运作的？'),
          Z(f"From your first month you can use every system: Scan Buddy, and Chat Buddy and Client Buddy in early access. The courses open stage by stage: each successfully paid month unlocks the next stage, one stage a month for months 1 to {n}. From month {n + 1}, every course video is open. You join the monthly live class from your first month, and you can watch free previews of the stages you have not unlocked yet. Access depends on an active subscription: if it stops, the systems stop, every course is locked and new content cannot be opened. Cancel anytime.",
            f"第一个月起就可以使用全部系统：Scan Buddy，以及优先体验中的 Chat Buddy 和 Client Buddy。课程分阶段开放：每成功付款 1 个月，就解锁下一阶段，第 1 至第 {n} 个月每月一个阶段；付满 {n} 个月后，第 {n + 1} 个月起全部视频开放。从第一个月起就可以参加每月直播课，还没解锁的阶段可以免费试看。使用权取决于有效订阅：订阅一旦停止，系统随之停用，全部课程锁上，也无法观看新内容。随时可以取消。")),
