@@ -1212,7 +1212,7 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 
 {guarantee('AI classes')}
 
-{ai_plans_compact()}
+{member_band()}
 
 {faq_section(AI_FAQ, 'tile-raise')}
 

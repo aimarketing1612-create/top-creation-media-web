@@ -96,7 +96,7 @@ MC_SG = dict(price='588', months=3, classes=2, hours=3, duo='988', duo_full='1,1
 # 2026-12-23: course plans (AI Academy Monthly/Yearly, Masterclass, two-person pass) no longer send visitors straight to
 # Stripe checkout: it did not convert. Their buttons open WhatsApp with the plan already written, and the free webinar is
 # the first step. The Stripe Payment Links above stay in PAY / PAY_SG untouched; delete a key here to switch one back on.
-COURSE_CHECKOUT_OFF = ('acad_m', 'acad_y', 'mc', 'mc_duo')
+COURSE_CHECKOUT_OFF = ()   # 2026-12-24: owner wants direct Stripe checkout back on the course plans
 
 
 def _links(pay):
@@ -639,7 +639,7 @@ def acad_cards(rg=None, offers=True):
     ic_on = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 9.5l4 2-4 2z"/></svg>'
     ic_off = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg>'
     return f'''<div class="apg aps apg2">
-          {group('online', 'apg-on', t['on_k'], t['on_t'], t['on_d'], ic_on, monthly + yearly)}
+          {group('online', 'apg-on', t['on_k'], t['on_t'], t['on_d'], ic_on, yearly + monthly)}
           {group('live', 'apg-off', t['off_k'], t['off_t'], t['off_d'], ic_off, master + duo)}
         </div>'''
 
@@ -711,6 +711,7 @@ def learn_ways(rg=None, offers=True):
       <div class="wrap">
         {head(esc(Z('Learn online', '线上学，')) + ' <span class="accent">' + esc(Z('or offline.', '或线下学。')) + '</span>', esc(Z('Plans and prices', '配套与价格')), esc(LEARN_LEDE))}
         {acad_cards(rg)}
+        <div class="ask-row" data-rv><a class="btn-ask" href="{wa(Z("Hi, I'd like to ask about the AI Academy plans.", "你好，我想咨询 AI 学院的配套。"))}" target="_blank" rel="noopener">{esc(Z('Still have questions? Ask us on WhatsApp', '还有疑问？WhatsApp 问我们'))}</a></div>
         {plans_terms(rg, keys=ACAD_KEYS)}
         <p class="cmp-note" data-rv><a href="{rg.pre}/membership#compare">{esc(Z('Compare the plans side by side', '把配套放在一起比较'))}</a></p>
       </div>

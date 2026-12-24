@@ -4038,3 +4038,8 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 .gl-fig figcaption{font-size:12px;padding:26px 14px 9px}
 
 .gl-ads:not(:has(.gl-fig)) .gl-body{padding:32px 38px}.gl-ads:not(:has(.gl-fig)) .gl-d{max-width:46ch}
+
+/* Plans: long cyan button for visitors who want to ask first */
+.ask-row{max-width:1100px;margin:28px auto 0}
+.btn-ask{display:block;text-align:center;padding:17px 24px;border-radius:999px;font-weight:700;font-size:17px;color:#e8fdff;background:rgba(34,211,238,.08);border:2px solid #22d3ee;box-shadow:0 0 14px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.25),inset 0 0 12px rgba(34,211,238,.18);text-shadow:0 0 8px rgba(34,211,238,.6);transition:background .2s,box-shadow .2s}
+.btn-ask:hover{background:rgba(34,211,238,.18);box-shadow:0 0 20px rgba(34,211,238,.8),0 0 46px rgba(34,211,238,.35),inset 0 0 14px rgba(34,211,238,.25)}
