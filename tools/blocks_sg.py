@@ -17,7 +17,7 @@ for _en, _zh in [('Singapore', '新加坡'), ('AI Classes', 'AI 课程'), ('Edit
                  ('You are in Malaysia. This is the Singapore edition.', '你在马来西亚。这一页是新加坡版。'),
                  ('Top Creation Media, Singapore home', 'Top Creation Media 新加坡首页'),
                  ('Singapore edition', '新加坡版'), ('Prices in S$', '价格以新币计算'), ('Malaysia edition', '马来西亚版'),
-                 ('/ Academy Plans', '/ 学院配套'), ('Academy Plans', '学院配套'), ('Monthly RM250 · Yearly RM2,500 · Masterclass RM1,500', '月付 RM250 · 年付 RM2,500 · 大师班 RM1,500'), ('/ AI Classes', '/ AI 课程'), ('/ Singapore', '/ 新加坡'), ('/ Scan Buddy', '/ Scan Buddy')]:
+                 ('/ Academy Plans', '/ 学院配套'), ('Academy Plans', '学院配套'), ('Monthly RM250 · Yearly RM1,888 · Masterclass RM1,500', '月付 RM250 · 年付 RM1,888 · 大师班 RM1,500'), ('/ AI Classes', '/ AI 课程'), ('/ Singapore', '/ 新加坡'), ('/ Scan Buddy', '/ Scan Buddy')]:
     Z(_en, _zh)
 
 SG_HI = Z("Hi, I'm in Singapore and I'd like to know more!", '你好，我在新加坡，想了解更多！')
