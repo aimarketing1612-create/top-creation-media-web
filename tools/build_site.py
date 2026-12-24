@@ -14,10 +14,13 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'deploy')
 SITE = 'https://www.topcreationmedia.com/'  # main domain; topcreation.media redirects here (deploy/vercel.json)
+# Second Meta Pixel (TCM Studio business, used by the TCM Marketing ad account) next to the first. fbq('track') then
+# sends every event to both pixels once. Empty = not wired.
+PIXEL2 = '1163897009697671'
 TRACK_RAW = open(os.path.join(ROOT, 'tools', 'partials', 'tracking.html'), encoding='utf8').read().strip()
 # GA4 Measurement ID (G-XXXXXXXXXX) from GA4 > Admin > Data streams. Empty = GA4 not installed yet.
 GA4_ID = 'G-Q0LX91CEJ6'
-TRACK = TRACK_RAW.replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
+TRACK = TRACK_RAW.replace('__PIXEL2_INIT__', ("    fbq('init', '%s');" % PIXEL2) if PIXEL2 else '').replace('__GA4_CONFIG__', ("    gtag('config', '%s');" % GA4_ID) if GA4_ID else '').replace('\n\n', '\n')
 
 PHONE = '60127816121'
 CONV = "if (window.gtag) gtag('event', 'conversion', {'send_to':'AW-18334047674/RhA_CIXz2OIcELq7raZE'});"
@@ -248,7 +251,9 @@ MS_ALT = {'scan-buddy': 'ms/scan-buddy'}
 # Web fonts load without blocking the first paint (display=swap shows text in a system font meanwhile).
 FONTS = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap'
 TRACK_NOSCRIPT = ('<noscript><img height="1" width="1" alt="" style="display:none" '
-                  'src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>')
+                  'src="https://www.facebook.com/tr?id=1157108977284418&amp;ev=PageView&amp;noscript=1"></noscript>' +
+                  ('<noscript><img height="1" width="1" alt="" style="display:none" '
+                   'src="https://www.facebook.com/tr?id=%s&amp;ev=PageView&amp;noscript=1"></noscript>' % PIXEL2 if PIXEL2 else ''))
 
 
 # Bump when a share image is redrawn: WhatsApp and Facebook keep the old picture for an unchanged URL.
@@ -1358,7 +1363,7 @@ ai_body = f'''{ai_banner(MY, [("Home", "/"), ("AI Academy", "")], esc(Z('AI Cour
 
 {guarantee('AI classes')}
 
-{ai_plans_compact()}
+{member_band()}
 
 {faq_section(AI_FAQ, 'tile-raise')}
 
