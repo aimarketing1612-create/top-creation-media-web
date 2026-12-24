@@ -4198,3 +4198,50 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 .ask-row{max-width:1100px;margin:28px auto 0}
 .btn-ask{display:block;text-align:center;padding:17px 24px;border-radius:999px;font-weight:700;font-size:17px;color:#e8fdff;background:rgba(34,211,238,.08);border:2px solid #22d3ee;box-shadow:0 0 14px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.25),inset 0 0 12px rgba(34,211,238,.18);text-shadow:0 0 8px rgba(34,211,238,.6);transition:background .2s,box-shadow .2s}
 .btn-ask:hover{background:rgba(34,211,238,.18);box-shadow:0 0 20px rgba(34,211,238,.8),0 0 46px rgba(34,211,238,.35),inset 0 0 14px rgba(34,211,238,.25)}
+
+/* Done-for-you packages: one tappable neon row per service, every service its own colour (owner): Meta blue, Google cyan,
+   website yellow, SEO pink. Ready for later: TikTok black + red, Xiaohongshu red. Titles and prices use Smiley Sans
+   (atelier-anchor, SIL OFL 1.1), a small subset: a new service name may need new characters added to the subset. */
+@font-face{font-family:'Smiley DFY';src:url('/assets/fonts/smiley-dfy.woff2') format('woff2');font-display:swap}
+.dfy-rows{display:grid;gap:22px;max-width:920px;margin:0 auto}
+.dfy-row{--n:#3E8BFF;--in:#071233;--ink-on:#fff;border-radius:22px;border:2px solid var(--n);background:var(--in);box-shadow:0 0 22px -4px var(--n),inset 0 0 26px -16px var(--n);transition:box-shadow .3s var(--ease)}
+.dfy-row[data-pkg=gads]{--n:#19F0F5;--in:#04222B;--ink-on:#00262B}
+.dfy-row[data-pkg=web]{--n:#FFE81A;--in:#221C02;--ink-on:#261F00}
+.dfy-row[data-pkg=seo]{--n:#FF3D9E;--in:#2B0519;--ink-on:#2B0016}
+.dfy-row[data-pkg=tiktok]{--n:#FF1F47;--in:#050506;--ink-on:#fff}
+.dfy-row[data-pkg=xhs]{--n:#FF5A3C;--in:#2B0804;--ink-on:#2B0500}
+.dfy-row:hover,.dfy-row[open]{box-shadow:0 0 38px -2px var(--n),inset 0 0 34px -16px var(--n)}
+.dfy-row>summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto 24px;gap:4px 20px;align-items:center;min-height:104px;padding:18px 26px;cursor:pointer;list-style:none;color:#fff}
+.dfy-row>summary::-webkit-details-marker{display:none}
+.dfy-row>summary:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:20px}
+.dfy-row-ic svg{display:block;width:44px;height:44px;fill:none;stroke:var(--n);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px var(--n))}
+.dfy-row-n,.dfy-row-p{display:grid;gap:6px;min-width:0}
+.dfy-row-n strong,.dfy-row-p b{font-family:'Smiley DFY','Outfit',var(--font);font-weight:400;color:#fff}
+.dfy-row-n strong{font-size:34px;line-height:1.1;letter-spacing:.01em}
+.dfy-row small{font-size:16px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.84)}
+.dfy-row-p{text-align:right;justify-items:end}
+.dfy-row-p b{font-size:50px;line-height:.95;white-space:nowrap;color:var(--n);text-shadow:0 0 18px color-mix(in srgb,var(--n) 60%,transparent)}
+.dfy-row-x{width:13px;height:13px;margin:-6px auto 0;border-right:3px solid var(--n);border-bottom:3px solid var(--n);transform:rotate(45deg);transition:transform .25s var(--ease)}
+.dfy-row[open] .dfy-row-x{transform:rotate(225deg);margin-top:6px}
+.dfy-row-in{margin:0 26px;padding:24px 0 26px;border-top:1.5px solid color-mix(in srgb,var(--n) 45%,transparent)}
+.dfy-row-l{margin:0 0 20px;font-size:19px;line-height:1.6;font-weight:700;color:#fff}
+.dfy-row .ticks{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.dfy-row .ticks li{position:relative;padding-left:36px;font-size:18px;line-height:1.6;color:#fff}
+.dfy-row .ticks li::before{content:"";position:absolute;left:2px;top:.4em;width:17px;height:9px;border:0;border-left:3px solid var(--n);border-bottom:3px solid var(--n);border-radius:1px;background:none;transform:rotate(-45deg);opacity:1;animation:none}
+.dfy-row .dfy-row-b{width:100%;min-height:58px;margin-top:28px;font-size:17.5px;font-weight:800;background:var(--n);color:var(--ink-on);box-shadow:0 0 24px -6px var(--n)}
+.dfy-row[data-pkg=meta] .dfy-row-b{background:#1F63E0}
+.dfy-row .dfy-row-b:hover{color:var(--ink-on);filter:brightness(1.08)}
+.dfy-row-b svg{flex:none}
+.dfy-row-f{margin:18px 0 0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.8)}
+@media (min-width:760px){.dfy-row .ticks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}.dfy-row .dfy-row-b{width:auto;min-width:320px}}
+@media (max-width:600px){
+  .dfy-rows{gap:20px}
+  .dfy-row>summary{grid-template-columns:36px minmax(0,1fr) 20px;gap:10px 14px;padding:20px 18px}
+  .dfy-row-ic{align-self:start}.dfy-row-ic svg{width:36px;height:36px}
+  .dfy-row-n strong{font-size:29px}
+  .dfy-row-x{grid-column:3;grid-row:1}
+  .dfy-row-p{grid-column:2/-1;grid-row:2;display:flex;align-items:baseline;gap:10px;text-align:left}
+  .dfy-row-p b{font-size:46px}
+  .dfy-row-in{margin:0 18px;padding:20px 0 22px}
+}
+@media (prefers-reduced-motion:reduce){.dfy-row,.dfy-row-x{transition:none}}
