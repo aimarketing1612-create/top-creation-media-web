@@ -857,8 +857,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   // Prices, minimum terms, no other edition's currency, the short nav label, hreflang, JSON-LD currency, FAQ, phone layout.
   {
     GEO = '';
-    const DFY = { my: { cur: 'RM', iso: 'MYR', price: ['2,500', '1,500', '8,000', '2,500'], place: /Malaysia|马来西亚/ },
-                  sg: { cur: 'S$', iso: 'SGD', price: ['800', '600', '5,000', '1,500'], place: /Singapore|新加坡/ } };
+    const DFY = { my: { cur: 'RM', iso: 'MYR', price: ['2,800', '1,500', '12,000', '2,500'], place: /Malaysia|马来西亚/ },
+                  sg: { cur: 'S$', iso: 'SGD', price: ['850', '600', '6,800', '1,500'], place: /Singapore|新加坡/ } };
     for (const [w, h] of [[390, 844], [1280, 900]]) {
       const dctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
       for (const [p, rg] of [['/marketing-services', 'my'], ['/zh/marketing-services', 'my'], ['/sg/marketing-services', 'sg'], ['/zh/sg/marketing-services', 'sg']]) {
@@ -872,8 +872,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(errs.length === 0, `${tag} JS errors: ${errs.join(' | ')}`);
         check(await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${tag} sideways scroll`);
         check(await dp.locator('h1').count() === 1, `${tag} needs exactly one h1`);
-        const cards = await dp.$$eval('.dfy-card', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-price').innerText.replace(/\s+/g, ''), term: c.querySelector('.dfy-term').innerText.trim(), ticks: c.querySelectorAll('.ticks li').length,
-          wa: decodeURIComponent(c.querySelector('a.dfy-btn').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
+        const cards = await dp.$$eval('.dfy-pkg', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.plan-price').innerText.replace(/\s+/g, ''), term: c.querySelector('.plan-flag').innerText.trim(), ticks: c.querySelectorAll('.ticks li').length,
+          wa: decodeURIComponent(c.querySelector('a.dfy-btn2').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
         check(cards.map(c => c.key).join() === 'meta,gads,web,seo', `${tag} packages are "${cards.map(c => c.key).join()}"`);
         cards.forEach((c, i) => {
           check(c.price.startsWith(d.cur + d.price[i]), `${tag} ${c.key} price is "${c.price}", expected ${d.cur}${d.price[i]}`);

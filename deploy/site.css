@@ -4198,3 +4198,19 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 .ask-row{max-width:1100px;margin:28px auto 0}
 .btn-ask{display:block;text-align:center;padding:17px 24px;border-radius:999px;font-weight:700;font-size:17px;color:#e8fdff;background:rgba(34,211,238,.08);border:2px solid #22d3ee;box-shadow:0 0 14px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.25),inset 0 0 12px rgba(34,211,238,.18);text-shadow:0 0 8px rgba(34,211,238,.6);transition:background .2s,box-shadow .2s}
 .btn-ask:hover{background:rgba(34,211,238,.18);box-shadow:0 0 20px rgba(34,211,238,.8),0 0 46px rgba(34,211,238,.35),inset 0 0 14px rgba(34,211,238,.25)}
+
+/* Done-for-you packages use the AI Academy cards (.apg2); only what differs is here */
+.apg2 .dfy-pkg h4.plan-name{margin:0}
+.apg2 .dfy-pkg .plan-top{gap:12px}
+.apg2 .dfy-pkg .plan-flag{white-space:nowrap}
+.apg2 .dfy-pkg .btn svg{flex:none}
+.apg2 .dfy-pkg:not(.plan-best) .btn-primary{color:var(--btn-ink)}
+/* one colour per service (owner): Meta blue, Google cyan, website yellow, SEO green. Ready for later: TikTok black + red, Xiaohongshu red. */
+.apg2 .dfy-g{--acc:#C4B5FD;--band:linear-gradient(120deg,#3B2A86,#2A1E66);background:linear-gradient(180deg,rgba(139,92,246,.16),rgba(139,92,246,.05));border-color:rgba(167,139,250,.38);box-shadow:none}
+.apg2 .dfy-pkg[data-pkg=meta]{--g1:#4F9BFF;--g2:#1D5CFF;--acc:#8FBEFF;--acc-2:#CFE2FF;--cardbg:#0B1E52;--btn-ink:#fff}
+.apg2 .dfy-pkg[data-pkg=gads]{--g1:#2DE2E6;--g2:#0FB5C4;--acc:#6DEBF0;--acc-2:#C9F9FB;--cardbg:#06303B;--btn-ink:#032A30}
+.apg2 .dfy-pkg[data-pkg=web]{--g1:#FFE066;--g2:#FFB81F;--acc:#FFD95A;--acc-2:#FFEFB0;--cardbg:#3A2A08;--btn-ink:#2B1B00}
+.apg2 .dfy-pkg[data-pkg=seo]{--g1:#5BE58E;--g2:#1FB765;--acc:#86EFAC;--acc-2:#D3FBE0;--cardbg:#0A3322;--btn-ink:#04240F}
+.apg2 .dfy-pkg[data-pkg=tiktok]{--g1:#FF3B5C;--g2:#C4002B;--acc:#FF8096;--acc-2:#FFD0D8;--cardbg:#0B0B0F;--btn-ink:#fff}
+.apg2 .dfy-pkg[data-pkg=xhs]{--g1:#FF5A6E;--g2:#E0112B;--acc:#FF9AA6;--acc-2:#FFD9DD;--cardbg:#4A0A16;--btn-ink:#fff}
+.apg2 .dfy-pkg:is([data-pkg=web],[data-pkg=gads],[data-pkg=seo]) .ticks li::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102018' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 12.5l3.6 3.6L17.5 8.8'/></svg>") center/18px no-repeat,linear-gradient(135deg,var(--g1),var(--g2))}
