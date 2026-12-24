@@ -22,7 +22,7 @@ for _en, _zh in [('Singapore', '新加坡'), ('AI Classes', 'AI 课程'), ('Edit
 
 SG_HI = Z("Hi, I'm in Singapore and I'd like to know more!", '你好，我在新加坡，想了解更多！')
 SG_NAV = [('sg', '/sg', 'Singapore'), (('sg-ai', 'sg-mem'), '/sg/ai-classes', 'AI Classes'),
-          ('tools', '', ''), ('', '/marketing-services', 'Services'), ('', '/insights', 'Insights')]
+          ('tools', '', ''), ('sg-svc', '/sg/marketing-services', 'Services'), ('', '/insights', 'Insights')]
 
 
 def nav_sg(cur, slug=''):
@@ -59,7 +59,7 @@ FOOT_SG = f'''<footer class="foot">
       <a href="/sg">Singapore</a>
       <a href="/sg/ai-classes">AI Classes</a>
       <span class="foot-grp" role="group" aria-label="AI Tools"><span class="foot-grp-h">AI Tools</span><a href="/sg/scan-buddy">Scan Buddy</a><a href="/sg#chat-buddy">Chat Buddy</a><a href="/sg#client-buddy">Client Buddy</a></span>
-      <a href="/marketing-services">Services</a>
+      <a href="/sg/marketing-services">Services</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/insights">Insights</a>
       <a href="/sg/terms">Terms</a>
@@ -181,8 +181,8 @@ SG_FAQ = [
      Z('No. Top Creation Media is registered in Malaysia (SSM 202303107067) and works with brands in Malaysia and Singapore. Our crew regularly shoots in Singapore, and the Singapore pages are priced in Singapore dollars.',
        '不是。Top Creation Media 在马来西亚注册（SSM 202303107067），服务马来西亚和新加坡的品牌。我们的团队经常到新加坡拍摄，新加坡版页面的价格以新加坡元计算。')),
     (Z('Do you run marketing for Singapore brands, done for you?', '你们也替新加坡品牌代操营销吗？'),
-     Z('Yes. Ads, content, video, livestream and KOL campaigns are quoted for each project. WhatsApp us with your goal and we send a quotation.',
-       '有。广告、内容、视频、直播和 KOL 项目会按每个项目报价。把你的目标 WhatsApp 给我们，我们会发报价单。')),
+     Z(f'Yes. Meta / Instagram ads are S${DFY_PRICE["sg"]["meta"]} a month, Google Ads only S${DFY_PRICE["sg"]["gads"]} a month, a website S${DFY_PRICE["sg"]["web"]} in one payment, and SEO / AEO / GEO + Google Ads S${DFY_PRICE["sg"]["seo"]} a month. Ad spend is paid by you directly to Meta or Google. Video, livestream and KOL campaigns are quoted for each project.',
+       f'有。Meta / Instagram 广告每月 S${DFY_PRICE["sg"]["meta"]}，只做 Google 广告每月 S${DFY_PRICE["sg"]["gads"]}，网站 S${DFY_PRICE["sg"]["web"]} 一次付清，SEO / AEO / GEO + Google 广告每月 S${DFY_PRICE["sg"]["seo"]}。广告费由你直接付给 Meta 或 Google。视频、直播和 KOL 项目会按每个项目报价。')),
 ]
 
 SG_HUB_TITLE = 'AI Academy, Masterclass & Scan Buddy in Singapore | TCM'
@@ -282,8 +282,8 @@ def sg_hub_body():
       </div>
       <div class="wrap">
         <div class="offer" data-rv style="margin-top:56px">
-          <div><b>{esc(Z('Want it done for you instead?', '想直接交给我们做？'))}</b><span>{esc(Z('Ads, content, video and KOL campaigns for Singapore brands are quoted for each project.', '为新加坡品牌做的广告、内容、视频和 KOL 项目，会按每个项目报价。'))}</span></div>
-          <a class="btn btn-ghost btn-sm" href="/marketing-services">{esc(Z('See marketing services', '了解营销服务'))}</a>
+          <div><b>{esc(Z('Want it done for you instead?', '想直接交给我们做？'))}</b><span>{esc(Z('Meta and Instagram ads, Google Ads, a website and SEO for Singapore businesses, at fixed prices in S$.', '为新加坡企业做 Meta / Instagram 广告、Google 广告、网站和 SEO，收费固定，以新币计价。'))}</span></div>
+          <a class="btn btn-ghost btn-sm" href="/sg/marketing-services">{esc(Z('See packages and prices', '看配套与价格'))}</a>
         </div>
       </div>
     </section>
@@ -433,6 +433,8 @@ SG_PAGES = [
     ('sg/scan-buddy.html', 'sg/scan-buddy', SG_SB_TITLE, SG_SB_DESC, 'sg-scan',
      {'@context': 'https://schema.org', '@graph': [SG_SB_APP, PROVIDER, sb_howto_ld(SG), faq_ld(sb_faq_items(SG))]}, sg_sb_body(), ()),
     # Terms with the Singapore prices only (the Malaysian /terms lists both editions): tools/blocks_terms.py
+    ('sg/marketing-services.html', 'sg/marketing-services', SG_DFY_TITLE, SG_DFY_DESC, 'sg-svc',
+     dfy_service_ld(SG, 'sg/marketing-services', dfy_price_faq(SG)), sg_dfy_body(), ()),
     ('sg/terms.html', 'sg/terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(TERMS_SG, home='/sg'), ()),
 ]
 

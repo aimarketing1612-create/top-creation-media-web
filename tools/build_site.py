@@ -123,6 +123,8 @@ def nav(cur, slug='', rg=None):
     main = f'''<div class="dd">
           <a href="/marketing-services"{on(cur == 'services')}>Services</a>
           <div class="dd-menu">
+            <a class="dd-hl dd-dfy" href="/marketing-services#packages">{DFY_NAV}<small>{DFY_NAV_SUB}</small></a>
+            <hr>
             <a class="dd-row" href="/marketing-services#facebook">{logo('meta')}Facebook &amp; Instagram</a>
             <a class="dd-row" href="/marketing-services#tiktok">{logo('tiktok')}TikTok</a>
             <a class="dd-row" href="/marketing-services#xiaohongshu">{logo('xiaohongshu')}Xiaohongshu</a>
@@ -166,7 +168,7 @@ def nav(cur, slug='', rg=None):
 # ---------------------------------------------------------------- editions (Malaysia RM / Singapore S$)
 # A Singapore page and its Malaysian twin point at each other (region switch, hreflang, geo banner).
 # Pages without a twin lead to the other edition's front page.
-SG_TWIN = {'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy', 'terms': 'sg/terms'}
+SG_TWIN = {'marketing-services': 'sg/marketing-services', 'membership': 'sg/membership', 'ai-classes': 'sg/ai-classes', 'scan-buddy': 'sg/scan-buddy', 'terms': 'sg/terms'}
 MY_TWIN = {v: k for k, v in SG_TWIN.items()}
 FLAGS = {
     'sg': '<svg class="flag" viewBox="0 0 24 16" width="21" height="14" aria-hidden="true" focusable="false"><rect width="24" height="16" rx="2.5" fill="#fff"/><path d="M0 2.5A2.5 2.5 0 0 1 2.5 0h19A2.5 2.5 0 0 1 24 2.5V8H0z" fill="#EE2536"/><circle cx="5.6" cy="4" r="2.5" fill="#fff"/><circle cx="6.7" cy="4" r="2.2" fill="#EE2536"/><g fill="#fff"><circle cx="8.5" cy="2.3" r=".55"/><circle cx="7.1" cy="3.4" r=".55"/><circle cx="9.9" cy="3.4" r=".55"/><circle cx="7.6" cy="5.2" r=".55"/><circle cx="9.4" cy="5.2" r=".55"/></g></svg>',
@@ -211,6 +213,7 @@ FOOT = f'''<footer class="foot">
     </div>
     <div class="foot-links">
       <a href="/marketing-services">Services</a>
+      <a href="/marketing-services#packages">Done-for-you</a>
       <a href="/ai-classes">AI Academy</a>
       <span class="foot-grp" role="group" aria-label="AI Tools"><a class="foot-grp-h" href="/ai-tools">AI Tools</a><a href="/scan-buddy">Scan Buddy</a><a href="/ai-tools#chat-buddy">Chat Buddy</a><a href="/ai-tools#client-buddy">Client Buddy</a></span>
       <a href="/scan-buddy/reseller">Reseller</a>
@@ -265,7 +268,7 @@ def og_key(slug):
     if slug.endswith('scan-buddy/reseller'):   # the unlisted reseller pages share the Scan Buddy card
         return 'sg-scan-buddy' if is_sg(slug) else 'scan-buddy'
     if is_sg(slug):   # Singapore cards carry S$ prices
-        return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy', 'sg/terms': 'sg'}[slug]
+        return {'sg': 'sg', 'sg/membership': 'sg-membership', 'sg/ai-classes': 'sg-academy', 'sg/scan-buddy': 'sg-scan-buddy', 'sg/terms': 'sg', 'sg/marketing-services': 'sg'}[slug]
     if slug.endswith('scan-buddy') or slug.startswith(('scan-buddy/', 'tools/')):   # industry pages and the free QR tool
         return 'scan-buddy'
     if slug == 'membership':
@@ -671,6 +674,7 @@ exec(open(os.path.join(ROOT, 'tools', 'blocks_terms.py'), encoding='utf8').read(
 exec(open(os.path.join(ROOT, 'tools', 'blocks_privacy.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sb.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_ms.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_dfy.py'), encoding='utf8').read())
 
 HOME_FAQ = [
     ('Do you work with large companies and franchise brands in Malaysia?', 'Yes. We run marketing for multi-outlet and franchise brands and for companies with 50+ staff: one strategy for the whole brand, local ads for each outlet, and training so your in-house team can run the day-to-day work.'),
@@ -978,16 +982,15 @@ DFY_FAQ = [
     ('Can you handle marketing for a franchise with many outlets?', 'Yes. One brand standard and shared content for the group, local campaigns per outlet, and a report that compares every branch.'),
     ('Do you also do branding?', 'Yes. Logo, visual identity, positioning and brand guidelines, so every post, ad and outlet looks like one brand.'),
 ]
-dfy_ld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'Service', 'name': 'Done-For-You Social Media Marketing', 'serviceType': 'Digital marketing agency services',
-     'provider': PROVIDER, 'areaServed': ['MY', 'SG'], 'url': SITE + 'marketing-services',
-     'description': 'Facebook, Instagram, TikTok, Google and Xiaohongshu marketing run by Top Creation Media: strategy, content, ads, livestream and KOC/KOL.'},
-    faq_ld(DFY_FAQ)]}
+DFY_ALL_FAQ = dfy_price_faq(MY)   # the owner's ten questions; the five earlier ones (DFY_FAQ) are no longer shown
+dfy_ld = dfy_service_ld(MY, 'marketing-services', DFY_ALL_FAQ)
+dfy_ld['@graph'][0]['areaServed'] = ['MY', 'SG']
 
-dfy_body = f'''{hero([("Home", "/"), ("Services", "")], 'Your marketing, <span class="accent">done for you.</span>',
-       'Strategy, content, ads, livestream and KOC/KOL across Facebook, Instagram, TikTok, Google and Xiaohongshu, handled end to end by one team.',
-       btns(('Get a free strategy chat', wa("Hi, I'd like to know more about your marketing services!")), ('Choose a platform', '#platforms')),
-       video('services', 'Marketing services video'), eyebrow='Marketing services')}
+# /marketing-services: the done-for-you prices first (tools/blocks_dfy.py), then everything the team runs, platform by
+# platform (the #facebook, #tiktok, #google, #xiaohongshu and #more anchors are linked from the menu and the home page).
+dfy_body = f'''{dfy_hero(MY)}
+
+{dfy_sections(MY)}
 
     <section class="tile tile-raise" id="platforms">
       <div class="wrap">
@@ -998,6 +1001,7 @@ dfy_body = f'''{hero([("Home", "/"), ("Services", "")], 'Your marketing, <span c
     ('google', 'Google', svc_panel('Own the search results, human and AI', 'When customers search on Google or ask an AI, your brand should be the answer.', DFY_GG, RES_GG, ics=['search', 'megaphone', 'sparkles', 'layers', 'target', 'zap'])),
     ('xiaohongshu', 'Xiaohongshu', svc_panel('Xiaohongshu (RED): notes, 博主 and ads', 'Reach Chinese-speaking buyers in Malaysia, Singapore and China with content that gets found and creators who build trust.', DFY_XHS, ics=['book', 'search', 'users', 'megaphone', 'layers', 'target'])),
 ])}
+        <p class="dfy-note" data-rv>{esc(Z('TikTok, Xiaohongshu, video, livestream and KOL work is quoted for each project. WhatsApp us for a quotation.', 'TikTok、小红书、视频、直播和 KOL 项目会按每个项目报价，欢迎 WhatsApp 我们拿报价单。'))}</p>
       </div>
     </section>
 
@@ -1008,16 +1012,9 @@ dfy_body = f'''{hero([("Home", "/"), ("Services", "")], 'Your marketing, <span c
       </div>
     </section>
 
-    <section class="tile tile-raise">
-      <div class="wrap">
-        {head('How we work', 'Our process')}
-{STEPS3}
-      </div>
-    </section>
+{dfy_faq_section(MY)}
 
-{faq_section(DFY_FAQ)}
-
-{cta('Ready to hand it over?', 'Tell us your goal and budget range. We will build a customized plan.', 'WhatsApp Us for a Customized Package', "Hi, I'd like a customized package!")}'''
+{dfy_cta(MY)}'''
 
 # =================================================================== AI CLASSES
 AI_MODS = [
@@ -2037,12 +2034,14 @@ home_ld['@graph'][1] = {'@type': 'WebSite', '@id': SITE + '#website', 'name': 'T
                         'inLanguage': ['en', 'zh-Hans'], 'publisher': {'@id': ORG_ID}}
 
 # Services: one Service per platform and offer, all in Malaysia and Singapore
-dfy_ld['@graph'][0].update({'areaServed': MARKETS, 'name': 'Digital marketing services: SEO, social media, ads, video and KOL',
+# (the first node of dfy_ld is the done-for-you Service with its four priced offers: tools/blocks_dfy.py)
+dfy_ld['@graph'].insert(1, {'@type': 'Service', 'provider': PROVIDER, 'url': SITE + 'marketing-services', 'areaServed': MARKETS, 'name': 'Digital marketing services: SEO, social media, ads, video and KOL',
     'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Done-For-You marketing', 'itemListElement': [
         {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'serviceType': n, 'areaServed': MARKETS, 'provider': {'@id': ORG_ID}}}
         for n in ['Facebook & Instagram ads', 'TikTok marketing & TikTok Live', 'Google SEO & Google Ads', 'Xiaohongshu (RED) marketing',
                   'AI video production', 'Websites & landing pages', 'Video production', 'Livestream studio', 'KOC & KOL marketing',
                   'IP & personal branding', 'Events', 'Corporate AI & marketing training']]}})
+dfy_ld['@graph'][0]['areaServed'] = MARKETS
 
 # Courses: who teaches, in which languages, how they are run
 def course_extra(teaches):
@@ -2191,8 +2190,7 @@ PAGES = [
      'Digital marketing agency in Malaysia and Singapore: SEO, social media, Google & Meta ads, TikTok, Xiaohongshu, KOL and video, plus AI training for your team.',
      'home', home_ld, home_body, ('/portfolio-data.js',)),
     ('marketing-services.html', 'marketing-services', 'SEO, Social Media & Ads Agency Malaysia | Top Creation Media',
-     'SEO and social media agency in Malaysia and Singapore: Facebook, Instagram, TikTok Live, Google SEO & Ads, Xiaohongshu, video, livestream and KOL, done for you.',
-     'services', dfy_ld, dfy_body, ()),
+     MY_DFY_DESC, 'services', dfy_ld, dfy_body, ()),
     ('ai-classes.html', 'ai-classes', Z('AI Class & AI Course Malaysia | No Coding Needed | TCM', '马来西亚 AI 课程与 AI Class | 零基础 AI 培训，不用写程序 | TCM'),
      Z('AI class and AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM' + str(ACAD['m']) + '/month. Learn-it guarantee.',
        '马来西亚 AI 课程（AI class），零基础、不用写程序：ChatGPT、Claude、Gemini、AI 视频、设计、网站与自动化。每月 RM' + str(ACAD['m']) + ' 起，保证教到你会。'),
