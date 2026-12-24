@@ -85,21 +85,25 @@ def dfy_packages(rg):
     ]
 
 
+DFY_ROW_IC = {
+    'meta': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9.2a4 4 0 0 1 0 5.6M20 7a7 7 0 0 1 0 10"/></svg>',
+    'gads': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 12.5l2-2 1.5 1.5 2.2-2.6"/></svg>',
+    'web': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.2 6.8h.01M8.8 6.8h.01M7 13h6M7 16h9"/></svg>',
+    'seo': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17.5l5.5-5.5 3.5 3.5 7.5-8"/><path d="M14.5 7.5H20V13"/></svg>',
+}
+
+
 def dfy_card(rg, p):
     g, key, name, lead, price, unit, term, feats, fine, msg = p
     Z(rg.cur + price, rg.cur + price)   # a price reads the same in Chinese
     li = ''.join(f'<li>{esc(x)}</li>' for x in feats)
-    # The AI Academy card (blocks_v2.acad_cards, .apg2 in site.css), so both pages look the same. The website package keeps the gold outline.
-    best = key == 'web'
-    rib = f'<span class="plan-rib">{STAR}{esc(Z("All in one", "一年全包"))}</span>' if best else ''
-    return f'''<article class="plan ap dfy-pkg{' plan-best' if best else ''}" id="pkg-{key}" data-pkg="{key}" data-rv>{rib}
-              <div class="plan-top"><h4 class="plan-name">{esc(name)}</h4><span class="plan-flag">{esc(term)}</span></div>
-              <div class="plan-price"><span class="plan-cur">{rg.cur}</span>{price}<span class="plan-unit">{esc(unit)}</span></div>
-              <p class="pc-for">{esc(lead)}</p>
-              <details class="apl" open><summary class="apl-h">{esc(Z('What is included', '包含什么'))}</summary><ul class="ticks">{li}</ul></details>
-              <a class="btn btn-primary dfy-btn2" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask about this package', 'WhatsApp 询问这个配套'))}</span></a>
-              <p class="ap-fine">{esc(fine)}</p>
-            </article>'''
+    # One row per service, its own colour (site.css .dfy-row). Closed: icon, name, term, price. Tap to open the features. Plain <details>, so it works without JavaScript.
+    return f'''<details class="dfy-row" id="pkg-{key}" data-pkg="{key}" name="dfy-pkg">
+            <summary><span class="dfy-row-ic">{DFY_ROW_IC[key]}</span><span class="dfy-row-n"><strong>{esc(name)}</strong><small>{esc(term)}</small></span><span class="dfy-row-p"><b>{rg.cur}{price}</b><small>{esc(unit)}</small></span><span class="dfy-row-x" aria-hidden="true"></span></summary>
+            <div class="dfy-row-in"><p class="dfy-row-l">{esc(lead)}</p><ul class="ticks">{li}</ul>
+              <a class="btn dfy-row-b" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask about this package', 'WhatsApp 询问这个配套'))}</span></a>
+              <p class="dfy-row-f">{esc(fine)}</p></div>
+          </details>'''
 
 
 def dfy_sections(rg):
@@ -144,7 +148,7 @@ def dfy_sections(rg):
       <div class="wrap">
         {head(esc(Z('Four packages.', '四个配套，')) + ' <span class="accent">' + esc(Z('Clear prices.', '价格讲清楚。')) + '</span>', esc(DFY_NAV_SUB), esc(Z('Take one, or more than one. Each package has its own fee and its own minimum term.', '可以只选一个，也可以选几个。每个配套有自己的收费和最少合约期。')), style='margin-bottom:32px')}
         <p class="dfy-spend" data-rv>{DFY_IC['coin']}<span><b>{esc(Z('Ad spend is separate.', '广告费另计。'))}</b> {esc(Z('You pay Meta and Google directly for your ad spend. It is not part of our fee.', '投放广告的费用由你直接付给 Meta 和 Google，不包含在我们的收费里。'))}</span></p>
-        <div class="apg2 dfy-4">
+        <div class="dfy-rows">
           {all_cards}
         </div>
         <p class="dfy-note" data-rv>{esc(Z('Results depend on your market, so we do not guarantee a number. Anything not written here is listed on your quotation.', '成效取决于市场，所以我们不保证数字。这里没写到的细节，都会在报价单上列明。'))}</p>

@@ -805,3 +805,13 @@
     if (t) t.click();
   });
 })();
+
+/* /marketing-services: a link to one package (#pkg-web) opens its row */
+(function () {
+  function openPkg() {
+    var m = /^#(pkg-[a-z]+)$/.exec(location.hash), d = m && document.getElementById(m[1]);
+    if (d && d.tagName === 'DETAILS' && !d.open) { d.open = true; d.scrollIntoView({ block: 'start' }); }
+  }
+  window.addEventListener('hashchange', openPkg);
+  openPkg();
+})();

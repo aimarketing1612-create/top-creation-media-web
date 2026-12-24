@@ -872,8 +872,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(errs.length === 0, `${tag} JS errors: ${errs.join(' | ')}`);
         check(await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${tag} sideways scroll`);
         check(await dp.locator('h1').count() === 1, `${tag} needs exactly one h1`);
-        const cards = await dp.$$eval('.dfy-pkg', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.plan-price').innerText.replace(/\s+/g, ''), term: c.querySelector('.plan-flag').innerText.trim(), ticks: c.querySelectorAll('.ticks li').length,
-          wa: decodeURIComponent(c.querySelector('a.dfy-btn2').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
+        const cards = await dp.$$eval('.dfy-row', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.dfy-row-n small').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
+          wa: decodeURIComponent(c.querySelector('a.dfy-row-b').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
         check(cards.map(c => c.key).join() === 'meta,gads,web,seo', `${tag} packages are "${cards.map(c => c.key).join()}"`);
         cards.forEach((c, i) => {
           check(c.price.startsWith(d.cur + d.price[i]), `${tag} ${c.key} price is "${c.price}", expected ${d.cur}${d.price[i]}`);
@@ -881,9 +881,14 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
           check(c.ticks >= 3, `${tag} ${c.key} lists only ${c.ticks} included lines`);
         });
         check(/3/.test(cards[0].term) && /3/.test(cards[1].term) && /6/.test(cards[3].term), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
-        // phone: the four cards stack in one column; desktop: two groups side by side, rows aligned
-        if (w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} cards do not stack in one column`);
-        else check(cards[0].y === cards[2].y && cards[1].y === cards[3].y && cards[2].x > cards[0].x + cards[0].w, `${tag} the two groups are not side by side with aligned rows`);
+        // one tappable row per service, closed until tapped, one under the other, each its own colour
+        check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
+        check(await dp.locator('.dfy-row[open]').count() === 0, `${tag} a row is open before it is tapped`);
+        const bgs = await dp.$$eval('.dfy-row>summary', ss => ss.map(s => getComputedStyle(s).backgroundImage));
+        check(new Set(bgs).size === 4, `${tag} two services share a colour`);
+        await dp.locator('#pkg-web>summary').click();
+        check(await dp.locator('#pkg-web .ticks').isVisible() && await dp.locator('#pkg-meta .ticks').isHidden(), `${tag} tapping Website does not open only its own list`);
+        await dp.evaluate(() => document.querySelectorAll('.dfy-row').forEach(d => { d.open = true; d.removeAttribute('name'); }));
         const text = await dp.evaluate(() => document.body.innerText), html = await dp.content();
         if (rg === 'sg') check(!/RM\s?\d|MYR/.test(html), `${tag} Singapore page contains ringgit`);
         else check(!/S\$\s?\d|SGD/.test(html), `${tag} Malaysian page contains Singapore dollars`);

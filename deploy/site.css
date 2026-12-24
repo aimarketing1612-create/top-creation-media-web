@@ -4199,31 +4199,44 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 .btn-ask{display:block;text-align:center;padding:17px 24px;border-radius:999px;font-weight:700;font-size:17px;color:#e8fdff;background:rgba(34,211,238,.08);border:2px solid #22d3ee;box-shadow:0 0 14px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.25),inset 0 0 12px rgba(34,211,238,.18);text-shadow:0 0 8px rgba(34,211,238,.6);transition:background .2s,box-shadow .2s}
 .btn-ask:hover{background:rgba(34,211,238,.18);box-shadow:0 0 20px rgba(34,211,238,.8),0 0 46px rgba(34,211,238,.35),inset 0 0 14px rgba(34,211,238,.25)}
 
-/* Done-for-you packages use the AI Academy cards (.apg2); only what differs is here */
-.apg2 .dfy-pkg h4.plan-name{margin:0}
-.apg2 .dfy-pkg .plan-top{gap:12px}
-.apg2 .dfy-pkg .plan-flag{white-space:nowrap}
-.apg2 .dfy-pkg .btn svg{flex:none}
-.apg2 .dfy-pkg:not(.plan-best) .btn-primary{color:var(--btn-ink)}
-/* one colour per service (owner): Meta blue, Google cyan, website yellow, SEO green. Ready for later: TikTok black + red, Xiaohongshu red. */
-.apg2 .dfy-pkg[data-pkg=meta]{--g1:#4F9BFF;--g2:#1D5CFF;--acc:#8FBEFF;--acc-2:#CFE2FF;--cardbg:#0B1E52;--btn-ink:#fff}
-.apg2 .dfy-pkg[data-pkg=gads]{--g1:#2DE2E6;--g2:#0FB5C4;--acc:#6DEBF0;--acc-2:#C9F9FB;--cardbg:#06303B;--btn-ink:#032A30}
-.apg2 .dfy-pkg[data-pkg=web]{--g1:#FFE066;--g2:#FFB81F;--acc:#FFD95A;--acc-2:#FFEFB0;--cardbg:#3A2A08;--btn-ink:#2B1B00}
-.apg2 .dfy-pkg[data-pkg=seo]{--g1:#5BE58E;--g2:#1FB765;--acc:#86EFAC;--acc-2:#D3FBE0;--cardbg:#0A3322;--btn-ink:#04240F}
-.apg2 .dfy-pkg[data-pkg=tiktok]{--g1:#FF3B5C;--g2:#C4002B;--acc:#FF8096;--acc-2:#FFD0D8;--cardbg:#0B0B0F;--btn-ink:#fff}
-.apg2 .dfy-pkg[data-pkg=xhs]{--g1:#FF5A6E;--g2:#E0112B;--acc:#FF9AA6;--acc-2:#FFD9DD;--cardbg:#4A0A16;--btn-ink:#fff}
-.apg2 .dfy-pkg:is([data-pkg=web],[data-pkg=gads],[data-pkg=seo]) .ticks li::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102018' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 12.5l3.6 3.6L17.5 8.8'/></svg>") center/18px no-repeat,linear-gradient(135deg,var(--g1),var(--g2))}
-/* packages grid: phone one column; from 1024px Meta, Google and SEO side by side, then the website card across with its list in two columns */
-.dfy-4{display:grid;gap:26px}
-.dfy-4 .dfy-pkg{display:flex;flex-direction:column;margin:0}
-.dfy-4 .dfy-pkg .plan-top{align-items:flex-start}
-.dfy-4 .dfy-pkg[data-pkg=web] .plan-flag{background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#2B1500;box-shadow:none}
-.dfy-4 .dfy-pkg .ticks li::before{opacity:1!important;transform:none!important}
-@media (min-width:1024px){
-  .dfy-4{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
-  .dfy-4 .dfy-pkg{padding:34px 26px 24px}
-  .dfy-4 .dfy-pkg[data-pkg=seo]{order:1}
-  .dfy-4 .dfy-pkg[data-pkg=web]{order:2;grid-column:1/-1;padding:40px 40px 28px}
-  .dfy-4 .dfy-pkg[data-pkg=web] .ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
-  .dfy-4 .dfy-pkg[data-pkg=web]>.btn{max-width:460px;margin-inline:auto}
+/* Done-for-you packages: one tappable row per service, every service its own colour (owner): Meta blue, Google cyan,
+   website yellow, SEO pink. Ready for later: TikTok black + red, Xiaohongshu red. */
+.dfy-rows{display:grid;gap:16px;max-width:920px;margin:0 auto}
+.dfy-row{--a:#2F6BFF;--b:#1746C9;--t:#fff;--in:#0C1F57;--k:#9CC3FF;border-radius:24px;overflow:hidden;background:var(--in);box-shadow:0 18px 40px -26px var(--a)}
+.dfy-row[data-pkg=gads]{--a:#1FD3DA;--b:#0AA3B5;--t:#02262C;--in:#06333E;--k:#7DEFF3}
+.dfy-row[data-pkg=web]{--a:#FFD83D;--b:#FFB414;--t:#2B1B00;--in:#3B2B07;--k:#FFE07A}
+.dfy-row[data-pkg=seo]{--a:#F0479A;--b:#C41E74;--t:#fff;--in:#4A0F30;--k:#FFA3CF}
+.dfy-row[data-pkg=tiktok]{--a:#0B0B0F;--b:#E3123A;--t:#fff;--in:#0E0E13;--k:#FF8096}
+.dfy-row[data-pkg=xhs]{--a:#FF2E4D;--b:#C90F2B;--t:#fff;--in:#4A0A16;--k:#FF9AA6}
+.dfy-row>summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto 28px;gap:4px 16px;align-items:center;min-height:92px;padding:16px 22px;cursor:pointer;list-style:none;color:var(--t);background:linear-gradient(100deg,var(--a),var(--b))}
+.dfy-row>summary::-webkit-details-marker{display:none}
+.dfy-row>summary:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:24px}
+.dfy-row-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.24)}
+.dfy-row-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dfy-row-n,.dfy-row-p{display:grid;gap:3px;min-width:0}
+.dfy-row-n strong{font-size:22px;line-height:1.25;font-weight:800;color:inherit}
+.dfy-row small{font-size:15px;font-weight:600;line-height:1.35;color:inherit;opacity:.92}
+.dfy-row-p{text-align:right;justify-items:end}
+.dfy-row-p b{font-family:'Outfit',var(--font);font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums}
+.dfy-row-x{width:13px;height:13px;margin:-6px auto 0;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.dfy-row[open] .dfy-row-x{transform:rotate(225deg);margin-top:6px}
+.dfy-row-in{padding:26px 28px 24px}
+.dfy-row-l{margin:0 0 18px;font-size:19px;line-height:1.6;font-weight:700;color:#fff}
+.dfy-row .ticks{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.dfy-row .ticks li{position:relative;padding-left:38px;font-size:18px;line-height:1.6;color:#fff}
+.dfy-row .ticks li::before{content:"";position:absolute;left:4px;top:.38em;width:18px;height:10px;border:0;border-left:3.5px solid var(--k);border-bottom:3.5px solid var(--k);border-radius:1px;background:none;transform:rotate(-45deg);opacity:1;animation:none}
+.dfy-row .dfy-row-b{width:100%;min-height:58px;margin-top:26px;font-size:17.5px;font-weight:800;background:linear-gradient(100deg,var(--a),var(--b));color:var(--t);box-shadow:none}
+.dfy-row .dfy-row-b:hover{color:var(--t);filter:brightness(1.08)}
+.dfy-row-b svg{flex:none}
+.dfy-row-f{margin:16px 0 0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.82)}
+@media (min-width:760px){.dfy-row .ticks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}.dfy-row .dfy-row-b{width:auto;min-width:320px}}
+@media (max-width:600px){
+  .dfy-row>summary{grid-template-columns:44px minmax(0,1fr) 22px;gap:8px 12px;padding:16px 16px 18px}
+  .dfy-row-ic{width:44px;height:44px;border-radius:14px}.dfy-row-ic svg{width:24px;height:24px}
+  .dfy-row-n strong{font-size:19.5px}
+  .dfy-row-x{grid-column:3;grid-row:1}
+  .dfy-row-p{grid-column:2/-1;grid-row:2;display:flex;align-items:baseline;gap:8px;text-align:left}
+  .dfy-row-p b{font-size:34px}
+  .dfy-row-in{padding:22px 18px 20px}
 }
+@media (prefers-reduced-motion:reduce){.dfy-row-x{transition:none}}
