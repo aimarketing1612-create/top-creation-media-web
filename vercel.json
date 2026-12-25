@@ -2639,6 +2639,7 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
+      "claude/project-thread-dsbld9": true,
       "*": false
     }
   }
