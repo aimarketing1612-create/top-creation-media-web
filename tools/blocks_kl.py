@@ -107,24 +107,36 @@ def kl_learn():
 
 def kl_work():
     """What students set up: five tiles of one size. Photos: Topview pictures with the screen contents placed in afterwards (labelled as
-    examples). Ads tiles: crops of real screenshots from TCM's own accounts, only cropped and enlarged (no edited numbers)."""
+    examples). Ads tiles: real numbers from TCM's own ad accounts, laid out to be read on a phone. Never put invented results here.
+    Meta (checked 25 Dec 2026): one food campaign, 16 Oct to 9 Nov 2026, 50 WhatsApp conversations for RM363.54; one traffic campaign,
+    211 link clicks for RM84.18. Google: search campaign for the class, 115 impressions, 21 clicks, RM78.42."""
 
     def pic(f, alt, w, h, small='', cls=''):
         p = f'/assets/kl/{f}'
         ss = f' srcset="{p}-{small}.webp {small}w, {p}.webp {w}w" sizes="(min-width:760px) 350px, 92vw"' if small else ''
         return f'<img{cls} src="{p}.webp"{ss} width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async">'
 
-    def tile(f, alt, cap, w, h, small='', wide=None):
+    def tile(f, alt, cap, w, h, small=''):
         # The Chinese page is made from the English one, so a picture with words in it comes in both languages and site.css shows one.
         img = pic(f, alt, w, h, small) if isinstance(f, str) else ''.join(pic(x, alt, w, h, small, f' class="kl-l{i}"') for i, x in enumerate(f))
-        if wide:
-            img = f'<picture><source media="(min-width:760px)" srcset="/assets/kl/{wide}.webp">{img}</picture>'
-        return f'<figure class="kl-w{" kl-w-ad" if wide else ""}">{img}<figcaption>{esc(cap)}</figcaption></figure>'
-    tiles = (tile('photo-edit', Z('Shop owner editing a product video on a laptop', '店主用电脑剪自己的产品视频'), Z('Video editing (example)', '视频剪辑（示范）'), 1500, 1000, '750')
+        return f'<figure class="kl-w">{img}<figcaption>{esc(cap)}</figcaption></figure>'
+    def ads(cls, ic, name, a, b, chart, foot):
+        n = lambda x, k: f'<div class="{k}"><b>{x[0]}</b><span>{esc(x[1])}</span></div>'
+        return (f'<figure class="kl-w kl-w-ad {cls}"><div class="kl-ad-h"><img src="/assets/kl/{ic}.svg" alt="" width="18" height="18"><b>{esc(name)}</b><em>{esc(Z("Real results", "真实成绩"))}</em></div>'
+                f'<div class="kl-ad-n">{n(a, "kl-n1")}{n(b, "kl-n2")}</div>{chart}<figcaption>{esc(foot)}</figcaption></figure>')
+    day = (2, 3, 0, 4, 3, 0, 2, 1, 0, 2, 2, 2, 1, 2, 4, 2, 2, 2, 2, 3, 4, 2, 0, 3, 2)   # conversations per day, 16 Oct to 9 Nov 2026
+    pts = [(round(i * 300 / len(day), 1), round(56 - sum(day[:i]) * 52 / sum(day), 1)) for i in range(len(day) + 1)]
+    line = ' '.join(f'{x},{y}' for x, y in pts)
+    grow = (f'<svg class="kl-ad-g" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="{esc(Z("WhatsApp chats adding up from 0 to 50 in 25 days", "WhatsApp 对话在 25 天里从 0 累积到 50 个"))}">'
+            f'<polygon points="0,60 {line} 300,60"/><polyline points="{line}" vector-effect="non-scaling-stroke"/></svg>')
+    bars = ''.join(f'<p><span>{esc(t)}</span><i style="width:{w}%"></i><b>{v}</b></p>' for t, v, w in ((Z('Shown', '广告显示'), 115, 58), (Z('Clicks', '点击'), 21, 10.6)))
+    tiles = (tile(('photo-tea-en', 'photo-tea-zh'), Z('Shop owner drinks tea while AI edits the video', '店主喝茶，AI 自动剪视频'), Z('You drink tea, AI edits in CapCut (example)', '你喝茶，AI 用 CapCut 剪片（示范）'), 1500, 1000, '750')
              + tile('photo-site', Z('Sample restaurant website on a laptop', '电脑上的餐厅网站样本'), Z('Website (sample)', '网站（样本）'), 1500, 1000, '750')
              + tile(('photo-wa-en', 'photo-wa-zh'), Z('Phone showing an AI reply to a WhatsApp customer', '手机上 AI 回复 WhatsApp 客人'), Z('WhatsApp AI reply (example)', 'WhatsApp AI 回复（示范）'), 1500, 1000, '750')
-             + tile('real-meta-ads', Z('Results in our Meta Ads Manager', '我们的 Meta 广告后台'), Z('Meta Ads Manager', 'Meta 广告后台'), 510, 304, wide='real-meta-ads-w')
-             + tile('real-google-ads', Z('Results in our Google Ads account', '我们的 Google 广告后台'), Z('Google Ads', 'Google 广告后台'), 796, 454, wide='real-google-ads-w'))
+             + ads('kl-ad-m', 'ai-meta', Z('Meta Ads', 'Meta 广告'), ('50', Z('WhatsApp chats', '个 WhatsApp 对话')), ('RM7.27', Z('per chat', '每个对话')), grow,
+                   Z('A food ad we ran, 25 days. Results differ for each business.', '我们跑的美食广告，25 天。每个生意成绩不同。'))
+             + ads('kl-ad-gg', 'ai-google', Z('Google Ads', 'Google 广告'), ('18.26%', Z('click rate', '点击率')), ('RM3.73', Z('per click', '每次点击')), f'<div class="kl-ad-b">{bars}</div>',
+                   Z('Our own class ad. Results differ for each business.', '我们自己的课程广告。每个生意成绩不同。')))
     return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What you will set up", "你会做出来的东西"), Z("From ads to websites to auto-replies", "从广告、网站到自动回复"))}<div class="kl-work" data-rv>{tiles}</div></div></section>')
 
 
