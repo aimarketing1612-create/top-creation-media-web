@@ -815,3 +815,17 @@
   window.addEventListener('hashchange', openPkg);
   openPkg();
 })();
+
+/* Anchor links (e.g. /ai-classes#ways): lazy images above the target change the page height after the browser has scrolled,
+   so the target can land under the sticky header. Once the page has loaded, put the target back at the top (scroll-padding
+   keeps it clear of the header). */
+(function () {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  function fix() {
+    var el; try { el = document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return; }
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }
+  if (document.readyState === 'complete') setTimeout(fix, 300);
+  else window.addEventListener('load', function () { setTimeout(fix, 300); setTimeout(fix, 1200); });
+})();
