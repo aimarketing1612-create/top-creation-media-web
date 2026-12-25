@@ -37,7 +37,7 @@ for _en, _zh in [
     ('Build', '搭建'), ('Create', '创作'), ('Automate', '自动化'), ('AI tools we set up', '我们现场帮你装的 AI 工具'), ('and more', '还有更多'),
     ('Terms', '条款'), ('Privacy', '隐私'), ('FAQ', '问答'), ('Meta and Google ads', 'Meta 和 Google 广告'), ('Video editing', '视频剪辑'),
     ('AI posters', 'AI 海报'), ('WhatsApp flow', 'WhatsApp 流程'), ('Real work from our studio', '我们工作室的真实作品'),
-    ('What it looks like', '成果长什么样'), ('Your own AI butler', '你自己的 AI 管家'), ('Install it on your own laptop', '装在你自己的电脑上'),
+    ('What you will set up', '你会做出来的东西'), ('From ads to websites to auto-replies', '从广告、网站到自动回复'), ('Your own AI butler', '你自己的 AI 管家'), ('Install it on your own laptop', '装在你自己的电脑上'),
     ('Illustration', '示意图'),
 ]:
     Z(_en, _zh)
@@ -91,7 +91,7 @@ def kl_learn():
          ('Automate', '自动化', 'butler', 'Your own AI butler (agent)', '你自己的 AI 管家', 'Set up an AI assistant for your daily tasks.', '设置一个帮你处理日常事务的 AI 助手。')]
     tiles = ''.join(f'<li class="kl-t-{g.lower()}" data-rv>{ic(k)}<em>{esc(Z(g, gz))}</em><b>{esc(Z(t, tz))}</b><span>{esc(Z(d, dz))}</span></li>' for g, gz, k, t, tz, d, dz in T)
     a1 = ''
-    a2 = _art('butler', 'Illustration: a friendly AI butler carrying a tray of website, video, ads and chat cards')
+    a2 = ''
     vis = ''
     if a1 or a2:
         vis = (f'<div class="kl-vis" data-rv>' + (f'<figure>{a1}<figcaption>{esc(Z("Install it on your own laptop", "装在你自己的电脑上"))}</figcaption></figure>' if a1 else '') +
@@ -117,9 +117,9 @@ def kl_work():
     tiles = (pic('kl-w-m', 'kl/real-meta-ads.webp', 'Meta Ads Manager', Z('Meta Ads Manager', 'Meta 广告后台'), 800, 450)
              + pic('kl-w-g', 'kl/real-google-ads.webp', 'Google Ads', Z('Google Ads', 'Google 广告后台'), 800, 450)
              + f'<figure class="kl-w kl-w-ed"><div class="kl-tl"><div class="kl-tc">{clips}</div><div class="kl-wv">{bars}</div><span class="kl-pl"></span></div><figcaption>{esc(Z("Video editing", "视频剪辑"))}</figcaption></figure>'
-             + f'<figure class="kl-w kl-w-wa">{_kl_img("samples/flow-wa-640.webp", "A WhatsApp auto-reply flow", 640, 424)}<figcaption>{esc(Z("WhatsApp flow", "WhatsApp 流程"))}</figcaption></figure>'
-             + f'<figure class="kl-w kl-w-si">{_kl_img("kl/site-tcm.webp", "Our own website, built by us", 900, 562)}<figcaption>{esc(Z("Website we built", "我们建的网站"))}</figcaption></figure>')
-    return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What it looks like", "成果长什么样"), Z("Work from our studio", "我们工作室的作品"))}<div class="kl-work" data-rv>{tiles}</div></div></section>')
+             + f'<figure class="kl-w kl-w-wa">{_kl_img("kl/art-wa.webp", "Illustration: a phone showing an AI assistant answering a customer on WhatsApp", 1000, 561)}<figcaption>{esc(Z("WhatsApp AI reply", "WhatsApp AI 自动回复"))}</figcaption></figure>'
+             + f'<figure class="kl-w kl-w-si">{_kl_img("kl/art-site.webp", "Illustration: a business website on a laptop and a phone", 1000, 561)}<figcaption>{esc(Z("AI website", "AI 网站"))}</figcaption></figure>')
+    return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What you will set up", "你会做出来的东西"), Z("From ads to websites to auto-replies", "从广告、网站到自动回复"))}<div class="kl-work" data-rv>{tiles}</div></div></section>')
 
 
 def kl_photos():
@@ -173,6 +173,7 @@ var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').re
             <label class="kl-dc"><input type="radio" name="dy" value="16" checked><span>{t('16 Jan (Sat)', '1 月 16 日（周六）')}</span></label>
             <label class="kl-dc"><input type="radio" name="dy" value="17"><span>{t('17 Jan (Sun)', '1 月 17 日（周日）')}</span></label>
             <label class="kl-dc"><input type="radio" name="dy" value="0"><span>{t('Both days', '两天都来')}</span></label>
+            <small>{t('The price is the same whether you come one day or both.', '来一天或两天，价钱都一样。')}</small>
           </div>
           <div class="kl-fl">
             <label>{t('Your name', '你的名字')}<input name="n" autocomplete="name" maxlength="60"></label>
@@ -197,7 +198,7 @@ def kl_faq():
     items = [(Z('Do I need to know AI or coding?', '我需要懂 AI 或写程序吗？'), Z('No. Every class starts from zero and is hands-on, on your own business.', '不需要。每堂课都从零开始，全程动手，用你自己的生意来练习。')),
              (Z('What should I bring?', '我要带什么？'), Z('Bring a laptop if you can, so you can practise on your own business as we go.', '有的话请带手提电脑，边上课边用你自己的生意练习。')),
              (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The two-person pass is two seats in the same class for one payment.', '可以。二人同行是同一班的两个名额，一次付款。')),
-             (Z('Which day should I pick?', '我该选哪一天？'), Z('Either 16 or 17 January, 11am to 4pm. Pick the day that suits you, or come to both days if you like.', '选 1 月 16 日或 17 日都可以，上午 11 点到下午 4 点。选你方便的一天，两天都来也可以。')),
+             (Z('Which day should I pick?', '我该选哪一天？'), Z('Either 16 or 17 January, 11am to 4pm. Pick the day that suits you, or come to both days if you like. The price is the same.', '选 1 月 16 日或 17 日都可以，上午 11 点到下午 4 点。选你方便的一天，两天都来也可以，价钱一样。')),
              (Z('Where is the class?', '在哪里上课？'), Z('In Kuala Lumpur. We send the exact venue on WhatsApp once you have joined.', '在吉隆坡。报名后，我们会通过 WhatsApp 发给你确切的上课地点。')),
              (Z('What if the class does not open?', '如果没有开班怎么办？'), Z(f"If no class opens within {M['refund_days']} days of your payment, you get a full refund.",
                                                                        f"付款后 {M['refund_days']} 天内没开班，全额退款。"))]
