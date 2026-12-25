@@ -1193,9 +1193,9 @@ def ai_how():
 
 
 # Next in-person class (Malaysia). Change the values here only: the dates section and the plan texts read them.
-# 2026-12-24: 16-17 Jan 2027, 12pm to 3pm, Kuala Lumpur (the live plan; the owner may still change the length of the class).
+# 2026-12-24: 16-17 Jan 2027, 11am to 4pm, Kuala Lumpur (owner 12-25: was 12pm to 3pm; the live plan; the owner may still change the length of the class).
 AI_CLASS = dict(dates='Saturday 16 and Sunday 17 January 2027', dates_zh='2027 年 1 月 16 日（周六）和 17 日（周日）',
-                time='12pm to 3pm each day', time_zh='每天下午 12 点到 3 点', place='Kuala Lumpur', place_zh='吉隆坡')
+                time='11am to 4pm each day', time_zh='每天上午 11 点到下午 4 点', place='Kuala Lumpur', place_zh='吉隆坡')
 for _en, _zh in [('When and where', '时间与地点'), ('Pick a date, pay, and you are in.', '选好日期，付款，就报名成功。'),
                  ('Online, start the day you pay', '线上，付款当天开始'),
                  ('In-person Masterclass', '线下大师班'), ('Date', '日期'), ('Time', '时间'), ('Place', '地点'), ('Class size', '开班人数'),
