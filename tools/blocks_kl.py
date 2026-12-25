@@ -165,7 +165,7 @@ def kl_order():
     M, c = MY.mc, MY.cur
     t = lambda en, zh: esc(Z(en, zh))
     hid = ''.join(f'<span class="kl-{k}" hidden>{v}</span>' for k, v in [
-        ('b', t('Pay {total} securely', '安全付款 {total}')), ('e', t('Please add your name and WhatsApp number.', '请填写你的名字和 WhatsApp 号码。')),
+        ('b', t('Pay {total} securely', '安全付款 {total}')), ('e', t('Please add your name and a full WhatsApp number.', '请填写你的名字和完整的 WhatsApp 号码。')),
         ('w', t('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join the KL class: {plan}, day: {day}. Please send me the details.',
                 '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名吉隆坡班：{plan}，日期：{day}。请把详情发给我。')),
         ('p1', t('1 person', '1 人')), ('p2', t('2 people', '2 人')), ('d16', t('16 Jan (Sat)', '1 月 16 日（周六）')), ('d17', t('17 Jan (Sun)', '1 月 17 日（周日）')), ('d0', t('both days', '两天都来'))])
@@ -175,8 +175,12 @@ function pp(){return f.pp.value}function price(){return f.dataset['p'+pp()]}
 function st(){$('.kl-tot').innerHTML='<b>'+f.dataset.cur+price()+'</b>';$('.kl-go').textContent=tx('b').replace('{total}',f.dataset.cur+price())}
 f.querySelectorAll('input[name=pp]').forEach(function(i){i.addEventListener('change',st)});st();
 function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
-f.addEventListener('submit',function(e){e.preventDefault();trk('kl_class_checkout',{people:pp()});window.open(f.dataset['l'+pp()],'_blank','noopener')});
-$('.kl-wa').addEventListener('click',function(){var n=f.n.value.trim(),ph=f.ph.value.trim();er.hidden=true;if(!n||!ph){er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return}
+function ok(){var n=f.n.value.trim(),d=f.ph.value.replace(/\\D/g,'');er.hidden=true;if(n&&d.length>8)return true;er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return false}
+f.addEventListener('submit',function(e){e.preventDefault();if(!ok())return;var u=f.dataset['l'+pp()],now=Date.now();trk('kl_class_checkout',{people:pp()});
+try{if(window.gtag)gtag('event','begin_checkout',{currency:'MYR',value:+price().replace(',','')});if(window.fbq)fbq('track','InitiateCheckout')}catch(x){}
+try{localStorage.setItem('tcm-cur',JSON.stringify({c:'MYR',t:now}));localStorage.setItem('tcm-kl',JSON.stringify({n:f.n.value.trim(),i:f.i.value.trim(),d:f.dy.value,p:pp(),z:/^zh/.test(document.documentElement.lang)?1:0,t:now}))}catch(x){}
+setTimeout(function(){location.href=u},250)});
+$('.kl-wa').addEventListener('click',function(){if(!ok())return;var n=f.n.value.trim(),ph=f.ph.value.trim();
 var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p'+pp())).replace('{day}',tx('d'+f.dy.value));trk('kl_class_whatsapp',{people:pp()});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();"""
     return f'''    <section class="kl-sec kl-ord" id="ways">
       <div class="kl-w1">
@@ -204,7 +208,7 @@ var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').re
             <button class="kl-wa btn-ask" type="button">{t('or ask on WhatsApp first', '或先用 WhatsApp 问清楚')}</button>
           </div>
           <p class="kl-er" hidden></p>
-          <p class="kl-n">{t('We confirm your day on WhatsApp after payment. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款后我们会用 WhatsApp 和你确认上课日期。付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。')}</p>
+          <p class="kl-n">{t('After payment, tap the WhatsApp button to send us your day. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款后按 WhatsApp 按钮，把你选的日期发给我们。付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。')}</p>
         </form>
         <script>{js}</script>
       </div>

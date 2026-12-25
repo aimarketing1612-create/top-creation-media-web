@@ -110,7 +110,7 @@
       <div class="kl-w1">
         <div class="kl-hd" data-rv><span class="kl-eb">Join the class</span><h2>Reserve your seats</h2></div>
         <form class="kl-f" id="kl-form" data-rv data-cur="RM" data-p1="1,500" data-p2="2,500" data-l1="https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l" data-l2="https://buy.stripe.com/eVqfZiaLu3Dkbs72EMabK0s" data-wa="https://wa.me/60127816121" novalidate>
-          <span class="kl-b" hidden>Pay {total} securely</span><span class="kl-e" hidden>Please add your name and WhatsApp number.</span><span class="kl-w" hidden>Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join the KL class: {plan}, day: {day}. Please send me the details.</span><span class="kl-p1" hidden>1 person</span><span class="kl-p2" hidden>2 people</span><span class="kl-d16" hidden>16 Jan (Sat)</span><span class="kl-d17" hidden>17 Jan (Sun)</span><span class="kl-d0" hidden>both days</span>
+          <span class="kl-b" hidden>Pay {total} securely</span><span class="kl-e" hidden>Please add your name and a full WhatsApp number.</span><span class="kl-w" hidden>Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join the KL class: {plan}, day: {day}. Please send me the details.</span><span class="kl-p1" hidden>1 person</span><span class="kl-p2" hidden>2 people</span><span class="kl-d16" hidden>16 Jan (Sat)</span><span class="kl-d17" hidden>17 Jan (Sun)</span><span class="kl-d0" hidden>both days</span>
           <div class="kl-pk">
             <label class="kl-pc"><input type="radio" name="pp" value="1" checked><span><em>1 person</em><b><span class="rmp">RM1,500</span></b><small>one payment</small></span></label>
             <label class="kl-pc kl-best"><input type="radio" name="pp" value="2"><span><em>2 people</em><b><span class="rmp">RM2,500</span></b><small>Save <span class="rmp">RM500</span></small></span></label>
@@ -132,15 +132,19 @@
             <button class="kl-wa btn-ask" type="button">or ask on WhatsApp first</button>
           </div>
           <p class="kl-er" hidden></p>
-          <p class="kl-n">We confirm your day on WhatsApp after payment. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.</p>
+          <p class="kl-n">After payment, tap the WhatsApp button to send us your day. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.</p>
         </form>
         <script>(function(){var f=document.getElementById('kl-form');if(!f)return;var $=function(s){return f.querySelector(s)},tx=function(c){return $('.kl-'+c).textContent},er=$('.kl-er');
 function pp(){return f.pp.value}function price(){return f.dataset['p'+pp()]}
 function st(){$('.kl-tot').innerHTML='<b>'+f.dataset.cur+price()+'</b>';$('.kl-go').textContent=tx('b').replace('{total}',f.dataset.cur+price())}
 f.querySelectorAll('input[name=pp]').forEach(function(i){i.addEventListener('change',st)});st();
 function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
-f.addEventListener('submit',function(e){e.preventDefault();trk('kl_class_checkout',{people:pp()});window.open(f.dataset['l'+pp()],'_blank','noopener')});
-$('.kl-wa').addEventListener('click',function(){var n=f.n.value.trim(),ph=f.ph.value.trim();er.hidden=true;if(!n||!ph){er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return}
+function ok(){var n=f.n.value.trim(),d=f.ph.value.replace(/\D/g,'');er.hidden=true;if(n&&d.length>8)return true;er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return false}
+f.addEventListener('submit',function(e){e.preventDefault();if(!ok())return;var u=f.dataset['l'+pp()],now=Date.now();trk('kl_class_checkout',{people:pp()});
+try{if(window.gtag)gtag('event','begin_checkout',{currency:'MYR',value:+price().replace(',','')});if(window.fbq)fbq('track','InitiateCheckout')}catch(x){}
+try{localStorage.setItem('tcm-cur',JSON.stringify({c:'MYR',t:now}));localStorage.setItem('tcm-kl',JSON.stringify({n:f.n.value.trim(),i:f.i.value.trim(),d:f.dy.value,p:pp(),z:/^zh/.test(document.documentElement.lang)?1:0,t:now}))}catch(x){}
+setTimeout(function(){location.href=u},250)});
+$('.kl-wa').addEventListener('click',function(){if(!ok())return;var n=f.n.value.trim(),ph=f.ph.value.trim();
 var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p'+pp())).replace('{day}',tx('d'+f.dy.value));trk('kl_class_whatsapp',{people:pp()});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();</script>
       </div>
     </section>
