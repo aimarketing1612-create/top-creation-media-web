@@ -50,7 +50,7 @@ def _kl_h(eyebrow, title):
 def kl_logos():
     names = [('Claude', 'ai-claude.svg'), ('ChatGPT', None), ('Gemini', 'ai-googlegemini.svg'), ('Meta', 'ai-meta.svg'), ('Google', 'ai-google.svg'), ('n8n', 'ai-n8n.svg')]
     q = chr(34)
-    chips = ''.join(f'<span class="kl-lg">{f"<img src={q}/assets/kl/{f}{q} alt={q}{q} width={q}18{q} height={q}18{q}>" if f else "<i>G</i>"}{n}</span>' for n, f in names)
+    chips = ''.join(f'<span class="kl-lg">{f"<img src={q}/assets/kl/{f}{q} alt={q}{q} width={q}18{q} height={q}18{q}>" if f else ""}{n}</span>' for n, f in names)
     return f'<div class="kl-logos" data-rv><small>{esc(Z("AI tools we set up", "我们现场帮你装的 AI 工具"))}</small><div>{chips}<span class="kl-lg kl-more">{esc(Z("and more", "还有更多"))}</span></div></div>'
 
 
@@ -88,7 +88,7 @@ def kl_learn():
          ('Automate', '自动化', 'auto', 'Automation system', '自动化系统', 'Connect your tools so routine work runs itself.', '把工具串起来，让重复的事自动跑。'),
          ('Automate', '自动化', 'wa', 'WhatsApp auto-reply', 'WhatsApp 自动回复', 'Set up replies that answer customers for you.', '设置自动回复，帮你回答顾客。'),
          ('Automate', '自动化', 'post', 'Social media auto-posting', '社交媒体自动发帖', 'Plan once, post on schedule.', '一次排好，按时间自动发布。'),
-         ('Automate', '自动化', 'butler', 'Your own AI butler (agent)', '你自己的 AI 管家（agent）', 'Set up an AI assistant for your daily tasks.', '设置一个帮你处理日常事务的 AI 助手。')]
+         ('Automate', '自动化', 'butler', 'Your own AI butler (agent)', '你自己的 AI 管家', 'Set up an AI assistant for your daily tasks.', '设置一个帮你处理日常事务的 AI 助手。')]
     tiles = ''.join(f'<li class="kl-t-{g.lower()}" data-rv>{ic(k)}<em>{esc(Z(g, gz))}</em><b>{esc(Z(t, tz))}</b><span>{esc(Z(d, dz))}</span></li>' for g, gz, k, t, tz, d, dz in T)
     a1 = _art('install', 'Illustration: website, video, ads and chat modules connected on a laptop')
     a2 = _art('butler', 'Illustration: a friendly AI butler carrying a tray of website, video, ads and chat cards')
@@ -107,12 +107,10 @@ def kl_learn():
 
 def kl_work():
     """Real TCM work already on the site: a video-editing timeline built from a real client video, an AI poster and a WhatsApp flow.
-    The ad tile is a chart with no figures: the dashboard screenshot on the site is not something we can show as a result here."""
+    Only real pieces here: no made-up charts or figures (the ad dashboard screenshot is not shown as a result)."""
     clips = ''.join(f'<i style="background-image:url(/assets/portfolio/short-03.webp);background-position:{x}% 30%;flex:{f}"></i>' for x, f in ((0, 3), (40, 2), (75, 3), (100, 2)))
     bars = ''.join(f'<b style="height:{h}%"></b>' for h in (30, 70, 45, 90, 60, 35, 80, 50, 25, 65, 85, 40, 55, 75, 30, 60, 45, 80, 35, 70))
-    ads = ''.join(f'<b style="height:{h}%"></b>' for h in (28, 40, 34, 52, 46, 64, 58, 76, 70, 88))
     return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What it looks like", "成果长什么样"), Z("Real work from our studio", "我们工作室的真实作品"))}<div class="kl-work" data-rv>'
-            f'<figure class="kl-w kl-w-ad"><div class="kl-ch">{ads}</div><figcaption>{esc(Z("Meta and Google ads", "Meta 和 Google 广告"))}</figcaption></figure>'
             f'<figure class="kl-w kl-w-ed"><div class="kl-tl"><div class="kl-tc">{clips}</div><div class="kl-wv">{bars}</div><span class="kl-pl"></span></div><figcaption>{esc(Z("Video editing", "视频剪辑"))}</figcaption></figure>'
             f'<figure class="kl-w kl-w-po">{_kl_img("samples/poster-boba-640.webp", "A poster made with AI", 640, 803)}<figcaption>{esc(Z("AI posters", "AI 海报"))}</figcaption></figure>'
             f'<figure class="kl-w kl-w-wa">{_kl_img("samples/flow-wa-640.webp", "A WhatsApp auto-reply flow", 640, 424)}<figcaption>{esc(Z("WhatsApp flow", "WhatsApp 流程"))}</figcaption></figure></div></div></section>')
