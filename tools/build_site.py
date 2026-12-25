@@ -1650,6 +1650,11 @@ tool_ld = lambda faq: {'@context': 'https://schema.org', '@graph': [faq_ld(faq)]
 # =================================================================== SINGAPORE EDITION
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sg.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_reseller.py'), encoding='utf8').read())
+# Next in-person class (Malaysia). Change the values here only: the dates section and the plan texts read them.
+# 2026-12-24: 16 or 17 Jan 2027 (owner 12-25: one class day each, students pick one or come to both), 11am to 4pm, Kuala Lumpur (owner 12-25: was 12pm to 3pm; the live plan; the owner may still change the length of the class).
+AI_CLASS = dict(dates='Saturday 16 or Sunday 17 January 2027 (pick one day, or come to both)', dates_zh='2027 年 1 月 16 日（周六）或 17 日（周日），选一天，两天都来也可以',
+                time='11am to 4pm each day', time_zh='每天上午 11 点到下午 4 点', place='Kuala Lumpur', place_zh='吉隆坡')
+exec(open(os.path.join(ROOT, 'tools', 'blocks_kl.py'), encoding='utf8').read())
 
 # =================================================================== WRITE
 # ---------------------------------------------------------------- Insights (articles)
@@ -2530,12 +2535,16 @@ if __name__ == '__main__':
         with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf8') as f:
             f.write(rsl_page(lang, rg))
         print(f'wrote {slug}.html (unlisted)')
+    with open(os.path.join(OUT, KL_SLUG + '.html'), 'w', encoding='utf8') as f:
+        f.write(kl_page())
+    print(f'wrote {KL_SLUG}.html (unlisted)')
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
     build_zh.ZH.update(INS.PAIRS)
     build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES + SEO_PAGES)
     build_zh.PAGES.update(rsl_slugs)
+    build_zh.PAGES.add(KL_SLUG)
     for k, (have, mine) in RSL_ZH_KEPT.items():
         print(f'reseller pages keep the site Chinese for {k!r}: {have} (not {mine})')
     build_zh.build_all()
