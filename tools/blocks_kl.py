@@ -83,7 +83,7 @@ def kl_learn():
          ('Build', '搭建', 'google', 'Google Ads and SEO', 'Google 广告和 SEO', 'Get found when people search for you.', '让搜索的人找到你。'),
          ('Build', '搭建', 'meta', 'Meta ads', 'Meta 广告', 'Set up Facebook and Instagram ads.', '设置 Facebook 和 Instagram 广告。'),
          ('Create', '创作', 'video', 'AI video creation', 'AI 视频制作', 'Make product and brand videos with AI.', '用 AI 制作产品和品牌视频。'),
-         ('Create', '创作', 'edit', 'Automated editing', '自动剪辑', 'Cut, caption and finish clips fast.', '快速剪辑、加字幕、完成视频。'),
+         ('Create', '创作', 'edit', 'Automated editing', '自动剪辑', 'Cut, add captions, fonts and effects, and finish fast.', '剪辑、加字幕、字体和特效，快速完成视频。'),
          ('Create', '创作', 'brand', 'Filming, scripts, IP branding', '拍摄、台词、IP 品牌', 'Shoot, write the lines, build your brand.', '拍摄、写台词、建立个人品牌。'),
          ('Automate', '自动化', 'auto', 'Automation system', '自动化系统', 'Connect your tools so routine work runs itself.', '把工具串起来，让重复的事自动跑。'),
          ('Automate', '自动化', 'wa', 'WhatsApp auto-reply', 'WhatsApp 自动回复', 'Set up replies that answer customers for you.', '设置自动回复，帮你回答顾客。'),
