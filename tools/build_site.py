@@ -1230,53 +1230,78 @@ def ai_dates():
     </section>'''
 
 
-for _en, _zh in [('Not ready to pay yet?', '还没准备好付款？'), ('Leave your details and we reply on WhatsApp with the dates and the payment link.', '留下资料，我们在 WhatsApp 回复你上课日期和付款链接。'),
-                 ('Your name', '你的名字'), ('Your business or industry', '你的生意或行业'), ('Plan you are interested in', '你有兴趣的配套'),
-                 ('Send on WhatsApp', '用 WhatsApp 发送'), ('Please add your name.', '请填写你的名字。'),
-                 ('Hi, I am {name} ({industry}). I would like to join: {plan}. Please send me the details.', '你好，我是 {name}（{industry}）。我想报名：{plan}。请把详情发给我。')]:
+for _en, _zh in [('Join the class', '报名课程'), ('Choose, then pay', '选好就付款'), ('Your name', '你的名字'), ('Your WhatsApp number', '你的 WhatsApp 号码'),
+                 ('Your business or industry', '你的生意或行业'), ('Choose your class', '选择课程'), ('Number of people', '人数'),
+                 ('Choose a class', '请选择课程'), ('1 person', '1 人'), ('2 people', '2 人'), ('Total', '总额'), ('one payment', '一次付清'),
+                 ('Online · AI Academy Yearly', '线上 · AI 学院年付'), ('Online · AI Academy Monthly', '线上 · AI 学院月付'),
+                 ('In-person Masterclass · 16-17 Jan 2027', '线下大师班 · 2027 年 1 月 16-17 日'),
+                 ('Pay {total} securely', '安全付款 {total}'), ('or ask on WhatsApp first', '或先用 WhatsApp 问清楚'),
+                 ('Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。'),
+                 ('Top Creation Media, registered in Malaysia (SSM 202303107067). A real person answers on WhatsApp.', 'Top Creation Media，马来西亚注册公司（SSM 202303107067）。WhatsApp 有真人回复。'),
+                 ('Please add your name and WhatsApp number.', '请填写你的名字和 WhatsApp 号码。'), ('Please choose a class.', '请选择课程。'),
+                 ('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join: {plan}. Please send me the details.', '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名：{plan}。请把详情发给我。')]:
     Z(_en, _zh)
 
 
-def ai_reserve():
-    """Short form (nothing is stored): the button opens WhatsApp with the person's details written in, so the owner gets
-    the number and can reply with the payment link. The Stripe buttons above stay for people ready to pay."""
+def ai_order():
+    """The close of the Malaysia course page (id 'ways', where WhatsApp links land): the four price cards, then one order
+    form (name, WhatsApp number, industry, class, people), a total that follows the choice, one button to the matching
+    Stripe link, and a smaller 'ask on WhatsApp first'. Nothing typed here is stored: the page has no backend of its own."""
     A, M, c = MY.acad, MY.mc, MY.cur
-    plans = [('AI Academy Yearly', 'AI 学院年付', f"{c}{A['ytotal']}"), ('AI Academy Monthly', 'AI 学院月付', f"{c}{A['m']}"),
-             ('Offline Masterclass', '线下大师班', f"{c}{M['price']}"), ('Two-person pass', '二人同行', f"{c}{M['duo']}")]
-    opts = ''.join(f'<option value="{esc(Z(n, z))} ({pr})">{esc(Z(n + " · " + pr, z + " · " + pr))}</option>' for n, z, pr in plans)
-    tpl = esc(Z('Hi, I am {name} ({industry}). I would like to join: {plan}. Please send me the details.', '你好，我是 {name}（{industry}）。我想报名：{plan}。请把详情发给我。'))
-    return f'''    <section class="tile tile-raise" id="reserve">
+    C = AI_CLASS
+    mc1, mc2 = M['price'], M['duo']
+    # key, label, price, unit, people choices
+    plans = [('acad_y', ('Online · AI Academy Yearly', '线上 · AI 学院年付'), A['ytotal'], 'y', (1,)),
+             ('acad_m', ('Online · AI Academy Monthly', '线上 · AI 学院月付'), A['m'], 'm', (1,)),
+             ('mc', ('In-person Masterclass · 16-17 Jan 2027', '线下大师班 · 2027 年 1 月 16-17 日'), mc1, 'o', (1, 2))]
+    opts = f'<option value="">{esc(Z("Choose a class", "请选择课程"))}</option>' + ''.join(
+        f'<option value="{k}" data-p="{pr}" data-u="{u}" data-n="{len(n)}" data-link="{esc(MY.pay[k])}">{esc(Z(*lb))}</option>' for k, lb, pr, u, n in plans)
+    t = lambda en, zh: esc(Z(en, zh))
+    cfg = f'data-cur="{c}" data-duo="{mc2}" data-duolink="{esc(MY.pay["mc_duo"])}" data-wa="https://wa.me/{PHONE}"'
+    hid = ''.join(f'<span class="od-{k}" hidden>{v}</span>' for k, v in [
+        ('b', t('Pay {total} securely', '安全付款 {total}')), ('e', t('Please add your name and WhatsApp number.', '请填写你的名字和 WhatsApp 号码。')),
+        ('c', t('Please choose a class.', '请选择课程。')),
+        ('w', t('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join: {plan}. Please send me the details.', '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名：{plan}。请把详情发给我。')),
+        ('uy', t('/year', '/年')), ('um', t('/month', '/月')), ('uo', t('one payment', '一次付清')), ('b0', t('Pay securely', '安全付款')), ('p2', t('Two-person pass', '二人同行'))])
+    js = """(function(){var f=document.getElementById('order');if(!f)return;var $=function(s){return f.querySelector(s)},tx=function(c){return $('.od-'+c).textContent};
+var sel=f.cl,pp=f.pp,tot=$('.od-tot'),bt=$('.od-go'),er=$('.od-er'),cur=f.dataset.cur;
+for(var i=0;i<sel.options.length;i++){var q=sel.options[i];if(q.dataset.p)q.textContent+=' · '+cur+q.dataset.p}
+function fmt(n){return cur+String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',')}
+function st(){var o=sel.options[sel.selectedIndex],k=sel.value,two=k==='mc'&&pp.value==='2';pp.disabled=!(o&&o.dataset.n==='2');if(pp.disabled)pp.value='1';two=k==='mc'&&pp.value==='2';
+if(!k){tot.textContent='-';bt.textContent=tx('b0');return}
+var p=two?f.dataset.duo:o.dataset.p;tot.innerHTML='<b>'+fmt(p)+'</b> <small>'+(two?'':tx('u'+o.dataset.u))+'</small>';bt.textContent=tx('b').replace('{total}',fmt(p))}
+sel.addEventListener('change',st);pp.addEventListener('change',st);st();
+function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
+f.addEventListener('submit',function(e){e.preventDefault();er.hidden=true;var k=sel.value;if(!k){er.textContent=tx('c');er.hidden=false;sel.focus();return}
+var two=k==='mc'&&pp.value==='2',u=two?f.dataset.duolink:sel.options[sel.selectedIndex].dataset.link;trk('course_order_checkout',{plan:two?'mc_duo':k});window.open(u,'_blank','noopener')});
+$('.od-wa').addEventListener('click',function(e){e.preventDefault();var n=f.n.value.trim(),ph=f.ph.value.trim();er.hidden=true;if(!n||!ph){er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return}
+var o=sel.options[sel.selectedIndex],pl=k2(o)+(pp.value==='2'&&sel.value==='mc'?' x2':'');function k2(o){return o.value?o.textContent:'-'}
+var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',pl);trk('course_order_whatsapp',{plan:sel.value||'none'});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();"""
+    return f'''    <section class="tile tile-dark" id="ways">
       <div class="wrap">
-        {head(esc(Z('Not ready to pay yet?', '还没准备好付款？')), esc(Z('Ask first', '先问清楚')), esc(Z('Leave your details and we reply on WhatsApp with the dates and the payment link.', '留下资料，我们在 WhatsApp 回复你上课日期和付款链接。')))}
-        <form class="rsv" data-rv data-wa="https://wa.me/{PHONE}" onsubmit="return false">
-          <span class="rsv-t" hidden>{tpl}</span><span class="rsv-x" hidden>{esc(Z('Please add your name.', '请填写你的名字。'))}</span>
-          <label>{esc(Z('Your name', '你的名字'))}<input name="n" autocomplete="name" required maxlength="60"></label>
-          <label>{esc(Z('Your business or industry', '你的生意或行业'))}<input name="i" maxlength="60"></label>
-          <label>{esc(Z('Plan you are interested in', '你有兴趣的配套'))}<select name="p">{opts}</select></label>
-          <button class="btn btn-primary btn-lg" type="submit">{esc(Z('Send on WhatsApp', '用 WhatsApp 发送'))}</button>
-          <p class="rsv-e" hidden></p>
+        {head(esc(Z('Learn online', '线上学，')) + ' <span class="accent">' + esc(Z('or offline.', '或线下学。')) + '</span>', esc(Z('Plans and prices', '配套与价格')), esc(LEARN_LEDE))}
+        {acad_cards(MY)}
+        <form class="od" id="order" data-rv {cfg} novalidate>
+          {hid}
+          <h3 class="od-h">{t('Join the class', '报名课程')}</h3>
+          <p class="od-s">{t('Choose, then pay', '选好就付款')}</p>
+          <label>{t('Your name', '你的名字')}<input name="n" autocomplete="name" maxlength="60"></label>
+          <label>{t('Your WhatsApp number', '你的 WhatsApp 号码')}<input name="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01x-xxx xxxx"></label>
+          <label>{t('Your business or industry', '你的生意或行业')}<input name="i" maxlength="60"></label>
+          <label>{t('Choose your class', '选择课程')}<select name="cl">{opts}</select></label>
+          <label>{t('Number of people', '人数')}<select name="pp"><option value="1">{t('1 person', '1 人')}</option><option value="2">{t('2 people', '2 人')}</option></select></label>
+          <div class="od-t"><span>{t('Total', '总额')}</span><span class="od-tot">-</span></div>
+          <button class="btn btn-primary btn-lg od-go" type="submit"></button>
+          <p class="od-er" hidden></p>
+          <p class="od-n">{t('Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。')}</p>
+          <button class="od-wa btn-ask" type="button">{t('or ask on WhatsApp first', '或先用 WhatsApp 问清楚')}</button>
+          <p class="od-n">{t('Top Creation Media, registered in Malaysia (SSM 202303107067). A real person answers on WhatsApp.', 'Top Creation Media，马来西亚注册公司（SSM 202303107067）。WhatsApp 有真人回复。')}</p>
         </form>
-        <script>(function(){{var f=document.querySelector('form.rsv');if(!f)return;f.addEventListener('submit',function(e){{e.preventDefault();var n=f.n.value.trim();var er=f.querySelector('.rsv-e');if(!n){{er.textContent=f.querySelector('.rsv-x').textContent;er.hidden=false;f.n.focus();return}}er.hidden=true;var t=f.querySelector('.rsv-t').textContent.replace('{{name}}',n).replace('{{industry}}',f.i.value.trim()||'-').replace('{{plan}}',f.p.value);try{{if(window.gtag)gtag('event','course_reserve_click',{{plan:f.p.value}});if(window.fbq)fbq('trackCustom','CourseReserveClick')}}catch(x){{}}window.open(f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener')}})}})();</script>
+        <script>{js}</script>
+        {plans_terms(MY, keys=ACAD_KEYS)}
+        <p class="cmp-note" data-rv><a href="/membership#compare">{esc(Z('Compare the plans side by side', '把配套放在一起比较'))}</a></p>
       </div>
     </section>'''
-
-
-def ai_join_section():
-    return f'''    <section class="tile tile-raise" id="join">
-      <div class="wrap">
-        {head(esc(Z('How to join', '怎样报名')), esc(Z('Joining', '报名')), esc(Z('Pay safely, then we confirm.', '安全付款，然后我们和你确认。')))}
-        {acad_join(MY)}
-      </div>
-    </section>'''
-
-
-def ai_safe():
-    """Three plain reasons it is safe to pay on the page, under the plan cards."""
-    rows = [(Z('Safe to pay', '安心付款'), Z('Your card details go to Stripe, the payment service, not to us.', '你的卡资料只交给付款服务 Stripe，不会经过我们。')),
-            (Z('Real company', '正规公司'), Z('Top Creation Media, registered in Malaysia (SSM 202303107067).', 'Top Creation Media，马来西亚注册公司（SSM 202303107067）。')),
-            (Z('A person answers', '真人回复'), Z('Questions before you pay? WhatsApp us and a real person replies.', '付款前有疑问？WhatsApp 我们，真人回复。'))]
-    cells = ''.join(f'<div class="safe-i" data-rv><b>{esc(t)}</b><span>{esc(d)}</span></div>' for t, d in rows)
-    return f'    <section class="tile tile-dark safe-s"><div class="wrap"><div class="safe">{cells}</div></div></section>'
 
 
 ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malaysia:', '马来西亚 AI 课程：')) + ' <span class="accent">' + esc(Z('No Coding Needed', '零基础也能学')) + '</span>',
@@ -1298,13 +1323,7 @@ ai_body = f'''{hero([("Home", "/"), ("AI Academy", "")], esc(Z('AI Course Malays
 
 {ai_dates()}
 
-{member_band()}
-
-{ai_join_section()}
-
-{ai_reserve()}
-
-{ai_safe()}
+{ai_order()}
 
 {faq_section(AI_FAQ, 'tile-raise')}
 

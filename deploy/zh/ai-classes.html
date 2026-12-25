@@ -275,35 +275,40 @@
           </div>
           </div>
         </div>
-        <div class="ask-row" data-rv><a class="btn-ask" href="https://wa.me/60127816121?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%20AI%20%E5%AD%A6%E9%99%A2%E7%9A%84%E9%85%8D%E5%A5%97%E3%80%82" target="_blank" rel="noopener">还有疑问？WhatsApp 问我们</a></div>
+        <form class="od" id="order" data-rv data-cur="RM" data-duo="2,500" data-duolink="https://buy.stripe.com/eVqfZiaLu3Dkbs72EMabK0s" data-wa="https://wa.me/60127816121" novalidate>
+          <span class="od-b" hidden>安全付款 {total}</span><span class="od-e" hidden>请填写你的名字和 WhatsApp 号码。</span><span class="od-c" hidden>请选择课程。</span><span class="od-w" hidden>你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名：{plan}。请把详情发给我。</span><span class="od-uy" hidden>/年</span><span class="od-um" hidden>/月</span><span class="od-uo" hidden>一次付清</span><span class="od-b0" hidden>安全付款</span><span class="od-p2" hidden>二人同行</span>
+          <h3 class="od-h"><span class="nb">报名课程</span></h3>
+          <p class="od-s"><span class="nb">选好就付款</span></p>
+          <label>你的名字<input name="n" autocomplete="name" maxlength="60"></label>
+          <label>你的 WhatsApp 号码<input name="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01x-xxx xxxx"></label>
+          <label>你的生意或行业<input name="i" maxlength="60"></label>
+          <label>选择课程<select name="cl"><option value="">请选择课程</option><option value="acad_y" data-p="1,888" data-u="y" data-n="1" data-link="https://buy.stripe.com/7sY6oIcTC8XE3ZFbbiabK0w">线上 · AI 学院年付</option><option value="acad_m" data-p="250" data-u="m" data-n="1" data-link="https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h">线上 · AI 学院月付</option><option value="mc" data-p="1,500" data-u="o" data-n="2" data-link="https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l">线下大师班 · 2027 年 1 月 16-17 日</option></select></label>
+          <label>人数<select name="pp"><option value="1">1 人</option><option value="2">2 人</option></select></label>
+          <div class="od-t"><span>总额</span><span class="od-tot">-</span></div>
+          <button class="btn btn-primary btn-lg od-go" type="submit"></button>
+          <p class="od-er" hidden></p>
+          <p class="od-n">付款页面 Stripe 会再问你的名字和电话。<span class="nb">卡资料只交给 Stripe，</span><span class="nb">不会经过我们。</span></p>
+          <button class="od-wa btn-ask" type="button">或先用 WhatsApp 问清楚</button>
+          <p class="od-n"><span class="nb">Top Creation Media，</span>马来西亚注册公司（SSM 202303107067）。<span class="nb">WhatsApp 有真人回复。</span></p>
+        </form>
+        <script>(function(){var f=document.getElementById('order');if(!f)return;var $=function(s){return f.querySelector(s)},tx=function(c){return $('.od-'+c).textContent};
+var sel=f.cl,pp=f.pp,tot=$('.od-tot'),bt=$('.od-go'),er=$('.od-er'),cur=f.dataset.cur;
+for(var i=0;i<sel.options.length;i++){var q=sel.options[i];if(q.dataset.p)q.textContent+=' · '+cur+q.dataset.p}
+function fmt(n){return cur+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function st(){var o=sel.options[sel.selectedIndex],k=sel.value,two=k==='mc'&&pp.value==='2';pp.disabled=!(o&&o.dataset.n==='2');if(pp.disabled)pp.value='1';two=k==='mc'&&pp.value==='2';
+if(!k){tot.textContent='-';bt.textContent=tx('b0');return}
+var p=two?f.dataset.duo:o.dataset.p;tot.innerHTML='<b>'+fmt(p)+'</b> <small>'+(two?'':tx('u'+o.dataset.u))+'</small>';bt.textContent=tx('b').replace('{total}',fmt(p))}
+sel.addEventListener('change',st);pp.addEventListener('change',st);st();
+function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
+f.addEventListener('submit',function(e){e.preventDefault();er.hidden=true;var k=sel.value;if(!k){er.textContent=tx('c');er.hidden=false;sel.focus();return}
+var two=k==='mc'&&pp.value==='2',u=two?f.dataset.duolink:sel.options[sel.selectedIndex].dataset.link;trk('course_order_checkout',{plan:two?'mc_duo':k});window.open(u,'_blank','noopener')});
+$('.od-wa').addEventListener('click',function(e){e.preventDefault();var n=f.n.value.trim(),ph=f.ph.value.trim();er.hidden=true;if(!n||!ph){er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return}
+var o=sel.options[sel.selectedIndex],pl=k2(o)+(pp.value==='2'&&sel.value==='mc'?' x2':'');function k2(o){return o.value?o.textContent:'-'}
+var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',pl);trk('course_order_whatsapp',{plan:sel.value||'none'});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();</script>
         <p class="plans-terms" data-rv>由 Stripe 安全付款 · 订阅随时可取消 ·<a href="/zh/terms"><span class="nb">条款</span></a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener"><span class="nb">管理我的订阅</span></a></p>
         <p class="cmp-note" data-rv><a href="/zh/membership#compare"><span class="nb">把配套放在一起比较</span></a></p>
       </div>
     </section>
-
-    <section class="tile tile-raise" id="join">
-      <div class="wrap">
-        <div class="sec-head"><div data-rv><div class="eyebrow">报名</div><h2 class="h2"><span class="nb">怎样报名</span></h2></div><p class="lede" data-rv style="margin-top:18px"><span class="nb">安全付款，</span><span class="nb">然后我们和你确认。</span></p></div>
-        <ol class="join"><li data-rv><b>1</b><div><strong><span class="nb">选择配套</span></strong><span><span class="nb">点击你要的配套按钮。</span></span></div></li><li data-rv><b>2</b><div><strong><span class="nb">刷卡付款</span></strong><span><span class="nb">信用卡或扣账卡，</span><span class="nb">由 Stripe 安全处理。</span></span></div></li><li data-rv><b>3</b><div><strong><span class="nb">开通使用</span></strong><span>我们一般会在一个工作日内发出你的学院登入资料和系统使用资料。</span></div></li></ol>
-      </div>
-    </section>
-
-    <section class="tile tile-raise" id="reserve">
-      <div class="wrap">
-        <div class="sec-head"><div data-rv><div class="eyebrow">先问清楚</div><h2 class="h2"><span class="nb">还没准备好付款<span class="hp">？</span></span></h2></div><p class="lede" data-rv style="margin-top:18px"><span class="nb">留下资料，</span>我们在 WhatsApp 回复你上课日期和付<span class="nb">款链接。</span></p></div>
-        <form class="rsv" data-rv data-wa="https://wa.me/60127816121" onsubmit="return false">
-          <span class="rsv-t" hidden>你好，我是 {name}（{industry}）。我想报名：{plan}。请把详情发给我。</span><span class="rsv-x" hidden>请填写你的名字。</span>
-          <label>你的名字<input name="n" autocomplete="name" required maxlength="60"></label>
-          <label>你的生意或行业<input name="i" maxlength="60"></label>
-          <label>你有兴趣的配套<select name="p"><option value="AI Academy Yearly (RM1,888)">AI 学院年付 · <span class="rmp">RM1,888</span></option><option value="AI Academy Monthly (RM250)">AI 学院月付 · <span class="rmp">RM250</span></option><option value="Offline Masterclass (RM1,500)">线下大师班 · <span class="rmp">RM1,500</span></option><option value="Two-person pass (RM2,500)">二人同行 · <span class="rmp">RM2,500</span></option></select></label>
-          <button class="btn btn-primary btn-lg" type="submit">用 WhatsApp 发送</button>
-          <p class="rsv-e" hidden></p>
-        </form>
-        <script>(function(){var f=document.querySelector('form.rsv');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.n.value.trim();var er=f.querySelector('.rsv-e');if(!n){er.textContent=f.querySelector('.rsv-x').textContent;er.hidden=false;f.n.focus();return}er.hidden=true;var t=f.querySelector('.rsv-t').textContent.replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{plan}',f.p.value);try{if(window.gtag)gtag('event','course_reserve_click',{plan:f.p.value});if(window.fbq)fbq('trackCustom','CourseReserveClick')}catch(x){}window.open(f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>
-      </div>
-    </section>
-
-    <section class="tile tile-dark safe-s"><div class="wrap"><div class="safe"><div class="safe-i" data-rv><b>安心付款</b><span>你的卡资料只交给付款服务 Stripe，不会经过我们。</span></div><div class="safe-i" data-rv><b>正规公司</b><span>Top Creation Media，马来西亚注册公司（SSM 202303107067）。</span></div><div class="safe-i" data-rv><b>真人回复</b><span>付款前有疑问？WhatsApp 我们，真人回复。</span></div></div></div></section>
 
     <section class="tile tile-raise">
       <div style="max-width:900px;margin:0 auto">

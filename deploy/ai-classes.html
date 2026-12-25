@@ -275,35 +275,40 @@
           </div>
           </div>
         </div>
-        <div class="ask-row" data-rv><a class="btn-ask" href="https://wa.me/60127816121?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20the%20AI%20Academy%20plans." target="_blank" rel="noopener">Still have questions? Ask us on WhatsApp</a></div>
+        <form class="od" id="order" data-rv data-cur="RM" data-duo="2,500" data-duolink="https://buy.stripe.com/eVqfZiaLu3Dkbs72EMabK0s" data-wa="https://wa.me/60127816121" novalidate>
+          <span class="od-b" hidden>Pay {total} securely</span><span class="od-e" hidden>Please add your name and WhatsApp number.</span><span class="od-c" hidden>Please choose a class.</span><span class="od-w" hidden>Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join: {plan}. Please send me the details.</span><span class="od-uy" hidden>/year</span><span class="od-um" hidden>/month</span><span class="od-uo" hidden>one payment</span><span class="od-b0" hidden>Pay securely</span><span class="od-p2" hidden>Two-person pass</span>
+          <h3 class="od-h">Join the class</h3>
+          <p class="od-s">Choose, then pay</p>
+          <label>Your name<input name="n" autocomplete="name" maxlength="60"></label>
+          <label>Your WhatsApp number<input name="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01x-xxx xxxx"></label>
+          <label>Your business or industry<input name="i" maxlength="60"></label>
+          <label>Choose your class<select name="cl"><option value="">Choose a class</option><option value="acad_y" data-p="1,888" data-u="y" data-n="1" data-link="https://buy.stripe.com/7sY6oIcTC8XE3ZFbbiabK0w">Online · AI Academy Yearly</option><option value="acad_m" data-p="250" data-u="m" data-n="1" data-link="https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h">Online · AI Academy Monthly</option><option value="mc" data-p="1,500" data-u="o" data-n="2" data-link="https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l">In-person Masterclass · 16-17 Jan 2027</option></select></label>
+          <label>Number of people<select name="pp"><option value="1">1 person</option><option value="2">2 people</option></select></label>
+          <div class="od-t"><span>Total</span><span class="od-tot">-</span></div>
+          <button class="btn btn-primary btn-lg od-go" type="submit"></button>
+          <p class="od-er" hidden></p>
+          <p class="od-n">Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.</p>
+          <button class="od-wa btn-ask" type="button">or ask on WhatsApp first</button>
+          <p class="od-n">Top Creation Media, registered in Malaysia (SSM 202303107067). A real person answers on WhatsApp.</p>
+        </form>
+        <script>(function(){var f=document.getElementById('order');if(!f)return;var $=function(s){return f.querySelector(s)},tx=function(c){return $('.od-'+c).textContent};
+var sel=f.cl,pp=f.pp,tot=$('.od-tot'),bt=$('.od-go'),er=$('.od-er'),cur=f.dataset.cur;
+for(var i=0;i<sel.options.length;i++){var q=sel.options[i];if(q.dataset.p)q.textContent+=' · '+cur+q.dataset.p}
+function fmt(n){return cur+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function st(){var o=sel.options[sel.selectedIndex],k=sel.value,two=k==='mc'&&pp.value==='2';pp.disabled=!(o&&o.dataset.n==='2');if(pp.disabled)pp.value='1';two=k==='mc'&&pp.value==='2';
+if(!k){tot.textContent='-';bt.textContent=tx('b0');return}
+var p=two?f.dataset.duo:o.dataset.p;tot.innerHTML='<b>'+fmt(p)+'</b> <small>'+(two?'':tx('u'+o.dataset.u))+'</small>';bt.textContent=tx('b').replace('{total}',fmt(p))}
+sel.addEventListener('change',st);pp.addEventListener('change',st);st();
+function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
+f.addEventListener('submit',function(e){e.preventDefault();er.hidden=true;var k=sel.value;if(!k){er.textContent=tx('c');er.hidden=false;sel.focus();return}
+var two=k==='mc'&&pp.value==='2',u=two?f.dataset.duolink:sel.options[sel.selectedIndex].dataset.link;trk('course_order_checkout',{plan:two?'mc_duo':k});window.open(u,'_blank','noopener')});
+$('.od-wa').addEventListener('click',function(e){e.preventDefault();var n=f.n.value.trim(),ph=f.ph.value.trim();er.hidden=true;if(!n||!ph){er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return}
+var o=sel.options[sel.selectedIndex],pl=k2(o)+(pp.value==='2'&&sel.value==='mc'?' x2':'');function k2(o){return o.value?o.textContent:'-'}
+var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',pl);trk('course_order_whatsapp',{plan:sel.value||'none'});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();</script>
         <p class="plans-terms" data-rv>Secure payment by Stripe · Cancel subscriptions anytime · <a href="/terms">Terms</a> · <a href="https://billing.stripe.com/p/login/5kQaEYcTC7TAbs7gvCabK00" target="_blank" rel="noopener">Manage my subscription</a></p>
         <p class="cmp-note" data-rv><a href="/membership#compare">Compare the plans side by side</a></p>
       </div>
     </section>
-
-    <section class="tile tile-raise" id="join">
-      <div class="wrap">
-        <div class="sec-head"><div data-rv><div class="eyebrow">Joining</div><h2 class="h2">How to join</h2></div><p class="lede" data-rv style="margin-top:18px">Pay safely, then we confirm.</p></div>
-        <ol class="join"><li data-rv><b>1</b><div><strong>Choose your plan</strong><span>Tap the button on the plan you want.</span></div></li><li data-rv><b>2</b><div><strong>Pay by card</strong><span>Credit or debit card, processed securely by Stripe.</span></div></li><li data-rv><b>3</b><div><strong>Get your access</strong><span>We send your Academy login and your access to the systems, normally within one working day.</span></div></li></ol>
-      </div>
-    </section>
-
-    <section class="tile tile-raise" id="reserve">
-      <div class="wrap">
-        <div class="sec-head"><div data-rv><div class="eyebrow">Ask first</div><h2 class="h2">Not ready to pay yet?</h2></div><p class="lede" data-rv style="margin-top:18px">Leave your details and we reply on WhatsApp with the dates and the payment link.</p></div>
-        <form class="rsv" data-rv data-wa="https://wa.me/60127816121" onsubmit="return false">
-          <span class="rsv-t" hidden>Hi, I am {name} ({industry}). I would like to join: {plan}. Please send me the details.</span><span class="rsv-x" hidden>Please add your name.</span>
-          <label>Your name<input name="n" autocomplete="name" required maxlength="60"></label>
-          <label>Your business or industry<input name="i" maxlength="60"></label>
-          <label>Plan you are interested in<select name="p"><option value="AI Academy Yearly (RM1,888)">AI Academy Yearly · <span class="rmp">RM1,888</span></option><option value="AI Academy Monthly (RM250)">AI Academy Monthly · <span class="rmp">RM250</span></option><option value="Offline Masterclass (RM1,500)">Offline Masterclass · <span class="rmp">RM1,500</span></option><option value="Two-person pass (RM2,500)">Two-person pass · <span class="rmp">RM2,500</span></option></select></label>
-          <button class="btn btn-primary btn-lg" type="submit">Send on WhatsApp</button>
-          <p class="rsv-e" hidden></p>
-        </form>
-        <script>(function(){var f=document.querySelector('form.rsv');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.n.value.trim();var er=f.querySelector('.rsv-e');if(!n){er.textContent=f.querySelector('.rsv-x').textContent;er.hidden=false;f.n.focus();return}er.hidden=true;var t=f.querySelector('.rsv-t').textContent.replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{plan}',f.p.value);try{if(window.gtag)gtag('event','course_reserve_click',{plan:f.p.value});if(window.fbq)fbq('trackCustom','CourseReserveClick')}catch(x){}window.open(f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>
-      </div>
-    </section>
-
-    <section class="tile tile-dark safe-s"><div class="wrap"><div class="safe"><div class="safe-i" data-rv><b>Safe to pay</b><span>Your card details go to Stripe, the payment service, not to us.</span></div><div class="safe-i" data-rv><b>Real company</b><span>Top Creation Media, registered in Malaysia (SSM 202303107067).</span></div><div class="safe-i" data-rv><b>A person answers</b><span>Questions before you pay? WhatsApp us and a real person replies.</span></div></div></div></section>
 
     <section class="tile tile-raise">
       <div style="max-width:900px;margin:0 auto">
