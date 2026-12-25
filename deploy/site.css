@@ -4246,6 +4246,47 @@ html[lang^="zh"] .gl-d{font-size:17px;line-height:1.7}
 }
 @media (prefers-reduced-motion:reduce){.dfy-row,.dfy-row-x{transition:none}}
 
+/* AI course landing: class dates, safe-to-pay row */
+.dates{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;max-width:1000px;margin:0 auto}
+.dt{padding:28px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.dt-off{border-color:rgba(255,120,150,.35)}
+.dt-on{border-color:rgba(80,190,255,.35)}
+.dt-k{font:700 13px 'Outfit',var(--font);letter-spacing:.12em;text-transform:uppercase;color:#FFB4C4}
+.dt-on .dt-k{color:#9FD8FF}
+.dt-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.dt-l li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:16.5px;line-height:1.5}
+.dt-l b{color:var(--ink-3);font-weight:600}
+.dt-l span{color:var(--ink);font-weight:600}
+.dt-n,.dt-p{margin-top:16px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.safe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.safe-i{padding:18px 20px;border-radius:var(--r-card);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.safe-i b{display:block;font:700 15px 'Outfit',var(--font);color:#9FE8D0;margin-bottom:6px}
+.safe-i span{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.safe-s{padding-top:0}
+@media(max-width:800px){.dates,.safe{grid-template-columns:1fr}.dt-l li{grid-template-columns:78px 1fr}}
+
+/* AI course: ask-first form (opens WhatsApp) */
+.rsv{max-width:560px;margin:0 auto;display:grid;gap:14px;padding:26px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.rsv label{display:grid;gap:6px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.rsv input,.rsv select{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);color:var(--ink)}
+.rsv input:focus,.rsv select:focus{outline:2px solid #22d3ee;outline-offset:1px}
+.rsv .btn{justify-self:stretch;text-align:center}
+.rsv-e{color:#ffb4c4;font-size:14.5px}
+/* Order form (AI classes, Malaysia) */
+.od{max-width:560px;margin:34px auto 0;display:grid;gap:14px;padding:28px 26px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line)}
+.od-h{font:700 26px 'Outfit',var(--font);margin:0}
+.od-s{margin:-8px 0 4px;color:var(--ink-2);font-size:15px}
+.od label{display:grid;gap:6px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.od input,.od select{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);color:var(--ink)}
+.od input:focus,.od select:focus{outline:2px solid #22d3ee;outline-offset:1px}
+.od select:disabled{opacity:.55}
+.od-t{display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px;border-top:1px solid var(--line);font-weight:600;color:var(--ink-2)}
+.od-tot b{font:700 30px 'Outfit',var(--font);color:var(--ink)}.od-tot small{font-size:14px;color:var(--ink-2)}
+.od .btn{justify-self:stretch;text-align:center}
+.od-er{color:#ffb4c4;font-size:14.5px;margin:0}
+.od-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2);text-align:center}
+.od-wa{cursor:pointer;font:inherit;font-weight:700;font-size:16px;padding:14px 20px}
+.od{width:100%;box-sizing:border-box}.od>*{min-width:0}.od input,.od select{width:100%;box-sizing:border-box;text-overflow:ellipsis}
 /* KL class order page (/kl-class) */
 .kl-nav .nav-in{height:60px}
 .kl-hero{position:relative;overflow:hidden;padding:36px 20px 30px;background:radial-gradient(60% 70% at 8% 0%,rgba(168,85,247,.34),transparent 70%),radial-gradient(50% 60% at 98% 25%,rgba(45,185,219,.18),transparent 70%)}

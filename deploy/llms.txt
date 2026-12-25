@@ -14,11 +14,11 @@
 - Online, AI Academy Monthly: RM250 a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to 6); from month 7, every course video is open. Monthly live class with Q&A. Cancel anytime.
 - Online, AI Academy Yearly: RM1,888 a year (saves RM1,112 against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
 - Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
-- Offline, Masterclass: RM1,500, one payment. One month with 2 in-person classes of 3 hours each, plus 3 months of online AI Academy access, a monthly livestream for Masterclass students during those months, and 3 months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the 3 months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
+- Offline, Masterclass: RM1,500, one payment. One month with 2 in-person classes of 3 hours each, plus 3 months of online AI Academy access, a monthly livestream for Masterclass students during those months, and 3 months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the 3 months (students can then subscribe to the AI Academy). A class starts at 10 paid students; if no class opens within 30 days of payment, full refund.
 - Offline, two-person pass: RM2,500 for two Masterclass seats in one payment (save RM500). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
 - Chat Buddy uses the customer's own Twilio and Meta accounts; message fees are paid by the customer directly.
 - Scan Buddy: see the Scan Buddy section below.
-- Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts; Masterclass students who attend both classes and practise but still cannot do it get a free retake or one-to-one coaching (terms at /terms)
+- Courses: beginner-friendly, no coding needed, taught hands-on on your own accounts
 - In-house video and livestream studio
 
 ## Scan Buddy
@@ -64,7 +64,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - Chat Buddy uses the customer's own Twilio and Meta accounts; message fees are paid by the customer directly.
 - Scan Buddy (Singapore): S$50 a month; S$258 every 6 months (about S$43 a month, normally S$300, save S$42; comes with the members' WhatsApp Community and 2 free table QR stands); or S$488 a year (about S$41 a month, normally S$600, save S$112; comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training). Singapore has no shop video shoot or video promotion. Also included in the AI Academy (online, while subscribed) and the Masterclass (3 months). Cancel anytime.
 - Payment is in Singapore dollars. Contact for Singapore: WhatsApp +60127816121.
-- The learning promise (free retake or one-to-one coaching) belongs to the Masterclass, in Malaysia and in Singapore.
+- The learning promise (free retake or one-to-one coaching) belongs to the Masterclass in Singapore.
 - Scan Buddy sign-up for shops in Singapore needs only the business name; no registration number or document is asked for.
 - Top Creation Media is registered in Malaysia and works with brands in Malaysia and Singapore; its crew regularly shoots in Singapore. For customers in Singapore, personal data is also handled in line with Singapore's Personal Data Protection Act (PDPA).
 
@@ -178,7 +178,7 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - **What does a digital marketing agency in Malaysia and Singapore do for my business?** We plan your strategy, produce the content, run ads on Facebook, Instagram, TikTok, Google and Xiaohongshu, work with KOLs and report the leads and sales each ringgit or dollar brings back. One team, every channel, for brands in Malaysia and Singapore.
 - **Do you offer SEO services in Malaysia?** Yes. Technical SEO, content, Google Business Profile and AI search (AEO and GEO), so you show up on Google and in ChatGPT and Gemini answers. We pair it with Google Ads when you need leads this month.
 - **Can you train our staff in AI and digital marketing?** Yes. We run corporate AI and marketing training for teams and departments, hands-on with your own accounts, products and data rules. Your staff leave able to make the video, launch the ad and read the report themselves.
-- **Do I need experience or coding to join your AI course in Malaysia?** No. Every class starts from zero. If you can use WhatsApp and a browser, you can follow along. If you attend, practise and still cannot do it, we teach you again for free (terms apply).
+- **Do I need experience or coding to join your AI course in Malaysia?** No. Every class starts from zero. If you can use WhatsApp and a browser, you can follow along. Every class is hands-on, on your own business.
 - **How much does digital marketing cost in Malaysia?** Done-For-You packages are customised to your goals, platforms and content volume, so WhatsApp us for a quote. To learn it yourself, join the TCM AI Academy: Online, AI Academy Monthly is RM250 a month and AI Academy Yearly is RM1,888 a year, both with every system (Scan Buddy, Chat Buddy, Client Buddy); offline, the Masterclass is RM1,500, one payment, or RM2,500 for two with the two-person pass.
 - **Are you a social media agency for TikTok, Facebook, Instagram and Xiaohongshu?** Yes. We run all four in-house: content, ads, TikTok Live and Shop, Xiaohongshu notes and creator seeding, plus Google. You get one plan and one report instead of four agencies.
 - **Do you work with KOLs and influencers in Malaysia?** Yes. We shortlist KOLs and KOCs by audience fit, engagement quality and real followers, then manage the brief, approvals and results, so every collaboration is measured in reach and sales.
