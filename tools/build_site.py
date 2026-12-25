@@ -1764,6 +1764,7 @@ tool_ld = lambda faq: {'@context': 'https://schema.org', '@graph': [faq_ld(faq)]
 # =================================================================== SINGAPORE EDITION
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sg.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_reseller.py'), encoding='utf8').read())
+exec(open(os.path.join(ROOT, 'tools', 'blocks_kl.py'), encoding='utf8').read())
 
 # =================================================================== WRITE
 # ---------------------------------------------------------------- Insights (articles)
@@ -2644,12 +2645,16 @@ if __name__ == '__main__':
         with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf8') as f:
             f.write(rsl_page(lang, rg))
         print(f'wrote {slug}.html (unlisted)')
+    with open(os.path.join(OUT, KL_SLUG + '.html'), 'w', encoding='utf8') as f:
+        f.write(kl_page())
+    print(f'wrote {KL_SLUG}.html (unlisted)')
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
     build_zh.ZH.update(INS.PAIRS)
     build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES + SEO_PAGES)
     build_zh.PAGES.update(rsl_slugs)
+    build_zh.PAGES.add(KL_SLUG)
     for k, (have, mine) in RSL_ZH_KEPT.items():
         print(f'reseller pages keep the site Chinese for {k!r}: {have} (not {mine})')
     build_zh.build_all()
