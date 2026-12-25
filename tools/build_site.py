@@ -1193,8 +1193,8 @@ def ai_how():
 
 
 # Next in-person class (Malaysia). Change the values here only: the dates section and the plan texts read them.
-# 2026-12-24: 16-17 Jan 2027, 11am to 4pm, Kuala Lumpur (owner 12-25: was 12pm to 3pm; the live plan; the owner may still change the length of the class).
-AI_CLASS = dict(dates='Saturday 16 and Sunday 17 January 2027', dates_zh='2027 年 1 月 16 日（周六）和 17 日（周日）',
+# 2026-12-24: 16 or 17 Jan 2027 (owner 12-25: one class day each, students pick one or come to both), 11am to 4pm, Kuala Lumpur (owner 12-25: was 12pm to 3pm; the live plan; the owner may still change the length of the class).
+AI_CLASS = dict(dates='Saturday 16 or Sunday 17 January 2027 (pick one day, or come to both)', dates_zh='2027 年 1 月 16 日（周六）或 17 日（周日），选一天，两天都来也可以',
                 time='11am to 4pm each day', time_zh='每天上午 11 点到下午 4 点', place='Kuala Lumpur', place_zh='吉隆坡')
 for _en, _zh in [('When and where', '时间与地点'), ('Pick a date, pay, and you are in.', '选好日期，付款，就报名成功。'),
                  ('Online, start the day you pay', '线上，付款当天开始'),
@@ -1234,7 +1234,7 @@ for _en, _zh in [('Join the class', '报名课程'), ('Choose, then pay', '选�
                  ('Your business or industry', '你的生意或行业'), ('Choose your class', '选择课程'), ('Number of people', '人数'),
                  ('Choose a class', '请选择课程'), ('1 person', '1 人'), ('2 people', '2 人'), ('Total', '总额'), ('one payment', '一次付清'),
                  ('Online · AI Academy Yearly', '线上 · AI 学院年付'), ('Online · AI Academy Monthly', '线上 · AI 学院月付'),
-                 ('In-person Masterclass · 16-17 Jan 2027', '线下大师班 · 2027 年 1 月 16-17 日'),
+                 ('In-person Masterclass · 16 or 17 Jan 2027', '线下大师班 · 2027 年 1 月 16 或 17 日'),
                  ('Pay {total} securely', '安全付款 {total}'), ('or ask on WhatsApp first', '或先用 WhatsApp 问清楚'),
                  ('Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。'),
                  ('Top Creation Media, registered in Malaysia (SSM 202303107067). A real person answers on WhatsApp.', 'Top Creation Media，马来西亚注册公司（SSM 202303107067）。WhatsApp 有真人回复。'),
@@ -1253,7 +1253,7 @@ def ai_order():
     # key, label, price, unit, people choices
     plans = [('acad_y', ('Online · AI Academy Yearly', '线上 · AI 学院年付'), A['ytotal'], 'y', (1,)),
              ('acad_m', ('Online · AI Academy Monthly', '线上 · AI 学院月付'), A['m'], 'm', (1,)),
-             ('mc', ('In-person Masterclass · 16-17 Jan 2027', '线下大师班 · 2027 年 1 月 16-17 日'), mc1, 'o', (1, 2))]
+             ('mc', ('In-person Masterclass · 16 or 17 Jan 2027', '线下大师班 · 2027 年 1 月 16 或 17 日'), mc1, 'o', (1, 2))]
     opts = f'<option value="">{esc(Z("Choose a class", "请选择课程"))}</option>' + ''.join(
         f'<option value="{k}" data-p="{pr}" data-u="{u}" data-n="{len(n)}" data-link="{esc(MY.pay[k])}">{esc(Z(*lb))}</option>' for k, lb, pr, u, n in plans)
     t = lambda en, zh: esc(Z(en, zh))

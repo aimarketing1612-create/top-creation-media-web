@@ -48,15 +48,15 @@ def _kl_h(eyebrow, title):
 
 
 def kl_logos():
-    names = [('Claude', 'ai-claude.svg'), ('ChatGPT', None), ('Gemini', 'ai-googlegemini.svg'), ('Meta', 'ai-meta.svg'), ('Google', 'ai-google.svg'), ('n8n', 'ai-n8n.svg')]
+    names = [('Claude', 'ai-claude.svg'), ('ChatGPT', 'ai-openai.svg'), ('Gemini', 'ai-gemini.svg'), ('Meta', 'ai-meta.svg'), ('Google', 'ai-google.svg')]
     q = chr(34)
-    chips = ''.join(f'<span class="kl-lg">{f"<img src={q}/assets/kl/{f}{q} alt={q}{q} width={q}18{q} height={q}18{q}>" if f else ""}{n}</span>' for n, f in names)
+    chips = ''.join(f'<span class="kl-lg"><img src={q}/assets/kl/{f}{q} alt={q}{q} width={q}18{q} height={q}18{q}>{n}</span>' for n, f in names)
     return f'<div class="kl-logos" data-rv><small>{esc(Z("AI tools we set up", "我们现场帮你装的 AI 工具"))}</small><div>{chips}<span class="kl-lg kl-more">{esc(Z("and more", "还有更多"))}</span></div></div>'
 
 
 def kl_hero():
     M, c = MY.mc, MY.cur
-    chips = [Z('2 days · 11am to 4pm', '2 天 · 上午 11 点到下午 4 点'), Z('Kuala Lumpur', '吉隆坡'), Z(f"{c}{M['price']} · two people {c}{M['duo']}", f"{c}{M['price']} · 两人 {c}{M['duo']}")]
+    chips = [Z('16 or 17 Jan · 11am to 4pm', '1 月 16 或 17 日 · 上午 11 点到下午 4 点'), Z('Kuala Lumpur', '吉隆坡'), Z(f"{c}{M['price']} · two people {c}{M['duo']}", f"{c}{M['price']} · 两人 {c}{M['duo']}")]
     ch = ''.join(f'<span>{esc(x)}</span>' for x in chips)
     h1 = (f'<span class="g">{esc(Z("Install", "安装"))}</span> {esc(Z("AI.", "AI。"))}<br>{esc(Z("Implement", "直接"))} <span class="o">{esc(Z("it.", "上手。"))}</span>')
     art = _art('class', 'Illustration of an AI workshop room in Kuala Lumpur with a trainer and business owners at laptops')
@@ -64,9 +64,9 @@ def kl_hero():
     return f"""    <section class="kl-hero">
       <div class="kl-hero-in">
         <div class="kl-hero-t">
-          <span class="kl-eb rise">{esc(Z('In person · Kuala Lumpur · 16-17 Jan', '线下班 · 吉隆坡 · 1 月 16-17 日'))}</span>
+          <span class="kl-eb rise">{esc(Z('In person · Kuala Lumpur · 16 or 17 Jan', '线下班 · 吉隆坡 · 1 月 16 或 17 日'))}</span>
           <h1 class="rise" style="animation-delay:.05s">{h1}</h1>
-          <p class="rise" style="animation-delay:.12s">{esc(Z('Two days, hands-on, on your own business. We set up the AI tools with you and put them to work: websites, ads, videos and automation.', '两天实战，用你自己的生意来做。我们陪你把 AI 工具装好并用起来：网站、广告、视频和自动化。'))}</p>
+          <p class="rise" style="animation-delay:.12s">{esc(Z('One day, hands-on, on your own business. Pick 16 or 17 Jan, or come to both. We set up the AI tools with you and put them to work: websites, ads, videos and automation.', '一天实战，用你自己的生意来做。选 1 月 16 或 17 日，两天都来也可以。我们陪你把 AI 工具装好并用起来：网站、广告、视频和自动化。'))}</p>
           <div class="kl-cta rise" style="animation-delay:.2s"><a class="btn btn-primary" href="#ways">{esc(Z('Reserve your seat', '预留我的名额'))}</a><a class="kl-lk" href="#learn">{esc(Z('See what we set up', '看看我们装什么'))}<span aria-hidden="true"> &darr;</span></a></div>
           <div class="kl-chips rise" style="animation-delay:.28s">{ch}</div>
         </div>
@@ -90,7 +90,7 @@ def kl_learn():
          ('Automate', '自动化', 'post', 'Social media auto-posting', '社交媒体自动发帖', 'Plan once, post on schedule.', '一次排好，按时间自动发布。'),
          ('Automate', '自动化', 'butler', 'Your own AI butler (agent)', '你自己的 AI 管家', 'Set up an AI assistant for your daily tasks.', '设置一个帮你处理日常事务的 AI 助手。')]
     tiles = ''.join(f'<li class="kl-t-{g.lower()}" data-rv>{ic(k)}<em>{esc(Z(g, gz))}</em><b>{esc(Z(t, tz))}</b><span>{esc(Z(d, dz))}</span></li>' for g, gz, k, t, tz, d, dz in T)
-    a1 = _art('install', 'Illustration: website, video, ads and chat modules connected on a laptop')
+    a1 = ''
     a2 = _art('butler', 'Illustration: a friendly AI butler carrying a tray of website, video, ads and chat cards')
     vis = ''
     if a1 or a2:
@@ -106,14 +106,20 @@ def kl_learn():
 
 
 def kl_work():
-    """Real TCM work already on the site: a video-editing timeline built from a real client video, an AI poster and a WhatsApp flow.
-    Only real pieces here: no made-up charts or figures (the ad dashboard screenshot is not shown as a result)."""
+    """Work from TCM itself. Ads tiles use real account screenshots only when the files exist in assets/kl; the editing tile is built
+    from frames of a real client video (it is a drawn timeline, not a screenshot); the site tile is a screenshot of our own homepage."""
     clips = ''.join(f'<i style="background-image:url(/assets/portfolio/short-03.webp);background-position:{x}% 30%;flex:{f}"></i>' for x, f in ((0, 3), (40, 2), (75, 3), (100, 2)))
     bars = ''.join(f'<b style="height:{h}%"></b>' for h in (30, 70, 45, 90, 60, 35, 80, 50, 25, 65, 85, 40, 55, 75, 30, 60, 45, 80, 35, 70))
-    return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What it looks like", "成果长什么样"), Z("Real work from our studio", "我们工作室的真实作品"))}<div class="kl-work" data-rv>'
-            f'<figure class="kl-w kl-w-ed"><div class="kl-tl"><div class="kl-tc">{clips}</div><div class="kl-wv">{bars}</div><span class="kl-pl"></span></div><figcaption>{esc(Z("Video editing", "视频剪辑"))}</figcaption></figure>'
-            f'<figure class="kl-w kl-w-po">{_kl_img("samples/poster-boba-640.webp", "A poster made with AI", 640, 803)}<figcaption>{esc(Z("AI posters", "AI 海报"))}</figcaption></figure>'
-            f'<figure class="kl-w kl-w-wa">{_kl_img("samples/flow-wa-640.webp", "A WhatsApp auto-reply flow", 640, 424)}<figcaption>{esc(Z("WhatsApp flow", "WhatsApp 流程"))}</figcaption></figure></div></div></section>')
+    def pic(cls, f, alt, cap, w, h):
+        if not os.path.exists(os.path.join(OUT, 'assets', f)):
+            return ''
+        return f'<figure class="kl-w {cls}">{_kl_img(f, alt, w, h)}<figcaption>{esc(cap)}</figcaption></figure>'
+    tiles = (pic('kl-w-m', 'kl/real-meta-ads.webp', 'Meta Ads Manager', Z('Meta Ads Manager', 'Meta 广告后台'), 800, 450)
+             + pic('kl-w-g', 'kl/real-google-ads.webp', 'Google Ads', Z('Google Ads', 'Google 广告后台'), 800, 450)
+             + f'<figure class="kl-w kl-w-ed"><div class="kl-tl"><div class="kl-tc">{clips}</div><div class="kl-wv">{bars}</div><span class="kl-pl"></span></div><figcaption>{esc(Z("Video editing", "视频剪辑"))}</figcaption></figure>'
+             + f'<figure class="kl-w kl-w-wa">{_kl_img("samples/flow-wa-640.webp", "A WhatsApp auto-reply flow", 640, 424)}<figcaption>{esc(Z("WhatsApp flow", "WhatsApp 流程"))}</figcaption></figure>'
+             + f'<figure class="kl-w kl-w-si">{_kl_img("kl/site-tcm.webp", "Our own website, built by us", 900, 562)}<figcaption>{esc(Z("Website we built", "我们建的网站"))}</figcaption></figure>')
+    return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What it looks like", "成果长什么样"), Z("Work from our studio", "我们工作室的作品"))}<div class="kl-work" data-rv>{tiles}</div></div></section>')
 
 
 def kl_photos():
@@ -126,7 +132,7 @@ def kl_photos():
 
 def kl_details():
     M, C = MY.mc, AI_CLASS
-    big = [(Z('Date', '日期'), Z('16-17 Jan 2027', '2027 年 1 月 16-17 日'), Z('Saturday and Sunday', '周六和周日')),
+    big = [(Z('Date', '日期'), Z('16 or 17 Jan 2027', '2027 年 1 月 16 或 17 日'), Z('Saturday or Sunday. Come to both if you like.', '周六或周日，两天都来也可以')),
            (Z('Time', '时间'), Z('11am to 4pm', '上午 11 点到下午 4 点'), Z('each day', '每天')),
            (Z('Place', '地点'), Z(C['place'], C['place_zh']), Z('Venue sent on WhatsApp after you join', '报名后用 WhatsApp 发给你确切地点'))]
     b = ''.join(f'<div class="kl-bg" data-rv><small>{esc(k)}</small><b>{esc(v)}</b><span>{esc(x)}</span></div>' for k, v, x in big)
@@ -142,9 +148,9 @@ def kl_order():
     t = lambda en, zh: esc(Z(en, zh))
     hid = ''.join(f'<span class="kl-{k}" hidden>{v}</span>' for k, v in [
         ('b', t('Pay {total} securely', '安全付款 {total}')), ('e', t('Please add your name and WhatsApp number.', '请填写你的名字和 WhatsApp 号码。')),
-        ('w', t('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join the KL class on 16-17 Jan: {plan}. Please send me the details.',
-                '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名 1 月 16-17 日的吉隆坡班：{plan}。请把详情发给我。')),
-        ('p1', t('1 person', '1 人')), ('p2', t('2 people', '2 人'))])
+        ('w', t('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join the KL class: {plan}, day: {day}. Please send me the details.',
+                '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名吉隆坡班：{plan}，日期：{day}。请把详情发给我。')),
+        ('p1', t('1 person', '1 人')), ('p2', t('2 people', '2 人')), ('d16', t('16 Jan (Sat)', '1 月 16 日（周六）')), ('d17', t('17 Jan (Sun)', '1 月 17 日（周日）')), ('d0', t('both days', '两天都来'))])
     cfg = (f'data-cur="{c}" data-p1="{M["price"]}" data-p2="{M["duo"]}" data-l1="{esc(MY.pay["mc"])}" data-l2="{esc(MY.pay["mc_duo"])}" data-wa="https://wa.me/{PHONE}"')
     js = """(function(){var f=document.getElementById('kl-form');if(!f)return;var $=function(s){return f.querySelector(s)},tx=function(c){return $('.kl-'+c).textContent},er=$('.kl-er');
 function pp(){return f.pp.value}function price(){return f.dataset['p'+pp()]}
@@ -153,7 +159,7 @@ f.querySelectorAll('input[name=pp]').forEach(function(i){i.addEventListener('cha
 function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
 f.addEventListener('submit',function(e){e.preventDefault();trk('kl_class_checkout',{people:pp()});window.open(f.dataset['l'+pp()],'_blank','noopener')});
 $('.kl-wa').addEventListener('click',function(){var n=f.n.value.trim(),ph=f.ph.value.trim();er.hidden=true;if(!n||!ph){er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return}
-var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p'+pp()));trk('kl_class_whatsapp',{people:pp()});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();"""
+var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p'+pp())).replace('{day}',tx('d'+f.dy.value));trk('kl_class_whatsapp',{people:pp()});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();"""
     return f'''    <section class="kl-sec kl-ord" id="ways">
       <div class="kl-w1">
         {_kl_h(Z('Join the class', '报名课程'), Z('Reserve your seats', '预留你的名额'))}
@@ -162,6 +168,11 @@ var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').re
           <div class="kl-pk">
             <label class="kl-pc"><input type="radio" name="pp" value="1" checked><span><em>{t('1 person', '1 人')}</em><b>{c}{M['price']}</b><small>{t('one payment', '一次付清')}</small></span></label>
             <label class="kl-pc kl-best"><input type="radio" name="pp" value="2"><span><em>{t('2 people', '2 人')}</em><b>{c}{M['duo']}</b><small>{t(f"Save {c}{M['duo_save']}", f"省 {c}{M['duo_save']}")}</small></span></label>
+          </div>
+          <div class="kl-dy"><span>{t('Which day?', '哪一天？')}</span>
+            <label class="kl-dc"><input type="radio" name="dy" value="16" checked><span>{t('16 Jan (Sat)', '1 月 16 日（周六）')}</span></label>
+            <label class="kl-dc"><input type="radio" name="dy" value="17"><span>{t('17 Jan (Sun)', '1 月 17 日（周日）')}</span></label>
+            <label class="kl-dc"><input type="radio" name="dy" value="0"><span>{t('Both days', '两天都来')}</span></label>
           </div>
           <div class="kl-fl">
             <label>{t('Your name', '你的名字')}<input name="n" autocomplete="name" maxlength="60"></label>
@@ -174,7 +185,7 @@ var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').re
             <button class="kl-wa btn-ask" type="button">{t('or ask on WhatsApp first', '或先用 WhatsApp 问清楚')}</button>
           </div>
           <p class="kl-er" hidden></p>
-          <p class="kl-n">{t('Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。')}</p>
+          <p class="kl-n">{t('We confirm your day on WhatsApp after payment. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款后我们会用 WhatsApp 和你确认上课日期。付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。')}</p>
         </form>
         <script>{js}</script>
       </div>
@@ -186,6 +197,7 @@ def kl_faq():
     items = [(Z('Do I need to know AI or coding?', '我需要懂 AI 或写程序吗？'), Z('No. Every class starts from zero and is hands-on, on your own business.', '不需要。每堂课都从零开始，全程动手，用你自己的生意来练习。')),
              (Z('What should I bring?', '我要带什么？'), Z('Bring a laptop if you can, so you can practise on your own business as we go.', '有的话请带手提电脑，边上课边用你自己的生意练习。')),
              (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The two-person pass is two seats in the same class for one payment.', '可以。二人同行是同一班的两个名额，一次付款。')),
+             (Z('Which day should I pick?', '我该选哪一天？'), Z('Either 16 or 17 January, 11am to 4pm. Pick the day that suits you, or come to both days if you like.', '选 1 月 16 日或 17 日都可以，上午 11 点到下午 4 点。选你方便的一天，两天都来也可以。')),
              (Z('Where is the class?', '在哪里上课？'), Z('In Kuala Lumpur. We send the exact venue on WhatsApp once you have joined.', '在吉隆坡。报名后，我们会通过 WhatsApp 发给你确切的上课地点。')),
              (Z('What if the class does not open?', '如果没有开班怎么办？'), Z(f"If no class opens within {M['refund_days']} days of your payment, you get a full refund.",
                                                                        f"付款后 {M['refund_days']} 天内没开班，全额退款。"))]
@@ -201,9 +213,9 @@ def kl_body():
 
 def kl_page():
     import re as _re
-    title = Z('Install AI in Kuala Lumpur, 16-17 Jan 2027 | Top Creation Media', '吉隆坡 AI 安装班，2027 年 1 月 16-17 日 | Top Creation Media')
-    desc = Z('Two-day, hands-on AI class in Kuala Lumpur: set up AI websites, Google and Meta ads, video creation, automation and your own AI assistant on your business.',
-             '吉隆坡两天 AI 实战班：在你的生意上装好并用起来：AI 网站、Google 和 Meta 广告、视频制作、自动化和专属 AI 助手。')
+    title = Z('Install AI in Kuala Lumpur, 16 or 17 Jan 2027 | Top Creation Media', '吉隆坡 AI 安装班，2027 年 1 月 16 或 17 日 | Top Creation Media')
+    desc = Z('One-day, hands-on AI class in Kuala Lumpur: set up AI websites, Google and Meta ads, video creation, automation and your own AI assistant on your business.',
+             '吉隆坡一天 AI 实战班：在你的生意上装好并用起来：AI 网站、Google 和 Meta 广告、视频制作、自动化和专属 AI 助手。')
     h = page(KL_SLUG, title, desc, 'ai', {}, kl_body())
     h = _re.sub(r'  <link rel="(canonical|alternate)"[^>]*>\n', '', h)
     h = h.replace('  <meta name="theme-color"', '  <meta name="robots" content="noindex">\n  <meta name="theme-color"', 1)
