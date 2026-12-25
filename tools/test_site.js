@@ -847,7 +847,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       await fp.goto(BASE + '/thank-you?session_id=cs_test_a1b2c3d4e5f6');
       await fp.waitForSelector('#ty-class:not([hidden])');
       const ty = await fp.evaluate(() => { const $ = i => document.getElementById(i); return { zh: $('ty-class-zh').textContent, wa: !$('ty-class-wa').hidden && $('ty-class-wa').href, more: $('ty-class-more').href, sx: document.documentElement.scrollWidth - innerWidth }; });
-      check(ty.zh === '第 2 班：满 20 人开班，我们会通过 WhatsApp 和你确认日期' && (shown ? ty.wa === wa : ty.wa === false) && ty.more === 'https://scan.topcreationmedia.com/class/tok' && ty.sx <= 0, `thank-you: class card is wrong (${JSON.stringify(ty)})`);
+      check(ty.zh === '你的名额已预留，我们会通过 WhatsApp 和你确认上课详情' && (shown ? ty.wa === wa : ty.wa === false) && ty.more === 'https://scan.topcreationmedia.com/class/tok' && ty.sx <= 0, `thank-you: class card is wrong (${JSON.stringify(ty)})`);
       await fp.close();
     }
     await fctx.close();
