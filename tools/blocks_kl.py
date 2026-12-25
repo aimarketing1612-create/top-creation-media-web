@@ -106,19 +106,31 @@ def kl_learn():
 
 
 def kl_work():
-    """Work from TCM itself. Ads tiles use real account screenshots only when the files exist in assets/kl; the editing tile is built
-    from frames of a real client video (it is a drawn timeline, not a screenshot); the site tile is a screenshot of our own homepage."""
-    clips = ''.join(f'<i style="background-image:url(/assets/portfolio/short-03.webp);background-position:{x}% 30%;flex:{f}"></i>' for x, f in ((0, 3), (40, 2), (75, 3), (100, 2)))
-    bars = ''.join(f'<b style="height:{h}%"></b>' for h in (30, 70, 45, 90, 60, 35, 80, 50, 25, 65, 85, 40, 55, 75, 30, 60, 45, 80, 35, 70))
+    """What students set up. Ads tiles: crops of real screenshots from TCM's own accounts (no edited numbers). Editing, website and chat tiles
+    are labelled examples: a CapCut-style editing screen (frames from a real client video), sample website designs (the /ai-classes samples)
+    and a recreated chat with a made-up shop and customer."""
     def pic(cls, f, alt, cap, w, h):
         if not os.path.exists(os.path.join(OUT, 'assets', f)):
             return ''
         return f'<figure class="kl-w {cls}">{_kl_img(f, alt, w, h)}<figcaption>{esc(cap)}</figcaption></figure>'
-    tiles = (pic('kl-w-m', 'kl/real-meta-ads.webp', 'Meta Ads Manager', Z('Meta Ads Manager', 'Meta 广告后台'), 800, 450)
-             + pic('kl-w-g', 'kl/real-google-ads.webp', 'Google Ads', Z('Google Ads', 'Google 广告后台'), 800, 450)
-             + f'<figure class="kl-w kl-w-ed"><div class="kl-tl"><div class="kl-tc">{clips}</div><div class="kl-wv">{bars}</div><span class="kl-pl"></span></div><figcaption>{esc(Z("Video editing", "视频剪辑"))}</figcaption></figure>'
-             + f'<figure class="kl-w kl-w-wa">{_kl_img("kl/art-wa.webp", "Illustration: a phone showing an AI assistant answering a customer on WhatsApp", 1000, 561)}<figcaption>{esc(Z("WhatsApp AI reply", "WhatsApp AI 自动回复"))}</figcaption></figure>'
-             + f'<figure class="kl-w kl-w-si">{_kl_img("kl/art-site.webp", "Illustration: a business website on a laptop and a phone", 1000, 561)}<figcaption>{esc(Z("AI website", "AI 网站"))}</figcaption></figure>')
+    fr = ''.join(f'<i style="background-image:url(/assets/portfolio/short-03.webp);background-position:{x}% 30%;flex:{f}"></i>' for x, f in ((0, 3), (40, 2), (75, 3), (100, 2)))
+    bars = ''.join(f'<b style="height:{h}%"></b>' for h in (30, 70, 45, 90, 60, 35, 80, 50, 25, 65, 85, 40, 55, 75, 30, 60, 45, 80, 35, 70))
+    tabs = ''.join(f'<span{" class=on" if i == 1 else ""}>{esc(x)}</span>' for i, x in enumerate((Z('Media', '素材'), Z('Text', '文字'), Z('Effects', '特效'), Z('Captions', '字幕'))))
+    cap_ed = (f'<figure class="kl-w kl-w-ed"><div class="kl-cc"><div class="kl-cc-top"><div class="kl-cc-pv"><i style="background-image:url(/assets/portfolio/short-03.webp)"></i><em>{esc(Z("Your subtitle here", "你的字幕在这里"))}</em></div>'
+              f'<div class="kl-cc-pn"><div class="kl-cc-tabs">{tabs}</div><div class="kl-cc-fonts"><b>Aa</b><b class="b2">Aa</b><b class="b3">Aa</b><b class="b4">Aa</b></div></div></div>'
+              f'<div class="kl-tl"><div class="kl-tc">{fr}</div><div class="kl-wv">{bars}</div><span class="kl-pl"></span></div></div>'
+              f'<figcaption>{esc(Z("Editing in CapCut (example)", "用 CapCut 剪辑（示范）"))}</figcaption></figure>')
+    sites = ''.join(_kl_img(f'samples/{n}-640.webp', alt, 640, 400) for n, alt in (('site-dining', 'Sample restaurant website'), ('site-villa', 'Sample property website'), ('site-skin', 'Sample skincare website')))
+    cap_si = f'<figure class="kl-w kl-w-si"><div class="kl-sites">{sites}</div><figcaption>{esc(Z("Sample websites", "网站样本"))}</figcaption></figure>'
+    chat = (f'<figure class="kl-w kl-w-wa"><div class="kl-ch"><div class="kl-ch-h"><b>{esc(Z("Sample shop", "示范店铺"))}</b><span>{esc(Z("WhatsApp", "WhatsApp"))}</span></div>'
+            f'<p class="q">{esc(Z("How much is the facial? Any slot this Saturday?", "洁面护理多少钱？这个星期六有位吗？"))}</p>'
+            f'<p class="a"><em>{esc(Z("AI reply", "AI 回复"))}</em>{esc(Z("Facial is RM188 (60 min). This Saturday I have 11:00 AM or 3:30 PM. Which suits you?", "护理 RM188（60 分钟）。这个星期六有 11:00 AM 和 3:30 PM，你想哪一个？"))}</p>'
+            f'<p class="q">{esc(Z("3:30 PM please", "3:30 PM"))}</p>'
+            f'<p class="a"><em>{esc(Z("AI reply", "AI 回复"))}</em>{esc(Z("Booked for Saturday 3:30 PM. See you!", "已帮你订好星期六 3:30 PM。到时见！"))}</p></div>'
+            f'<figcaption>{esc(Z("WhatsApp AI reply (example)", "WhatsApp AI 自动回复（示范）"))}</figcaption></figure>')
+    tiles = (pic('kl-w-m', 'kl/real-meta-ads.webp', 'Meta Ads Manager', Z('Meta Ads Manager', 'Meta 广告后台'), 900, 115)
+             + pic('kl-w-g', 'kl/real-google-ads.webp', 'Google Ads', Z('Google Ads', 'Google 广告后台'), 900, 118)
+             + cap_ed + chat + cap_si)
     return (f'<section class="kl-sec kl-ws"><div class="kl-w1">{_kl_h(Z("What you will set up", "你会做出来的东西"), Z("From ads to websites to auto-replies", "从广告、网站到自动回复"))}<div class="kl-work" data-rv>{tiles}</div></div></section>')
 
 
