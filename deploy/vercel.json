@@ -864,6 +864,42 @@
       "permanent": false
     },
     {
+      "source": "/kl-class",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/kl-class/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/kl-class.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/marketing-services",
       "has": [
         {
@@ -2089,6 +2125,42 @@
     },
     {
       "source": "/zh/insights/whatsapp-chatbot-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/kl-class",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/kl-class/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/kl-class.html",
       "has": [
         {
           "type": "header",

@@ -28,6 +28,7 @@ GUARD_EN = {
     '': 'sg',
     'ai-tools': 'sg',
     'ai-classes': 'sg/ai-classes',
+    'kl-class': 'sg/ai-classes',                     # unlisted order page for the Kuala Lumpur in-person class (RM prices)
     'marketing-services': 'sg/marketing-services',   # done-for-you packages in RM (tools/blocks_dfy.py)
     'membership': 'sg/membership',
     'scan-buddy': 'sg/scan-buddy',
