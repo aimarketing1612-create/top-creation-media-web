@@ -4408,7 +4408,7 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .dfy-rail a:nth-child(5):last-child{grid-column:1/-1}
 @media (min-width:900px){.dfy-rail:has(a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.dfy-rail a:nth-child(5):last-child{grid-column:auto}}
 
-@media (max-width:420px){.btn-ask{font-size:15px}}
+@media (max-width:480px){.btn-ask{padding-inline:12px;font-size:clamp(14px,4vw,17px);white-space:nowrap}}
 /* Polish on the first colour version (owner, 2026-12-28: no red). Gold = the course offer. */
 .yr{background:linear-gradient(160deg,#14235C,#0C1440 62%);box-shadow:0 0 0 2px #FFC533,0 0 44px -14px rgba(255,197,51,.55)}
 .yo-g li{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
