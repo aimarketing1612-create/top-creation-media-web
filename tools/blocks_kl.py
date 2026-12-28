@@ -44,7 +44,7 @@ for _en, _zh in [
 
 
 def _kl_h(eyebrow, title, key=''):
-    k = f' <span class="yo-all">{esc(key)}</span>' if key else ''
+    k = f' <span class="accent yo-all">{esc(key)}</span>' if key else ''
     return f'<div class="kl-hd" data-rv><span class="kl-eb">{esc(eyebrow)}</span><h2>{esc(title)}{k}</h2></div>'
 
 
@@ -218,7 +218,7 @@ $('.kl-wa').addEventListener('click',ask);})();"""
 
 def kl_faq():
     A, c = MY.acad, MY.cur
-    items = [(Z('What does the price include?', '价钱包含什么？'), Z(f"Everything for one year: the hands-on classes, every online course, a monthly livestream, Scan Buddy, the marketing guide and updates. AI tools we launch later are included too. From the second year it is {c}{A['renew']} a year.", f"一年全部都包：线下实操、全部线上课程、每月直播、Scan Buddy、Marketing Guide 和更新。之后推出的 AI 工具也包含在内。第二年起每年 {c}{A['renew']}。")),
+    items = [(Z('What does the price include?', '价钱包含什么？'), Z(f"Everything for one year: the hands-on classes, every online course, a monthly livestream, Scan Buddy, ready-made prompts and templates in the marketing guide, and updates. AI tools we launch later are included too. From the second year it is {c}{A['renew']} a year.", f"一年全部都包：线下实操、全部线上课程、每月直播、Scan Buddy、Marketing Guide 里的现成指令和模板，还有更新。之后推出的 AI 工具也包含在内。第二年起每年 {c}{A['renew']}。")),
              (Z('Do I need to know AI or coding?', '我需要懂 AI 或写程序吗？'), Z('No. Every class starts from zero and is hands-on, on your own business.', '不需要。每堂课都从零开始，全程动手，用你自己的生意来练习。')),
              (Z('What should I bring?', '我要带什么？'), Z('Bring a laptop if you can, so you can practise on your own business as we go.', '有的话请带手提电脑，边上课边用你自己的生意练习。')),
              (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The yearly plan is for one person, so each of you joins with your own plan.', '可以。年付是一人使用，所以每人各报一个。')),

@@ -24,12 +24,12 @@ from insights import T as Z
 # Chat Buddy and Client Buddy are in early access: never a date, a result or a price for them.
 # People who bought before the change keep what they were given.
 # 2026-12-28 (owner), Malaysia: yearly only. RM2,500 for the first year, RM1,500 a year from the second year, for the
-# first 100 members; from member 101 the first year is RM3,000. It is the only plan: every course, every system and the
+# first 100 members; from member 101 the first year is RM3,200 (owner, 29 Dec 2026). It is the only plan: every course, every system and the
 # monthly hands-on class in KL are included, so the RM1,500 Masterclass and the RM2,500 two-person pass are not sold any
 # more in Malaysia (MC and their links stay for people who already paid and for Singapore's shape). AI Academy Monthly (RM250) is no longer sold; people who already pay monthly keep it (Terms).
 # 'renew' in the dict switches an edition to yearly-only wording; Singapore has no 'renew' and keeps both plans.
 _A_M, _A_Y, _A_R = 250, 2500, 1500
-ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', per=round(_A_Y / 12), renew=f'{_A_R:,}', rper=round(_A_R / 12), first=100, later='3,000', stages=6)
+ACAD = dict(m=_A_M, y=_A_Y, ytotal=f'{_A_Y:,}', per=round(_A_Y / 12), renew=f'{_A_R:,}', rper=round(_A_R / 12), first=100, later='3,200', stages=6)
 # duo = 二人同行 (two seats, one payment)
 MC = dict(price='1,500', months=3, classes=2, hours=3, duo='2,500', duo_full='3,000', duo_save=500)
 SB = dict(m=99, y=899, yf='899', full='1,188', save=289, pct=24, launch=100,   # yearly RM899 (was RM888); launch is no longer shown
@@ -624,9 +624,9 @@ _yi = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 YEAR_INC = [
     ('<path d="M4 5h16v11H4zM8 20h8M12 16v4M10.5 8.2v4.6l3.8-2.3z"/>', Z('All online courses', '全部线上课程'), Z('New courses included', '新课程也包含')),
     ('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16v4M17 18h4"/>', Z('AI tools', 'AI 工具'), Z('Scan Buddy now, more tools launching', 'Scan Buddy，更多陆续推出')),
-    ('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.3 2.6-5 5.5-5s5 1.7 5.5 5M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4c1.8.7 2.8 2.2 3 4.6"/>', Z('Hands-on classes in KL', '吉隆坡线下实操'), Z('Up to 20 people. Come when you are free.', '小班最多 20 位，有空就来')),
+    ('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.3 2.6-5 5.5-5s5 1.7 5.5 5M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4c1.8.7 2.8 2.2 3 4.6"/>', Z('In-person practice', '线下实操'), Z('Up to 20 people. Come when you are free.', '小班最多 20 位，有空就来')),
     ('<circle cx="12" cy="12" r="2.6"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11.3 11.3 0 0 0 0 16M20 4a11.3 11.3 0 0 1 0 16"/>', Z('Monthly livestream', '每月直播'), Z('New AI skills, live Q&A', '学最新 AI，现场问答')),
-    ('<path d="M5 4h10l4 4v12H5zM15 4v4h4M8.5 12h7M8.5 15.5h5"/>', 'Marketing Guide', Z('Ads, SEO, video. Always updated.', '广告、SEO、视频，持续更新')),
+    ('<path d="M5 4h10l4 4v12H5zM15 4v4h4M8.5 12h7M8.5 15.5h5"/>', Z('Ready-made prompts', '现成指令 + 模板'), Z('Copy, paste, use. Always updated.', '复制就能用，持续更新')),
     ('<path d="M4 12a8 8 0 0 1 16 0M4 12v4a2 2 0 0 0 2 2h1v-6H4M20 12v4a2 2 0 0 1-2 2h-1v-6h3M18 18c0 1.7-2 3-5 3"/>', Z('A person to help you', '专人对接'), Z('Our admin answers your questions', 'Admin 跟进，有问题直接问')),
 ]
 
@@ -636,7 +636,7 @@ def year_offer(rg, btn=''):
     Used on the AI Academy page, the plans page and inside the /kl-class form (there the form has its own button)."""
     A, c = rg.acad, rg.cur
     tiles = ''.join(f'<li><i>{_yi(d)}</i><b>{esc(h)}</b><span>{esc(x)}</span></li>' for d, h, x in YEAR_INC)
-    return f'''<div class="yo-band"><div><small>{esc(Z('Limited offer', '限时优惠'))}</small><strong>{esc(Z(f"First {A['first']}", f"首 {A['first']} 位"))}</strong></div><p>{esc(Z('After that', '之后'))} <b>{c}{A['later']}</b></p></div>
+    return f'''<div class="yo-band"><div class="yo-f"><small>{esc(Z('Limited offer', '限时优惠'))}</small><strong>{esc(Z(f"First {A['first']}", f"首{A['first']}位"))}</strong></div><p>{esc(Z('After that', '之后'))} <b>{c}{A['later']}</b></p></div>
             <div class="yo-in">
               <div class="yo-p">
                 <span class="yo-y">{esc(Z('First year', '第一年'))}</span>
@@ -828,8 +828,8 @@ def acad_faq(rg=None):
              Z(f"There is one plan. {acad_line(rg)}. That is about {c}{A['per']} a month in the first year and {c}{A['rper']} a month after that, paid once a year. AI tool subscriptions and ad spend are separate.",
                f"只有一个配套。{acad_line(rg, True)}。第一年平均每月约 {c}{A['per']}，之后平均每月约 {c}{A['rper']}，都是一次付一年。AI 工具订阅费和广告费另外算。")),
             (Z('What do I get with AI Academy Yearly?', 'AI 学院年付包含什么？'),
-             Z(f"Every online course from day one, new courses included; Scan Buddy for 12 months (Scan Buddy alone is {sby} a year); the marketing guide; monthly hands-on classes in Kuala Lumpur, a monthly livestream; and AI system and guide updates all year. More AI tools, such as Chat Buddy and Client Buddy, are included when they launch. Our admin is there on WhatsApp for your questions.",
-               f"第一天就开放全部线上课程，新课程也包含在内；12 个月 Scan Buddy（单独订阅是每年 {sby}）；Marketing Guide；每月开班的吉隆坡线下实操、每月直播；全年更新 AI 系统和 Marketing Guide。之后推出的 AI 工具，例如 Chat Buddy 和 Client Buddy，推出后也包含在内。有问题可以在 WhatsApp 找我们的 Admin。")),
+             Z(f"Every online course from day one, new courses included; Scan Buddy for 12 months (Scan Buddy alone is {sby} a year); ready-made prompts and templates in the marketing guide; monthly hands-on classes in Kuala Lumpur, a monthly livestream; and AI system and guide updates all year. More AI tools, such as Chat Buddy and Client Buddy, are included when they launch. Our admin is there on WhatsApp for your questions.",
+               f"第一天就开放全部线上课程，新课程也包含在内；12 个月 Scan Buddy（单独订阅是每年 {sby}）；Marketing Guide 里的现成指令和模板；每月开班的吉隆坡线下实操、每月直播；全年更新 AI 系统和 Marketing Guide。之后推出的 AI 工具，例如 Chat Buddy 和 Client Buddy，推出后也包含在内。有问题可以在 WhatsApp 找我们的 Admin。")),
             (Z('How does the yearly renewal work?', '年付怎么续订？'),
              Z(f"You pay {c}{A['ytotal']} for the first year. After 12 months the plan renews at {c}{A['renew']} for the next year, and every year after that, until you cancel. You can cancel at any time and keep access until the end of the year you paid for.",
                f"第一年付 {c}{A['ytotal']}。12 个月后以 {c}{A['renew']} 续订下一年，之后每年一样，直到你取消。随时可以取消，已付款的那一年结束前仍可使用。")),

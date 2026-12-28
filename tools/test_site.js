@@ -564,7 +564,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').replace(/replaces the earlier TCM Membership, Course \+ Live and Live Class/, '');
   check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms.replace(MC_UNLIMITED, '')), 'llms.txt still describes an earlier plan');
   check(!NO_REWARD.test(llms) && !/marketing-classes|Marketing Academy and AI Academy/.test(llms) && /Client Buddy/.test(llms), 'llms.txt still has a referral, a student price or the Marketing Academy, or misses Client Buddy');
-  const WANT = { my: { cur: 'RM', iso: 'MYR', y: '2,500', renew: '1,500', later: '3,000', pay: PAY_MY },
+  const WANT = { my: { cur: 'RM', iso: 'MYR', y: '2,500', renew: '1,500', later: '3,200', pay: PAY_MY },
                  sg: { cur: 'S$', iso: 'SGD', m: '98', y: '888', mc: '588', duo: '988', sb: 'S$488', save: 'S$288', pay: PAY_SG } };
   const planBtn = (p, k, h, onclick, target, w, amount) => {
     if (w.pay[k]) check(h === w.pay[k] && /begin_checkout/.test(onclick) && onclick.includes("'" + w.iso + "'") && target === '_blank', `${p} ${k} does not use its ${w.iso} payment link with checkout tracking (${h})`);

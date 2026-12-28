@@ -16,8 +16,8 @@ def _terms_acad(rg):
         return [
             Z(f"AI Academy Yearly is the only AI Academy plan we sell in Malaysia: {c}{A['ytotal']} for the first year, then {c}{A['renew']} for each year after that, for the first {A['first']} members. From member {A['first'] + 1}, the first year is {c}{A['later']}. It is paid once a year and renews automatically at {c}{A['renew']} until you cancel. One plan is for one person.",
               f"AI 学院年付是我们在马来西亚销售的唯一 AI 学院配套：第一年 {c}{A['ytotal']}，之后每年 {c}{A['renew']}，适用于首 {A['first']} 位会员。第 {A['first'] + 1} 位起，第一年 {c}{A['later']}。每年付一次，以 {c}{A['renew']} 自动续订，直到你取消为止。一个配套供一人使用。"),
-            Z('It includes, for as long as your yearly plan is active: every online course from the first day, new courses released during your year, Scan Buddy, the marketing guide, AI system and guide updates, a monthly livestream, and a monthly hands-on class in Kuala Lumpur.',
-              '年付有效期间包含：第一天就开放的全部线上课程、期间推出的新课程、Scan Buddy、Marketing Guide、AI 系统和指南的更新、每月一场线上直播，以及每月开班的吉隆坡线下实操。'),
+            Z('It includes, for as long as your yearly plan is active: every online course from the first day, new courses released during your year, Scan Buddy, the marketing guide with ready-made prompts and templates, AI system and guide updates, a monthly livestream, and a monthly hands-on class in Kuala Lumpur.',
+              '年付有效期间包含：第一天就开放的全部线上课程、期间推出的新课程、Scan Buddy、Marketing Guide（含现成指令和模板）、AI 系统和指南的更新、每月一场线上直播，以及每月开班的吉隆坡线下实操。'),
             Z('Chat Buddy and Client Buddy are not open yet. They, and other AI tools we launch for AI Academy members, are included at no extra charge once they open. We do not promise a date.',
               'Chat Buddy 和 Client Buddy 还没有开放。它们和我们之后为 AI 学院会员推出的其他 AI 工具，开放后都包含在内，不另外收费。我们不承诺开放日期。'),
             Z('Hands-on classes: we announce the date and venue in advance, and you book your seat on WhatsApp before you come. Each class has up to 20 seats. If a class is full or you cannot come, you can book a later one. If we must move or cancel a class, we give you a new date.',

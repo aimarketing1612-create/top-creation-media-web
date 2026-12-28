@@ -15,3 +15,7 @@ legibility, so this serif display font is no longer referenced by site.css.
 ## smiley-dfy.woff2
 
 Subset of Smiley Sans (得意黑) 2.0.1 by atelierAnchor, SIL Open Font License 1.1, https://github.com/atelier-anchor/smiley-sans. Used only for titles and prices on /marketing-services. It holds Latin plus the characters in the package names; add characters when a new service is named.
+
+## smiley-yr.woff2
+
+The same font and licence, a smaller subset: only the characters in the gold and red band of the Malaysian yearly plan card (`.yo-band`). Add characters when that wording changes.

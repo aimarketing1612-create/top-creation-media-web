@@ -4410,17 +4410,30 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 
 @media (max-width:420px){.btn-ask{font-size:15px}}
 /* Polish on the first colour version (owner, 2026-12-28: no red). Gold = the course offer. */
-.yo-band{background:linear-gradient(100deg,#FFE9A3,#FFC533 55%,#FFB02E)}
-.yo-band strong{font-size:clamp(36px,13.4cqw,88px)}
 .yr{background:linear-gradient(160deg,#14235C,#0C1440 62%);box-shadow:0 0 0 2px #FFC533,0 0 44px -14px rgba(255,197,51,.55)}
-.yr .plan-price{color:#FFD65C}
-.yr .plan-cur{color:#fff}
 .yo-g li{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .yo-g span{color:#D5DEF2}
 .yo-p .btn{min-height:64px;font-weight:800}
-.kl-ord h2 .yo-all{display:inline-block;color:#FFD65C}
 @media (min-width:900px){.yr~.ask-row,.ask-row:has(.btn-ask){max-width:560px;margin-inline:auto}}
 .dfy-rail:has(a:nth-child(5)){border:1px solid rgba(190,200,255,.3);background:#13143A;box-shadow:none}
 .dfy-rail:has(a:nth-child(5)) a>span{color:#C9CDEB}
 .dfy-rail:has(a:nth-child(5)) a:hover{background:rgba(190,200,255,.08)}
 .dfy-spend:has(~.dk-g) svg{stroke:#AEB9FF}
+/* Yearly card (owner, 2026-12-29): white prices with a light neon glow; the 100 places and the later price in a poster font, the later price on a red slab. */
+@font-face{font-family:'Smiley YR';src:url('/assets/fonts/smiley-yr.woff2') format('woff2');font-display:swap}
+.yo-band{align-items:stretch;gap:0;padding:0;background:linear-gradient(100deg,#FFE9A3,#FFC533 80%)}
+.yo-band .yo-f{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px 0 16px 18px}
+.yo-band small{letter-spacing:.04em}
+.yo-band strong{font:400 clamp(46px,17.6cqw,118px)/1 'Smiley YR','Outfit',var(--font);letter-spacing:-.01em}
+.yo-band p{display:flex;flex-direction:column;justify-content:center;margin-left:-6px;padding:14px 16px 14px 34px;background:linear-gradient(120deg,#E3122D,#C20A22);color:#fff;font-size:15px;font-weight:800;clip-path:polygon(24px 0,100% 0,100% 100%,0 100%)}
+.yo-band p b{font:400 clamp(34px,12.2cqw,92px)/1.02 'Smiley YR','Outfit',var(--font);letter-spacing:-.01em;white-space:nowrap;text-shadow:0 0 18px rgba(255,190,190,.5)}
+html[lang="en"] .yo-band strong{font-size:clamp(38px,13.6cqw,112px)}
+.yr .plan-price{color:#fff;text-shadow:0 0 10px rgba(190,180,255,.55),0 0 34px rgba(124,108,255,.75)}
+.yr .plan-cur{color:#fff}
+.yo-re b{text-shadow:0 0 8px rgba(190,180,255,.5),0 0 22px rgba(124,108,255,.7)}
+.ask-row .btn-ask{background:#22D3EE;border-color:#22D3EE;color:#04222B;text-shadow:none;font-weight:800;box-shadow:0 0 22px -4px rgba(34,211,238,.7)}
+.ask-row .btn-ask:hover{background:#5BE3F6;color:#04222B}
+@media (min-width:900px){.yo-band .yo-f{padding:22px 0 22px 44px}.yo-band p{padding:22px 44px 22px 88px;clip-path:polygon(60px 0,100% 0,100% 100%,0 100%);font-size:20px}}
+.yo-band strong,.yo-band p b{-webkit-text-stroke:.018em currentColor}
+@container (max-width:620px){.yo-band{flex-direction:column}.yo-band .yo-f{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px 12px}.yo-band small{order:2;max-width:3em;text-align:right;font-size:17px;line-height:1.25}.yo-band strong,html[lang="en"] .yo-band strong{font-size:clamp(58px,23cqw,112px)}.yo-band p{flex-direction:row;align-items:center;justify-content:space-between;margin:0;padding:10px 20px 12px;font-size:20px;clip-path:none}.yo-band p b{font-size:clamp(48px,17cqw,92px)}}
+@container (max-width:620px){html[lang="en"] .yo-band strong{font-size:clamp(46px,18cqw,96px)}html[lang="en"] .yo-band small{max-width:none;width:min-content}}
