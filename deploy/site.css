@@ -4374,46 +4374,42 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .yr-f{width:100%;max-width:none;border-radius:22px}
 @media (min-width:900px){.yo-band{padding:22px 44px}.yo-band small{font-size:18px}.yo-band p{font-size:17px}.yo-in{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:44px;padding:40px 44px 30px}.yo-g{gap:14px}.yo-g li{padding:20px 20px 22px}.yo-g b{font-size:21px}.yo-g span{font-size:16px}.yr-fine{padding-bottom:28px}}
 
-/* Marketing packages, Malaysia (2026-12-28): the key numbers are visible without opening anything. Same colour per service as the Singapore rows. */
-.dk-g{display:grid;gap:28px;max-width:1120px;margin:0 auto}
-.dk{position:relative;--n:#3E8BFF;--in:#0A1A44;--b:#1F63E0;--on:#fff;display:flex;flex-direction:column;min-width:0;padding:24px 20px 20px;border-radius:26px;border:2px solid var(--n);background:var(--in);text-align:left}
-.dk[data-pkg=lite]{--n:#3DF0A0;--in:#04281C;--b:#3DF0A0;--on:#00291A}
-.dk[data-pkg=gads]{--n:#19F0F5;--in:#04222B;--b:#19F0F5;--on:#00262B}
-.dk[data-pkg=web]{--n:#FFE81A;--in:#221C02;--b:#FFE81A;--on:#261F00}
-.dk[data-pkg=seo]{--n:#FF7CBC;--in:#2B0519;--b:#FF7CBC;--on:#2B0016}
+/* Marketing packages, Malaysia (2026-12-29): one calm colour system, price first, then a readable list of what the customer gets. */
+.dk-g{display:grid;gap:20px;max-width:1120px;margin:0 auto}
+.dk{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 22px 14px;border-radius:22px;border:1px solid rgba(190,200,255,.2);background:#13143A;text-align:left}
 .dk .nb{white-space:normal}
-.dk-h{display:flex;align-items:center;gap:12px}
-.dk-ic svg{display:block;width:38px;height:38px;fill:none;stroke:var(--n);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dk h3{margin:0;font:800 clamp(24px,6.6vw,30px)/1.15 'Outfit',var(--font);color:#fff}
-.dk-new{position:absolute;top:-17px;right:20px;padding:5px 16px;border-radius:999px;background:var(--n);color:var(--on);font-size:15px;font-style:normal;font-weight:800}
-.dk-k{display:flex;gap:10px;margin:22px 0;padding:0;list-style:none}
-.dk-k li{flex:1 1 0;min-width:0;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.08)}
-.dk-k b{display:block;font:800 clamp(23px,6.8vw,40px)/1.1 'Outfit',var(--font);letter-spacing:-.02em;white-space:nowrap;color:var(--n)}
-.dk-k b.dk-w{font-size:clamp(18px,5vw,34px);line-height:clamp(26px,7.5vw,44px)}
-.dk-k span{display:block;margin-top:6px;font-size:15px;font-weight:600;line-height:1.35;color:#fff}
-.dk-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:auto 0 0;color:#fff}
-.dk-p b{font:800 clamp(52px,15vw,66px)/1 'Outfit',var(--font);letter-spacing:-.03em}
-.dk-p i{margin-right:5px;font-size:.42em;font-style:normal;letter-spacing:0;color:var(--n)}
-.dk-p>span{font-size:18px;font-weight:700}
-.dk-p small{margin-left:auto;font-size:15px;font-weight:600;color:rgba(255,255,255,.8)}
-.dk .dk-b{width:100%;min-height:58px;margin-top:18px;background:var(--b);color:var(--on);font-size:18px;font-weight:800;box-shadow:none}
-.dk .dk-b:hover{color:var(--on);filter:brightness(1.08)}
-.dk-d summary{padding:16px 0 4px;text-align:center;font-size:16px;font-weight:700;color:var(--n);cursor:pointer;list-style:none}
+.dk[data-pkg=lite],.dk[data-pkg=meta]{border-color:rgba(190,200,255,.42);background:#181A4A}
+.dk-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dk h3{margin:0;font:700 clamp(22px,6vw,26px)/1.25 'Outfit',var(--font);color:#fff}
+.dk-new{flex:none;padding:4px 12px;border-radius:999px;background:#F1D48A;color:#241A00;font-size:14px;font-style:normal;font-weight:700}
+.dk-s{margin:6px 0 0;font-size:16px;line-height:1.5;color:#C9CDEB}
+.dk-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:16px 0 0;padding-bottom:20px;border-bottom:1px solid rgba(190,200,255,.18);color:#fff}
+.dk-p b{font:700 clamp(46px,13.4vw,58px)/1 'Outfit',var(--font);letter-spacing:-.03em}
+.dk-p i{margin-right:5px;font-size:.42em;font-style:normal;font-weight:600;letter-spacing:0;color:#C9CDEB}
+.dk-p>span{font-size:17px;font-weight:600}
+.dk-p small{margin-left:auto;font-size:15px;font-weight:500;color:#C9CDEB}
+.dk-k{display:grid;gap:16px;margin:20px 0 24px;padding:0;list-style:none}
+.dk-k li{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:14px}
+.dk-k svg{display:block;width:24px;height:24px;margin-top:5px;fill:none;stroke:#AEB9FF;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dk-k strong{display:block;font-size:19px;font-weight:700;line-height:34px;color:#fff}
+.dk-k b{margin-right:3px;font:700 32px/34px 'Outfit',var(--font);letter-spacing:-.03em;white-space:nowrap;vertical-align:-2px}
+.dk-k small{display:block;font-size:15px;font-weight:400;line-height:1.45;color:#C9CDEB;text-wrap:balance}
+.dk .dk-b{width:100%;min-height:56px;margin-top:auto;background:transparent;border:1.5px solid rgba(190,200,255,.5);color:#fff;font-size:17px;font-weight:700;box-shadow:none}
+.dk[data-pkg=lite] .dk-b,.dk[data-pkg=meta] .dk-b{border-color:#5B5DF0;background:#5B5DF0}
+.dk .dk-b:hover{color:#fff;filter:brightness(1.1)}
+.dk-d summary{padding:16px 0 12px;text-align:center;font-size:16px;font-weight:600;color:#C9CDEB;cursor:pointer;list-style:none}
 .dk-d summary::-webkit-details-marker{display:none}
 .dk-d summary::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .dk-d[open] summary::after{transform:rotate(225deg);margin-bottom:-2px}
-.dk-d .ticks{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.dk-d .ticks{display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
 .dk-d .ticks li{font-size:16px;line-height:1.5;color:#fff}
-.dk-d p{margin:14px 0 4px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.8)}
-@media (min-width:900px){.dk-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.dk{grid-column:span 3;padding:30px 28px 22px}.dk-k li{padding:16px}.dk-k b{font-size:38px}.dk-k span{font-size:16px}
-.dk-g .dk[data-pkg=gads],.dk-g .dk[data-pkg=web],.dk-g .dk[data-pkg=seo]{grid-column:span 2;padding:26px 22px 20px}.dk[data-pkg=gads] h3,.dk[data-pkg=web] h3,.dk[data-pkg=seo] h3{font-size:24px}
-.dk[data-pkg=gads] .dk-k b,.dk[data-pkg=web] .dk-k b,.dk[data-pkg=seo] .dk-k b{font-size:26px}.dk[data-pkg] .dk-k b.dk-w{line-height:44px}.dk-g .dk[data-pkg=seo] .dk-k b.dk-w,.dk-g .dk[data-pkg=gads] .dk-k b.dk-w{font-size:21px;line-height:29px}.dk[data-pkg=gads] .dk-k li,.dk[data-pkg=web] .dk-k li,.dk[data-pkg=seo] .dk-k li{padding:13px 10px}.dk[data-pkg=gads] .dk-k span,.dk[data-pkg=web] .dk-k span,.dk[data-pkg=seo] .dk-k span{font-size:14.5px}
-.dk[data-pkg=gads] .dk-p b,.dk[data-pkg=web] .dk-p b,.dk[data-pkg=seo] .dk-p b{font-size:50px}.dk[data-pkg=gads] .dk-p small,.dk[data-pkg=web] .dk-p small,.dk[data-pkg=seo] .dk-p small{width:100%;margin:8px 0 0}}
+.dk-d p{margin:14px 0 10px;font-size:14.5px;line-height:1.6;color:#C9CDEB}
+@media (min-width:900px){.dk-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.dk{grid-column:span 2;padding:28px 26px 14px}.dk[data-pkg=lite],.dk[data-pkg=meta]{grid-column:span 3;padding:34px 34px 16px}.dk[data-pkg=lite] h3,.dk[data-pkg=meta] h3{font-size:30px}.dk[data-pkg=lite] .dk-p b,.dk[data-pkg=meta] .dk-p b{font-size:68px}.dk:not([data-pkg=lite],[data-pkg=meta]) :is(.dk-p b){font-size:48px}.dk:not([data-pkg=lite],[data-pkg=meta]) .dk-h{min-height:65px;align-items:flex-start}.dk:not([data-pkg=lite],[data-pkg=meta]) .dk-p small{width:100%;margin:8px 0 0}}
 .dfy-rail a:nth-child(5):last-child{grid-column:1/-1}
 @media (min-width:900px){.dfy-rail:has(a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.dfy-rail a:nth-child(5):last-child{grid-column:auto}}
 
-@media (max-width:420px){.dk-k{gap:8px}.dk-k li{padding:13px 9px}.dk-k span{font-size:14px}.btn-ask{font-size:15px}}
-/* Polish on the first colour version (owner, 2026-12-28: no red). Gold = the course offer, one accent per marketing package. */
+@media (max-width:420px){.btn-ask{font-size:15px}}
+/* Polish on the first colour version (owner, 2026-12-28: no red). Gold = the course offer. */
 .yo-band{background:linear-gradient(100deg,#FFE9A3,#FFC533 55%,#FFB02E)}
 .yo-band strong{font-size:clamp(36px,13.4cqw,88px)}
 .yr{background:linear-gradient(160deg,#14235C,#0C1440 62%);box-shadow:0 0 0 2px #FFC533,0 0 44px -14px rgba(255,197,51,.55)}
@@ -4423,9 +4419,8 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .yo-g span{color:#D5DEF2}
 .yo-p .btn{min-height:64px;font-weight:800}
 .kl-ord h2 .yo-all{display:inline-block;color:#FFD65C}
-.dk[data-pkg]{--in:#0F1240}
-.dk[data-pkg=seo]{--n:#B79BFF;--b:#B79BFF;--on:#160A3A}
-.dk[data-pkg=lite]{box-shadow:0 0 40px -14px rgba(61,240,160,.6)}
-.dk .dk-k li{background:rgba(255,255,255,.06)}
-.dk .dk-k span{text-wrap:balance}
 @media (min-width:900px){.yr~.ask-row,.ask-row:has(.btn-ask){max-width:560px;margin-inline:auto}}
+.dfy-rail:has(a:nth-child(5)){border:1px solid rgba(190,200,255,.3);background:#13143A;box-shadow:none}
+.dfy-rail:has(a:nth-child(5)) a>span{color:#C9CDEB}
+.dfy-rail:has(a:nth-child(5)) a:hover{background:rgba(190,200,255,.08)}
+.dfy-spend:has(~.dk-g) svg{stroke:#AEB9FF}

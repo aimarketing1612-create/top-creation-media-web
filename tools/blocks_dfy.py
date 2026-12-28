@@ -5,12 +5,12 @@
 # Owner's prices (Dec 2026). Use ONLY what is written here: anything the owner has not decided (number of website
 # pages, payment schedule, what happens after the minimum term ...) is left to "listed on your quotation".
 #   Malaysia   Meta / Instagram ads RM2,800 / month, minimum 3 months: ads and account management, 4 videos
-#              (real person + AI), 2 sets of graphic posters, monthly report.
-#              Posts + ads, no filming RM1,800 / month (owner, 28 Dec 2026): images for 3 posts a week, 2 AI videos of 30 to
-#              40 seconds a month, Facebook / Instagram ads. Minimum term, one revision, customer's own product photos and the
+#              (real-person filming and AI, each within 1 minute; no split promised), 4 image posts, monthly report (owner, 29 Dec 2026).
+#              AI videos + posts, no filming RM1,800 / month (owner, 29 Dec 2026): 2 AI videos of about 30 seconds and 12 image
+#              posts a month, Facebook / Instagram ads. Minimum term, one revision, customer's own product photos and the
 #              report are our proposals, waiting for her yes.
 #              Google Ads only RM1,500 / month, minimum 3 months.
-#              Website RM12,000 a year (owner, 24 Dec 2026): site + domain + hosting + a full year of SEO, 8 articles a month, ready in 2 to 3 months.
+#              Website RM12,000 a year (owner, 24 Dec 2026): site + domain + hosting + a full year of SEO, 8 articles a month, 8 to 10 pages (29 Dec 2026), ready in 2 to 3 months.
 #              SEO / AEO / GEO + Google Ads RM2,500 / month, minimum 6 months: 15 SEO articles a month, Google Ads
 #              management, monthly report. With or without a website built by us.
 #   Singapore  Meta / Instagram ads S$850 / month, minimum 3 months: ads and account management, 4 edited videos (the
@@ -54,26 +54,28 @@ def dfy_packages(rg):
         meta_ticks = [ads_mgmt, acct, Z('4 edited videos every month: you film, we edit', '每月 4 支视频剪辑：你拍摄，我们剪辑'),
                       Z('Ideas and scripts for your filming', '提供拍摄点子和剧本'), Z('2 AI videos every month', '每月 2 支 AI 视频'), posters, DFY_REPORT]
     else:
-        meta_for = Z('Facebook and Instagram ads, with the videos and posters to run them.', 'Facebook 和 Instagram 广告，连投放用的视频和海报一起做。')
-        meta_ticks = [ads_mgmt, acct, Z('4 videos every month, filming included (AI videos count too)', '每月 4 支视频，包拍摄（含 AI 视频）'), posters, DFY_REPORT]
+        meta_for = Z('We film for you, make AI videos and posts, and run the ads.', '我们来拍，也做 AI 视频、图文和广告。')
+        meta_ticks = [ads_mgmt, acct, Z('4 videos every month: real-person filming and AI videos, each within 1 minute', '每月 4 支视频：真人拍摄和 AI 视频，每支 1 分钟内'), Z('4 image posts every month', '每月 4 篇图文'), DFY_REPORT]
+    tabs = 8 if sg else 10
     renew = '3,000' if sg else '6,000'   # owner, 24 Dec 2026: renewal from the second year
     web_ticks = [Z('Template designed specially for you, in your brand colours', '专属设计的模板，配合你的品牌颜色'),
-                 Z('5 to 8 tabs, such as Home, About, Services, Articles and Contact', '5 至 8 个分页（tab），例如首页、关于我们、服务、文章、联系我们'),
+                 Z('5 to 8 tabs, such as Home, About, Services, Articles and Contact', '5 至 8 个分页（tab），例如首页、关于我们、服务、文章、联系我们') if sg else
+                 Z('8 to 10 tabs, such as Home, About, Services, Articles and Contact', '8 至 10 个分页（tab），例如首页、关于我们、服务、文章、联系我们'),
                  Z('Domain and hosting for a full year', '一年域名（domain）和主机（hosting）'), Z('SSL security certificate (https)', 'SSL 安全证书（https）'),
                  Z('Works on phone, tablet and computer', '手机、平板、电脑都能看'), Z('WhatsApp button and enquiry form', 'WhatsApp 按钮和询问表格'),
                  Z('SEO, AEO and GEO set up at launch', '上线时做好 SEO、AEO、GEO'), Z('Google Search Console and sitemap set up', '提交 Google Search Console 和网站地图'),
                  Z('A full year of SEO: 8 articles every month about your industry', '包一整年 SEO：每月 8 篇关于你行业的文章'), DFY_REPORT]
     lite = [] if sg else [
-        ('ads', 'lite', Z('Posts + ads, no filming', '图文 + 广告，不用拍摄'), Z('Posts, AI videos and Facebook / Instagram ads, made from your own product photos.', '用你的产品照片，做图文、AI 视频和 Facebook / Instagram 广告。'),
+        ('ads', 'lite', Z('AI videos + posts', 'AI 视频 + 图文'), Z('No filming. Send us your product photos and we do the rest.', '不用拍摄，你给产品照片就可以。'),
          P['lite'], DFY_MONTH, DFY_MIN3,
-         [Z('Images for 3 posts every week', '每周 3 张贴文图片'), Z('2 AI videos every month, 30 to 40 seconds each', '每月 2 支 AI 视频，每支 30 至 40 秒'), ads_mgmt,
+         [Z('2 AI videos every month, about 30 seconds each', '每月 2 支 AI 视频，每支约 30 秒'), Z('12 image posts every month', '每月 12 篇图文'), ads_mgmt,
           Z('You see the content first, then we schedule it', '内容先给你过目，再由我们排期发布'), Z('One revision for each item', '每份内容可修改 1 次'), DFY_REPORT],
          Z('You send us your product photos. Filming is not included. Ad spend is paid by you directly to Meta.', '产品照片由你提供，不包含拍摄。广告费由你直接付给 Meta。'),
-         ask('Posts + ads, no filming', '图文 + 广告（不用拍摄）', P['lite'], ' a month', '每月 '))]
+         ask('AI videos + posts', ' AI 视频 + 图文', P['lite'], ' a month', '每月 '))]
     return lite + [
-        ('ads', 'meta', Z('Meta / Instagram ads', 'Meta / Instagram 广告') if sg else Z('Filming + ads', '拍视频 + 广告'), meta_for, P['meta'], DFY_MONTH, DFY_MIN3, meta_ticks,
+        ('ads', 'meta', Z('Meta / Instagram ads', 'Meta / Instagram 广告') if sg else Z('Filming + AI videos', '真人拍摄 + AI 视频'), meta_for, P['meta'], DFY_MONTH, DFY_MIN3, meta_ticks,
          Z('Ad spend is paid by you directly to Meta. It is separate from this fee.', '广告费由你直接付给 Meta，不包含在这个收费里。'),
-         ask('Meta / Instagram ads', ' Meta / Instagram 广告代运营', P['meta'], ' a month', '每月 ')),
+         ask('Meta / Instagram ads' if sg else 'Filming + AI videos', ' Meta / Instagram 广告代运营' if sg else '真人拍摄 + AI 视频', P['meta'], ' a month', '每月 ')),
         ('ads', 'gads', Z('Google Ads only', '只做 Google 广告'), Z('Only Google Ads, managed for you. No SEO articles.', '只做 Google 广告，由我们替你管理，不含 SEO 文章。'),
          P['gads'], DFY_MONTH, DFY_MIN3,
          [Z('Google Ads management', 'Google 广告投放管理'), DFY_REPORT, Z('Scope listed on your quotation', '服务范围在报价单上列明')],
@@ -81,8 +83,8 @@ def dfy_packages(rg):
          ask('Google Ads only', '只做 Google 广告的代运营', P['gads'], ' a month', '每月 ')),
         ('web', 'web', Z('Website', '网站'), Z('Your website, domain, hosting and a full year of SEO in one price.', '网站、域名、主机和一整年 SEO，一个价钱全包。'),
          P['web'], DFY_ONCE, DFY_ONEOFF, web_ticks,
-         Z(f'From the second year: {c}{renew} a year for domain, hosting and 8 articles a month. More than 8 tabs or special functions (online shop, bookings, member login) are quoted separately. Google Ads not included.',
-           f'第二年起每年 {c}{renew}，包域名、主机和每月 8 篇文章。超过 8 个分页或特别功能（网店、预约、会员登录）另外报价。不包含 Google 广告。'),
+         Z(f'From the second year: {c}{renew} a year for domain, hosting and 8 articles a month. More than {tabs} tabs or special functions (online shop, bookings, member login) are quoted separately. Google Ads not included.',
+           f'第二年起每年 {c}{renew}，包域名、主机和每月 8 篇文章。超过 {tabs} 个分页或特别功能（网店、预约、会员登录）另外报价。不包含 Google 广告。'),
          ask('Website', '网站制作', P['web'], ' for the first year', '第一年 ')),
         ('web', 'seo', Z('SEO / AEO / GEO + Google Ads', 'SEO / AEO / GEO + Google 广告'),
          Z('Be found on Google and in AI answers, with Google Ads managed alongside.', '让人在 Google 和 AI 回答里找到你，同时替你管理 Google 广告。'),
@@ -104,26 +106,31 @@ DFY_ROW_IC = {
 }
 
 
-# Malaysia: the three things a customer should see without opening anything (big number or word, then a few words)
+# Malaysia: what a customer sees without opening anything: (number or '' for a tick, what it is, one short detail)
+DFY_FBIG = ('', Z('Facebook + Instagram ads', 'Facebook + Instagram 广告'), Z('Set up and managed by us', '我们设置和管理'))
+DFY_GOOG = ('', Z('Google Ads', 'Google 广告'), Z('Set up and managed by us', '我们设置和管理'))
 DFY_KEY = {
-    'lite': [('3', Z('posts every week', '每周图文')), ('2', Z('AI videos a month', '每月 AI 视频')), ('FB + IG', Z('ads managed', '广告投放'))],
-    'meta': [('4', Z('videos a month, we film', '每月视频，包拍摄')), ('2', Z('poster sets a month', '每月海报（套）')), ('FB + IG', Z('ads managed', '广告投放'))],
-    'gads': [('Google', Z('ads managed', '广告投放')), ('1', Z('report every month', '每月报告'))],
-    'web': [('5–8', Z('pages', '网站分页')), ('8', Z('SEO articles a month', '每月 SEO 文章')), ('1', Z('year of domain, hosting', '年域名和主机'))],
-    'seo': [('15', Z('SEO articles a month', '每月 SEO 文章')), ('AI', Z('search included', '搜索优化')), ('Google', Z('ads managed', '广告投放'))],
+    'lite': [('2', Z('AI videos', '支 AI 视频'), Z('Every month, about 30 seconds each', '每月，每支约 30 秒')), ('12', Z('image posts', '篇图文'), Z('Every month', '每月')), DFY_FBIG],
+    'meta': [('4', Z('videos', '支视频'), Z('Every month, real people + AI, within 1 minute each', '每月，真人拍摄 + AI，每支 1 分钟内')), ('4', Z('image posts', '篇图文'), Z('Every month', '每月')), DFY_FBIG],
+    'gads': [DFY_GOOG, ('', DFY_REPORT, Z('What was spent, what came back', '花了多少，带来什么'))],
+    'web': [('8–10', Z('website pages', '个网站分页'), Z('Designed in your brand colours', '配合你的品牌颜色')), ('8', Z('SEO articles', '篇 SEO 文章'), Z('Every month, for a full year', '每月，包一整年')),
+            ('', Z('Domain + hosting', '域名 + 主机'), Z('One year included', '包一年'))],
+    'seo': [('15', Z('SEO articles', '篇 SEO 文章'), Z('Every month', '每月')), ('', Z('AI search', 'AI 搜索优化'), 'SEO / AEO / GEO'), DFY_GOOG],
 }
+DFY_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 
 
 def dfy_card_my(rg, p):
     g, key, name, lead, price, unit, term, feats, fine, msg = p
     Z(rg.cur + price, rg.cur + price)
-    keys = ''.join(f'<li><b{"" if n[0].isdigit() else " class=dk-w"}>{esc(n)}</b><span>{esc(w)}</span></li>' for n, w in DFY_KEY[key])
+    keys = ''.join(f'<li>{DFY_TICK}<span><strong>{f"<b>{esc(n)}</b> " if n else ""}{esc(w)}</strong><small>{esc(d)}</small></span></li>' for n, w, d in DFY_KEY[key])
     flag = f'<em class="dk-new">{esc(Z("New", "新配套"))}</em>' if key == 'lite' else ''
+    sub = f'<p class="dk-s">{esc(lead)}</p>' if key in ('lite', 'meta') else ''
     li = ''.join(f'<li>{esc(x)}</li>' for x in feats)
     return f'''<article class="dk" id="pkg-{key}" data-pkg="{key}" data-rv>
-            <div class="dk-h"><span class="dk-ic">{DFY_ROW_IC[key]}</span><h3>{esc(name)}</h3>{flag}</div>
-            <ul class="dk-k">{keys}</ul>
+            <div class="dk-h"><h3>{esc(name)}</h3>{flag}</div>{sub}
             <p class="dk-p"><b><span class="rmp"><i>{rg.cur}</i>{price}</span></b><span>{esc(unit)}</span><small>{esc(term)}</small></p>
+            <ul class="dk-k">{keys}</ul>
             <a class="btn dk-b" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask on WhatsApp', 'WhatsApp 询问'))}</span></a>
             <details class="dk-d"><summary>{esc(Z('See everything included', '看全部内容'))}</summary><ul class="ticks">{li}</ul><p>{esc(fine)}</p></details>
           </article>'''
@@ -287,9 +294,9 @@ SG_DFY_DESC = Z(f'Done-for-you marketing for Singapore businesses, in S$: Meta &
                 f'website with a year of SEO S${DFY_PRICE["sg"]["web"]} for the first year, SEO + Google Ads S${DFY_PRICE["sg"]["seo"]}/month.',
                 f'给新加坡企业的营销代运营，以新币计价：Meta / Instagram 广告每月 S${DFY_PRICE["sg"]["meta"]}、Google 广告每月 S${DFY_PRICE["sg"]["gads"]}、'
                 f'网站连一年 SEO 第一年 S${DFY_PRICE["sg"]["web"]}、SEO + Google 广告每月 S${DFY_PRICE["sg"]["seo"]}。')
-MY_DFY_DESC = Z(f'Done-for-you marketing in Malaysia with clear prices: posts and ads from RM{DFY_PRICE["my"]["lite"]}/month, filming and ads RM{DFY_PRICE["my"]["meta"]}/month, Google Ads RM{DFY_PRICE["my"]["gads"]}/month, '
+MY_DFY_DESC = Z(f'Done-for-you marketing in Malaysia with clear prices: AI videos, posts and ads RM{DFY_PRICE["my"]["lite"]}/month, filming, AI videos and ads RM{DFY_PRICE["my"]["meta"]}/month, Google Ads RM{DFY_PRICE["my"]["gads"]}/month, '
                 f'website with a year of SEO RM{DFY_PRICE["my"]["web"]} for the first year, SEO + Google Ads RM{DFY_PRICE["my"]["seo"]}/month.',
-                f'马来西亚营销代运营，价格透明：图文加广告每月 RM{DFY_PRICE["my"]["lite"]}、拍视频加广告每月 RM{DFY_PRICE["my"]["meta"]}、Google 广告每月 RM{DFY_PRICE["my"]["gads"]}、'
+                f'马来西亚营销代运营，价格透明：AI 视频、图文加广告每月 RM{DFY_PRICE["my"]["lite"]}、真人拍摄、AI 视频加广告每月 RM{DFY_PRICE["my"]["meta"]}、Google 广告每月 RM{DFY_PRICE["my"]["gads"]}、'
                 f'网站连一年 SEO 第一年 RM{DFY_PRICE["my"]["web"]}、SEO + Google 广告每月 RM{DFY_PRICE["my"]["seo"]}。')
 
 
@@ -318,12 +325,12 @@ def sg_dfy_body():
 DFY_FAQ_MY = [
     (Z('What marketing services do you offer for small businesses in Malaysia?',
        '你们给马来西亚的中小企业提供哪些营销服务？'),
-     Z('Five packages, and you can take one or several: posts, AI videos and Facebook / Instagram ads without filming at RM1,800 a month, filming with Facebook / Instagram ads at RM2,800 a month, Google Ads at RM1,500 a month, SEO with Google Ads at RM2,500 a month, and a new website with a full year of SEO at RM12,000 for the first year. The work is done for you by our team, and you get a report every month. If you would rather learn to do it yourself, we also teach it in our AI Academy.',
-       '一共五个配套，可以只选一个，也可以选几个：不用拍摄的图文、AI 视频和 Facebook / Instagram 广告每月 RM1,800、拍视频加 Facebook / Instagram 广告每月 RM2,800、Google 广告每月 RM1,500、SEO + Google 广告每月 RM2,500，以及新网站连一整年 SEO，第一年 RM12,000。全部由我们的团队替你做，每个月都有报告。如果你想自己学会，我们的 AI 学院也有教。')),
+     Z('Five packages, and you can take one or several: AI videos, posts and Facebook / Instagram ads without filming at RM1,800 a month, filming, AI videos and posts with Facebook / Instagram ads at RM2,800 a month, Google Ads at RM1,500 a month, SEO with Google Ads at RM2,500 a month, and a new website with a full year of SEO at RM12,000 for the first year. The work is done for you by our team, and you get a report every month. If you would rather learn to do it yourself, we also teach it in our AI Academy.',
+       '一共五个配套，可以只选一个，也可以选几个：不用拍摄的 AI 视频、图文和 Facebook / Instagram 广告每月 RM1,800、真人拍摄、AI 视频、图文加 Facebook / Instagram 广告每月 RM2,800、Google 广告每月 RM1,500、SEO + Google 广告每月 RM2,500，以及新网站连一整年 SEO，第一年 RM12,000。全部由我们的团队替你做，每个月都有报告。如果你想自己学会，我们的 AI 学院也有教。')),
     (Z('How much does Facebook and Instagram ads management cost in Malaysia?',
        '在马来西亚找人代操 Facebook / Instagram 广告，一个月大概要多少钱？'),
-     Z('Malaysian agencies typically charge RM1,000–3,500 a month in management fees, and some add 15–20% of your ad spend on top. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is RM2,800 a month and includes ads management, account management, and every month 4 videos (AI videos included), 2 sets of graphic posters and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
-       '马来西亚广告公司的管理费，一般在每月 RM1,000–3,500 之间，有些还会另外收广告费的 15–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 RM2,800，包含广告管理、账号管理，以及每个月 4 支视频（含 AI 视频）、2 套海报设计和一份报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上。每个月做什么，都会写在报价单上，你可以逐项对照。')),
+     Z('Malaysian agencies typically charge RM1,000–3,500 a month in management fees, and some add 15–20% of your ad spend on top. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is RM2,800 a month and includes ads management, account management, and every month 4 videos (real-person filming and AI, each within 1 minute), 4 image posts and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
+       '马来西亚广告公司的管理费，一般在每月 RM1,000–3,500 之间，有些还会另外收广告费的 15–20%，而且广告费要另外付给 Meta。我们的 Meta / Instagram 方案是每月 RM2,800，包含广告管理、账号管理，以及每个月 4 支视频（真人拍摄和 AI 视频，每支 1 分钟内）、4 篇图文和一份报告，最少 3 个月。我们用 AI 工具处理文案、素材和报告这类重复的工作，把时间花在策略和检查上。每个月做什么，都会写在报价单上，你可以逐项对照。')),
     (Z('How much does Google Ads management cost in Malaysia?',
        '马来西亚的 Google 广告代投放，一个月大概要多少钱？'),
      Z('Agencies in Malaysia commonly quote around RM1,500–5,000 a month to manage Google Ads, and the ad spend you pay Google is on top. Our Google Ads package is RM1,500 a month with a monthly report and a 3-month minimum. When you compare quotations, check whether the management fee is fixed or a percentage of your ad spend, and whether the ad account belongs to you.',
@@ -334,8 +341,8 @@ DFY_FAQ_MY = [
        '马来西亚中小企业的 SEO 配套，一般报价在每月 RM1,500–5,000 左右，加上 Google 广告通常更高，要看你的行业竞争多大、包含多少内容。我们的是每月 RM2,500，包含每月 15 篇文章、SEO、AEO、GEO、Google 广告管理和每月报告，最少 6 个月。没有人可以保证 Google 第一名，有人这样承诺的话要小心。')),
     (Z('How much does a website cost in Malaysia?',
        '在马来西亚做一个网站大概要多少钱？'),
-     Z('A basic company website in Malaysia is commonly quoted at around RM2,000–8,000 for the build, and from RM8,000 up for a multi-page custom design, with hosting, content and SEO usually charged separately. Our package is RM12,000 for the first year and includes a template designed in your brand colours, 5 to 8 tabs, domain, hosting, SSL and a full year of SEO with 8 articles a month, which is 96 articles. It takes about 2 to 3 months. From the second year it is RM6,000 a year. If you only need a simple page and no SEO, a cheaper website may suit you better.',
-       '马来西亚一般的公司网站，制作费的报价大约在 RM2,000–8,000，多分页、专属设计的通常由 RM8,000 起，主机、内容和 SEO 通常另外收费。我们的配套第一年是 RM12,000，包含用你品牌颜色设计的模板、5 至 8 个分页、域名、主机、SSL，以及一整年 SEO，每月 8 篇文章，一年共 96 篇。大约 2 至 3 个月完成，第二年起每年 RM6,000。如果你只需要一个简单的页面，不需要 SEO，比较便宜的网站可能更适合你。')),
+     Z('A basic company website in Malaysia is commonly quoted at around RM2,000–8,000 for the build, and from RM8,000 up for a multi-page custom design, with hosting, content and SEO usually charged separately. Our package is RM12,000 for the first year and includes a template designed in your brand colours, 8 to 10 tabs, domain, hosting, SSL and a full year of SEO with 8 articles a month, which is 96 articles. It takes about 2 to 3 months. From the second year it is RM6,000 a year. If you only need a simple page and no SEO, a cheaper website may suit you better.',
+       '马来西亚一般的公司网站，制作费的报价大约在 RM2,000–8,000，多分页、专属设计的通常由 RM8,000 起，主机、内容和 SEO 通常另外收费。我们的配套第一年是 RM12,000，包含用你品牌颜色设计的模板、8 至 10 个分页、域名、主机、SSL，以及一整年 SEO，每月 8 篇文章，一年共 96 篇。大约 2 至 3 个月完成，第二年起每年 RM6,000。如果你只需要一个简单的页面，不需要 SEO，比较便宜的网站可能更适合你。')),
     (Z('Is ad spend separate? How much should I budget for ads?',
        '广告费要另外付吗？要准备多少广告预算？'),
      Z('Yes. Ad spend is what you pay Meta or Google, charged directly to your own ad account. It does not pass through us and is not part of our fee. How much you need depends on your industry, price point and goal. With too little budget, ads cannot gather enough data to improve. Before we start, we give you a recommended budget for your business and you decide. You can see where every ringgit goes in your own ad account at any time.',
@@ -362,8 +369,8 @@ DFY_FAQ_MY = [
        '已经有网站可以直接开始，你只要给我们网站后台的权限（例如 WordPress），让我们发布文章，我们会先看一下网站的速度和手机版有没有问题。如果还没有网站，要先有网站才能做 SEO，可以选我们的网站方案：第一年 RM12,000，大约 2–3 个月做好上线，设计、域名、主机和一整年 SEO（每月 8 篇文章）都包在里面，第二年起每年 RM6,000。SEO + SEM 方案是每月 RM2,500，包含每月 15 篇文章、Google 广告管理和报告，最少 6 个月，有没有在我们这里建网站都可以。')),
     (Z('Do I have to film the videos myself?',
        '视频需要我自己拍吗？'),
-     Z('No. With the RM1,800 package there is no filming: you send product photos and we make the posts and 2 AI videos a month. The RM2,800 package includes 4 videos every month (AI videos included), produced by us. We need your product, shop or service material and information; we plan what to show and say for your business, then make short videos that fit Facebook and Instagram. We will confirm exactly how the filming works with you before we start.',
-       '不用。RM1,800 的配套不用拍摄：你给我们产品照片，我们做图文和每月 2 支 AI 视频。RM2,800 的配套每个月包含 4 支视频（含 AI 视频），由我们制作。需要你提供产品、店面或服务的素材和资料，我们会根据你的生意，设计怎么拍、怎么说，再做成适合 Facebook 和 Instagram 的短视频。具体的拍摄方式，我们会在开始前和你确认。')),
+     Z('No. With the RM1,800 package there is no filming: you send product photos and we make 2 AI videos and 12 image posts a month. The RM2,800 package includes 4 videos every month, real-person filming and AI, each within 1 minute, produced by us. We need your product, shop or service material and information; we plan what to show and say for your business, then make short videos that fit Facebook and Instagram. We will confirm exactly how the filming works with you before we start.',
+       '不用。RM1,800 的配套不用拍摄：你给我们产品照片，我们每月做 2 支 AI 视频和 12 篇图文。RM2,800 的配套每个月包含 4 支视频，有真人拍摄和 AI 视频，每支 1 分钟内，由我们制作。需要你提供产品、店面或服务的素材和资料，我们会根据你的生意，设计怎么拍、怎么说，再做成适合 Facebook 和 Instagram 的短视频。具体的拍摄方式，我们会在开始前和你确认。')),
     (Z('What is the minimum term, and what is in the monthly report?',
        '最少要签多久？每个月会收到什么报告？'),
      Z('Ads packages have a 3-month minimum because ads need time to learn and be adjusted; the SEO package has a 6-month minimum because SEO needs time. Every month you get a report showing what we did, how much was spent on ads, how many clicks and enquiries came in, and the plan for next month. We do not guarantee rankings or sales numbers because results depend on the market, but every figure is laid out clearly so you can see where the money went and what came back. Payment terms and details are written in the quotation.',
