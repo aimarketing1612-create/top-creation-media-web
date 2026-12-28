@@ -100,7 +100,6 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [AI Tools for Business Malaysia](https://www.topcreationmedia.com/ai-tools): TCM AI tools for Malaysian shops: Scan Buddy, the review and membership QR code, live now; Chat Buddy (WhatsApp auto-reply) and Client Buddy (customer list) in early access.
 - [AI Video (Coming Soon)](https://www.topcreationmedia.com/ai-video): Coming soon: AI Video turns a product photo into ready-to-post marketing videos, from showcases and new backgrounds to UGC-style clips. Join the waitlist.
 - [AI Academy Malaysia](https://www.topcreationmedia.com/membership): AI Academy Malaysia: one yearly plan, RM2,500 for the first year, then RM1,500 a year. Online courses, monthly hands-on class in KL and every system.
-- [Free AI Marketing Session: Content, Follow-Up and More Reviews](https://www.topcreationmedia.com/webinar): A free 60-minute online session for business owners: use AI to make content and follow up customers, then see how one QR code helps you collect Google reviews and members. Live Q&A. Pick a session and save your seat.
 - [Terms & Payment Policy](https://www.topcreationmedia.com/terms): Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling and learning promise.
 - [Privacy Policy](https://www.topcreationmedia.com/privacy): How Top Creation Media and Scan Buddy collect, use and protect personal data under the Malaysian PDPA, and how to ask for access or deletion.
 - [Free Google Review QR Code Generator](https://www.topcreationmedia.com/tools/google-review-qr): Free Google review QR code generator: paste your Google review link or Place ID, add your shop name and download a print-ready PNG. No sign-up needed.
@@ -140,7 +139,6 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [AI Tools for Business Malaysia (中文)](https://www.topcreationmedia.com/zh/ai-tools)
 - [AI Video (Coming Soon) (中文)](https://www.topcreationmedia.com/zh/ai-video)
 - [AI Academy Malaysia (中文)](https://www.topcreationmedia.com/zh/membership)
-- [Free AI Marketing Session: Content, Follow-Up and More Reviews (中文)](https://www.topcreationmedia.com/zh/webinar)
 - [Terms & Payment Policy (中文)](https://www.topcreationmedia.com/zh/terms)
 - [Privacy Policy (中文)](https://www.topcreationmedia.com/zh/privacy)
 - [Free Google Review QR Code Generator (中文)](https://www.topcreationmedia.com/zh/tools/google-review-qr)

@@ -222,9 +222,7 @@ def kl_faq():
              (Z('What should I bring?', '我要带什么？'), Z('Bring a laptop if you can, so you can practise on your own business as we go.', '有的话请带手提电脑，边上课边用你自己的生意练习。')),
              (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The yearly plan is for one person, so each of you joins with your own plan.', '可以。年付是一人使用，所以每人各报一个。')),
              (Z('Which day should I pick?', '我该选哪一天？'), Z('Either 16 or 17 January, 11am to 4pm. Pick the day that suits you, or come to both. If you cannot make it, book a later monthly class instead.', '选 1 月 16 日或 17 日都可以，上午 11 点到下午 4 点。选你方便的一天，两天都来也可以。如果都来不了，可以订之后每个月的线下实操。')),
-             (Z('Where is the class?', '在哪里上课？'), Z('In Kuala Lumpur. We send the exact venue on WhatsApp once you have joined.', '在吉隆坡。报名后，我们会通过 WhatsApp 发给你确切的上课地点。')),
-             (Z('What if the class does not open?', '如果没有开班怎么办？'), Z(f"If no class opens within 30 days of your payment, you get a full refund.",
-                                                                       f"付款后 30 天内没开班，全额退款。"))]
+             (Z('Where is the class?', '在哪里上课？'), Z('In Kuala Lumpur. We send the exact venue on WhatsApp once you have joined.', '在吉隆坡。报名后，我们会通过 WhatsApp 发给你确切的上课地点。'))]
     return f'''    <section class="kl-sec kl-faq"><div class="kl-w1 kl-fq">{_kl_h(Z('FAQ', '问答'), Z('Questions, answered.', '常见问题'))}{faq_html(items)}</div></section>'''
 
 

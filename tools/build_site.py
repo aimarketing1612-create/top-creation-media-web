@@ -668,6 +668,8 @@ RES_GG = ('google-dashboard.webp', 'Google Search Console dashboard showing orga
 
 # =================================================================== HOME
 exec(open(os.path.join(ROOT, 'tools', 'blocks_v2.py'), encoding='utf8').read())
+# The free sharing session ended (owner, 2026-12-28): /webinar redirects to /ai-classes (vercel.json). The page source stays in
+# blocks_webinar.py; to bring it back, add it to the page list again and remove the two redirects.
 exec(open(os.path.join(ROOT, 'tools', 'blocks_webinar.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_terms.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_privacy.py'), encoding='utf8').read())
@@ -2059,8 +2061,7 @@ PAGES = [
     ('membership.html', 'membership', Z('AI Academy Malaysia | Online & Offline Plans | TCM', '马来西亚 AI 课程配套 | 线上与线下 | TCM AI 学院'),
      Z(f"AI Academy Malaysia: one yearly plan, RM{ACAD['ytotal']} for the first year, then RM{ACAD['renew']} a year. Online courses, monthly hands-on class in KL and every system.", f"马来西亚 AI 课程，一个年付配套：第一年 RM{ACAD['ytotal']}，第二年起每年 RM{ACAD['renew']}。包含线上课程、每月开班的吉隆坡线下实操和全部系统。"),
      'member', mem_ld, mem_body, ()),
-] + [('webinar.html', 'webinar', WB_TITLE, WB_DESC, 'webinar', webinar_ld(), webinar_body(), ('/webinar.js',)),
-      ('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),
+] + [('terms.html', 'terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(), ()),
       ('privacy.html', 'privacy', PRIVACY_TITLE, PRIVACY_DESC, 'terms', {}, privacy_body(), ())] + SEO_PAGES + SG_PAGES + INSIGHT_PAGES
 
 NOT_FOUND_LINKS = [

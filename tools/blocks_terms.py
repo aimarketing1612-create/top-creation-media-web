@@ -22,8 +22,6 @@ def _terms_acad(rg):
               'Chat Buddy 和 Client Buddy 还没有开放。它们和我们之后为 AI 学院会员推出的其他 AI 工具，开放后都包含在内，不另外收费。我们不承诺开放日期。'),
             Z('Hands-on classes: we announce the date and venue in advance, and you book your seat on WhatsApp before you come. Each class has up to 20 seats. If a class is full or you cannot come, you can book a later one. If we must move or cancel a class, we give you a new date.',
               '线下实操：我们会提前公布日期和地点，来之前请先在 WhatsApp 订位，每班最多 20 位。如果满座或你那个月没空，可以订之后的班。如需改期或取消，我们会提供新的日期。'),
-            Z('If no hands-on class opens within 30 days of your first payment, you can ask for a full refund.',
-              '如果第一次付款后 30 天内没有任何一场线下实操开班，你可以要求全额退款。'),
             Z('Subscriptions to AI tools (such as Claude) and advertising spend are not included. You pay those providers directly.',
               'AI 工具（例如 Claude）的订阅费和广告费不包含在内，由你直接付给这些平台。'),
             Z('Access depends on an active subscription. When it stops (cancelled, not renewed or unpaid), the systems stop, every course is locked and new content cannot be opened.',
