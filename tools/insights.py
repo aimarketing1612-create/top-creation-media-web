@@ -1296,8 +1296,8 @@ ARTICLES = [
                '制作方面可以：文案、海报、视频剪辑、简单网站和聊天流程，都能用每月几百到约 RM1,000 的 AI 工具完成。你需要的是用好它们的技能，这正是我们的 AI 学院在教的。')),
         ],
         'next': ('/ai-classes', T('Turn a RM9,000 monthly bill into a skill you keep', '把每月 RM9,000 的账单，变成学会就是你的技能'),
-                 T('Our AI Academy teaches you to make videos, posters, captions, websites and auto-chat with AI, hands-on. Join online from RM250 a month, with Scan Buddy, Chat Buddy and Client Buddy included while you are subscribed. Prefer us to run it? See our marketing services.',
-                   '我们的 AI 学院手把手教你用 AI 做视频、海报、文案、网站和自动回复。线上每月 RM250 起，订阅期间包含 Scan Buddy、Chat Buddy 和 Client Buddy。想直接交给我们？可以看看我们的营销服务。'),
+                 T('Our AI Academy teaches you to make videos, posters, captions, websites and auto-chat with AI, hands-on. Join online for RM2,500 for the first year (about RM208 a month, paid yearly), with Scan Buddy included for the 12 months. Prefer us to run it? See our marketing services.',
+                   '我们的 AI 学院手把手教你用 AI 做视频、海报、文案、网站和自动回复。线上第一年 RM2,500（平均每月约 RM208，一次付一年），包含 12 个月 Scan Buddy。想直接交给我们？可以看看我们的营销服务。'),
                  T('See the AI Academy', '了解 AI 学院')),
     },
     {

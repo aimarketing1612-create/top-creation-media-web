@@ -4337,8 +4337,43 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .kl-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:22px 20px 90px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line)}
 .kl-foot a{color:var(--ink-2);text-decoration:underline}
 .kl-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,5,26,.92);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;display:none}
-.kl-bar .btn{display:block;text-align:center}
+.kl-bar .btn{display:flex;justify-content:center;align-items:center}
 .kl-bar.on{transform:none}
 @media(min-width:900px){.kl-hero{padding:68px 24px 44px}.kl-hero-in{grid-template-columns:1fr 1fr;align-items:center;gap:44px}.kl-hero h1{font-size:clamp(56px,5.3vw,84px)}html[lang^="zh"] .kl-hero h1{font-size:clamp(56px,5.6vw,88px)}
 .kl-sec{padding:68px 24px}.kl-tiles{grid-template-columns:repeat(5,1fr);gap:12px}.kl-tiles li{padding:18px 15px 20px}.kl-tiles b{font-size:17px}.kl-tiles span{font-size:13.5px}.kl-vis{gap:16px}.kl-vis figure{height:340px}.kl-fl{grid-template-columns:1fr 1fr 1fr}.kl-f{padding:28px}.kl-pay{grid-template-columns:auto 1fr auto;align-items:center;gap:18px}.kl-pay .kl-t{flex-direction:column;align-items:flex-start;gap:0}.kl-foot{padding-bottom:30px}}
 @media(max-width:899px){.kl-tiles{gap:8px}.kl-tiles li{padding:10px 11px 12px}.kl-tiles em{display:none}.kl-ic{width:28px;height:28px;margin-bottom:3px}.kl-ic svg{width:16px;height:16px}.kl-tiles b{font-size:15px}.kl-tiles span{font-size:12.5px;line-height:1.35}.kl-bigs{grid-template-columns:1fr;gap:14px}.kl-bg{display:grid;grid-template-columns:78px 1fr;column-gap:12px;align-items:baseline}.kl-bg small{grid-row:1/3}.kl-bg b{margin:0;font-size:22px}.kl-bar{display:block}.kl-band{padding:28px 18px}.kl-sec{padding:32px 18px}}
+
+/* AI Academy, Malaysia: one yearly plan, everything included (2026-12-28). Price and button on the left, the list on the right. */
+.yr{position:relative;display:grid;gap:26px;max-width:1080px;margin:0 auto;padding:28px 20px 22px;border:1.5px solid transparent;border-radius:28px;background:linear-gradient(#0D1F44,#0D1F44) padding-box,linear-gradient(135deg,#FFEFB5,#FFC533 45%,#FF9C2E) border-box;box-shadow:0 40px 90px -60px rgba(56,189,248,.8);text-align:left}
+.yr-l{display:grid;align-content:start;gap:12px}
+.yr .plan-name{font-size:15px;font-weight:800;letter-spacing:.08em;color:#7DD3FC}
+.yr .plan-flag{background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#2B1500}
+.yr .plan-price{margin:8px 0 0;font-size:clamp(62px,16vw,84px)}
+.yr .plan-cur{color:#7DD3FC;font-size:24px}
+.yr .plan-unit{color:#BAE6FD}
+.yr-eq{margin:0;font-size:18px;font-weight:700;color:#fff}
+.yr-re{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.yr .btn{width:100%;margin-top:8px}
+.yr-r{display:grid;align-content:start;gap:20px}
+.yr-h{margin:0;font-family:'Outfit',var(--font);font-size:clamp(22px,5.6vw,28px);font-weight:800;line-height:1.2;color:#fff}
+.yr-g h4{margin:0 0 10px;font-size:15px;font-weight:800;color:#7DD3FC}
+.yr-g .ticks{margin:0;gap:10px}
+.yr-g .ticks li{font-size:17px;line-height:1.5}
+.yr-fine{margin:0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.6;color:var(--ink-3)}
+@media (min-width:900px){.yr{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px 48px;padding:42px 44px 28px}.yr-r{padding-left:48px;border-left:1px solid rgba(255,255,255,.14)}.yr-fine{grid-column:1/-1;text-align:center}}
+
+/* /kl-class: the yearly plan inside the order form */
+.kl-yr{display:grid;gap:20px;padding:20px 18px;border:1.5px solid rgba(34,211,238,.55);border-radius:18px;background:rgba(0,0,0,.2);text-align:left}
+.kl-yp{display:grid;align-content:start;gap:8px}
+.kl-yp em{justify-self:start;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#2B1500;font-size:13.5px;font-style:normal;font-weight:800}
+.kl-yp .plan-price{margin:4px 0 0;font-size:clamp(54px,15vw,72px)}
+.kl-yp .plan-cur{font-size:21px;color:#7DD3FC}
+.kl-yp .plan-unit{color:#BAE6FD}
+.kl-yp .yr-eq{font-size:17px}
+.kl-yp .yr-re{font-size:15px}
+.kl-yi{display:grid;gap:16px}
+.kl-yi ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.kl-yi li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.kl-yi li::before{content:"";position:absolute;left:3px;top:.32em;width:7px;height:12px;border:solid #22d3ee;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.kl-yi .yr-g h4{margin-bottom:7px}
+@media (min-width:900px){.kl-yr{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;padding:28px 30px}}

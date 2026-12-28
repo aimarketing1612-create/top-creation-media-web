@@ -1,7 +1,7 @@
 # Single-purpose order page for the Kuala Lumpur in-person AI class (Malaysia only): /kl-class and /zh/kl-class.
 # exec'd by build_site.py after blocks_reseller.py. Unlisted like the reseller pages: noindex, not in the sitemap, not in the nav.
-# Sells only the in-person class (RM1,500 for one, RM2,500 for two). Date, time and place come from AI_CLASS, prices and the
-# refund rule from MY.mc, Stripe links from MY.pay: the same places the /ai-classes page reads them.
+# 2026-12-28 (owner): sells AI Academy Yearly (everything included); 16 or 17 January is the member's first hands-on class. The
+# single RM1,500 class and the two-person price are gone. Price from MY.acad, Stripe link from MY.pay['acad_y'] (WhatsApp while pending).
 KL_SLUG = 'kl-class'
 # Real photos of the January class: add (file under deploy/assets/, alt text, width, height, caption) tuples and an "In the room"
 # section appears; while the list is empty it is hidden. Real photos only: no stock or AI-made pictures presented as the class.
@@ -55,8 +55,8 @@ def kl_logos():
 
 
 def kl_hero():
-    M, c = MY.mc, MY.cur
-    chips = [Z('16 or 17 Jan · 11am to 4pm', '1 月 16 或 17 日 · 上午 11 点到下午 4 点'), Z('Kuala Lumpur', '吉隆坡'), Z(f"{c}{M['price']} · two people {c}{M['duo']}", f"{c}{M['price']} · 两人 {c}{M['duo']}")]
+    A, c = MY.acad, MY.cur
+    chips = [Z('16 or 17 Jan · 11am to 4pm', '1 月 16 或 17 日 · 上午 11 点到下午 4 点'), Z('Kuala Lumpur', '吉隆坡'), Z(f"First year {c}{A['ytotal']}, everything included", f"第一年 {c}{A['ytotal']}，全部都包")]
     ch = ''.join(f'<span>{esc(x)}</span>' for x in chips)
     h1 = (f'<span class="g">{esc(Z("Install", "安装"))}</span> {esc(Z("AI.", "AI。"))}<br>{esc(Z("Implement", "直接"))} <span class="o">{esc(Z("it.", "上手。"))}</span>')
     art = _art('class', 'Illustration of an AI workshop room in Kuala Lumpur with a trainer and business owners at laptops')
@@ -149,49 +149,52 @@ def kl_photos():
 
 
 def kl_details():
-    M, C = MY.mc, AI_CLASS
+    C = AI_CLASS
     big = [(Z('Date', '日期'), Z('16 or 17 Jan 2027', '2027 年 1 月 16 或 17 日'), Z('Saturday or Sunday. Come to both if you like.', '周六或周日，两天都来也可以')),
            (Z('Time', '时间'), Z('11am to 4pm', '上午 11 点到下午 4 点'), Z('each day', '每天')),
            (Z('Place', '地点'), Z(C['place'], C['place_zh']), Z('Venue sent on WhatsApp after you join', '报名后用 WhatsApp 发给你确切地点'))]
     b = ''.join(f'<div class="kl-bg" data-rv><small>{esc(k)}</small><b>{esc(v)}</b><span>{esc(x)}</span></div>' for k, v, x in big)
-    note = Z(f"After the class: {M['months']} months of online learning with every course, and a monthly livestream just for Masterclass students.",
-             f"上完课后：{M['months']} 个月线上学习，全部课程都可以看，另外每月一场大师班学员专属直播。")
+    note = Z('This is your first hands-on class. After it you keep learning for the whole year: every online course, a hands-on class in Kuala Lumpur and a livestream every month, and every system.', '这是你的第一场线下实操。之后整年继续学：全部线上课程、每个月一场吉隆坡线下实操和一场直播，还有全部系统。')
     return f'''    <section class="kl-band">
       <div class="kl-w1"><div class="kl-bigs">{b}</div><p class="kl-nts" data-rv>{esc(note)}</p></div>
     </section>'''
 
 
 def kl_order():
-    M, c = MY.mc, MY.cur
+    A, c, pay = MY.acad, MY.cur, MY.pay.get('acad_y', '')
     t = lambda en, zh: esc(Z(en, zh))
     hid = ''.join(f'<span class="kl-{k}" hidden>{v}</span>' for k, v in [
-        ('b', t('Pay {total} securely', '安全付款 {total}')), ('e', t('Please add your name and a full WhatsApp number.', '请填写你的名字和完整的 WhatsApp 号码。')),
-        ('w', t('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join the KL class: {plan}, day: {day}. Please send me the details.',
-                '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名吉隆坡班：{plan}，日期：{day}。请把详情发给我。')),
-        ('p1', t('1 person', '1 人')), ('p2', t('2 people', '2 人')), ('d16', t('16 Jan (Sat)', '1 月 16 日（周六）')), ('d17', t('17 Jan (Sun)', '1 月 17 日（周日）')), ('d0', t('both days', '两天都来'))])
-    cfg = (f'data-cur="{c}" data-p1="{M["price"]}" data-p2="{M["duo"]}" data-l1="{esc(MY.pay["mc"])}" data-l2="{esc(MY.pay["mc_duo"])}" data-wa="https://wa.me/{PHONE}"')
+        ('b', t('Pay {total} securely', '安全付款 {total}') if pay else t('Join on WhatsApp', '用 WhatsApp 报名')), ('e', t('Please add your name and a full WhatsApp number.', '请填写你的名字和完整的 WhatsApp 号码。')),
+        ('w', t('Hi, I am {name} ({industry}), WhatsApp {phone}. I would like to join AI Academy Yearly ({plan}). My first class: {day}. Please send me the details.',
+                '你好，我是 {name}（{industry}），WhatsApp {phone}。我想报名 AI 学院年付（{plan}），第一场线下课：{day}。请把详情发给我。')),
+        ('p1', t(f"{c}{A['ytotal']} for the first year", f"第一年 {c}{A['ytotal']}")), ('d16', t('16 Jan (Sat)', '1 月 16 日（周六）')), ('d17', t('17 Jan (Sun)', '1 月 17 日（周日）')), ('d0', t('both days', '两天都来'))])
+    cfg = (f'data-cur="{c}" data-p="{A["ytotal"]}" data-l="{esc(pay)}" data-wa="https://wa.me/{PHONE}"')
     js = """(function(){var f=document.getElementById('kl-form');if(!f)return;var $=function(s){return f.querySelector(s)},tx=function(c){return $('.kl-'+c).textContent},er=$('.kl-er');
-function pp(){return f.pp.value}function price(){return f.dataset['p'+pp()]}
+function price(){return f.dataset.p}
 function st(){$('.kl-tot').innerHTML='<b>'+f.dataset.cur+price()+'</b>';$('.kl-go').textContent=tx('b').replace('{total}',f.dataset.cur+price())}
-f.querySelectorAll('input[name=pp]').forEach(function(i){i.addEventListener('change',st)});st();
+st();
 function trk(n,d){try{if(window.gtag)gtag('event',n,d);if(window.fbq)fbq('trackCustom',n)}catch(x){}}
 function ok(){var n=f.n.value.trim(),d=f.ph.value.replace(/\\D/g,'');er.hidden=true;if(n&&d.length>8)return true;er.textContent=tx('e');er.hidden=false;(n?f.ph:f.n).focus();return false}
-f.addEventListener('submit',function(e){e.preventDefault();if(!ok())return;var u=f.dataset['l'+pp()],now=Date.now();trk('kl_class_checkout',{people:pp()});
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.dataset.l){ask();return}if(!ok())return;var u=f.dataset.l,now=Date.now();trk('kl_class_checkout',{});
 try{if(window.gtag)gtag('event','begin_checkout',{currency:'MYR',value:+price().replace(',','')});if(window.fbq)fbq('track','InitiateCheckout')}catch(x){}
-try{localStorage.setItem('tcm-cur',JSON.stringify({c:'MYR',t:now}));localStorage.setItem('tcm-kl',JSON.stringify({n:f.n.value.trim(),i:f.i.value.trim(),d:f.dy.value,p:pp(),z:/^zh/.test(document.documentElement.lang)?1:0,t:now}))}catch(x){}
+try{localStorage.setItem('tcm-cur',JSON.stringify({c:'MYR',t:now}));localStorage.setItem('tcm-kl',JSON.stringify({n:f.n.value.trim(),i:f.i.value.trim(),d:f.dy.value,p:'1',z:/^zh/.test(document.documentElement.lang)?1:0,t:now}))}catch(x){}
 setTimeout(function(){location.href=u},250)});
-$('.kl-wa').addEventListener('click',function(){if(!ok())return;var n=f.n.value.trim(),ph=f.ph.value.trim();
-var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p'+pp())).replace('{day}',tx('d'+f.dy.value));trk('kl_class_whatsapp',{people:pp()});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')});})();"""
+function ask(){if(!ok())return;var n=f.n.value.trim(),ph=f.ph.value.trim();
+var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p1')).replace('{day}',tx('d'+f.dy.value));trk('kl_class_whatsapp',{});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
+$('.kl-wa').addEventListener('click',ask);})();"""
+    inc = ''.join(f'<div class="yr-g"><h4>{esc(h)}</h4><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in rows) + '</ul></div>' for h, rows in year_inc(MY))
+    note = (t('After payment, tap the WhatsApp button to send us your day. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款后按 WhatsApp 按钮，把你选的日期发给我们。付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。') if pay else
+            t('We arrange the payment with you on WhatsApp.', '我们会在 WhatsApp 和你安排付款。'))
     return f'''    <section class="kl-sec kl-ord" id="ways">
       <div class="kl-w1">
-        {_kl_h(Z('Join the class', '报名课程'), Z('Reserve your seats', '预留你的名额'))}
+        {_kl_h(Z('Join for the year', '报名年付'), Z('One plan. Everything is included.', '一个配套，全部都包。'))}
         <form class="kl-f" id="kl-form" data-rv {cfg} novalidate>
           {hid}
-          <div class="kl-pk">
-            <label class="kl-pc"><input type="radio" name="pp" value="1" checked><span><em>{t('1 person', '1 人')}</em><b>{c}{M['price']}</b><small>{t('one payment', '一次付清')}</small></span></label>
-            <label class="kl-pc kl-best"><input type="radio" name="pp" value="2"><span><em>{t('2 people', '2 人')}</em><b>{c}{M['duo']}</b><small>{t(f"Save {c}{M['duo_save']}", f"省 {c}{M['duo_save']}")}</small></span></label>
+          <div class="kl-yr">
+            <div class="kl-yp"><em>{t(f"First {A['first']} members", f"首 {A['first']} 位")}</em>{year_price(MY)}</div>
+            <div class="kl-yi">{inc}</div>
           </div>
-          <div class="kl-dy"><span>{t('Which day?', '哪一天？')}</span>
+          <div class="kl-dy"><span>{t('Your first hands-on class: which day?', '第一场线下实操，你来哪一天？')}</span>
             <label class="kl-dc"><input type="radio" name="dy" value="16" checked><span>{t('16 Jan (Sat)', '1 月 16 日（周六）')}</span></label>
             <label class="kl-dc"><input type="radio" name="dy" value="17"><span>{t('17 Jan (Sun)', '1 月 17 日（周日）')}</span></label>
             <label class="kl-dc"><input type="radio" name="dy" value="0"><span>{t('Both days', '两天都来')}</span></label>
@@ -203,12 +206,13 @@ var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').re
             <label>{t('Your business or industry', '你的生意或行业')}<input name="i" maxlength="60"></label>
           </div>
           <div class="kl-pay">
-            <div class="kl-t"><span>{t('Total', '总额')}</span><span class="kl-tot"></span></div>
+            <div class="kl-t"><span>{t('First year', '第一年')}</span><span class="kl-tot"></span></div>
             <button class="btn btn-primary btn-lg kl-go" type="submit"></button>
             <button class="kl-wa btn-ask" type="button">{t('or ask on WhatsApp first', '或先用 WhatsApp 问清楚')}</button>
           </div>
           <p class="kl-er" hidden></p>
-          <p class="kl-n">{t('After payment, tap the WhatsApp button to send us your day. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款后按 WhatsApp 按钮，把你选的日期发给我们。付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。')}</p>
+          <p class="kl-n">{note}</p>
+          <p class="kl-n">{esc(year_fine(MY))}</p>
         </form>
         <script>{js}</script>
       </div>
@@ -216,14 +220,15 @@ var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').re
 
 
 def kl_faq():
-    M = MY.mc
-    items = [(Z('Do I need to know AI or coding?', '我需要懂 AI 或写程序吗？'), Z('No. Every class starts from zero and is hands-on, on your own business.', '不需要。每堂课都从零开始，全程动手，用你自己的生意来练习。')),
+    A, c = MY.acad, MY.cur
+    items = [(Z('What does the price include?', '价钱包含什么？'), Z(f"Everything for one year: the hands-on classes, every online course, a monthly livestream, Scan Buddy, the marketing guide and updates. Chat Buddy and Client Buddy are included once they open. From the second year it is {c}{A['renew']} a year.", f"一年全部都包：线下实操、全部线上课程、每月直播、Scan Buddy、Marketing Guide 和更新。Chat Buddy 和 Client Buddy 开放后也包含在内。第二年起每年 {c}{A['renew']}。")),
+             (Z('Do I need to know AI or coding?', '我需要懂 AI 或写程序吗？'), Z('No. Every class starts from zero and is hands-on, on your own business.', '不需要。每堂课都从零开始，全程动手，用你自己的生意来练习。')),
              (Z('What should I bring?', '我要带什么？'), Z('Bring a laptop if you can, so you can practise on your own business as we go.', '有的话请带手提电脑，边上课边用你自己的生意练习。')),
-             (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The two-person pass is two seats in the same class for one payment.', '可以。二人同行是同一班的两个名额，一次付款。')),
-             (Z('Which day should I pick?', '我该选哪一天？'), Z('Either 16 or 17 January, 11am to 4pm. Pick the day that suits you, or come to both days if you like. The price is the same.', '选 1 月 16 日或 17 日都可以，上午 11 点到下午 4 点。选你方便的一天，两天都来也可以，价钱一样。')),
+             (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The yearly plan is for one person, so each of you joins with your own plan.', '可以。年付是一人使用，所以每人各报一个。')),
+             (Z('Which day should I pick?', '我该选哪一天？'), Z('Either 16 or 17 January, 11am to 4pm. Pick the day that suits you, or come to both. If you cannot make it, book a later monthly class instead.', '选 1 月 16 日或 17 日都可以，上午 11 点到下午 4 点。选你方便的一天，两天都来也可以。如果都来不了，可以订之后每个月的线下实操。')),
              (Z('Where is the class?', '在哪里上课？'), Z('In Kuala Lumpur. We send the exact venue on WhatsApp once you have joined.', '在吉隆坡。报名后，我们会通过 WhatsApp 发给你确切的上课地点。')),
-             (Z('What if the class does not open?', '如果没有开班怎么办？'), Z(f"If no class opens within {M.get('refund_days', 30)} days of your payment, you get a full refund.",
-                                                                       f"付款后 {M.get('refund_days', 30)} 天内没开班，全额退款。"))]
+             (Z('What if the class does not open?', '如果没有开班怎么办？'), Z(f"If no class opens within 30 days of your payment, you get a full refund.",
+                                                                       f"付款后 30 天内没开班，全额退款。"))]
     return f'''    <section class="kl-sec kl-faq"><div class="kl-w1 kl-fq">{_kl_h(Z('FAQ', '问答'), Z('Questions, answered.', '常见问题'))}{faq_html(items)}</div></section>'''
 
 
@@ -237,8 +242,7 @@ def kl_body():
 def kl_page():
     import re as _re
     title = Z('Install AI in Kuala Lumpur, 16 or 17 Jan 2027 | Top Creation Media', '吉隆坡 AI 安装班，2027 年 1 月 16 或 17 日 | Top Creation Media')
-    desc = Z('One-day, hands-on AI class in Kuala Lumpur: set up AI websites, Google and Meta ads, video creation, automation and your own AI assistant on your business.',
-             '吉隆坡一天 AI 实战班：在你的生意上装好并用起来：AI 网站、Google 和 Meta 广告、视频制作、自动化和专属 AI 助手。')
+    desc = Z('Hands-on AI class in Kuala Lumpur, then a full year of AI Academy: set up AI websites, Google and Meta ads, video creation, automation and your own AI assistant on your business.', '吉隆坡 AI 实战班，加整年 AI 学院：在你的生意上装好并用起来：AI 网站、Google 和 Meta 广告、视频制作、自动化和专属 AI 助手。')
     h = page(KL_SLUG, title, desc, 'ai', {}, kl_body())
     h = _re.sub(r'  <link rel="(canonical|alternate)"[^>]*>\n', '', h)
     h = h.replace('  <meta name="theme-color"', '  <meta name="robots" content="noindex">\n  <meta name="theme-color"', 1)

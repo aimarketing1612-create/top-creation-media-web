@@ -119,8 +119,8 @@ def webinar_body():
         evtd=Z('Online sharing session on Google Meet, with live Q&A. We will send the Google Meet link to your WhatsApp before it starts.', '线上分享会（Google Meet），最后有真人问答。开始前会把 Google Meet 链接发到你的 WhatsApp。'),
         msg=Z('Hi, I signed up for the free AI marketing sharing session.', '你好，我报名了免费 AI 营销分享会。'),
         sess=Z('Session', '场次'), nm=Z('Name', '名字'),
-        cls_k=Z('Want to go further?', '想学得更深入？'), cls_t=Z('In-person AI class', '线下 AI 实战班'),
-        cls_a=Z('See the Masterclass', '了解大师班'),
+        cls_k=Z('Want to go further?', '想学得更深入？'), cls_t=Z('Online courses and a hands-on class every month', '线上课程，加每个月一场线下实操'),
+        cls_a=Z('See AI Academy Yearly', '了解 AI 学院年付'),
     ).items()}
     learn = ''.join(f'<div class="wb-card" data-rv><div class="wb-card-img"><img src="{WB_LEARN_IMG[k][0]}" alt="{esc(WB_LEARN_IMG[k][1])}" width="{WB_LEARN_IMG[k][2]}" height="{WB_LEARN_IMG[k][3]}" loading="lazy"></div><div class="wb-card-body"><i>{_wb_ic(k)}</i><h3>{esc(t)}</h3><p>{esc(d)}</p></div></div>' for k, t, d in WB_LEARN)
     def _pt(a, hl, b):

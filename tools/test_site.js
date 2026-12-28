@@ -511,7 +511,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     await c.close();
   }
 
-  // ---- AI Academy offer, in two groups. Online: Monthly (every system while subscribed, courses unlock in stages) and
+  // ---- AI Academy offer. Malaysia: one yearly plan with everything included (2026-12-28). Singapore: two groups. Online: Monthly (every system while subscribed, courses unlock in stages) and
   // Yearly (everything from day one for 12 months). Offline: the Masterclass and the two-person pass. It replaces the
   // Membership, Course + Live and the Live Class everywhere. No referral reward, no student/alumni price anywhere.
   const OLD_SG_YEARLY = '28E3cwg5O3Dkao36V2abK0f';   // the withdrawn S$1,188 link
@@ -564,7 +564,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').replace(/replaces the earlier TCM Membership, Course \+ Live and Live Class/, '');
   check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms.replace(MC_UNLIMITED, '')), 'llms.txt still describes an earlier plan');
   check(!NO_REWARD.test(llms) && !/marketing-classes|Marketing Academy and AI Academy/.test(llms) && /Client Buddy/.test(llms), 'llms.txt still has a referral, a student price or the Marketing Academy, or misses Client Buddy');
-  const WANT = { my: { cur: 'RM', iso: 'MYR', m: '250', y: '2,500', mc: '1,500', duo: '2,500', sb: 'RM899', save: 'RM500', pay: PAY_MY },
+  const WANT = { my: { cur: 'RM', iso: 'MYR', y: '2,500', renew: '1,500', later: '3,000', pay: PAY_MY },
                  sg: { cur: 'S$', iso: 'SGD', m: '98', y: '888', mc: '588', duo: '988', sb: 'S$488', save: 'S$288', pay: PAY_SG } };
   const planBtn = (p, k, h, onclick, target, w, amount) => {
     if (w.pay[k]) check(h === w.pay[k] && /begin_checkout/.test(onclick) && onclick.includes("'" + w.iso + "'") && target === '_blank', `${p} ${k} does not use its ${w.iso} payment link with checkout tracking (${h})`);
@@ -573,6 +573,24 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   for (const [p, rg] of [['/membership', 'my'], ['/zh/membership', 'my'], ['/sg/membership', 'sg'], ['/zh/sg/membership', 'sg'], ['/ai-classes', 'my'], ['/zh/ai-classes', 'my'], ['/sg/ai-classes', 'sg'], ['/zh/sg/ai-classes', 'sg']]) {
     await page.goto(BASE + p);
     const w = WANT[rg], zh = p.startsWith('/zh'), box = /membership$/.test(p) ? '#plans' : '#ways';
+    if (rg === 'my') {   // one card: the first-year price, the renewal, the price from member 101, and everything included
+      const one = await page.$$eval(box + ' .yr', es => es.map(e => ({ k: e.dataset.plan, t: e.innerText, price: e.querySelector('.plan-price').innerText.replace(/\s+/g, ''), b: [...e.querySelectorAll('a.btn')].map(a => [a.href, a.getAttribute('onclick') || '', a.target]) })));
+      check(one.length === 1 && one[0].k === 'acad_y' && await page.locator(box + ' .plan, ' + box + ' .acx').count() === 0, `${p} does not show exactly one plan`);
+      if (one.length !== 1) continue;
+      const { t, price, b } = one[0];
+      check(price.startsWith(w.cur + w.y) && t.includes(w.cur + w.renew) && t.includes(w.cur + w.later) && /RM208/.test(t) && /RM125/.test(t), `${p} yearly prices are wrong (${price})`);
+      check(b.length === 1, `${p} acad_y has ${b.length} buttons`);
+      if (b[0]) planBtn(p, 'acad_y', ...b[0], w, w.y);
+      check(/Scan Buddy/.test(t) && /(Chat Buddy and Client Buddy: included once they open|Chat Buddy 和 Client Buddy：开放后也包含在内)/.test(t), `${p} does not list the systems, with Chat Buddy and Client Buddy only once they open`);
+      check(/(hands-on class in Kuala Lumpur|吉隆坡线下实操)/.test(t) && /(livestream|直播)/.test(t) && /(paid separately|另外付)/.test(t), `${p} misses the monthly class, the livestream or the separate costs`);
+      const seen = await page.evaluate(() => document.body.innerText);
+      check(!/Masterclass|大师班|RM250(?!\d)|RM1,888|two-person|二人同行|one-to-one|一对一/.test(seen), `${p} still shows a plan or a promise Malaysia no longer sells`);
+      if (box === '#plans') {
+        const g = JSON.parse(await page.$eval('script[type="application/ld+json"]', x => x.textContent))['@graph'].find(x => x['@type'] === 'Product' && /^TCM AI (Academy|学院)$/.test(x.name));
+        check(g && g.offers.map(o => o.price + o.priceCurrency).join() === '2500MYR', `${p} JSON-LD should have the one yearly offer`);
+      }
+      continue;
+    }
     // two groups: online (left / first) with Monthly and Yearly, offline (right / second) with the Masterclass and the two-person pass
     const groups = await page.$$eval(box + ' .apg > .apg-col', gs => gs.map(g => ({ id: g.id, head: g.querySelector('.apg-head').innerText, plans: [...g.querySelectorAll(':scope > .plan')].map(e => e.dataset.plan) })));
     check(groups.length === 2 && groups[0].plans.join() === 'acad_m,acad_y' && groups[1].plans.join() === 'mc,mc_duo' && /Online|线上/.test(groups[0].head) && /Offline|线下/.test(groups[1].head),

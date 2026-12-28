@@ -320,7 +320,7 @@ Z(SG_MEM_TITLE, '新加坡 AI 课程配套 | 月付、年付与大师班 | TCM A
 Z(SG_MEM_DESC, f'以新加坡元计价的 TCM AI 学院。线上：月付 S${SGA["m"]} 或年付 S${SGA["ytotal"]}，含全部系统。线下：大师班 S${SGK["price"]}。比较配套，立即报名。')
 SG_MEM_FAQ = SG_AFAQ[:5] + [(SG_Q_PAY, sg_pay_answer()), SG_Q_CANCEL, SG_Q_ATTEND, SG_AFAQ[5], MEM_FAQ[1]]
 sg_mem_ld = {'@context': 'https://schema.org', '@graph': [acad_ld(SG), faq_ld(SG_MEM_FAQ)]}
-SG_MEM_INSIDE = [(t, d, {'/scan-buddy': '/sg/scan-buddy', '/ai-classes': '/sg/ai-classes', '/ai-tools': '/sg#chat-buddy'}.get(h, h), k, src, alt) for t, d, h, k, src, alt in MEM_INSIDE]
+SG_MEM_INSIDE = [(t, d, {'/scan-buddy': '/sg/scan-buddy', '/ai-classes': '/sg/ai-classes', '/ai-tools': '/sg#chat-buddy'}.get(h, h), k, src, alt) for t, d, h, k, src, alt in MEM_INSIDE_BOTH]
 
 
 def sg_mem_body():
@@ -346,7 +346,7 @@ def sg_mem_body():
 
 {mem_inside(SG_MEM_INSIDE)}
 
-{mem_why()}
+{mem_why(MEM_PROMISES_BOTH)}
 
 {guarantee('lessons', SG)}
 
