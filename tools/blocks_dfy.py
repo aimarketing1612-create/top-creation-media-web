@@ -6,6 +6,9 @@
 # pages, payment schedule, what happens after the minimum term ...) is left to "listed on your quotation".
 #   Malaysia   Meta / Instagram ads RM2,800 / month, minimum 3 months: ads and account management, 4 videos
 #              (real person + AI), 2 sets of graphic posters, monthly report.
+#              Posts + ads, no filming RM1,800 / month (owner, 28 Dec 2026): images for 3 posts a week, 2 AI videos of 30 to
+#              40 seconds a month, Facebook / Instagram ads. Minimum term, one revision, customer's own product photos and the
+#              report are our proposals, waiting for her yes.
 #              Google Ads only RM1,500 / month, minimum 3 months.
 #              Website RM12,000 a year (owner, 24 Dec 2026): site + domain + hosting + a full year of SEO, 8 articles a month, ready in 2 to 3 months.
 #              SEO / AEO / GEO + Google Ads RM2,500 / month, minimum 6 months: 15 SEO articles a month, Google Ads
@@ -19,7 +22,7 @@
 # Never: HRDC, video calls, a promised number, a price for Chat Buddy. Singapore pages: S$ only, no link to an RM page.
 # Colours: done-for-you = emerald (the Academy keeps blue for online and coral for offline). Inside the page the two
 # groups are Ads (emerald / teal) and Website & SEO (violet / indigo).
-DFY_PRICE = {'my': dict(meta='2,800', gads='1,500', web='12,000', seo='2,500'),
+DFY_PRICE = {'my': dict(lite='1,800', meta='2,800', gads='1,500', web='12,000', seo='2,500'),
              'sg': dict(meta='850', gads='600', web='6,800', seo='1,500')}
 DFY_NAV = Z('Done-for-you', '代运营')
 DFY_NAV_SUB = Z('Packages and prices', '配套与价格')
@@ -38,7 +41,7 @@ DFY_IC = {
 
 
 def dfy_packages(rg):
-    """The four packages of one edition, in page order: (group, key, name, one line, price, unit, term, ticks, fine, WhatsApp text)."""
+    """The packages of one edition (Malaysia five, Singapore four), in page order: (group, key, name, one line, price, unit, term, ticks, fine, WhatsApp text)."""
     sg, c, P = rg is SG, rg.cur, DFY_PRICE[rg.key]
     place_en, place_zh = ('Singapore', '新加坡') if sg else ('Malaysia', '马来西亚')
     def ask(en, zh, price, unit_en, unit_zh):
@@ -52,7 +55,7 @@ def dfy_packages(rg):
                       Z('Ideas and scripts for your filming', '提供拍摄点子和剧本'), Z('2 AI videos every month', '每月 2 支 AI 视频'), posters, DFY_REPORT]
     else:
         meta_for = Z('Facebook and Instagram ads, with the videos and posters to run them.', 'Facebook 和 Instagram 广告，连投放用的视频和海报一起做。')
-        meta_ticks = [ads_mgmt, acct, Z('4 videos every month (AI videos included)', '每月 4 支视频（含 AI 视频）'), posters, DFY_REPORT]
+        meta_ticks = [ads_mgmt, acct, Z('4 videos every month, filming included (AI videos count too)', '每月 4 支视频，包拍摄（含 AI 视频）'), posters, DFY_REPORT]
     renew = '3,000' if sg else '6,000'   # owner, 24 Dec 2026: renewal from the second year
     web_ticks = [Z('Template designed specially for you, in your brand colours', '专属设计的模板，配合你的品牌颜色'),
                  Z('5 to 8 tabs, such as Home, About, Services, Articles and Contact', '5 至 8 个分页（tab），例如首页、关于我们、服务、文章、联系我们'),
@@ -60,8 +63,15 @@ def dfy_packages(rg):
                  Z('Works on phone, tablet and computer', '手机、平板、电脑都能看'), Z('WhatsApp button and enquiry form', 'WhatsApp 按钮和询问表格'),
                  Z('SEO, AEO and GEO set up at launch', '上线时做好 SEO、AEO、GEO'), Z('Google Search Console and sitemap set up', '提交 Google Search Console 和网站地图'),
                  Z('A full year of SEO: 8 articles every month about your industry', '包一整年 SEO：每月 8 篇关于你行业的文章'), DFY_REPORT]
-    return [
-        ('ads', 'meta', Z('Meta / Instagram ads', 'Meta / Instagram 广告'), meta_for, P['meta'], DFY_MONTH, DFY_MIN3, meta_ticks,
+    lite = [] if sg else [
+        ('ads', 'lite', Z('Posts + ads, no filming', '图文 + 广告，不用拍摄'), Z('Posts, AI videos and Facebook / Instagram ads, made from your own product photos.', '用你的产品照片，做图文、AI 视频和 Facebook / Instagram 广告。'),
+         P['lite'], DFY_MONTH, DFY_MIN3,
+         [Z('Images for 3 posts every week', '每周 3 张贴文图片'), Z('2 AI videos every month, 30 to 40 seconds each', '每月 2 支 AI 视频，每支 30 至 40 秒'), ads_mgmt,
+          Z('You see the content first, then we schedule it', '内容先给你过目，再由我们排期发布'), Z('One revision for each item', '每份内容可修改 1 次'), DFY_REPORT],
+         Z('You send us your product photos. Filming is not included. Ad spend is paid by you directly to Meta.', '产品照片由你提供，不包含拍摄。广告费由你直接付给 Meta。'),
+         ask('Posts + ads, no filming', '图文 + 广告（不用拍摄）', P['lite'], ' a month', '每月 '))]
+    return lite + [
+        ('ads', 'meta', Z('Meta / Instagram ads', 'Meta / Instagram 广告') if sg else Z('Filming + ads', '拍视频 + 广告'), meta_for, P['meta'], DFY_MONTH, DFY_MIN3, meta_ticks,
          Z('Ad spend is paid by you directly to Meta. It is separate from this fee.', '广告费由你直接付给 Meta，不包含在这个收费里。'),
          ask('Meta / Instagram ads', ' Meta / Instagram 广告代运营', P['meta'], ' a month', '每月 ')),
         ('ads', 'gads', Z('Google Ads only', '只做 Google 广告'), Z('Only Google Ads, managed for you. No SEO articles.', '只做 Google 广告，由我们替你管理，不含 SEO 文章。'),
@@ -86,11 +96,37 @@ def dfy_packages(rg):
 
 
 DFY_ROW_IC = {
+    'lite': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg>',
     'meta': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9.2a4 4 0 0 1 0 5.6M20 7a7 7 0 0 1 0 10"/></svg>',
     'gads': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 12.5l2-2 1.5 1.5 2.2-2.6"/></svg>',
     'web': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.2 6.8h.01M8.8 6.8h.01M7 13h6M7 16h9"/></svg>',
     'seo': '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17.5l5.5-5.5 3.5 3.5 7.5-8"/><path d="M14.5 7.5H20V13"/></svg>',
 }
+
+
+# Malaysia: the three things a customer should see without opening anything (big number or word, then a few words)
+DFY_KEY = {
+    'lite': [('3', Z('posts every week', '每周图文')), ('2', Z('AI videos a month', '每月 AI 视频')), ('FB + IG', Z('ads managed', '广告投放'))],
+    'meta': [('4', Z('videos a month, we film', '每月视频，包拍摄')), ('2', Z('poster sets a month', '每月海报（套）')), ('FB + IG', Z('ads managed', '广告投放'))],
+    'gads': [('Google', Z('ads managed', '广告投放')), ('1', Z('report every month', '每月报告'))],
+    'web': [('5–8', Z('pages', '网站分页')), ('8', Z('SEO articles a month', '每月 SEO 文章')), ('1', Z('year of domain, hosting', '年域名和主机'))],
+    'seo': [('15', Z('SEO articles a month', '每月 SEO 文章')), ('AI', Z('search included', '搜索优化')), ('Google', Z('ads managed', '广告投放'))],
+}
+
+
+def dfy_card_my(rg, p):
+    g, key, name, lead, price, unit, term, feats, fine, msg = p
+    Z(rg.cur + price, rg.cur + price)
+    keys = ''.join(f'<li><b{"" if n[0].isdigit() else " class=dk-w"}>{esc(n)}</b><span>{esc(w)}</span></li>' for n, w in DFY_KEY[key])
+    flag = f'<em class="dk-new">{esc(Z("New", "新配套"))}</em>' if key == 'lite' else ''
+    li = ''.join(f'<li>{esc(x)}</li>' for x in feats)
+    return f'''<article class="dk" id="pkg-{key}" data-pkg="{key}" data-rv>
+            <div class="dk-h"><span class="dk-ic">{DFY_ROW_IC[key]}</span><h3>{esc(name)}</h3>{flag}</div>
+            <ul class="dk-k">{keys}</ul>
+            <p class="dk-p"><b><span class="rmp"><i>{rg.cur}</i>{price}</span></b><span>{esc(unit)}</span><small>{esc(term)}</small></p>
+            <a class="btn dk-b" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask on WhatsApp', 'WhatsApp 询问'))}</span></a>
+            <details class="dk-d"><summary>{esc(Z('See everything included', '看全部内容'))}</summary><ul class="ticks">{li}</ul><p>{esc(fine)}</p></details>
+          </article>'''
 
 
 def dfy_card(rg, p):
@@ -110,7 +146,7 @@ def dfy_sections(rg):
     """Chooser, packages, how to start and the report: the same structure in both editions."""
     sg, c = rg is SG, rg.cur
     pk = dfy_packages(rg)
-    all_cards = '\n          '.join(dfy_card(rg, p) for p in pk)   # phone order; on desktop three in a row and the website card across the full width
+    all_cards = '\n          '.join((dfy_card if sg else dfy_card_my)(rg, p) for p in pk)   # phone order; on desktop three in a row and the website card across the full width
     steps = [(Z('WhatsApp us', 'WhatsApp 我们'), Z('Tell us about your business and the package you are looking at.', '告诉我们你的生意，以及你在看哪个配套。')),
              (Z('Get your quotation', '收到报价单'), Z('It lists the scope, the minimum term and the price.', '报价单会列明服务范围、最少合约期和价格。')),
              (Z('We start', '开始做'), Z('Once you confirm the quotation, our team starts the work.', '你确认报价单后，我们的团队就开始做。'))]
@@ -138,7 +174,7 @@ def dfy_sections(rg):
             <span class="dfy-way-k">{esc(Z('Hand it to us', '交给我们'))}<em>{esc(Z('This page', '本页'))}</em></span>
             <strong class="dfy-way-t">{esc(DFY_NAV)}</strong>
             <span class="dfy-way-d">{esc(Z('You have no time to learn it, or you would rather not. Our team does the work and reports to you every month.', '你没时间学，或根本不想学。我们的团队替你做，每个月向你报告。'))}</span>
-            <span class="dfy-way-go">{esc(Z('See the four packages', '看四个配套'))} {ARROW}</span>
+            <span class="dfy-way-go">{esc(Z('See the four packages', '看四个配套') if sg else Z('See the packages', '看配套'))} {ARROW}</span>
           </a>
         </div>
       </div>
@@ -146,9 +182,9 @@ def dfy_sections(rg):
 
     <section class="tile tile-dark dfy-sec" id="packages">
       <div class="wrap">
-        {head(esc(Z('Four packages.', '四个配套，')) + ' <span class="accent">' + esc(Z('Clear prices.', '价格讲清楚。')) + '</span>', esc(DFY_NAV_SUB), esc(Z('Take one, or more than one. Each package has its own fee and its own minimum term.', '可以只选一个，也可以选几个。每个配套有自己的收费和最少合约期。')), style='margin-bottom:32px')}
-        <p class="dfy-spend" data-rv>{DFY_IC['coin']}<span><b>{esc(Z('Ad spend is separate.', '广告费另计。'))}</b> {esc(Z('You pay Meta and Google directly for your ad spend. It is not part of our fee.', '投放广告的费用由你直接付给 Meta 和 Google，不包含在我们的收费里。'))}</span></p>
-        <div class="dfy-rows">
+        {head(esc(Z('Four packages.', '四个配套，') if sg else Z('Five packages.', '五个配套，')) + ' <span class="accent">' + esc(Z('Clear prices.', '价格讲清楚。')) + '</span>', esc(DFY_NAV_SUB), esc(Z('Take one, or more than one. Each package has its own fee and its own minimum term.', '可以只选一个，也可以选几个。每个配套有自己的收费和最少合约期。') if sg else Z('Take one, or combine them.', '选一个，或搭配几个。')), style='margin-bottom:32px')}
+        <p class="dfy-spend" data-rv>{DFY_IC['coin']}<span><b>{esc(Z('Ad spend is separate.', '广告费另计。'))}</b> {esc(Z('You pay Meta and Google directly for your ad spend. It is not part of our fee.', '投放广告的费用由你直接付给 Meta 和 Google，不包含在我们的收费里。') if sg else Z('You pay Meta and Google directly.', '由你直接付给 Meta 和 Google。'))}</span></p>
+        <div class="{"dfy-rows" if sg else "dk-g"}">
           {all_cards}
         </div>
         <p class="dfy-note" data-rv>{esc(Z('Results depend on your market, so we do not guarantee a number. Anything not written here is listed on your quotation.', '成效取决于市场，所以我们不保证数字。这里没写到的细节，都会在报价单上列明。'))}</p>
@@ -251,9 +287,9 @@ SG_DFY_DESC = Z(f'Done-for-you marketing for Singapore businesses, in S$: Meta &
                 f'website with a year of SEO S${DFY_PRICE["sg"]["web"]} for the first year, SEO + Google Ads S${DFY_PRICE["sg"]["seo"]}/month.',
                 f'给新加坡企业的营销代运营，以新币计价：Meta / Instagram 广告每月 S${DFY_PRICE["sg"]["meta"]}、Google 广告每月 S${DFY_PRICE["sg"]["gads"]}、'
                 f'网站连一年 SEO 第一年 S${DFY_PRICE["sg"]["web"]}、SEO + Google 广告每月 S${DFY_PRICE["sg"]["seo"]}。')
-MY_DFY_DESC = Z(f'Done-for-you marketing in Malaysia with clear prices: Meta & Instagram ads RM{DFY_PRICE["my"]["meta"]}/month, Google Ads RM{DFY_PRICE["my"]["gads"]}/month, '
+MY_DFY_DESC = Z(f'Done-for-you marketing in Malaysia with clear prices: posts and ads from RM{DFY_PRICE["my"]["lite"]}/month, filming and ads RM{DFY_PRICE["my"]["meta"]}/month, Google Ads RM{DFY_PRICE["my"]["gads"]}/month, '
                 f'website with a year of SEO RM{DFY_PRICE["my"]["web"]} for the first year, SEO + Google Ads RM{DFY_PRICE["my"]["seo"]}/month.',
-                f'马来西亚营销代运营，价格透明：Meta / Instagram 广告每月 RM{DFY_PRICE["my"]["meta"]}、Google 广告每月 RM{DFY_PRICE["my"]["gads"]}、'
+                f'马来西亚营销代运营，价格透明：图文加广告每月 RM{DFY_PRICE["my"]["lite"]}、拍视频加广告每月 RM{DFY_PRICE["my"]["meta"]}、Google 广告每月 RM{DFY_PRICE["my"]["gads"]}、'
                 f'网站连一年 SEO 第一年 RM{DFY_PRICE["my"]["web"]}、SEO + Google 广告每月 RM{DFY_PRICE["my"]["seo"]}。')
 
 
@@ -282,8 +318,8 @@ def sg_dfy_body():
 DFY_FAQ_MY = [
     (Z('What marketing services do you offer for small businesses in Malaysia?',
        '你们给马来西亚的中小企业提供哪些营销服务？'),
-     Z('Four packages, and you can take one or several: Facebook and Instagram ads at RM2,800 a month, Google Ads at RM1,500 a month, SEO with Google Ads at RM2,500 a month, and a new website with a full year of SEO at RM12,000 for the first year. The work is done for you by our team, and you get a report every month. If you would rather learn to do it yourself, we also teach it in our AI Academy.',
-       '一共四个配套，可以只选一个，也可以选几个：Facebook / Instagram 广告每月 RM2,800、Google 广告每月 RM1,500、SEO + Google 广告每月 RM2,500，以及新网站连一整年 SEO，第一年 RM12,000。全部由我们的团队替你做，每个月都有报告。如果你想自己学会，我们的 AI 学院也有教。')),
+     Z('Five packages, and you can take one or several: posts, AI videos and Facebook / Instagram ads without filming at RM1,800 a month, filming with Facebook / Instagram ads at RM2,800 a month, Google Ads at RM1,500 a month, SEO with Google Ads at RM2,500 a month, and a new website with a full year of SEO at RM12,000 for the first year. The work is done for you by our team, and you get a report every month. If you would rather learn to do it yourself, we also teach it in our AI Academy.',
+       '一共五个配套，可以只选一个，也可以选几个：不用拍摄的图文、AI 视频和 Facebook / Instagram 广告每月 RM1,800、拍视频加 Facebook / Instagram 广告每月 RM2,800、Google 广告每月 RM1,500、SEO + Google 广告每月 RM2,500，以及新网站连一整年 SEO，第一年 RM12,000。全部由我们的团队替你做，每个月都有报告。如果你想自己学会，我们的 AI 学院也有教。')),
     (Z('How much does Facebook and Instagram ads management cost in Malaysia?',
        '在马来西亚找人代操 Facebook / Instagram 广告，一个月大概要多少钱？'),
      Z('Malaysian agencies typically charge RM1,000–3,500 a month in management fees, and some add 15–20% of your ad spend on top. Ad spend is paid separately, straight to Meta. Our Meta / Instagram package is RM2,800 a month and includes ads management, account management, and every month 4 videos (AI videos included), 2 sets of graphic posters and a report, with a 3-month minimum. We use AI tools for repetitive work such as copy, assets and reporting and spend our time on strategy and checking. Everything we do each month is listed in the quotation, so you can compare line by line.',
@@ -326,8 +362,8 @@ DFY_FAQ_MY = [
        '已经有网站可以直接开始，你只要给我们网站后台的权限（例如 WordPress），让我们发布文章，我们会先看一下网站的速度和手机版有没有问题。如果还没有网站，要先有网站才能做 SEO，可以选我们的网站方案：第一年 RM12,000，大约 2–3 个月做好上线，设计、域名、主机和一整年 SEO（每月 8 篇文章）都包在里面，第二年起每年 RM6,000。SEO + SEM 方案是每月 RM2,500，包含每月 15 篇文章、Google 广告管理和报告，最少 6 个月，有没有在我们这里建网站都可以。')),
     (Z('Do I have to film the videos myself?',
        '视频需要我自己拍吗？'),
-     Z('The Malaysia Meta package includes 4 videos every month (AI videos included), produced by us. We need your product, shop or service material and information; we plan what to show and say for your business, then make short videos that fit Facebook and Instagram. We will confirm exactly how the filming works with you before we start.',
-       '马来西亚的 Meta 方案每个月包含 4 支视频（含 AI 视频），由我们制作。需要你提供产品、店面或服务的素材和资料，我们会根据你的生意，设计怎么拍、怎么说，再做成适合 Facebook 和 Instagram 的短视频。具体的拍摄方式，我们会在开始前和你确认。')),
+     Z('No. With the RM1,800 package there is no filming: you send product photos and we make the posts and 2 AI videos a month. The RM2,800 package includes 4 videos every month (AI videos included), produced by us. We need your product, shop or service material and information; we plan what to show and say for your business, then make short videos that fit Facebook and Instagram. We will confirm exactly how the filming works with you before we start.',
+       '不用。RM1,800 的配套不用拍摄：你给我们产品照片，我们做图文和每月 2 支 AI 视频。RM2,800 的配套每个月包含 4 支视频（含 AI 视频），由我们制作。需要你提供产品、店面或服务的素材和资料，我们会根据你的生意，设计怎么拍、怎么说，再做成适合 Facebook 和 Instagram 的短视频。具体的拍摄方式，我们会在开始前和你确认。')),
     (Z('What is the minimum term, and what is in the monthly report?',
        '最少要签多久？每个月会收到什么报告？'),
      Z('Ads packages have a 3-month minimum because ads need time to learn and be adjusted; the SEO package has a 6-month minimum because SEO needs time. Every month you get a report showing what we did, how much was spent on ads, how many clicks and enquiries came in, and the plan for next month. We do not guarantee rankings or sales numbers because results depend on the market, but every figure is laid out clearly so you can see where the money went and what came back. Payment terms and details are written in the quotation.',

@@ -37,16 +37,6 @@
   ],
   "shortcuts": [
     {
-      "name": "免费分享会",
-      "url": "/zh/webinar?source=pwa",
-      "icons": [
-        {
-          "src": "/assets/app/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
       "name": "学院配套",
       "url": "/zh/membership?source=pwa",
       "icons": [

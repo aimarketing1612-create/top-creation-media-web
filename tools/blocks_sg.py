@@ -138,7 +138,7 @@ SG_OFFERS = [
     dict(key='acad_m', href='/sg/membership', big=False,
          kick=Z('Online · Cancel anytime', '线上 · 随时取消'), name=Z('AI Academy Monthly', 'AI 学院月付'), price=str(SGA['m']), unit=Z('a month', '每月'),
          sub=Z('Every system while subscribed', '订阅期间可用全部系统'),
-         desc=Z('Scan Buddy, Chat Buddy and Client Buddy from day one. The courses open one stage each paid month, with a live class every month.', '第一天就可以用 Scan Buddy、Chat Buddy 和 Client Buddy。课程每付款 1 个月开放一个阶段，每月还有一堂直播课。'),
+         desc=Z('Scan Buddy from day one, and Chat Buddy and Client Buddy once they open. The courses open one stage each paid month, with a live class every month.', '第一天就可以用 Scan Buddy，Chat Buddy 和 Client Buddy 开放后也包含在内。课程每付款 1 个月开放一个阶段，每月还有一堂直播课。'),
          ticks=[], btn=Z('See the monthly plan', '了解月付配套')),
     dict(key='mc', href='/sg/ai-classes#live', big=False,
          kick=Z('Offline · In person + 3 months online', '线下 · 面对面 + 3 个月线上'), name=Z('TCM Masterclass', 'TCM 大师班'), price=SGK['price'], unit=Z('one payment', '一次付清'),

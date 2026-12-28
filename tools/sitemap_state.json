@@ -1,6 +1,6 @@
 {
  "ai-classes.html": [
-  "7eed1aae5e4d6be926650c5794320d80a488509a",
+  "4569c596b9855cb5d8b8ad56933ad9955710f869",
   "2026-12-28"
  ],
  "ai-tools.html": [
@@ -12,7 +12,7 @@
   "2026-12-24"
  ],
  "index.html": [
-  "7b7e13702fe1f45c6b2f799631ef1146825b9af8",
+  "d6fd02621ed177feda9e6924967b79665189aec3",
   "2026-12-28"
  ],
  "insights.html": [
@@ -100,11 +100,11 @@
   "2026-12-28"
  ],
  "marketing-services.html": [
-  "ce6089249a5ab0fc9ab56dc2477dc506990023d0",
-  "2026-12-24"
+  "8d3d01e13fb1ff97a97fbe9f539ec4fd154612be",
+  "2026-12-28"
  ],
  "membership.html": [
-  "5829380c99d2d39c3f25e2ea3c975cecfbaa7426",
+  "cf2fcde9d378b1c6460667e175f354cdb3220a4c",
   "2026-12-28"
  ],
  "ms/scan-buddy.html": [
@@ -152,8 +152,8 @@
   "2026-12-24"
  ],
  "sg.html": [
-  "d72cad321a4776ca26f1e518ab84a23f47021000",
-  "2026-12-24"
+  "7119b081c1fad06773f0fff428a33e05cdf3b68e",
+  "2026-12-28"
  ],
  "sg/ai-classes.html": [
   "0fb41aeb09e6086bbb947381a79e0c83807928e0",
@@ -180,7 +180,7 @@
   "2026-12-28"
  ],
  "terms.html": [
-  "e3d36d6da33bc5547e373b8b0a548d0dd1d7f08e",
+  "1ad6fb497c283fa77d0eedf612cd37444d249b93",
   "2026-12-28"
  ],
  "tools/google-review-qr.html": [
@@ -192,7 +192,7 @@
   "2026-12-28"
  ],
  "zh/ai-classes.html": [
-  "107170a4c61fd00e4025052e56287e40380036a4",
+  "1472518a0b9cf28ef43083fd48fec8889552559f",
   "2026-12-28"
  ],
  "zh/ai-tools.html": [
@@ -204,7 +204,7 @@
   "2026-12-28"
  ],
  "zh/index.html": [
-  "f30318463d8ee08c8fd970c3185d1f7543513f08",
+  "97f985c9e70db75d12743f57a84962c19f3ad1ff",
   "2026-12-28"
  ],
  "zh/insights.html": [
@@ -292,11 +292,11 @@
   "2026-12-28"
  ],
  "zh/marketing-services.html": [
-  "840fb18d78dcb2eb53133db7452efb3fdc5fa226",
+  "9001554e85f02f4dd1d1de309bf38b694bce5d42",
   "2026-12-28"
  ],
  "zh/membership.html": [
-  "6f11e460f3a4bcd12f3cac3f13351ab921a85e0b",
+  "fb15f17d19db7aa050d42a690bb08ac110e5871b",
   "2026-12-28"
  ],
  "zh/portfolio.html": [
@@ -336,7 +336,7 @@
   "2026-12-28"
  ],
  "zh/sg.html": [
-  "ac89ad5bcd2fb98d0b5e34da52f1335ef47893d2",
+  "143032d1c99f2cab2fe7116baa1ebb086aadd7c7",
   "2026-12-28"
  ],
  "zh/sg/ai-classes.html": [
@@ -364,7 +364,7 @@
   "2026-12-28"
  ],
  "zh/terms.html": [
-  "974a353d99c6b4d0436bf9da28fa0d0c79da2efa",
+  "7bef5c417aa97c4de23cc6a92436a1839e241297",
   "2026-12-28"
  ],
  "zh/tools/google-review-qr.html": [
@@ -372,7 +372,7 @@
   "2026-12-28"
  ],
  "zh/webinar.html": [
-  "ed0186581a6943a3b4b560e0a9d9012e4398f390",
+  "f9feb5773e841f0869a8980163e02906dc6d795f",
   "2026-12-28"
  ]
 }

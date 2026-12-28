@@ -154,7 +154,7 @@ def kl_details():
            (Z('Time', '时间'), Z('11am to 4pm', '上午 11 点到下午 4 点'), Z('each day', '每天')),
            (Z('Place', '地点'), Z(C['place'], C['place_zh']), Z('Venue sent on WhatsApp after you join', '报名后用 WhatsApp 发给你确切地点'))]
     b = ''.join(f'<div class="kl-bg" data-rv><small>{esc(k)}</small><b>{esc(v)}</b><span>{esc(x)}</span></div>' for k, v, x in big)
-    note = Z('This is your first hands-on class. After it you keep learning for the whole year: every online course, a hands-on class in Kuala Lumpur and a livestream every month, and every system.', '这是你的第一场线下实操。之后整年继续学：全部线上课程、每个月一场吉隆坡线下实操和一场直播，还有全部系统。')
+    note = Z('This is your first hands-on class. After it you keep learning for the whole year: every online course, monthly hands-on classes in Kuala Lumpur, a monthly livestream, and every system.', '这是你的第一场线下实操。之后整年继续学：全部线上课程、每月开班的吉隆坡线下实操和每月直播，还有全部系统。')
     return f'''    <section class="kl-band">
       <div class="kl-w1"><div class="kl-bigs">{b}</div><p class="kl-nts" data-rv>{esc(note)}</p></div>
     </section>'''
@@ -182,18 +182,14 @@ setTimeout(function(){location.href=u},250)});
 function ask(){if(!ok())return;var n=f.n.value.trim(),ph=f.ph.value.trim();
 var m=tx('w').replace('{name}',n).replace('{industry}',f.i.value.trim()||'-').replace('{phone}',ph).replace('{plan}',tx('p1')).replace('{day}',tx('d'+f.dy.value));trk('kl_class_whatsapp',{});window.open(f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
 $('.kl-wa').addEventListener('click',ask);})();"""
-    inc = ''.join(f'<div class="yr-g"><h4>{esc(h)}</h4><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in rows) + '</ul></div>' for h, rows in year_inc(MY))
     note = (t('After payment, tap the WhatsApp button to send us your day. Stripe asks for your name and phone again at checkout. Card details go to Stripe, never to us.', '付款后按 WhatsApp 按钮，把你选的日期发给我们。付款页面 Stripe 会再问你的名字和电话。卡资料只交给 Stripe，不会经过我们。') if pay else
             t('We arrange the payment with you on WhatsApp.', '我们会在 WhatsApp 和你安排付款。'))
     return f'''    <section class="kl-sec kl-ord" id="ways">
       <div class="kl-w1">
-        {_kl_h(Z('Join for the year', '报名年付'), Z('One plan. Everything is included.', '一个配套，全部都包。'))}
+        {_kl_h(Z('Join now', '马上报名'), Z('One year. Everything included.', '一年，全部都包。'))}
         <form class="kl-f" id="kl-form" data-rv {cfg} novalidate>
           {hid}
-          <div class="kl-yr">
-            <div class="kl-yp"><em>{t(f"First {A['first']} members", f"首 {A['first']} 位")}</em>{year_price(MY)}</div>
-            <div class="kl-yi">{inc}</div>
-          </div>
+          <div class="yr yr-f">{year_offer(MY)}</div>
           <div class="kl-dy"><span>{t('Your first hands-on class: which day?', '第一场线下实操，你来哪一天？')}</span>
             <label class="kl-dc"><input type="radio" name="dy" value="16" checked><span>{t('16 Jan (Sat)', '1 月 16 日（周六）')}</span></label>
             <label class="kl-dc"><input type="radio" name="dy" value="17"><span>{t('17 Jan (Sun)', '1 月 17 日（周日）')}</span></label>
@@ -221,7 +217,7 @@ $('.kl-wa').addEventListener('click',ask);})();"""
 
 def kl_faq():
     A, c = MY.acad, MY.cur
-    items = [(Z('What does the price include?', '价钱包含什么？'), Z(f"Everything for one year: the hands-on classes, every online course, a monthly livestream, Scan Buddy, the marketing guide and updates. Chat Buddy and Client Buddy are included once they open. From the second year it is {c}{A['renew']} a year.", f"一年全部都包：线下实操、全部线上课程、每月直播、Scan Buddy、Marketing Guide 和更新。Chat Buddy 和 Client Buddy 开放后也包含在内。第二年起每年 {c}{A['renew']}。")),
+    items = [(Z('What does the price include?', '价钱包含什么？'), Z(f"Everything for one year: the hands-on classes, every online course, a monthly livestream, Scan Buddy, the marketing guide and updates. AI tools we launch later are included too. From the second year it is {c}{A['renew']} a year.", f"一年全部都包：线下实操、全部线上课程、每月直播、Scan Buddy、Marketing Guide 和更新。之后推出的 AI 工具也包含在内。第二年起每年 {c}{A['renew']}。")),
              (Z('Do I need to know AI or coding?', '我需要懂 AI 或写程序吗？'), Z('No. Every class starts from zero and is hands-on, on your own business.', '不需要。每堂课都从零开始，全程动手，用你自己的生意来练习。')),
              (Z('What should I bring?', '我要带什么？'), Z('Bring a laptop if you can, so you can practise on your own business as we go.', '有的话请带手提电脑，边上课边用你自己的生意练习。')),
              (Z('Can I come with a colleague or a friend?', '可以和同事或朋友一起来吗？'), Z('Yes. The yearly plan is for one person, so each of you joins with your own plan.', '可以。年付是一人使用，所以每人各报一个。')),

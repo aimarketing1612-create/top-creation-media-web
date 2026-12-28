@@ -4343,37 +4343,71 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .kl-sec{padding:68px 24px}.kl-tiles{grid-template-columns:repeat(5,1fr);gap:12px}.kl-tiles li{padding:18px 15px 20px}.kl-tiles b{font-size:17px}.kl-tiles span{font-size:13.5px}.kl-vis{gap:16px}.kl-vis figure{height:340px}.kl-fl{grid-template-columns:1fr 1fr 1fr}.kl-f{padding:28px}.kl-pay{grid-template-columns:auto 1fr auto;align-items:center;gap:18px}.kl-pay .kl-t{flex-direction:column;align-items:flex-start;gap:0}.kl-foot{padding-bottom:30px}}
 @media(max-width:899px){.kl-tiles{gap:8px}.kl-tiles li{padding:10px 11px 12px}.kl-tiles em{display:none}.kl-ic{width:28px;height:28px;margin-bottom:3px}.kl-ic svg{width:16px;height:16px}.kl-tiles b{font-size:15px}.kl-tiles span{font-size:12.5px;line-height:1.35}.kl-bigs{grid-template-columns:1fr;gap:14px}.kl-bg{display:grid;grid-template-columns:78px 1fr;column-gap:12px;align-items:baseline}.kl-bg small{grid-row:1/3}.kl-bg b{margin:0;font-size:22px}.kl-bar{display:block}.kl-band{padding:28px 18px}.kl-sec{padding:32px 18px}}
 
-/* AI Academy, Malaysia: one yearly plan, everything included (2026-12-28). Price and button on the left, the list on the right. */
-.yr{position:relative;display:grid;gap:26px;max-width:1080px;margin:0 auto;padding:28px 20px 22px;border:1.5px solid transparent;border-radius:28px;background:linear-gradient(#0D1F44,#0D1F44) padding-box,linear-gradient(135deg,#FFEFB5,#FFC533 45%,#FF9C2E) border-box;box-shadow:0 40px 90px -60px rgba(56,189,248,.8);text-align:left}
-.yr-l{display:grid;align-content:start;gap:12px}
-.yr .plan-name{font-size:15px;font-weight:800;letter-spacing:.08em;color:#7DD3FC}
-.yr .plan-flag{background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#2B1500}
-.yr .plan-price{margin:8px 0 0;font-size:clamp(62px,16vw,84px)}
-.yr .plan-cur{color:#7DD3FC;font-size:24px}
-.yr .plan-unit{color:#BAE6FD}
-.yr-eq{margin:0;font-size:18px;font-weight:700;color:#fff}
-.yr-re{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
-.yr .btn{width:100%;margin-top:8px}
-.yr-r{display:grid;align-content:start;gap:20px}
-.yr-h{margin:0;font-family:'Outfit',var(--font);font-size:clamp(22px,5.6vw,28px);font-weight:800;line-height:1.2;color:#fff}
-.yr-g h4{margin:0 0 10px;font-size:15px;font-weight:800;color:#7DD3FC}
-.yr-g .ticks{margin:0;gap:10px}
-.yr-g .ticks li{font-size:17px;line-height:1.5}
-.yr-fine{margin:0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;line-height:1.6;color:var(--ink-3)}
-@media (min-width:900px){.yr{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px 48px;padding:42px 44px 28px}.yr-r{padding-left:48px;border-left:1px solid rgba(255,255,255,.14)}.yr-fine{grid-column:1/-1;text-align:center}}
+/* AI Academy, Malaysia: one yearly plan, everything included (2026-12-28). Gold band with the 100 places, a big price, six tiles. */
+.yo-h{display:block;font-size:clamp(50px,14.5vw,104px);line-height:1.04;letter-spacing:-.02em}
+.yr{container-type:inline-size;max-width:1120px;margin:0 auto;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#12295A,#0B1838 60%);box-shadow:0 0 0 2px #FFC533,0 50px 110px -60px rgba(255,181,46,.7);text-align:left}
+.yo-band{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:linear-gradient(100deg,#FFEFB5,#FFC533 45%,#FF9C2E);color:#2B1500}
+.yo-band small{display:block;font-size:15px;font-weight:800;letter-spacing:.06em}
+.yo-band strong{display:block;white-space:nowrap;font:800 clamp(32px,12cqw,72px)/1.05 'Outfit',var(--font);letter-spacing:-.02em}
+.yo-band p{flex:none;margin:0;text-align:right;font-size:14px;font-weight:700}
+.yo-band p b{display:block;font:800 clamp(18px,5.6cqw,34px)/1.15 'Outfit',var(--font)}
+.yo-in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:24px 18px 22px}
+.yo-p{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:center}
+.yo-y{font-size:18px;font-weight:700;color:#BAE6FD}
+.yr .plan-price{margin:2px 0 0;font-size:clamp(58px,23.5cqw,124px);line-height:1;color:#fff}
+.yr .plan-cur{color:#FFC533;font-size:.3em;font-weight:800}
+.yo-m{margin-top:12px;padding:7px 16px;border-radius:999px;background:rgba(125,211,252,.16);color:#D6F1FF;font-size:17px;font-weight:700}
+.yo-re{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:18px;font-weight:600;color:#D6E4F5}
+.yo-re b{font:800 32px/1 'Outfit',var(--font);color:#fff}
+.yo-re small{font-size:16px;font-weight:600;color:#BAE6FD}
+.yo-p .btn{width:100%;margin-top:22px;font-size:20px}
+.yo-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.yr-f .yo-g .nb{white-space:normal}
+@container (max-width:420px){.yo-g li{padding:15px 11px}.yo-g span{font-size:14.5px}}
+.yo-g li{display:grid;align-content:start;gap:5px;padding:16px 14px;border-radius:18px;background:rgba(255,255,255,.07)}
+.yo-g i{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;border-radius:13px;background:linear-gradient(135deg,#38BDF8,#6D5BFF);color:#fff}
+.yo-g svg{width:25px;height:25px}
+.yo-g b{font-size:clamp(16px,4.9cqw,18px);font-weight:800;line-height:1.25;color:#fff}
+.yo-g span{font-size:15px;line-height:1.45;color:#C9D8EC}
+.yr-fine{margin:0;padding:0 20px 22px;font-size:14px;line-height:1.55;text-align:center;color:var(--ink-3)}
+.kl-ord h2{font-size:clamp(44px,12.5vw,84px);line-height:1.06}
+.yr-f{width:100%;max-width:none;border-radius:22px}
+@media (min-width:900px){.yo-band{padding:22px 44px}.yo-band small{font-size:18px}.yo-band p{font-size:17px}.yo-in{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:44px;padding:40px 44px 30px}.yo-g{gap:14px}.yo-g li{padding:20px 20px 22px}.yo-g b{font-size:21px}.yo-g span{font-size:16px}.yr-fine{padding-bottom:28px}}
 
-/* /kl-class: the yearly plan inside the order form */
-.kl-yr{display:grid;gap:20px;padding:20px 18px;border:1.5px solid rgba(34,211,238,.55);border-radius:18px;background:rgba(0,0,0,.2);text-align:left}
-.kl-yp{display:grid;align-content:start;gap:8px}
-.kl-yp em{justify-self:start;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#FFEFB5,#FFB52E);color:#2B1500;font-size:13.5px;font-style:normal;font-weight:800}
-.kl-yp .plan-price{margin:4px 0 0;font-size:clamp(54px,15vw,72px)}
-.kl-yp .plan-cur{font-size:21px;color:#7DD3FC}
-.kl-yp .plan-unit{color:#BAE6FD}
-.kl-yp .yr-eq{font-size:17px}
-.kl-yp .yr-re{font-size:15px}
-.kl-yi{display:grid;gap:16px}
-.kl-yi ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
-.kl-yi li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.5;color:var(--ink)}
-.kl-yi li::before{content:"";position:absolute;left:3px;top:.32em;width:7px;height:12px;border:solid #22d3ee;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.kl-yi .yr-g h4{margin-bottom:7px}
-@media (min-width:900px){.kl-yr{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;padding:28px 30px}}
+/* Marketing packages, Malaysia (2026-12-28): the key numbers are visible without opening anything. Same colour per service as the Singapore rows. */
+.dk-g{display:grid;gap:28px;max-width:1120px;margin:0 auto}
+.dk{position:relative;--n:#3E8BFF;--in:#0A1A44;--b:#1F63E0;--on:#fff;display:flex;flex-direction:column;min-width:0;padding:24px 20px 20px;border-radius:26px;border:2px solid var(--n);background:var(--in);text-align:left}
+.dk[data-pkg=lite]{--n:#3DF0A0;--in:#04281C;--b:#3DF0A0;--on:#00291A}
+.dk[data-pkg=gads]{--n:#19F0F5;--in:#04222B;--b:#19F0F5;--on:#00262B}
+.dk[data-pkg=web]{--n:#FFE81A;--in:#221C02;--b:#FFE81A;--on:#261F00}
+.dk[data-pkg=seo]{--n:#FF7CBC;--in:#2B0519;--b:#FF7CBC;--on:#2B0016}
+.dk .nb{white-space:normal}
+.dk-h{display:flex;align-items:center;gap:12px}
+.dk-ic svg{display:block;width:38px;height:38px;fill:none;stroke:var(--n);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dk h3{margin:0;font:800 clamp(24px,6.6vw,30px)/1.15 'Outfit',var(--font);color:#fff}
+.dk-new{position:absolute;top:-17px;right:20px;padding:5px 16px;border-radius:999px;background:var(--n);color:var(--on);font-size:15px;font-style:normal;font-weight:800}
+.dk-k{display:flex;gap:10px;margin:22px 0;padding:0;list-style:none}
+.dk-k li{flex:1 1 0;min-width:0;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.08)}
+.dk-k b{display:block;font:800 clamp(23px,6.8vw,40px)/1.1 'Outfit',var(--font);letter-spacing:-.02em;white-space:nowrap;color:var(--n)}
+.dk-k b.dk-w{font-size:clamp(18px,5vw,34px);line-height:clamp(26px,7.5vw,44px)}
+.dk-k span{display:block;margin-top:6px;font-size:15px;font-weight:600;line-height:1.35;color:#fff}
+.dk-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:auto 0 0;color:#fff}
+.dk-p b{font:800 clamp(52px,15vw,66px)/1 'Outfit',var(--font);letter-spacing:-.03em}
+.dk-p i{margin-right:5px;font-size:.42em;font-style:normal;letter-spacing:0;color:var(--n)}
+.dk-p>span{font-size:18px;font-weight:700}
+.dk-p small{margin-left:auto;font-size:15px;font-weight:600;color:rgba(255,255,255,.8)}
+.dk .dk-b{width:100%;min-height:58px;margin-top:18px;background:var(--b);color:var(--on);font-size:18px;font-weight:800;box-shadow:none}
+.dk .dk-b:hover{color:var(--on);filter:brightness(1.08)}
+.dk-d summary{padding:16px 0 4px;text-align:center;font-size:16px;font-weight:700;color:var(--n);cursor:pointer;list-style:none}
+.dk-d summary::-webkit-details-marker{display:none}
+.dk-d summary::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dk-d[open] summary::after{transform:rotate(225deg);margin-bottom:-2px}
+.dk-d .ticks{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.dk-d .ticks li{font-size:16px;line-height:1.5;color:#fff}
+.dk-d p{margin:14px 0 4px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.8)}
+@media (min-width:900px){.dk-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.dk{grid-column:span 3;padding:30px 28px 22px}.dk-k li{padding:16px}.dk-k b{font-size:38px}.dk-k span{font-size:16px}
+.dk-g .dk[data-pkg=gads],.dk-g .dk[data-pkg=web],.dk-g .dk[data-pkg=seo]{grid-column:span 2;padding:26px 22px 20px}.dk[data-pkg=gads] h3,.dk[data-pkg=web] h3,.dk[data-pkg=seo] h3{font-size:24px}
+.dk[data-pkg=gads] .dk-k b,.dk[data-pkg=web] .dk-k b,.dk[data-pkg=seo] .dk-k b{font-size:26px}.dk[data-pkg] .dk-k b.dk-w{line-height:44px}.dk-g .dk[data-pkg=seo] .dk-k b.dk-w,.dk-g .dk[data-pkg=gads] .dk-k b.dk-w{font-size:21px;line-height:29px}.dk[data-pkg=gads] .dk-k li,.dk[data-pkg=web] .dk-k li,.dk[data-pkg=seo] .dk-k li{padding:13px 10px}.dk[data-pkg=gads] .dk-k span,.dk[data-pkg=web] .dk-k span,.dk[data-pkg=seo] .dk-k span{font-size:14.5px}
+.dk[data-pkg=gads] .dk-p b,.dk[data-pkg=web] .dk-p b,.dk[data-pkg=seo] .dk-p b{font-size:50px}.dk[data-pkg=gads] .dk-p small,.dk[data-pkg=web] .dk-p small,.dk[data-pkg=seo] .dk-p small{width:100%;margin:8px 0 0}}
+.dfy-rail a:nth-child(5):last-child{grid-column:1/-1}
+@media (min-width:900px){.dfy-rail:has(a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.dfy-rail a:nth-child(5):last-child{grid-column:auto}}

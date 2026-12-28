@@ -578,11 +578,11 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(one.length === 1 && one[0].k === 'acad_y' && await page.locator(box + ' .plan, ' + box + ' .acx').count() === 0, `${p} does not show exactly one plan`);
       if (one.length !== 1) continue;
       const { t, price, b } = one[0];
-      check(price.startsWith(w.cur + w.y) && t.includes(w.cur + w.renew) && t.includes(w.cur + w.later) && /RM208/.test(t) && /RM125/.test(t), `${p} yearly prices are wrong (${price})`);
+      check(price === w.cur + w.y && t.includes(w.cur + w.renew) && t.includes(w.cur + w.later) && /RM208/.test(t) && /100/.test(t), `${p} yearly prices are wrong (${price})`);
       check(b.length === 1, `${p} acad_y has ${b.length} buttons`);
       if (b[0]) planBtn(p, 'acad_y', ...b[0], w, w.y);
-      check(/Scan Buddy/.test(t) && /(Chat Buddy and Client Buddy: included once they open|Chat Buddy 和 Client Buddy：开放后也包含在内)/.test(t), `${p} does not list the systems, with Chat Buddy and Client Buddy only once they open`);
-      check(/(hands-on class in Kuala Lumpur|吉隆坡线下实操)/.test(t) && /(livestream|直播)/.test(t) && /(paid separately|另外付)/.test(t), `${p} misses the monthly class, the livestream or the separate costs`);
+      check(/Scan Buddy/.test(t) && !/Chat Buddy|Client Buddy/.test(t) && /(launching|陆续推出)/.test(t), `${p} card should name Scan Buddy and say more tools are coming`);
+      check(/(up to 20|最多 20)/i.test(t) && /(livestream|直播)/.test(t) && /(admin)/i.test(t) && /(paid separately|另外付)/.test(t), `${p} card misses the 20 seats, the livestream, the admin or the separate costs`);
       const seen = await page.evaluate(() => document.body.innerText);
       check(!/Masterclass|大师班|RM250(?!\d)|RM1,888|two-person|二人同行|one-to-one|一对一/.test(seen), `${p} still shows a plan or a promise Malaysia no longer sells`);
       if (box === '#plans') {
@@ -875,8 +875,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   // Prices, minimum terms, no other edition's currency, the short nav label, hreflang, JSON-LD currency, FAQ, phone layout.
   {
     GEO = '';
-    const DFY = { my: { cur: 'RM', iso: 'MYR', price: ['2,800', '1,500', '12,000', '2,500'], place: /Malaysia|马来西亚/ },
-                  sg: { cur: 'S$', iso: 'SGD', price: ['850', '600', '6,800', '1,500'], place: /Singapore|新加坡/ } };
+    const DFY = { my: { cur: 'RM', iso: 'MYR', keys: 'lite,meta,gads,web,seo', term: [3, 3, 3, 0, 6], price: ['1,800', '2,800', '1,500', '12,000', '2,500'], place: /Malaysia|马来西亚/ },
+                  sg: { cur: 'S$', iso: 'SGD', keys: 'meta,gads,web,seo', term: [3, 3, 0, 6], price: ['850', '600', '6,800', '1,500'], place: /Singapore|新加坡/ } };
     for (const [w, h] of [[390, 844], [1280, 900]]) {
       const dctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
       for (const [p, rg] of [['/marketing-services', 'my'], ['/zh/marketing-services', 'my'], ['/sg/marketing-services', 'sg'], ['/zh/sg/marketing-services', 'sg']]) {
@@ -890,24 +890,24 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(errs.length === 0, `${tag} JS errors: ${errs.join(' | ')}`);
         check(await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${tag} sideways scroll`);
         check(await dp.locator('h1').count() === 1, `${tag} needs exactly one h1`);
-        const cards = await dp.$$eval('.dfy-row', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.dfy-row-n small').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
-          wa: decodeURIComponent(c.querySelector('a.dfy-row-b').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
-        check(cards.map(c => c.key).join() === 'meta,gads,web,seo', `${tag} packages are "${cards.map(c => c.key).join()}"`);
+        const cards = await dp.$$eval('.dfy-row, .dk', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p, .dk-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.dfy-row-n small, .dk-p small').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
+          wa: decodeURIComponent(c.querySelector('a.dfy-row-b, a.dk-b').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
+        check(cards.map(c => c.key).join() === d.keys, `${tag} packages are "${cards.map(c => c.key).join()}"`);
         cards.forEach((c, i) => {
           check(c.price.startsWith(d.cur + d.price[i]), `${tag} ${c.key} price is "${c.price}", expected ${d.cur}${d.price[i]}`);
           check(/^https:\/\/wa\.me\/60127816121\?text=/.test(c.wa) && c.wa.includes(d.cur + d.price[i]) && d.place.test(c.wa) && !/video call|视频通话|视讯/i.test(c.wa), `${tag} ${c.key} WhatsApp text does not name the price and the edition (${c.wa})`);
           check(c.ticks >= 3, `${tag} ${c.key} lists only ${c.ticks} included lines`);
         });
-        check(/3/.test(cards[0].term) && /3/.test(cards[1].term) && /6/.test(cards[3].term), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
+        check(cards.every((c, i) => !d.term[i] || c.term.includes(d.term[i])), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
         // one tappable row per service, closed until tapped, one under the other, each its own colour
-        check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
-        check(await dp.locator('.dfy-row[open]').count() === 0, `${tag} a row is open before it is tapped`);
-        const bgs = await dp.$$eval('.dfy-row', ds => ds.map(d => getComputedStyle(d).borderTopColor));
-        check(new Set(bgs).size === 4, `${tag} two services share a colour`);
-        await dp.locator('#pkg-web>summary').click();
+        if (rg === 'sg' || w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
+        check(await dp.locator('.dfy-row[open], .dk-d[open]').count() === 0, `${tag} a row is open before it is tapped`);
+        const bgs = await dp.$$eval('.dfy-row, .dk', ds => ds.map(d => getComputedStyle(d).borderTopColor));
+        check(new Set(bgs).size === cards.length, `${tag} two services share a colour`);
+        await dp.locator('#pkg-web summary').click();
         await dp.locator('#pkg-web .ticks').waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});   // the row opens with a short transition
         check(await dp.locator('#pkg-web .ticks').isVisible() && await dp.locator('#pkg-meta .ticks').isHidden(), `${tag} tapping Website does not open only its own list`);
-        await dp.evaluate(() => document.querySelectorAll('.dfy-row').forEach(d => { d.open = true; d.removeAttribute('name'); }));
+        await dp.evaluate(() => document.querySelectorAll('.dfy-row, .dk-d').forEach(d => { d.open = true; d.removeAttribute('name'); }));
         await dp.waitForTimeout(700);
         const text = await dp.evaluate(() => document.body.innerText), html = await dp.content();
         if (rg === 'sg') check(!/RM\s?\d|MYR/.test(html), `${tag} Singapore page contains ringgit`);
@@ -915,7 +915,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(!/HRDC|HRD Corp/i.test(html), `${tag} mentions HRDC`);
         check(/directly to Meta|直接付给 Meta/.test(text), `${tag} does not say who pays the ad spend`);
         const ld = (await dp.$$eval('script[type="application/ld+json"]', ss => ss.map(x => x.textContent))).join('');
-        check(/"Service"/.test(ld) && /"FAQPage"/.test(ld) && (ld.match(new RegExp('"priceCurrency": ?"' + d.iso + '"', 'g')) || []).length === 4 && !ld.includes(rg === 'sg' ? 'MYR' : 'SGD'), `${tag} JSON-LD is not a Service with four ${d.iso} offers and a FAQ`);
+        check(/"Service"/.test(ld) && /"FAQPage"/.test(ld) && (ld.match(new RegExp('"priceCurrency": ?"' + d.iso + '"', 'g')) || []).length === cards.length && !ld.includes(rg === 'sg' ? 'MYR' : 'SGD'), `${tag} JSON-LD is not a Service with one ${d.iso} offer per package and a FAQ`);
         const alts = (await dp.$$eval('link[rel=alternate]', ls => ls.map(l => l.hreflang + ' ' + new URL(l.href).pathname))).sort().join();
         check(alts === 'en /marketing-services,en-SG /sg/marketing-services,x-default /marketing-services,zh-Hans /zh/marketing-services,zh-SG /zh/sg/marketing-services', `${tag} hreflang is "${alts}"`);
         if (rg === 'sg') check((await dp.$$eval('a[href]', as => as.map(a => a.getAttribute('href')))).every(hf => !/^\/(zh\/)?marketing-services/.test(hf)), `${tag} links to the Malaysian price page`);
