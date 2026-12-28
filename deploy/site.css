@@ -4419,21 +4419,17 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .dfy-rail:has(a:nth-child(5)) a>span{color:#C9CDEB}
 .dfy-rail:has(a:nth-child(5)) a:hover{background:rgba(190,200,255,.08)}
 .dfy-spend:has(~.dk-g) svg{stroke:#AEB9FF}
-/* Yearly card (owner, 2026-12-29): white prices with a light neon glow; the 100 places and the later price in a poster font, the later price on a red slab. */
-@font-face{font-family:'Smiley YR';src:url('/assets/fonts/smiley-yr.woff2') format('woff2');font-display:swap}
-.yo-band{align-items:stretch;gap:0;padding:0;background:linear-gradient(100deg,#FFE9A3,#FFC533 80%)}
-.yo-band .yo-f{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px 0 16px 18px}
-.yo-band small{letter-spacing:.04em}
-.yo-band strong{font:400 clamp(46px,17.6cqw,118px)/1 'Smiley YR','Outfit',var(--font);letter-spacing:-.01em}
-.yo-band p{display:flex;flex-direction:column;justify-content:center;margin-left:-6px;padding:14px 16px 14px 34px;background:linear-gradient(120deg,#E3122D,#C20A22);color:#fff;font-size:15px;font-weight:800;clip-path:polygon(24px 0,100% 0,100% 100%,0 100%)}
-.yo-band p b{font:400 clamp(34px,12.2cqw,92px)/1.02 'Smiley YR','Outfit',var(--font);letter-spacing:-.01em;white-space:nowrap;text-shadow:0 0 18px rgba(255,190,190,.5)}
-html[lang="en"] .yo-band strong{font-size:clamp(38px,13.6cqw,112px)}
+/* Yearly card (owner, 2026-12-29): white prices with a light neon glow. Offer line: no coloured boxes, only the words carry colour (brand gradient, red for the later price). Ask button: cyan neon edge, brand gradient inside. */
 .yr .plan-price{color:#fff;text-shadow:0 0 10px rgba(190,180,255,.55),0 0 34px rgba(124,108,255,.75)}
 .yr .plan-cur{color:#fff}
 .yo-re b{text-shadow:0 0 8px rgba(190,180,255,.5),0 0 22px rgba(124,108,255,.7)}
-.ask-row .btn-ask{background:#22D3EE;border-color:#22D3EE;color:#04222B;text-shadow:none;font-weight:800;box-shadow:0 0 22px -4px rgba(34,211,238,.7)}
-.ask-row .btn-ask:hover{background:#5BE3F6;color:#04222B}
-@media (min-width:900px){.yo-band .yo-f{padding:22px 0 22px 44px}.yo-band p{padding:22px 44px 22px 88px;clip-path:polygon(60px 0,100% 0,100% 100%,0 100%);font-size:20px}}
-.yo-band strong,.yo-band p b{-webkit-text-stroke:.018em currentColor}
-@container (max-width:620px){.yo-band{flex-direction:column}.yo-band .yo-f{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px 12px}.yo-band small{order:2;max-width:3em;text-align:right;font-size:17px;line-height:1.25}.yo-band strong,html[lang="en"] .yo-band strong{font-size:clamp(58px,23cqw,112px)}.yo-band p{flex-direction:row;align-items:center;justify-content:space-between;margin:0;padding:10px 20px 12px;font-size:20px;clip-path:none}.yo-band p b{font-size:clamp(48px,17cqw,92px)}}
-@container (max-width:620px){html[lang="en"] .yo-band strong{font-size:clamp(46px,18cqw,96px)}html[lang="en"] .yo-band small{max-width:none;width:min-content}}
+@font-face{font-family:'Douyin YR';src:url('/assets/fonts/douyin-yr.woff2') format('woff2');font-display:swap}
+.yr{box-shadow:0 0 0 1.5px rgba(140,150,255,.65),0 0 44px -14px rgba(124,108,255,.7)}
+.yo-band{align-items:flex-end;gap:12px;padding:20px 18px 16px;background:none;border-bottom:1px solid rgba(190,200,255,.18);color:#fff}
+.yo-band small{font-size:15px;font-weight:600;letter-spacing:.02em;color:#D5DEF2}
+.yo-band strong{width:fit-content;margin-top:4px;font:400 clamp(32px,11cqw,58px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;background:linear-gradient(95deg,#C79BFF,#6FA8FF 55%,#4FE0F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yo-band p{font-size:15px;font-weight:600;color:#D5DEF2}
+.yo-band p b{margin-top:4px;font:400 clamp(30px,9.8cqw,52px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;white-space:nowrap;color:#FF4A5C;text-shadow:0 0 20px rgba(255,46,77,.4)}
+@media (min-width:900px){.yo-band{padding:26px 44px 22px}.yo-band small,.yo-band p{font-size:17px}}
+.btn-ask,.btn-ask:hover{border-color:#22D3EE;background:linear-gradient(95deg,#8B35E0,#5468EE);color:#fff;text-shadow:none;box-shadow:0 0 10px rgba(34,211,238,.75),0 0 30px rgba(34,211,238,.45)}
+.btn-ask:hover{box-shadow:0 0 14px rgba(34,211,238,.95),0 0 42px rgba(34,211,238,.6)}

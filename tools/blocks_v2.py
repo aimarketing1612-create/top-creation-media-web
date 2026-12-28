@@ -636,7 +636,7 @@ def year_offer(rg, btn=''):
     Used on the AI Academy page, the plans page and inside the /kl-class form (there the form has its own button)."""
     A, c = rg.acad, rg.cur
     tiles = ''.join(f'<li><i>{_yi(d)}</i><b>{esc(h)}</b><span>{esc(x)}</span></li>' for d, h, x in YEAR_INC)
-    return f'''<div class="yo-band"><div class="yo-f"><small>{esc(Z('Limited offer', '限时优惠'))}</small><strong>{esc(Z(f"First {A['first']}", f"首{A['first']}位"))}</strong></div><p>{esc(Z('After that', '之后'))} <b>{c}{A['later']}</b></p></div>
+    return f'''<div class="yo-band"><div class="yo-f"><small>{esc(Z('Limited offer', '限时优惠'))}</small><strong>{esc(Z(f"First {A['first']}", f"首 {A['first']} 位"))}</strong></div><p>{esc(Z('After that', '之后'))} <b>{c}{A['later']}</b></p></div>
             <div class="yo-in">
               <div class="yo-p">
                 <span class="yo-y">{esc(Z('First year', '第一年'))}</span>
