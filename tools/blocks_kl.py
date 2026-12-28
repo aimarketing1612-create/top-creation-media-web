@@ -43,8 +43,9 @@ for _en, _zh in [
     Z(_en, _zh)
 
 
-def _kl_h(eyebrow, title):
-    return f'<div class="kl-hd" data-rv><span class="kl-eb">{esc(eyebrow)}</span><h2>{esc(title)}</h2></div>'
+def _kl_h(eyebrow, title, key=''):
+    k = f' <span class="yo-all">{esc(key)}</span>' if key else ''
+    return f'<div class="kl-hd" data-rv><span class="kl-eb">{esc(eyebrow)}</span><h2>{esc(title)}{k}</h2></div>'
 
 
 def kl_logos():
@@ -186,7 +187,7 @@ $('.kl-wa').addEventListener('click',ask);})();"""
             t('We arrange the payment with you on WhatsApp.', '我们会在 WhatsApp 和你安排付款。'))
     return f'''    <section class="kl-sec kl-ord" id="ways">
       <div class="kl-w1">
-        {_kl_h(Z('Join now', '马上报名'), Z('One year. Everything included.', '一年，全部都包。'))}
+        {_kl_h(Z('Join now', '马上报名'), Z('One year.', '一年，'), Z('Everything included.', '全部都包。'))}
         <form class="kl-f" id="kl-form" data-rv {cfg} novalidate>
           {hid}
           <div class="yr yr-f">{year_offer(MY)}</div>
