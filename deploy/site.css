@@ -4411,3 +4411,30 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .dk[data-pkg=gads] .dk-p b,.dk[data-pkg=web] .dk-p b,.dk[data-pkg=seo] .dk-p b{font-size:50px}.dk[data-pkg=gads] .dk-p small,.dk[data-pkg=web] .dk-p small,.dk[data-pkg=seo] .dk-p small{width:100%;margin:8px 0 0}}
 .dfy-rail a:nth-child(5):last-child{grid-column:1/-1}
 @media (min-width:900px){.dfy-rail:has(a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.dfy-rail a:nth-child(5):last-child{grid-column:auto}}
+
+/* Red and yellow for what matters, with a soft neon glow (owner, 2026-12-28). Course card, then the Malaysian marketing cards. */
+.yr{--red:#FF2E4D;--yel:#FFE53B;background:linear-gradient(160deg,#1A1145,#0D0A2B 62%);box-shadow:0 0 0 2px var(--red),0 0 34px -6px rgba(255,46,77,.6)}
+.yo-band{background:linear-gradient(100deg,#E8112F,#FF2E4D 55%,#FF5A36);color:#fff}
+.yo-band small{color:#fff}
+.yo-band strong{color:var(--yel);text-shadow:0 0 16px rgba(255,229,59,.5)}
+.yr .plan-price{color:var(--yel);text-shadow:0 0 22px rgba(255,229,59,.38)}
+.yr .plan-cur{color:#fff;text-shadow:none}
+.yo-y,.yo-re{color:#fff}
+.yo-m{background:rgba(255,229,59,.14);color:#FFF3A6}
+.yo-re b{color:var(--yel)}
+.yo-re small{color:#fff}
+.yo-g i{background:rgba(255,229,59,.13);color:var(--yel)}
+.yo-g span{color:#D9D5EE}
+.yr .btn-primary,.kl-ord .kl-go{background:linear-gradient(100deg,#DB0F2C,#F0243F);color:#fff;box-shadow:0 0 20px -3px rgba(255,46,77,.7)}
+.yo-h .accent,#packages:has(.dk) h2 .accent{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#FFE53B;-webkit-text-fill-color:#FFE53B;filter:none;animation:none;text-shadow:0 0 24px rgba(255,229,59,.4)}
+.kl-ord .kl-tot b{color:#FFE53B}
+.dk-new{background:#E8112F;color:#fff;box-shadow:0 0 16px rgba(255,46,77,.65)}
+.dk .dk-p b{color:#FFE53B;text-shadow:0 0 18px rgba(255,229,59,.32)}
+.dk .dk-p i{color:#fff;text-shadow:none}
+.dk[data-pkg]{--n:#FFE53B;--in:#130E34;--b:#E8112F;--on:#fff;border-color:rgba(255,229,59,.5)}
+.dk[data-pkg=lite]{border-color:#FF2E4D;box-shadow:0 0 30px -6px rgba(255,46,77,.6)}
+.dk .dk-b{box-shadow:0 0 18px -4px rgba(255,46,77,.6)}
+.dk[data-pkg]:not([data-pkg=lite]) .dk-b{background:transparent;border:2px solid #FFE53B;color:#FFE53B;box-shadow:none}
+.dk .dk-k b{color:#fff}
+.kl-ord h2{color:#FFE53B;text-shadow:0 0 24px rgba(255,229,59,.35)}
+@media (max-width:420px){.dk-k{gap:8px}.dk-k li{padding:13px 9px}.dk-k span{font-size:14px}.btn-ask{font-size:15px}}

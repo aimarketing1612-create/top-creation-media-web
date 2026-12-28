@@ -826,7 +826,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         if (rg === 'sg' || w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
         check(await dp.locator('.dfy-row[open], .dk-d[open]').count() === 0, `${tag} a row is open before it is tapped`);
         const bgs = await dp.$$eval('.dfy-row, .dk', ds => ds.map(d => getComputedStyle(d).borderTopColor));
-        check(new Set(bgs).size === cards.length, `${tag} two services share a colour`);
+        if (rg === 'sg') check(new Set(bgs).size === cards.length, `${tag} two services share a colour`);
         await dp.locator('#pkg-web summary').click();
         await dp.locator('#pkg-web .ticks').waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});   // the row opens with a short transition
         check(await dp.locator('#pkg-web .ticks').isVisible() && await dp.locator('#pkg-meta .ticks').isHidden(), `${tag} tapping Website does not open only its own list`);
