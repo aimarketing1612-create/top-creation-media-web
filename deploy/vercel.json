@@ -68,6 +68,16 @@
       "permanent": true
     },
     {
+      "source": "/webinar",
+      "destination": "/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/webinar",
+      "destination": "/zh/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/marketing-classes",
       "destination": "/ai-classes",
       "permanent": true
