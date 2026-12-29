@@ -14,7 +14,7 @@ const overflowScan = require('./overflow_scan.js');
 const root = path.join(__dirname, '..', 'deploy');
 const PORT = +process.env.TEST_PORT || 8790, BASE = 'http://127.0.0.1:' + PORT;
 const SG = ['/sg', '/sg/ai-classes', '/sg/membership', '/sg/scan-buddy'];   // Singapore edition: S$ prices only
-const EN = ['/', '/ai-tools', '/marketing-services', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/tools/google-review-qr', '/scan-buddy/restaurant', '/scan-buddy/salon', '/scan-buddy/car-wash', '/scan-buddy/spa', '/scan-buddy/retail', '/insights', '/insights/what-is-notebooklm', '/insights/what-is-perplexity-ai', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/facebook-ads-vs-google-ads-malaysia', '/insights/marketing-cost-malaysia', '/webinar', '/terms', '/privacy', '/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
+const EN = ['/', '/ai-tools', '/marketing-services', '/ai-classes', '/portfolio', '/scan-buddy', '/ai-video', '/membership', '/tools/google-review-qr', '/scan-buddy/restaurant', '/scan-buddy/salon', '/scan-buddy/car-wash', '/scan-buddy/spa', '/scan-buddy/retail', '/insights', '/insights/what-is-notebooklm', '/insights/what-is-perplexity-ai', '/insights/ai-course-singapore', '/insights/get-more-google-reviews-malaysia', '/insights/google-review-qr-code', '/insights/digital-stamp-card-malaysia', '/insights/what-is-heygen', '/insights/chatgpt-vs-gemini-vs-claude', '/insights/what-is-aeo-geo', '/insights/kling-ai-veo-3-product-video', '/insights/what-is-claude-ai', '/insights/meta-ads-manager-guide', '/insights/facebook-ads-vs-google-ads-malaysia', '/insights/marketing-cost-malaysia', '/terms', '/privacy', '/scan-buddy/reseller'].concat(SG);   // the reseller pages are unlisted (noindex)
 const PAGES = EN.concat(EN.map(p => '/zh' + (p === '/' ? '/' : p)), ['/ms/scan-buddy', '/ms/scan-buddy/reseller']);   // Scan Buddy also has a Bahasa Melayu page
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 
@@ -511,7 +511,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     await c.close();
   }
 
-  // ---- AI Academy offer, in two groups. Online: Monthly (every system while subscribed, courses unlock in stages) and
+  // ---- AI Academy offer. Malaysia: one yearly plan with everything included (2026-12-28). Singapore: two groups. Online: Monthly (every system while subscribed, courses unlock in stages) and
   // Yearly (everything from day one for 12 months). Offline: the Masterclass and the two-person pass. It replaces the
   // Membership, Course + Live and the Live Class everywhere. No referral reward, no student/alumni price anywhere.
   const OLD_SG_YEARLY = '28E3cwg5O3Dkao36V2abK0f';   // the withdrawn S$1,188 link
@@ -564,7 +564,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').replace(/replaces the earlier TCM Membership, Course \+ Live and Live Class/, '');
   check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms.replace(MC_UNLIMITED, '')), 'llms.txt still describes an earlier plan');
   check(!NO_REWARD.test(llms) && !/marketing-classes|Marketing Academy and AI Academy/.test(llms) && /Client Buddy/.test(llms), 'llms.txt still has a referral, a student price or the Marketing Academy, or misses Client Buddy');
-  const WANT = { my: { cur: 'RM', iso: 'MYR', m: '250', y: '2,500', mc: '1,500', duo: '2,500', sb: 'RM899', save: 'RM500', pay: PAY_MY },
+  const WANT = { my: { cur: 'RM', iso: 'MYR', y: '2,500', renew: '1,500', later: '3,200', pay: PAY_MY },
                  sg: { cur: 'S$', iso: 'SGD', m: '98', y: '888', mc: '588', duo: '988', sb: 'S$488', save: 'S$288', pay: PAY_SG } };
   const planBtn = (p, k, h, onclick, target, w, amount) => {
     if (w.pay[k]) check(h === w.pay[k] && /begin_checkout/.test(onclick) && onclick.includes("'" + w.iso + "'") && target === '_blank', `${p} ${k} does not use its ${w.iso} payment link with checkout tracking (${h})`);
@@ -573,6 +573,24 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   for (const [p, rg] of [['/membership', 'my'], ['/zh/membership', 'my'], ['/sg/membership', 'sg'], ['/zh/sg/membership', 'sg'], ['/ai-classes', 'my'], ['/zh/ai-classes', 'my'], ['/sg/ai-classes', 'sg'], ['/zh/sg/ai-classes', 'sg']]) {
     await page.goto(BASE + p);
     const w = WANT[rg], zh = p.startsWith('/zh'), box = /membership$/.test(p) ? '#plans' : '#ways';
+    if (rg === 'my') {   // one card: the first-year price, the renewal, the price from member 101, and everything included
+      const one = await page.$$eval(box + ' .yr', es => es.map(e => ({ k: e.dataset.plan, t: e.innerText, price: e.querySelector('.plan-price').innerText.replace(/\s+/g, ''), b: [...e.querySelectorAll('a.btn')].map(a => [a.href, a.getAttribute('onclick') || '', a.target]) })));
+      check(one.length === 1 && one[0].k === 'acad_y' && await page.locator(box + ' .plan, ' + box + ' .acx').count() === 0, `${p} does not show exactly one plan`);
+      if (one.length !== 1) continue;
+      const { t, price, b } = one[0];
+      check(price === w.cur + w.y && t.includes(w.cur + w.renew) && t.includes(w.cur + w.later) && /RM208/.test(t) && /100/.test(t), `${p} yearly prices are wrong (${price})`);
+      check(b.length === 1, `${p} acad_y has ${b.length} buttons`);
+      if (b[0]) planBtn(p, 'acad_y', ...b[0], w, w.y);
+      check(/Scan Buddy/.test(t) && !/Chat Buddy|Client Buddy/.test(t) && /(launching|陆续推出)/.test(t), `${p} card should name Scan Buddy and say more tools are coming`);
+      check(/(up to 20|最多 20)/i.test(t) && /(livestream|直播)/.test(t) && /(admin)/i.test(t) && /(paid separately|另外付)/.test(t), `${p} card misses the 20 seats, the livestream, the admin or the separate costs`);
+      const seen = await page.evaluate(() => document.body.innerText);
+      check(!/Masterclass|大师班|RM250(?!\d)|RM1,888|two-person|二人同行|one-to-one|一对一/.test(seen), `${p} still shows a plan or a promise Malaysia no longer sells`);
+      if (box === '#plans') {
+        const g = JSON.parse(await page.$eval('script[type="application/ld+json"]', x => x.textContent))['@graph'].find(x => x['@type'] === 'Product' && /^TCM AI (Academy|学院)$/.test(x.name));
+        check(g && g.offers.map(o => o.price + o.priceCurrency).join() === '2500MYR', `${p} JSON-LD should have the one yearly offer`);
+      }
+      continue;
+    }
     // two groups: online (left / first) with Monthly and Yearly, offline (right / second) with the Masterclass and the two-person pass
     const groups = await page.$$eval(box + ' .apg > .apg-col', gs => gs.map(g => ({ id: g.id, head: g.querySelector('.apg-head').innerText, plans: [...g.querySelectorAll(':scope > .plan')].map(e => e.dataset.plan) })));
     check(groups.length === 2 && groups[0].plans.join() === 'acad_m,acad_y' && groups[1].plans.join() === 'mc,mc_duo' && /Online|线上/.test(groups[0].head) && /Offline|线下/.test(groups[1].head),
@@ -628,7 +646,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(!/(RM|S\$)\d/.test(await page.locator('.faq').innerText()) || (p.includes('/sg') ? !/RM\d/.test(await page.locator('.faq').innerText()) : !/S\$\d/.test(await page.locator('.faq').innerText())), `${p} FAQ has the other edition's prices`);
   }
   // No sign-up head count anywhere, no "Academy Plans" dropdown entry in the nav
-  for (const p of ['/', '/zh/', '/ai-classes', '/zh/ai-classes', '/membership', '/sg', '/sg/ai-classes', '/zh/sg/membership', '/webinar']) {
+  for (const p of ['/', '/zh/', '/ai-classes', '/zh/ai-classes', '/membership', '/sg', '/sg/ai-classes', '/zh/sg/membership']) {
     await page.goto(BASE + p);
     check(await page.locator('[data-cohort], .cohort-live').count() === 0, `${p} still has the class head-count UI`);
     check(await page.locator('.nav-links a[href$="/membership"]:not(.lang), .subnav a[href$="/membership"]').count() === 0, `${p} nav still links "Academy Plans"`);
@@ -755,91 +773,14 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   check(still[0] === 'none' && still[1] === 13 && still[2] && still[3], `home: with reduced motion the logo strip must be a still, wrapped set of 13 logos (${still})`);
   await rctx.close();
 
-  // Sharing-session funnel: the /webinar form posts to the Scan Buddy worker (mocked here), shows the Google Meet link
-  // and calendar links, and falls back to the WhatsApp confirm step when the worker cannot be reached. The Masterclass
-  // cards and the thank-you page show the live class numbers, and hide them when they cannot be read.
+  // The free sharing session ended (2026-12-28): the page is gone, nothing links to it and both addresses redirect to the AI Academy.
   {
     const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
-    const FUNNEL = { ready: true, webinar: { weekday: 3, time: '21:00', minutes: 90, show: 2, meet_ready: true }, cohorts: { my: { seq: 2, count: 7, min: 20 }, sg: { seq: 1, count: 3, min: 20 } } };
-    const mock = async (pg, o) => {
-      const sent = [];
-      await pg.route('**/public/funnel.json', r => o.down ? r.abort() : r.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(o.funnel || FUNNEL) }));
-      await pg.route('**/public/webinar/register', r => {
-        if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });
-        if (o.down) return r.abort();
-        sent.push(JSON.parse(r.request().postData() || '{}'));
-        return r.fulfill({ status: o.status || 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(o.reply || { ok: true, meet_url: 'https://meet.google.com/abc-defg-hij', calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE', ics_url: 'http://127.0.0.1:8787/public/webinar/ics/tok123' }) });
-      });
-      return sent;
-    };
-    const fill = async (pg, o = {}) => {
-      await pg.fill('#seat [name=name]', o.name ?? '陈美玲');
-      await pg.fill('#seat [name=phone]', o.phone ?? '012-345 6789');
-      await pg.fill('#seat [name=email]', o.email ?? 'meiling@gmail.com');
-      if (o.consent !== false) await pg.check('#seat [name=consent]');
-      await pg.click('#seat .wb-submit');
-    };
+    const vj = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects;
+    for (const z of ['', '/zh']) check(vj.some(r => r.source === z + '/webinar' && r.destination === z + '/ai-classes'), `${z}/webinar does not redirect to the AI Academy`);
+    check(!fs.existsSync(path.join(root, 'webinar.html')) && !fs.existsSync(path.join(root, 'zh/webinar.html')), 'the sharing-session page is still published');
     const fctx = await browser.newContext({ ...devices['iPhone 13'] });
-    let fp = await fctx.newPage();
-    let sent = await mock(fp, {});
-    await fp.goto(BASE + '/zh/webinar?src=SB-Ad');
-    await fp.waitForFunction(() => document.querySelectorAll('.wb-slot').length === 2);
-    const slot = await fp.textContent('.wb-slot');
-    check(/星期三/.test(slot) && /21:00/.test(slot), `webinar: sessions must follow the admin schedule (Wednesday 21:00), got "${slot}"`);
-    check(await fp.isHidden('#seat .wb-hp input') || await fp.evaluate(() => document.querySelector('.wb-hp').getBoundingClientRect().right < 0), 'webinar: the honeypot field must be off-screen');
-    await fp.click('#seat .wb-submit');
-    check(/名字/.test(await fp.textContent('.wb-err')), 'webinar: an empty form must ask for the name');
-    await fill(fp, { phone: '12345', consent: false });
-    check(/WhatsApp/.test(await fp.textContent('.wb-err')), 'webinar: a bad number must be refused');
-    await fill(fp, { email: 'nope', consent: false });
-    check(/电邮/.test(await fp.textContent('.wb-err')), 'webinar: a bad email must be refused');
-    await fill(fp, { consent: false });
-    check(/同意/.test(await fp.textContent('.wb-err')) && sent.length === 0, 'webinar: without the consent tick nothing may be sent');
-    await fill(fp);
-    await fp.waitForSelector('#wb-done:not([hidden])');
-    const b = sent[0] || {};
-    check(sent.length === 1 && b.name === '陈美玲' && b.phone === '+60123456789' && b.email === 'meiling@gmail.com' && b.consent === true && b.lang === 'zh' && b.website === '' && b.source === 'sb-ad' && b.session > Date.now(), `webinar: wrong sign-up body ${JSON.stringify(b)}`);
-    const ok = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, meet: q('.wb-meet-a').href, meetShown: !q('.wb-meet-a').hidden, later: q('.wb-meet-later').hidden, ics: !q('.wb-ics').hidden && q('.wb-ics').href, cal: q('.wb-cal').href, fb: q('.wb-fallback').hidden, cls: !q('.wb-class').hidden && !q('.wb-class-n') && !q('[data-cohort]'), sx: document.documentElement.scrollWidth - innerWidth, form: q('#seat').hidden }; });
-    check(ok.saved === 'server' && ok.meetShown && ok.meet === 'https://meet.google.com/abc-defg-hij' && ok.later && ok.fb && ok.form, `webinar: the success state must show the Google Meet link (${JSON.stringify(ok)})`);
-    check(/\/public\/webinar\/ics\/tok123$/.test(ok.ics || '') && /^https:\/\/calendar\.google\.com\//.test(ok.cal), `webinar: calendar and .ics links are missing (${ok.ics}, ${ok.cal})`);
-    check(ok.cls === true, 'webinar: the Masterclass link must show, without a head count');
-    check(ok.sx <= 0, `webinar: the success state scrolls sideways by ${ok.sx}px on a phone`);
-    await fp.close();
-
-    // Meet link not set yet: saved by the worker, "we will WhatsApp you the link".
-    fp = await fctx.newPage();
-    await mock(fp, { reply: { ok: true, meet_url: '', calendar_url: 'https://calendar.google.com/calendar/render?action=TEMPLATE', ics_url: 'http://127.0.0.1:8787/public/webinar/ics/tok123' } });
-    await fp.goto(BASE + '/zh/webinar');
-    await fill(fp, { phone: '9123 4567' });
-    check(/WhatsApp/.test(await fp.textContent('.wb-err')), 'webinar: a Singapore number needs the +65 code picked');
-    await fp.selectOption('#seat [name=cc]', '65');
-    await fp.click('#seat .wb-submit');
-    await fp.waitForSelector('#wb-done:not([hidden])');
-    check(await fp.isHidden('.wb-meet-a') && /WhatsApp/.test(await fp.textContent('.wb-meet-later')) && await fp.isVisible('.wb-meet-later'), 'webinar: without a Meet link the page must say we will WhatsApp it');
-    await fp.close();
-
-    // A field the worker refuses is shown on the form; a busy or broken worker falls back to WhatsApp.
-    fp = await fctx.newPage();
-    await mock(fp, { status: 400, reply: { ok: false, error: 'email' } });
-    await fp.goto(BASE + '/zh/webinar');
-    await fill(fp);
-    await fp.waitForFunction(() => !document.querySelector('.wb-err').hidden);
-    check(/电邮/.test(await fp.textContent('.wb-err')) && await fp.isVisible('#seat'), 'webinar: a server-side field error must stay on the form');
-    await fp.close();
-    for (const o of [{ down: true }, { status: 503, reply: { ok: false, error: 'unavailable' } }, { status: 429, reply: { ok: false, error: 'rate_limited' } }, { funnel: { ready: false } }]) {
-      fp = await fctx.newPage();
-      await mock(fp, o);
-      await fp.goto(BASE + '/zh/webinar');
-      if (o.down || o.funnel) check((await fp.locator('.wb-slot').count()) === 3, 'webinar: without the worker the built-in schedule (3 sessions) must show');
-      await fill(fp);
-      await fp.waitForSelector('#wb-done:not([hidden])');
-      const fb = await fp.evaluate(() => { const q = s => document.querySelector(s); return { saved: q('#wb-done').dataset.saved, fb: !q('.wb-fallback').hidden, conf: q('.wb-conf').href, meet: q('.wb-meet-a').offsetHeight === 0, ics: q('.wb-ics').offsetHeight === 0, cal: q('.wb-cal').href, cls: q('.wb-class').hidden }; });
-      check(fb.saved === 'whatsapp' && fb.fb && /^https:\/\/wa\.me\/60127816121\?text=/.test(fb.conf) && fb.meet && fb.ics && /calendar\.google\.com/.test(fb.cal), `webinar: fallback to WhatsApp failed for ${JSON.stringify(o)} (${JSON.stringify(fb)})`);
-      check(/陈美玲/.test(decodeURIComponent(fb.conf)), 'webinar: the WhatsApp fallback message must carry the name');
-      check(!fb.cls && !/\d+\/\d+/.test(await fp.locator('.wb-class').innerText()), 'webinar: the Masterclass link must show, without a head count');
-      await fp.close();
-    }
-
+    let fp;
     // Thank-you page: a Masterclass buyer sees the class card; only WhatsApp links become a button.
     for (const [wa, shown] of [['https://chat.whatsapp.com/WAIT123', true], ['https://evil.example/x', false]]) {
       fp = await fctx.newPage();
@@ -857,8 +798,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   // Prices, minimum terms, no other edition's currency, the short nav label, hreflang, JSON-LD currency, FAQ, phone layout.
   {
     GEO = '';
-    const DFY = { my: { cur: 'RM', iso: 'MYR', price: ['2,800', '1,500', '12,000', '2,500'], place: /Malaysia|马来西亚/ },
-                  sg: { cur: 'S$', iso: 'SGD', price: ['850', '600', '6,800', '1,500'], place: /Singapore|新加坡/ } };
+    const DFY = { my: { cur: 'RM', iso: 'MYR', keys: 'lite,meta,gads,web,seo', term: [3, 3, 3, 0, 6], price: ['1,800', '2,800', '1,500', '12,000', '2,500'], place: /Malaysia|马来西亚/ },
+                  sg: { cur: 'S$', iso: 'SGD', keys: 'meta,gads,web,seo', term: [3, 3, 0, 6], price: ['850', '600', '6,800', '1,500'], place: /Singapore|新加坡/ } };
     for (const [w, h] of [[390, 844], [1280, 900]]) {
       const dctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
       for (const [p, rg] of [['/marketing-services', 'my'], ['/zh/marketing-services', 'my'], ['/sg/marketing-services', 'sg'], ['/zh/sg/marketing-services', 'sg']]) {
@@ -872,24 +813,24 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(errs.length === 0, `${tag} JS errors: ${errs.join(' | ')}`);
         check(await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${tag} sideways scroll`);
         check(await dp.locator('h1').count() === 1, `${tag} needs exactly one h1`);
-        const cards = await dp.$$eval('.dfy-row', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.dfy-row-n small').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
-          wa: decodeURIComponent(c.querySelector('a.dfy-row-b').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
-        check(cards.map(c => c.key).join() === 'meta,gads,web,seo', `${tag} packages are "${cards.map(c => c.key).join()}"`);
+        const cards = await dp.$$eval('.dfy-row, .dk', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p, .dk-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.dfy-row-n small, .dk-p small').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
+          wa: decodeURIComponent(c.querySelector('a.dfy-row-b, a.dk-b').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
+        check(cards.map(c => c.key).join() === d.keys, `${tag} packages are "${cards.map(c => c.key).join()}"`);
         cards.forEach((c, i) => {
           check(c.price.startsWith(d.cur + d.price[i]), `${tag} ${c.key} price is "${c.price}", expected ${d.cur}${d.price[i]}`);
           check(/^https:\/\/wa\.me\/60127816121\?text=/.test(c.wa) && c.wa.includes(d.cur + d.price[i]) && d.place.test(c.wa) && !/video call|视频通话|视讯/i.test(c.wa), `${tag} ${c.key} WhatsApp text does not name the price and the edition (${c.wa})`);
           check(c.ticks >= 3, `${tag} ${c.key} lists only ${c.ticks} included lines`);
         });
-        check(/3/.test(cards[0].term) && /3/.test(cards[1].term) && /6/.test(cards[3].term), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
+        check(cards.every((c, i) => !d.term[i] || c.term.includes(d.term[i])), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
         // one tappable row per service, closed until tapped, one under the other, each its own colour
-        check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
-        check(await dp.locator('.dfy-row[open]').count() === 0, `${tag} a row is open before it is tapped`);
-        const bgs = await dp.$$eval('.dfy-row', ds => ds.map(d => getComputedStyle(d).borderTopColor));
-        check(new Set(bgs).size === 4, `${tag} two services share a colour`);
-        await dp.locator('#pkg-web>summary').click();
+        if (rg === 'sg' || w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
+        check(await dp.locator('.dfy-row[open], .dk-d[open]').count() === 0, `${tag} a row is open before it is tapped`);
+        const bgs = await dp.$$eval('.dfy-row, .dk', ds => ds.map(d => getComputedStyle(d).borderTopColor));
+        if (rg === 'sg') check(new Set(bgs).size === cards.length, `${tag} two services share a colour`);
+        await dp.locator('#pkg-web summary').click();
         await dp.locator('#pkg-web .ticks').waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});   // the row opens with a short transition
         check(await dp.locator('#pkg-web .ticks').isVisible() && await dp.locator('#pkg-meta .ticks').isHidden(), `${tag} tapping Website does not open only its own list`);
-        await dp.evaluate(() => document.querySelectorAll('.dfy-row').forEach(d => { d.open = true; d.removeAttribute('name'); }));
+        await dp.evaluate(() => document.querySelectorAll('.dfy-row, .dk-d').forEach(d => { d.open = true; d.removeAttribute('name'); }));
         await dp.waitForTimeout(700);
         const text = await dp.evaluate(() => document.body.innerText), html = await dp.content();
         if (rg === 'sg') check(!/RM\s?\d|MYR/.test(html), `${tag} Singapore page contains ringgit`);
@@ -897,7 +838,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(!/HRDC|HRD Corp/i.test(html), `${tag} mentions HRDC`);
         check(/directly to Meta|直接付给 Meta/.test(text), `${tag} does not say who pays the ad spend`);
         const ld = (await dp.$$eval('script[type="application/ld+json"]', ss => ss.map(x => x.textContent))).join('');
-        check(/"Service"/.test(ld) && /"FAQPage"/.test(ld) && (ld.match(new RegExp('"priceCurrency": ?"' + d.iso + '"', 'g')) || []).length === 4 && !ld.includes(rg === 'sg' ? 'MYR' : 'SGD'), `${tag} JSON-LD is not a Service with four ${d.iso} offers and a FAQ`);
+        check(/"Service"/.test(ld) && /"FAQPage"/.test(ld) && (ld.match(new RegExp('"priceCurrency": ?"' + d.iso + '"', 'g')) || []).length === cards.length && !ld.includes(rg === 'sg' ? 'MYR' : 'SGD'), `${tag} JSON-LD is not a Service with one ${d.iso} offer per package and a FAQ`);
         const alts = (await dp.$$eval('link[rel=alternate]', ls => ls.map(l => l.hreflang + ' ' + new URL(l.href).pathname))).sort().join();
         check(alts === 'en /marketing-services,en-SG /sg/marketing-services,x-default /marketing-services,zh-Hans /zh/marketing-services,zh-SG /zh/sg/marketing-services', `${tag} hreflang is "${alts}"`);
         if (rg === 'sg') check((await dp.$$eval('a[href]', as => as.map(a => a.getAttribute('href')))).every(hf => !/^\/(zh\/)?marketing-services/.test(hf)), `${tag} links to the Malaysian price page`);

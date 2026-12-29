@@ -69,8 +69,6 @@ GUARD_MS = {
 }
 # Pages with an "RM" amount that is not a TCM price, so they stay open to everyone.
 ALLOW = {
-    'webinar': '"RM0 free to join": the free webinar, no TCM price',
-    'zh/webinar': '"RM0 free to join": the free webinar, no TCM price',
 }
 RM_CARDS = {'membership', 'membership-zh', 'scan-buddy', 'scan-buddy-zh', 'scan-buddy-ms'}
 # Files that are not pages: reported, never redirected.
