@@ -45,7 +45,7 @@ PAY = {'sb_m': 'https://buy.stripe.com/00w3cwg5O5LsgMr0wEabK01',    # Scan Buddy
        'sb_h': 'https://buy.stripe.com/bJeeVebPyehY7bRfryabK0q',    # Scan Buddy RM499 / 6 months
        'sb_y': 'https://buy.stripe.com/fZu14odXGfm2dAf5QYabK0p',    # Scan Buddy RM899 / year
        'acad_m': 'https://buy.stripe.com/6oU4gAaLu6PweEjcfmabK0h',   # not sold since 2026-12-28, kept for existing members: AI Academy Monthly RM250 / month (price_1Ulya3J0GzGgth7bK5pxshxA)
-       'acad_y': PENDING,   # AI Academy Yearly RM2,500 first year, then RM1,500 a year. New link needed: RM1,500/year recurring + RM1,000 one-off on the first payment, metadata plan_key=acad_yearly region=my. Never put the RM1,888 link (7sY6oIcTC8XE3ZFbbiabK0w) or the RM2,500-every-year link (8x25kEg5OehY9jZbbiabK0j) here
+       'acad_y': 'https://buy.stripe.com/6oU14o4n60r867N5QYabK0x',   # AI Academy Yearly: RM2,500 first year (RM1,500/year price_1UrvppJ0GzGgth7bLDl8ZGbn + RM1,000 one-off), stops by itself after 100 sales. From member 101 swap in the RM3,200 link https://buy.stripe.com/00w4gA4n60r87bRdjqabK0y and change the price on the page. Never put the RM1,888 link (7sY6oIcTC8XE3ZFbbiabK0w) or the RM2,500-every-year link (8x25kEg5OehY9jZbbiabK0j) here
        'mc': 'https://buy.stripe.com/fZudRadXG3Dk53J93aabK0l',       # Masterclass RM1,500 one-off (price_1Ulya5J0GzGgth7b4AzfxCS2)
        'mc_duo': 'https://buy.stripe.com/eVqfZiaLu3Dkbs72EMabK0s'}   # Masterclass 二人同行 RM2,500 one-off, two seats (price_1UmxMeJ0GzGgth7br1qSgR0l)
 # Unlisted (not on the site): Masterclass 6-month extension RM1,250 https://buy.stripe.com/8x2fZidXG8XE0NtenuabK0n
