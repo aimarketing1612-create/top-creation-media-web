@@ -4427,9 +4427,9 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .yr{box-shadow:0 0 0 1.5px rgba(140,150,255,.65),0 0 44px -14px rgba(124,108,255,.7)}
 .yo-band{align-items:flex-end;gap:12px;padding:20px 18px 16px;background:none;border-bottom:1px solid rgba(190,200,255,.18);color:#fff}
 .yo-band small{font-size:15px;font-weight:600;letter-spacing:.02em;color:#D5DEF2}
-.yo-band strong{width:fit-content;margin-top:4px;font:400 clamp(32px,11cqw,58px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;background:linear-gradient(95deg,#C79BFF,#6FA8FF 55%,#4FE0F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yo-band strong{width:fit-content;margin-top:4px;font:400 clamp(22px,10.4cqw,58px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;background:linear-gradient(95deg,#C79BFF,#6FA8FF 55%,#4FE0F5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .yo-band p{font-size:15px;font-weight:600;color:#D5DEF2}
-.yo-band p b{margin-top:4px;font:400 clamp(30px,9.8cqw,52px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;white-space:nowrap;letter-spacing:.03em;color:transparent;-webkit-text-stroke:.042em #fff;filter:drop-shadow(0 0 3px rgba(79,224,245,.95)) drop-shadow(0 0 12px rgba(79,200,255,.75))}
+.yo-band p b{margin-top:4px;font:400 clamp(20px,9cqw,52px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;white-space:nowrap;letter-spacing:.015em;color:transparent;-webkit-text-stroke:.042em #fff;filter:drop-shadow(0 0 3px rgba(79,224,245,.95)) drop-shadow(0 0 12px rgba(79,200,255,.75))}
 @media (min-width:900px){.yo-band{padding:26px 44px 22px}.yo-band small,.yo-band p{font-size:17px}}
 .btn-ask,.btn-ask:hover{border-color:#22D3EE;background:linear-gradient(95deg,#8B35E0,#5468EE);color:#fff;text-shadow:none;box-shadow:0 0 10px rgba(34,211,238,.75),0 0 30px rgba(34,211,238,.45)}
 .btn-ask:hover{box-shadow:0 0 14px rgba(34,211,238,.95),0 0 42px rgba(34,211,238,.6)}
