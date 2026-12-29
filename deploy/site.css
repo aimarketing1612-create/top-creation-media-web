@@ -4419,7 +4419,7 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .dfy-rail:has(a:nth-child(5)) a>span{color:#C9CDEB}
 .dfy-rail:has(a:nth-child(5)) a:hover{background:rgba(190,200,255,.08)}
 .dfy-spend:has(~.dk-g) svg{stroke:#AEB9FF}
-/* Yearly card (owner, 2026-12-29): white prices with a light neon glow. Offer line: no coloured boxes, only the words carry colour (brand gradient, neon yellow for the later price). Ask button: cyan neon edge, brand gradient inside. */
+/* Yearly card (owner, 2026-12-29): white prices with a light neon glow. Offer line: no coloured boxes, only the words carry colour (brand gradient, hollow white neon-tube lettering for the later price). Ask button: cyan neon edge, brand gradient inside. */
 .yr .plan-price{color:#fff;text-shadow:0 0 10px rgba(190,180,255,.55),0 0 34px rgba(124,108,255,.75)}
 .yr .plan-cur{color:#fff}
 .yo-re b{text-shadow:0 0 8px rgba(190,180,255,.5),0 0 22px rgba(124,108,255,.7)}
@@ -4429,7 +4429,7 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .yo-band small{font-size:15px;font-weight:600;letter-spacing:.02em;color:#D5DEF2}
 .yo-band strong{width:fit-content;margin-top:4px;font:400 clamp(32px,11cqw,58px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;background:linear-gradient(95deg,#C79BFF,#6FA8FF 55%,#4FE0F5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .yo-band p{font-size:15px;font-weight:600;color:#D5DEF2}
-.yo-band p b{margin-top:4px;font:400 clamp(30px,9.8cqw,52px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;white-space:nowrap;color:#FFEB3D;text-shadow:0 0 8px rgba(255,235,61,.45),0 0 26px rgba(255,225,40,.5)}
+.yo-band p b{margin-top:4px;font:400 clamp(30px,9.8cqw,52px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;white-space:nowrap;letter-spacing:.03em;color:transparent;-webkit-text-stroke:.042em #fff;filter:drop-shadow(0 0 3px rgba(79,224,245,.95)) drop-shadow(0 0 12px rgba(79,200,255,.75))}
 @media (min-width:900px){.yo-band{padding:26px 44px 22px}.yo-band small,.yo-band p{font-size:17px}}
 .btn-ask,.btn-ask:hover{border-color:#22D3EE;background:linear-gradient(95deg,#8B35E0,#5468EE);color:#fff;text-shadow:none;box-shadow:0 0 10px rgba(34,211,238,.75),0 0 30px rgba(34,211,238,.45)}
 .btn-ask:hover{box-shadow:0 0 14px rgba(34,211,238,.95),0 0 42px rgba(34,211,238,.6)}
