@@ -37,16 +37,6 @@
   ],
   "shortcuts": [
     {
-      "name": "Free AI Session",
-      "url": "/webinar?source=pwa",
-      "icons": [
-        {
-          "src": "/assets/app/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
       "name": "Academy Plans",
       "url": "/membership?source=pwa",
       "icons": [

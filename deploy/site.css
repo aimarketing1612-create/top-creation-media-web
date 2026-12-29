@@ -4337,8 +4337,101 @@ figure.kl-w-ad figcaption{position:static;padding:0;border:0;border-radius:0;bac
 .kl-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:22px 20px 90px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line)}
 .kl-foot a{color:var(--ink-2);text-decoration:underline}
 .kl-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,5,26,.92);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;display:none}
-.kl-bar .btn{display:block;text-align:center}
+.kl-bar .btn{display:flex;justify-content:center;align-items:center}
 .kl-bar.on{transform:none}
 @media(min-width:900px){.kl-hero{padding:68px 24px 44px}.kl-hero-in{grid-template-columns:1fr 1fr;align-items:center;gap:44px}.kl-hero h1{font-size:clamp(56px,5.3vw,84px)}html[lang^="zh"] .kl-hero h1{font-size:clamp(56px,5.6vw,88px)}
 .kl-sec{padding:68px 24px}.kl-tiles{grid-template-columns:repeat(5,1fr);gap:12px}.kl-tiles li{padding:18px 15px 20px}.kl-tiles b{font-size:17px}.kl-tiles span{font-size:13.5px}.kl-vis{gap:16px}.kl-vis figure{height:340px}.kl-fl{grid-template-columns:1fr 1fr 1fr}.kl-f{padding:28px}.kl-pay{grid-template-columns:auto 1fr auto;align-items:center;gap:18px}.kl-pay .kl-t{flex-direction:column;align-items:flex-start;gap:0}.kl-foot{padding-bottom:30px}}
 @media(max-width:899px){.kl-tiles{gap:8px}.kl-tiles li{padding:10px 11px 12px}.kl-tiles em{display:none}.kl-ic{width:28px;height:28px;margin-bottom:3px}.kl-ic svg{width:16px;height:16px}.kl-tiles b{font-size:15px}.kl-tiles span{font-size:12.5px;line-height:1.35}.kl-bigs{grid-template-columns:1fr;gap:14px}.kl-bg{display:grid;grid-template-columns:78px 1fr;column-gap:12px;align-items:baseline}.kl-bg small{grid-row:1/3}.kl-bg b{margin:0;font-size:22px}.kl-bar{display:block}.kl-band{padding:28px 18px}.kl-sec{padding:32px 18px}}
+
+/* AI Academy, Malaysia: one yearly plan, everything included (2026-12-28). Gold band with the 100 places, a big price, six tiles. */
+.yo-h{display:block;font-size:clamp(50px,14.5vw,104px);line-height:1.04;letter-spacing:-.02em}
+.yr{container-type:inline-size;max-width:1120px;margin:0 auto;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#12295A,#0B1838 60%);box-shadow:0 0 0 2px #FFC533,0 50px 110px -60px rgba(255,181,46,.7);text-align:left}
+.yo-band{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:linear-gradient(100deg,#FFEFB5,#FFC533 45%,#FF9C2E);color:#2B1500}
+.yo-band small{display:block;font-size:15px;font-weight:800;letter-spacing:.06em}
+.yo-band strong{display:block;white-space:nowrap;font:800 clamp(32px,12cqw,72px)/1.05 'Outfit',var(--font);letter-spacing:-.02em}
+.yo-band p{flex:none;margin:0;text-align:right;font-size:14px;font-weight:700}
+.yo-band p b{display:block;font:800 clamp(18px,5.6cqw,34px)/1.15 'Outfit',var(--font)}
+.yo-in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:24px 18px 22px}
+.yo-p{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:center}
+.yo-y{font-size:18px;font-weight:700;color:#BAE6FD}
+.yr .plan-price{margin:2px 0 0;font-size:clamp(58px,23.5cqw,124px);line-height:1;color:#fff}
+.yr .plan-cur{color:#FFC533;font-size:.3em;font-weight:800}
+.yo-m{margin-top:12px;padding:7px 16px;border-radius:999px;background:rgba(125,211,252,.16);color:#D6F1FF;font-size:17px;font-weight:700}
+.yo-re{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);font-size:18px;font-weight:600;color:#D6E4F5}
+.yo-re b{font:800 32px/1 'Outfit',var(--font);color:#fff}
+.yo-re small{font-size:16px;font-weight:600;color:#BAE6FD}
+.yo-p .btn{width:100%;margin-top:22px;font-size:20px}
+.yo-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.yr-f .yo-g .nb{white-space:normal}
+@container (max-width:420px){.yo-g li{padding:15px 11px}.yo-g span{font-size:14.5px}}
+.yo-g li{display:grid;align-content:start;gap:5px;padding:16px 14px;border-radius:18px;background:rgba(255,255,255,.07)}
+.yo-g i{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;border-radius:13px;background:linear-gradient(135deg,#38BDF8,#6D5BFF);color:#fff}
+.yo-g svg{width:25px;height:25px}
+.yo-g b{font-size:clamp(16px,4.9cqw,18px);font-weight:800;line-height:1.25;color:#fff}
+.yo-g span{font-size:15px;line-height:1.45;color:#C9D8EC}
+.yr-fine{margin:0;padding:0 20px 22px;font-size:14px;line-height:1.55;text-align:center;color:var(--ink-3)}
+.kl-ord h2{font-size:clamp(44px,12.5vw,84px);line-height:1.06}
+.yr-f{width:100%;max-width:none;border-radius:22px}
+@media (min-width:900px){.yo-band{padding:22px 44px}.yo-band small{font-size:18px}.yo-band p{font-size:17px}.yo-in{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:44px;padding:40px 44px 30px}.yo-g{gap:14px}.yo-g li{padding:20px 20px 22px}.yo-g b{font-size:21px}.yo-g span{font-size:16px}.yr-fine{padding-bottom:28px}}
+
+/* Marketing packages, Malaysia (2026-12-29): one calm colour system, price first, then a readable list of what the customer gets. */
+.dk-g{display:grid;gap:20px;max-width:1120px;margin:0 auto}
+.dk{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 22px 14px;border-radius:22px;border:1px solid rgba(190,200,255,.2);background:#13143A;text-align:left}
+.dk .nb{white-space:normal}
+.dk[data-pkg=lite],.dk[data-pkg=meta]{border-color:rgba(190,200,255,.42);background:#181A4A}
+.dk-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dk h3{margin:0;font:700 clamp(22px,6vw,26px)/1.25 'Outfit',var(--font);color:#fff}
+.dk-new{flex:none;padding:4px 12px;border-radius:999px;background:#F1D48A;color:#241A00;font-size:14px;font-style:normal;font-weight:700}
+.dk-s{margin:6px 0 0;font-size:16px;line-height:1.5;color:#C9CDEB}
+.dk-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:16px 0 0;padding-bottom:20px;border-bottom:1px solid rgba(190,200,255,.18);color:#fff}
+.dk-p b{font:700 clamp(46px,13.4vw,58px)/1 'Outfit',var(--font);letter-spacing:-.03em}
+.dk-p i{margin-right:5px;font-size:.42em;font-style:normal;font-weight:600;letter-spacing:0;color:#C9CDEB}
+.dk-p>span{font-size:17px;font-weight:600}
+.dk-p small{margin-left:auto;font-size:15px;font-weight:500;color:#C9CDEB}
+.dk-k{display:grid;gap:16px;margin:20px 0 24px;padding:0;list-style:none}
+.dk-k li{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:14px}
+.dk-k svg{display:block;width:24px;height:24px;margin-top:5px;fill:none;stroke:#AEB9FF;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dk-k strong{display:block;font-size:19px;font-weight:700;line-height:34px;color:#fff}
+.dk-k b{margin-right:3px;font:700 32px/34px 'Outfit',var(--font);letter-spacing:-.03em;white-space:nowrap;vertical-align:-2px}
+.dk-k small{display:block;font-size:15px;font-weight:400;line-height:1.45;color:#C9CDEB;text-wrap:balance}
+.dk .dk-b{width:100%;min-height:56px;margin-top:auto;background:transparent;border:1.5px solid rgba(190,200,255,.5);color:#fff;font-size:17px;font-weight:700;box-shadow:none}
+.dk[data-pkg=lite] .dk-b,.dk[data-pkg=meta] .dk-b{border-color:#5B5DF0;background:#5B5DF0}
+.dk .dk-b:hover{color:#fff;filter:brightness(1.1)}
+.dk-d summary{padding:16px 0 12px;text-align:center;font-size:16px;font-weight:600;color:#C9CDEB;cursor:pointer;list-style:none}
+.dk-d summary::-webkit-details-marker{display:none}
+.dk-d summary::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dk-d[open] summary::after{transform:rotate(225deg);margin-bottom:-2px}
+.dk-d .ticks{display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.dk-d .ticks li{font-size:16px;line-height:1.5;color:#fff}
+.dk-d p{margin:14px 0 10px;font-size:14.5px;line-height:1.6;color:#C9CDEB}
+@media (min-width:900px){.dk-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.dk{grid-column:span 2;padding:28px 26px 14px}.dk[data-pkg=lite],.dk[data-pkg=meta]{grid-column:span 3;padding:34px 34px 16px}.dk[data-pkg=lite] h3,.dk[data-pkg=meta] h3{font-size:30px}.dk[data-pkg=lite] .dk-p b,.dk[data-pkg=meta] .dk-p b{font-size:68px}.dk:not([data-pkg=lite],[data-pkg=meta]) :is(.dk-p b){font-size:48px}.dk:not([data-pkg=lite],[data-pkg=meta]) .dk-h{min-height:65px;align-items:flex-start}.dk:not([data-pkg=lite],[data-pkg=meta]) .dk-p small{width:100%;margin:8px 0 0}}
+.dfy-rail a:nth-child(5):last-child{grid-column:1/-1}
+@media (min-width:900px){.dfy-rail:has(a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.dfy-rail a:nth-child(5):last-child{grid-column:auto}}
+
+@media (max-width:480px){.btn-ask{padding-inline:12px;font-size:clamp(14px,4vw,17px);white-space:nowrap}}
+/* Polish on the first colour version (owner, 2026-12-28: no red). Gold = the course offer. */
+.yr{background:linear-gradient(160deg,#14235C,#0C1440 62%);box-shadow:0 0 0 2px #FFC533,0 0 44px -14px rgba(255,197,51,.55)}
+.yo-g li{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.yo-g span{color:#D5DEF2}
+.yo-p .btn{min-height:64px;font-weight:800}
+@media (min-width:900px){.yr~.ask-row,.ask-row:has(.btn-ask){max-width:560px;margin-inline:auto}}
+.dfy-rail:has(a:nth-child(5)){border:1px solid rgba(190,200,255,.3);background:#13143A;box-shadow:none}
+.dfy-rail:has(a:nth-child(5)) a>span{color:#C9CDEB}
+.dfy-rail:has(a:nth-child(5)) a:hover{background:rgba(190,200,255,.08)}
+.dfy-spend:has(~.dk-g) svg{stroke:#AEB9FF}
+/* Yearly card (owner, 2026-12-29): white prices with a light neon glow. Offer line: no coloured boxes, only the words carry colour (brand gradient; the later price matches the main price). Ask button: cyan neon edge, brand gradient inside. */
+.yr .plan-price{color:#fff;text-shadow:0 0 10px rgba(190,180,255,.55),0 0 34px rgba(124,108,255,.75)}
+.yr .plan-cur{color:#fff}
+.yo-re b{text-shadow:0 0 8px rgba(190,180,255,.5),0 0 22px rgba(124,108,255,.7)}
+@font-face{font-family:'Douyin YR';src:url('/assets/fonts/douyin-yr.woff2') format('woff2');font-display:swap}
+.yr{box-shadow:0 0 0 1.5px rgba(140,150,255,.65),0 0 44px -14px rgba(124,108,255,.7)}
+.yo-band{align-items:flex-end;gap:12px;padding:20px 18px 16px;background:none;border-bottom:1px solid rgba(190,200,255,.18);color:#fff}
+.yo-band small{font-size:15px;font-weight:600;letter-spacing:.02em;color:#D5DEF2}
+.yo-band strong{width:fit-content;margin-top:4px;font:400 clamp(22px,10.4cqw,58px)/1.15 'Douyin YR','Outfit',var(--font);letter-spacing:0;background:linear-gradient(95deg,#C79BFF,#6FA8FF 55%,#4FE0F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yo-band p{font-size:15px;font-weight:600;color:#D5DEF2}
+.yo-band p b{margin-top:6px;font:800 clamp(24px,11cqw,62px)/1.05 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 0 8px rgba(190,180,255,.55),0 0 26px rgba(124,108,255,.75)}
+html:not([lang^="zh"]) .yo-band p b{font-family:'Outfit',var(--font)}
+.yo-c{margin-right:.08em;font-size:.42em;letter-spacing:0;vertical-align:.5em}
+@media (min-width:900px){.yo-band{padding:26px 44px 22px}.yo-band small,.yo-band p{font-size:17px}}
+.btn-ask,.btn-ask:hover{border-color:#22D3EE;background:linear-gradient(95deg,#8B35E0,#5468EE);color:#fff;text-shadow:none;box-shadow:0 0 10px rgba(34,211,238,.75),0 0 30px rgba(34,211,238,.45)}
+.btn-ask:hover{box-shadow:0 0 14px rgba(34,211,238,.95),0 0 42px rgba(34,211,238,.6)}
