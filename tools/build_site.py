@@ -982,7 +982,7 @@ DFY_FAQ = [
     ('Can you handle marketing for a franchise with many outlets?', 'Yes. One brand standard and shared content for the group, local campaigns per outlet, and a report that compares every branch.'),
     ('Do you also do branding?', 'Yes. Logo, visual identity, positioning and brand guidelines, so every post, ad and outlet looks like one brand.'),
 ]
-DFY_ALL_FAQ = dfy_price_faq(MY)   # the owner's ten questions; the five earlier ones (DFY_FAQ) are no longer shown
+DFY_ALL_FAQ = dfy_price_faq(MY)   # the fourteen questions; the five earlier ones (DFY_FAQ) are no longer shown
 dfy_ld = dfy_service_ld(MY, 'marketing-services', DFY_ALL_FAQ)
 dfy_ld['@graph'][0]['areaServed'] = ['MY', 'SG']
 
@@ -1801,6 +1801,11 @@ tool_ld = lambda faq: {'@context': 'https://schema.org', '@graph': [faq_ld(faq)]
 # =================================================================== SINGAPORE EDITION
 exec(open(os.path.join(ROOT, 'tools', 'blocks_sg.py'), encoding='utf8').read())
 exec(open(os.path.join(ROOT, 'tools', 'blocks_reseller.py'), encoding='utf8').read())
+# Next in-person class (Malaysia). Change the values here only: the dates section and the plan texts read them.
+# 2026-12-24: 16 or 17 Jan 2027 (owner 12-25: one class day each, students pick one or come to both), 11am to 4pm, Kuala Lumpur (owner 12-25: was 12pm to 3pm; the live plan; the owner may still change the length of the class).
+AI_CLASS = dict(dates='Saturday 16 or Sunday 17 January 2027 (pick one day, or come to both)', dates_zh='2027 年 1 月 16 日（周六）或 17 日（周日），选一天，两天都来也可以',
+                time='11am to 4pm each day', time_zh='每天上午 11 点到下午 4 点', place='Kuala Lumpur', place_zh='吉隆坡')
+exec(open(os.path.join(ROOT, 'tools', 'blocks_kl.py'), encoding='utf8').read())
 
 # =================================================================== WRITE
 # ---------------------------------------------------------------- Insights (articles)
@@ -1915,6 +1920,7 @@ POST_CTA = {
              ('/membership', Z('AI Academy plans and prices', 'AI 学院配套与价格'))]),
 }
 ARTICLE_CTA = {
+    'xiaohongshu-marketing-malaysia': 'mkt', 'ai-marketing-small-business-malaysia': 'ai',
     'whatsapp-chatbot-malaysia': 'ai', 'ai-automation-small-business-malaysia': 'ai',
     'what-is-n8n': 'ai', 'what-is-an-ai-agent': 'ai',
     'google-business-profile-malaysia': 'scan', 'canva-ai-for-business': 'ai',
@@ -2189,7 +2195,7 @@ PAGES = [
     ('index.html', '', Z('Digital Marketing Agency Malaysia | Top Creation Media', '马来西亚数码营销公司 | Top Creation Media'),
      'Digital marketing agency in Malaysia and Singapore: SEO, social media, Google & Meta ads, TikTok, Xiaohongshu, KOL and video, plus AI training for your team.',
      'home', home_ld, home_body, ('/portfolio-data.js',)),
-    ('marketing-services.html', 'marketing-services', 'SEO, Social Media & Ads Agency Malaysia | Top Creation Media',
+    ('marketing-services.html', 'marketing-services', 'Marketing Services Malaysia | SEO, Ads & Website | TCM',
      MY_DFY_DESC, 'services', dfy_ld, dfy_body, ()),
     ('ai-classes.html', 'ai-classes', Z('AI Class & AI Course Malaysia | No Coding Needed | TCM', '马来西亚 AI 课程与 AI Class | 零基础 AI 培训，不用写程序 | TCM'),
      Z('AI class and AI course in Malaysia, no coding needed: ChatGPT, Claude, Gemini, AI video, graphics, websites and automation. Plans from RM' + str(ACAD['m']) + '/month. Learn-it guarantee.',
@@ -2343,6 +2349,11 @@ ty_body = f'''    <section class="hero ty">
             <p class="ty-login-l">Already registered? <a href="{SB_LOGIN}">Log in · 登入</a></p>
           </div>
           </div>
+          <div class="ty-class" id="ty-kl" hidden>
+            <p class="ty-class-k">KL class, last step · <span lang="zh-Hans" class="nb">吉隆坡班，最后一步</span></p>
+            <p class="ty-class-n"><b>Send us your class day: <span id="ty-kl-en"></span></b><span lang="zh-Hans">把你的上课日期发给我们：<span id="ty-kl-zh"></span></span></p>
+            <a class="ty-class-wa" id="ty-kl-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WA_PATH}"/></svg><span><b>Send my day on WhatsApp</b><small lang="zh-Hans">用 WhatsApp 发送日期</small></span></a>
+          </div>
           <div class="ty-class" id="ty-class" hidden>
             <p class="ty-class-k">Your in-person class · <span lang="zh-Hans" class="nb">你的线下班</span></p>
             <p class="ty-class-n"><b id="ty-class-en"></b><span id="ty-class-zh" lang="zh-Hans"></span></p>
@@ -2386,6 +2397,21 @@ ty_body = f'''    <section class="hero ty">
       try {{ var k = JSON.parse(localStorage.getItem('tcm-cur') || 'null'); if (k && /^(MYR|SGD)$/.test(k.c) && Date.now() - k.t < 2 * 864e5) cur = k.c; }} catch (e) {{}}
       if (window.gtag) gtag('event', 'purchase', cur ? {{ transaction_id: id, currency: cur }} : {{ transaction_id: id }});
       if (window.fbq) fbq('track', 'Purchase', cur ? {{ currency: cur, value: 0 }} : {{}}, {{ eventID: id }});
+    }})();
+    // KL class: the day picked on /kl-class (kept in this browser as tcm-kl for 3 hours), ready to send on WhatsApp.
+    (function () {{
+      var id = new URLSearchParams(location.search).get('session_id'), k = null;
+      if (!id || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return;
+      try {{ k = JSON.parse(localStorage.getItem('tcm-kl') || 'null'); }} catch (e) {{}}
+      var D = {{ '16': ['16 Jan (Sat)', '1 月 16 日（周六）'], '17': ['17 Jan (Sun)', '1 月 17 日（周日）'], '0': ['both days, 16 and 17 Jan', '1 月 16 和 17 日，两天都来'] }};
+      if (!k || !D[k.d] || !(Date.now() - k.t < 3 * 36e5)) return;
+      var d = D[k.d], ref = id.slice(-10), two = k.p === '2', ind = k.i || '-';
+      document.getElementById('ty-kl-en').textContent = d[0];
+      document.getElementById('ty-kl-zh').textContent = d[1];
+      document.getElementById('ty-kl-wa').href = 'https://wa.me/{PHONE}?text=' + encodeURIComponent(k.z
+        ? '你好，我刚付款报名吉隆坡班。名字：' + k.n + '；行业：' + ind + '；人数：' + (two ? 2 : 1) + '；日期：' + d[1] + '；订单编号：' + ref
+        : 'Hi, I have just paid for the KL class. Name: ' + k.n + '; industry: ' + ind + '; people: ' + (two ? 2 : 1) + '; day: ' + d[0] + '; order ref: ' + ref);
+      document.getElementById('ty-kl').hidden = false;
     }})();
     // Scan Buddy: show the invitation code straight away. Without JS (or on any problem) the page above stays as it is.
     // AI Academy Monthly has no Scan Buddy, so nothing is set up there: its Stripe link redirects to
@@ -2452,8 +2478,8 @@ ty_body = f'''    <section class="hero ty">
         var box = $('ty-class');
         if (!box || !k || !(k.seq > 0) || !(k.min > 0)) return;
         var ok = k.status === 'confirmed';
-        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : 'Class ' + k.seq + ': it starts once it has ' + k.min + ' students. We confirm the dates with you on WhatsApp.';
-        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : '第 ' + k.seq + ' 班：满 ' + k.min + ' 人开班，我们会通过 WhatsApp 和你确认日期';
+        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : 'Your seat is booked. We confirm the class details with you on WhatsApp.';
+        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : '你的名额已预留，我们会通过 WhatsApp 和你确认上课详情';
         if (ok && (k.class_date || k.venue)) {{ $('ty-class-date').textContent = k.class_date || ''; $('ty-class-venue').textContent = k.venue || ''; $('ty-class-d').hidden = false; }}
         var wa = ok ? k.group_url : k.waiting_url, a = $('ty-class-wa');
         if (typeof wa === 'string' && /^https:\\/\\/(chat\\.whatsapp\\.com|wa\\.me|(www\\.)?whatsapp\\.com)\\//.test(wa)) {{
@@ -2681,6 +2707,9 @@ if __name__ == '__main__':
         with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf8') as f:
             f.write(rsl_page(lang, rg))
         print(f'wrote {slug}.html (unlisted)')
+    with open(os.path.join(OUT, KL_SLUG + '.html'), 'w', encoding='utf8') as f:
+        f.write(kl_page())
+    print(f'wrote {KL_SLUG}.html (unlisted)')
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'i18n'))
     import build_zh
@@ -2689,6 +2718,7 @@ if __name__ == '__main__':
         assert INS.PAIRS[_k] == _z, f'key-word piece {_k!r} is registered twice with different Chinese'
     build_zh.PAGES.update(slug for _, slug, *_ in INSIGHT_PAGES + SG_PAGES + SEO_PAGES)
     build_zh.PAGES.update(rsl_slugs)
+    build_zh.PAGES.add(KL_SLUG)
     for k, (have, mine) in RSL_ZH_KEPT.items():
         print(f'reseller pages keep the site Chinese for {k!r}: {have} (not {mine})')
     build_zh.build_all()

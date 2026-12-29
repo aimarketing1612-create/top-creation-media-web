@@ -28,6 +28,7 @@ GUARD_EN = {
     '': 'sg',
     'ai-tools': 'sg',
     'ai-classes': 'sg/ai-classes',
+    'kl-class': 'sg/ai-classes',                     # unlisted order page for the Kuala Lumpur in-person class (RM prices)
     'marketing-services': 'sg/marketing-services',   # done-for-you packages in RM (tools/blocks_dfy.py)
     'membership': 'sg/membership',
     'scan-buddy': 'sg/scan-buddy',
@@ -57,6 +58,8 @@ GUARD_EN = {
     'insights/whatsapp-chatbot-malaysia': 'sg/ai-classes',
     'insights/ai-automation-small-business-malaysia': 'sg/ai-classes',
     'insights/what-is-n8n': 'sg/ai-classes',
+    'insights/xiaohongshu-marketing-malaysia': 'sg/ai-classes',
+    'insights/ai-marketing-small-business-malaysia': 'sg/ai-classes',
     'insights/google-business-profile-malaysia': 'sg/scan-buddy',
 }
 # Bahasa Melayu pages: Singapore has no Malay edition, so they lead to the English Singapore page.

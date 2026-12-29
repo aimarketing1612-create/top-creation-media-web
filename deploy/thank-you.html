@@ -174,6 +174,11 @@
             <p class="ty-login-l">Already registered? <a href="https://scan.topcreationmedia.com/merchant/login">Log in · 登入</a></p>
           </div>
           </div>
+          <div class="ty-class" id="ty-kl" hidden>
+            <p class="ty-class-k">KL class, last step · <span lang="zh-Hans" class="nb">吉隆坡班，最后一步</span></p>
+            <p class="ty-class-n"><b>Send us your class day: <span id="ty-kl-en"></span></b><span lang="zh-Hans">把你的上课日期发给我们：<span id="ty-kl-zh"></span></span></p>
+            <a class="ty-class-wa" id="ty-kl-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2Zm5.07 14.13c-.22.62-1.28 1.2-1.78 1.24-.48.05-.93.23-3.12-.65-2.64-1.06-4.32-3.75-4.45-3.92-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.19.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.74 1.8.8 1.93.07.13.11.29.02.46-.09.18-.13.28-.26.44-.13.15-.28.35-.4.47-.13.13-.27.28-.12.54.15.26.68 1.12 1.46 1.81 1 .9 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.17.66-.77.84-1.03.17-.26.35-.22.59-.13.24.09 1.52.71 1.78.84.26.13.43.2.5.31.06.11.06.64-.15 1.24Z"/></svg><span><b>Send my day on WhatsApp</b><small lang="zh-Hans">用 WhatsApp 发送日期</small></span></a>
+          </div>
           <div class="ty-class" id="ty-class" hidden>
             <p class="ty-class-k">Your in-person class · <span lang="zh-Hans" class="nb">你的线下班</span></p>
             <p class="ty-class-n"><b id="ty-class-en"></b><span id="ty-class-zh" lang="zh-Hans"></span></p>
@@ -217,6 +222,21 @@
       try { var k = JSON.parse(localStorage.getItem('tcm-cur') || 'null'); if (k && /^(MYR|SGD)$/.test(k.c) && Date.now() - k.t < 2 * 864e5) cur = k.c; } catch (e) {}
       if (window.gtag) gtag('event', 'purchase', cur ? { transaction_id: id, currency: cur } : { transaction_id: id });
       if (window.fbq) fbq('track', 'Purchase', cur ? { currency: cur, value: 0 } : {}, { eventID: id });
+    })();
+    // KL class: the day picked on /kl-class (kept in this browser as tcm-kl for 3 hours), ready to send on WhatsApp.
+    (function () {
+      var id = new URLSearchParams(location.search).get('session_id'), k = null;
+      if (!id || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return;
+      try { k = JSON.parse(localStorage.getItem('tcm-kl') || 'null'); } catch (e) {}
+      var D = { '16': ['16 Jan (Sat)', '1 月 16 日（周六）'], '17': ['17 Jan (Sun)', '1 月 17 日（周日）'], '0': ['both days, 16 and 17 Jan', '1 月 16 和 17 日，两天都来'] };
+      if (!k || !D[k.d] || !(Date.now() - k.t < 3 * 36e5)) return;
+      var d = D[k.d], ref = id.slice(-10), two = k.p === '2', ind = k.i || '-';
+      document.getElementById('ty-kl-en').textContent = d[0];
+      document.getElementById('ty-kl-zh').textContent = d[1];
+      document.getElementById('ty-kl-wa').href = 'https://wa.me/60127816121?text=' + encodeURIComponent(k.z
+        ? '你好，我刚付款报名吉隆坡班。名字：' + k.n + '；行业：' + ind + '；人数：' + (two ? 2 : 1) + '；日期：' + d[1] + '；订单编号：' + ref
+        : 'Hi, I have just paid for the KL class. Name: ' + k.n + '; industry: ' + ind + '; people: ' + (two ? 2 : 1) + '; day: ' + d[0] + '; order ref: ' + ref);
+      document.getElementById('ty-kl').hidden = false;
     })();
     // Scan Buddy: show the invitation code straight away. Without JS (or on any problem) the page above stays as it is.
     // AI Academy Monthly has no Scan Buddy, so nothing is set up there: its Stripe link redirects to
@@ -283,8 +303,8 @@
         var box = $('ty-class');
         if (!box || !k || !(k.seq > 0) || !(k.min > 0)) return;
         var ok = k.status === 'confirmed';
-        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : 'Class ' + k.seq + ': it starts once it has ' + k.min + ' students. We confirm the dates with you on WhatsApp.';
-        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : '第 ' + k.seq + ' 班：满 ' + k.min + ' 人开班，我们会通过 WhatsApp 和你确认日期';
+        $('ty-class-en').textContent = ok ? 'Class ' + k.seq + ' is confirmed' : 'Your seat is booked. We confirm the class details with you on WhatsApp.';
+        $('ty-class-zh').textContent = ok ? '第 ' + k.seq + ' 班已确认开班' : '你的名额已预留，我们会通过 WhatsApp 和你确认上课详情';
         if (ok && (k.class_date || k.venue)) { $('ty-class-date').textContent = k.class_date || ''; $('ty-class-venue').textContent = k.venue || ''; $('ty-class-d').hidden = false; }
         var wa = ok ? k.group_url : k.waiting_url, a = $('ty-class-wa');
         if (typeof wa === 'string' && /^https:\/\/(chat\.whatsapp\.com|wa\.me|(www\.)?whatsapp\.com)\//.test(wa)) {

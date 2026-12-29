@@ -262,6 +262,42 @@
       "permanent": false
     },
     {
+      "source": "/insights/ai-marketing-small-business-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/ai-marketing-small-business-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/ai-marketing-small-business-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/insights/canva-ai-for-business",
       "has": [
         {
@@ -863,6 +899,78 @@
     },
     {
       "source": "/insights/whatsapp-chatbot-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/xiaohongshu-marketing-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/xiaohongshu-marketing-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/xiaohongshu-marketing-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/kl-class",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/kl-class/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/kl-class.html",
       "has": [
         {
           "type": "header",
@@ -1498,6 +1606,42 @@
       "permanent": false
     },
     {
+      "source": "/zh/insights/ai-marketing-small-business-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/ai-marketing-small-business-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/ai-marketing-small-business-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/zh/insights/canva-ai-for-business",
       "has": [
         {
@@ -2099,6 +2243,78 @@
     },
     {
       "source": "/zh/insights/whatsapp-chatbot-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/xiaohongshu-marketing-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/xiaohongshu-marketing-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/xiaohongshu-marketing-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/kl-class",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/kl-class/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/kl-class.html",
       "has": [
         {
           "type": "header",

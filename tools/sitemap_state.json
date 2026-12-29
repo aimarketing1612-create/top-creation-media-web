@@ -1,7 +1,7 @@
 {
  "ai-classes.html": [
   "4460d0a27a27f746d544b69107184d5670bf49e6",
-  "2026-12-24"
+  "2026-12-29"
  ],
  "ai-tools.html": [
   "2d5469127c221e5369248dc49f46582e90a629eb",
@@ -16,91 +16,99 @@
   "2026-12-24"
  ],
  "insights.html": [
-  "32c7d58ec773790fa0a3a6bcfa0ec20c40eb26c7",
-  "2026-12-24"
+  "513450bc18f9b80ff64a6536c162379b7001d093",
+  "2026-12-29"
  ],
  "insights/ai-automation-small-business-malaysia.html": [
-  "523c42cc20d2ad0e621f97801a6f839886019499",
-  "2026-12-24"
+  "0e5684bea54f2a65ae0d3a9b71acd1e34eb36b5b",
+  "2026-12-29"
  ],
  "insights/ai-course-singapore.html": [
-  "3dab0608201af891122e122942619792a101ca2e",
-  "2026-12-24"
+  "79a95552f0fea0e343de48c05a0a7b3b5432dfe3",
+  "2026-12-29"
+ ],
+ "insights/ai-marketing-small-business-malaysia.html": [
+  "439721c3db95b7d74f2dd41c57e6e8915a283f98",
+  "2026-12-29"
  ],
  "insights/canva-ai-for-business.html": [
-  "c2bed7a3f8cfa18cef0ef1ccccab5d661883bd5b",
-  "2026-12-24"
+  "117e9b1987b14848f18cee818e6250accc45da18",
+  "2026-12-29"
  ],
  "insights/chatgpt-vs-gemini-vs-claude.html": [
-  "448eea953f467e44c96da18323fa86f7f61c799a",
-  "2026-12-24"
+  "c9e150286f919a8db98bb18853d28ee6780af619",
+  "2026-12-29"
  ],
  "insights/digital-stamp-card-malaysia.html": [
-  "3b4087e189c9007f37beaf6f81c51e4ddd9463a6",
-  "2026-12-24"
+  "cef74c4a261bb29a27ce2017911c53fadd93c696",
+  "2026-12-29"
  ],
  "insights/facebook-ads-vs-google-ads-malaysia.html": [
-  "42df1b8d6a12f6cfb4f40881b97c7ae7cfd9be78",
-  "2026-12-24"
+  "d4a95fb7e4993a5341e97fe2c76ca3a4356686be",
+  "2026-12-29"
  ],
  "insights/get-more-google-reviews-malaysia.html": [
-  "8514e31841fa448fb3e94783aa98ab8eca6ccd6c",
-  "2026-12-24"
+  "c1b14bcba082bc79581bc1b478b1f34899a7d987",
+  "2026-12-29"
  ],
  "insights/google-business-profile-malaysia.html": [
-  "e1def020c38513b803a26ac3386ebbdc69cf4aa4",
-  "2026-12-24"
+  "208ecef1da1b6d29d13b7a6c40f568a48dd2e260",
+  "2026-12-29"
  ],
  "insights/google-review-qr-code.html": [
-  "2b7c2695e4f51845684f8a298cb141afde30f9d8",
-  "2026-12-24"
+  "e999585b6b52872ff6b2a095c5160cce20fcff41",
+  "2026-12-29"
  ],
  "insights/kling-ai-veo-3-product-video.html": [
-  "ac5549f9a70480aebdbf0fa2f6fc7adf028fa599",
-  "2026-12-24"
+  "2a17534079385ad8b88f7c2dec349984dc0403ec",
+  "2026-12-29"
  ],
  "insights/marketing-cost-malaysia.html": [
-  "e483a50a60a54a00c0d499be972054ee270d0d99",
-  "2026-12-24"
+  "662c0f713227d303afc06195222b2f7b5d7277d4",
+  "2026-12-29"
  ],
  "insights/meta-ads-manager-guide.html": [
-  "7616ac377401becff56f6cfb0d1dfb9de18e49ae",
-  "2026-12-24"
+  "6e7257cd253bffde0fbcf871e518fa3532aff509",
+  "2026-12-29"
  ],
  "insights/what-is-aeo-geo.html": [
-  "64130cbfce27d78368c9ba2822ff8a512fa59772",
-  "2026-12-24"
+  "43c8f14b0bc12c3305b57647c2c7d8e4363b4bde",
+  "2026-12-29"
  ],
  "insights/what-is-an-ai-agent.html": [
-  "8818fca0b9c75934c2f1e2ab5a2ec867bac60899",
-  "2026-12-24"
+  "ca0d38689500bb50a9e03ae040d5aa24449876c8",
+  "2026-12-29"
  ],
  "insights/what-is-claude-ai.html": [
-  "8a90b6221681a263118043d4ca5e3742b6b943ce",
-  "2026-12-24"
+  "94d283c3da5a12b7acbc2afb9a989b1266d0bcba",
+  "2026-12-29"
  ],
  "insights/what-is-heygen.html": [
-  "4eafac65472ec0479b3d5dc2c4cad6913ce14ca5",
-  "2026-12-24"
+  "6aadf2516ecbc377a0fa28168674bf570c882bf9",
+  "2026-12-29"
  ],
  "insights/what-is-n8n.html": [
-  "215dfd8750c1a548bca2b5500fbcad5a505ca5a9",
-  "2026-12-24"
+  "1a7e521fb4877315ad74602b5d0a50345415be18",
+  "2026-12-29"
  ],
  "insights/what-is-notebooklm.html": [
-  "858cfcfee95ce0587755430e43c26fc556ce64e8",
-  "2026-12-24"
+  "4ee6647b7fde6ceb0321b5cce36d51bab1dbd6ec",
+  "2026-12-29"
  ],
  "insights/what-is-perplexity-ai.html": [
-  "26ae2fea51296e8c8794d8cd74f875d81917a7a1",
-  "2026-12-24"
+  "3930e5933c952d6d28ac6717f1a5662784118b0c",
+  "2026-12-29"
  ],
  "insights/whatsapp-chatbot-malaysia.html": [
-  "5e443095454b200b7592ae1fcd5628011982f73b",
-  "2026-12-24"
+  "17e12eac9d860627c78184c8f50c2569260c4323",
+  "2026-12-29"
+ ],
+ "insights/xiaohongshu-marketing-malaysia.html": [
+  "50b0a65b919135f30e351380ea3c04e14a3c90f0",
+  "2026-12-29"
  ],
  "marketing-services.html": [
-  "6681cd78888839c63c08e04fc8f1af7eac819a12",
+  "ce6089249a5ab0fc9ab56dc2477dc506990023d0",
   "2026-12-24"
  ],
  "membership.html": [
@@ -152,15 +160,15 @@
   "2026-12-24"
  ],
  "sg.html": [
-  "3381a550ce8e7721c4741f97c08b6af41c1d929e",
+  "d72cad321a4776ca26f1e518ab84a23f47021000",
   "2026-12-24"
  ],
  "sg/ai-classes.html": [
   "0d675e8458216193bfa7c0f8d65e088fd6eb315f",
-  "2026-12-24"
+  "2026-12-29"
  ],
  "sg/marketing-services.html": [
-  "9242b6ea2d6f74bf97a429fc8c373205c5916836",
+  "1897a9f79eecf1ac57bc41882edbae9005a9a70d",
   "2026-12-24"
  ],
  "sg/membership.html": [
@@ -192,112 +200,120 @@
   "2026-12-24"
  ],
  "zh/ai-classes.html": [
-  "8994aba1fe782af177c7e1490c9b6dcb80749c22",
-  "2026-12-24"
+  "630d75f260ef18bb7a6ea5d13b1671e671e52680",
+  "2026-12-29"
  ],
  "zh/ai-tools.html": [
-  "8fba15d1836c18ba334a128a1491df0d7f00af74",
-  "2026-12-24"
+  "57c5700ac0cdbf41ca36794c9d97f0d32e0b559f",
+  "2026-12-29"
  ],
  "zh/ai-video.html": [
-  "4d717030b954ea2e396f39c8ad3ba23679c9eb6c",
-  "2026-12-24"
+  "3bf1082b11bd278f8995d0b2c2766e8419e98bc4",
+  "2026-12-29"
  ],
  "zh/index.html": [
-  "1f7ee5db93856d08ca1cfb981479d7009376e6c5",
-  "2026-12-24"
+  "43ca8c974bfde7467ae9e481d53cb4162e54b2d4",
+  "2026-12-29"
  ],
  "zh/insights.html": [
-  "0b4c87fdff2feb25202918521c455e00276774b3",
-  "2026-12-24"
+  "3e6ec1a91aa8717b025db30bd5d58a833fb8649b",
+  "2026-12-29"
  ],
  "zh/insights/ai-automation-small-business-malaysia.html": [
-  "863cd40a087cd69cf73dc220f46806ea950bb235",
-  "2026-12-24"
+  "1cf20be693c2538a248a715866d427c363089786",
+  "2026-12-29"
  ],
  "zh/insights/ai-course-singapore.html": [
-  "7522414932a8ed9f302bee699ff752845806025e",
-  "2026-12-24"
+  "4da6911b27f0797f8ddac069b63346227192ab5c",
+  "2026-12-29"
+ ],
+ "zh/insights/ai-marketing-small-business-malaysia.html": [
+  "73d7fdb39914e796ec1c92cb6fa7afbe355ab335",
+  "2026-12-29"
  ],
  "zh/insights/canva-ai-for-business.html": [
-  "6913dffcc56ee6de9ca1b93bb2867f5507db4a69",
-  "2026-12-24"
+  "6c97cd21a77eae415cd428fb7d388af183237e03",
+  "2026-12-29"
  ],
  "zh/insights/chatgpt-vs-gemini-vs-claude.html": [
-  "b0faf95eaaf9cdcbf01106814e130f7741ea031b",
-  "2026-12-24"
+  "4cef864b279dca8c4e998c93a366453deededa10",
+  "2026-12-29"
  ],
  "zh/insights/digital-stamp-card-malaysia.html": [
-  "f0b7cb8723416d8c16ddb4ff48e47db368f8f732",
-  "2026-12-24"
+  "9888411eaf267f6c9286a7217a7a68f619b9f216",
+  "2026-12-29"
  ],
  "zh/insights/facebook-ads-vs-google-ads-malaysia.html": [
-  "4496dedf56e7935fd81552835d7d6c0641de39e7",
-  "2026-12-24"
+  "8acdb9e44e517163db2a5258afa826bdfed74b90",
+  "2026-12-29"
  ],
  "zh/insights/get-more-google-reviews-malaysia.html": [
-  "82c4e8d6785b6f11c3d7771251306628af7ad84c",
-  "2026-12-24"
+  "db01344b4b0df103439b6c425dac11924ee6dd66",
+  "2026-12-29"
  ],
  "zh/insights/google-business-profile-malaysia.html": [
-  "f0b668f4d9fb772da73ec36f09a78ac8669ba2d1",
-  "2026-12-24"
+  "5370cd6901291286c8178fc63e6cc707854be748",
+  "2026-12-29"
  ],
  "zh/insights/google-review-qr-code.html": [
-  "f20687e0dabd5ae67b17f2594d4eb1ed9b919f32",
-  "2026-12-24"
+  "f36bf6e2c5f3499f98346aae433af34211fdea83",
+  "2026-12-29"
  ],
  "zh/insights/kling-ai-veo-3-product-video.html": [
-  "ddac566a560c0311982ccead500ce9c57d279a6f",
-  "2026-12-24"
+  "4174308c0ddb798f5cb9591bcc84f85590d16a6c",
+  "2026-12-29"
  ],
  "zh/insights/marketing-cost-malaysia.html": [
-  "1e18c61806e252d35260467442af9ed61d1aad2c",
-  "2026-12-24"
+  "81b97dc109f5f2b0136d29d1784feeb6f79ee07c",
+  "2026-12-29"
  ],
  "zh/insights/meta-ads-manager-guide.html": [
-  "1841ab9047196bff9e9037bb6083b5de59cfc3ec",
-  "2026-12-24"
+  "356b44d8bf552689b33536d67c0fbc34d2d8d212",
+  "2026-12-29"
  ],
  "zh/insights/what-is-aeo-geo.html": [
-  "0a0f2c655e6964b3ad4b9be739c8d1c153aec25b",
-  "2026-12-24"
+  "b308a333da2128c7c9b33092598808ee9972e00d",
+  "2026-12-29"
  ],
  "zh/insights/what-is-an-ai-agent.html": [
-  "b8e321de30082ce7055f185b37480ae06f505693",
-  "2026-12-24"
+  "cec3ee5c2cab17680b736b83a6df4364995b45ca",
+  "2026-12-29"
  ],
  "zh/insights/what-is-claude-ai.html": [
-  "bd1df041417f0998757219dbf20d7c5b354ef3b5",
-  "2026-12-24"
+  "1679e7865a7ea90a8cdcaf0337fff7fcfad9c8d1",
+  "2026-12-29"
  ],
  "zh/insights/what-is-heygen.html": [
-  "86baf03ca60d2cca64d850ad3a1d459ed7cd7cb9",
-  "2026-12-24"
+  "1af949b21fa8035755f379040b3471b3cef0849d",
+  "2026-12-29"
  ],
  "zh/insights/what-is-n8n.html": [
-  "65f5ab78b6e53e2f96dddfb3636d76aff3895449",
-  "2026-12-24"
+  "7da59b65fa839890a9a619fcaa17b4b0009c6910",
+  "2026-12-29"
  ],
  "zh/insights/what-is-notebooklm.html": [
-  "fb58ebdae4649aa91569f9692b8923d53ba4acd2",
-  "2026-12-24"
+  "c5bb053c857a014b77f6648ee96b79c0a30b7ee6",
+  "2026-12-29"
  ],
  "zh/insights/what-is-perplexity-ai.html": [
-  "ce154031b3699ac197178c3e9cf4dac63171bd74",
-  "2026-12-24"
+  "9df4db18d4db6e6e39534d8302925d112ff296ea",
+  "2026-12-29"
  ],
  "zh/insights/whatsapp-chatbot-malaysia.html": [
-  "ffb22221d3ad1d95dcd621bf32fd879ec2b8ead1",
-  "2026-12-24"
+  "a5a505a9a170f5c270d6df35ca8cfad699be18a5",
+  "2026-12-29"
+ ],
+ "zh/insights/xiaohongshu-marketing-malaysia.html": [
+  "59ae6b79e52d023eb811a666e89075d2577344fe",
+  "2026-12-29"
  ],
  "zh/marketing-services.html": [
-  "a36884dca6408ef6e854acd3801bc6306ca1dc77",
-  "2026-12-24"
+  "840fb18d78dcb2eb53133db7452efb3fdc5fa226",
+  "2026-12-29"
  ],
  "zh/membership.html": [
-  "97e04dc9758f05108b573f1907a91e071dcde6a5",
-  "2026-12-24"
+  "589fbc3d49615eb1a3a761abf90d8bd8a9347ea6",
+  "2026-12-29"
  ],
  "zh/portfolio.html": [
   "b4d97300d26a274d4a5dcb2c06f11a38bf53569b",
@@ -308,52 +324,52 @@
   "2026-12-24"
  ],
  "zh/scan-buddy.html": [
-  "dfc6fb2776a6f0b021096c92ee015a26761424aa",
-  "2026-12-24"
+  "01294e0b23d0a0eb152653bb1595843a6eb52199",
+  "2026-12-29"
  ],
  "zh/scan-buddy/car-wash.html": [
-  "0e1db1098e4a09430aad755ff8e7a4574069bffd",
-  "2026-12-24"
+  "56efdab0bc2d5c8b2c358635460f8f6f3ad19f7d",
+  "2026-12-29"
  ],
  "zh/scan-buddy/reseller.html": [
-  "b5037d0a4b00546cb49f64ac7fa594d781a89dd4",
-  "2026-12-24"
+  "00efe2f46d2207561de68834826f0b03b1ef7751",
+  "2026-12-29"
  ],
  "zh/scan-buddy/restaurant.html": [
-  "e87f8f59a0b067491970fde4adb07f25c8ad4758",
-  "2026-12-24"
+  "ec49f5e3a390ef0163ada9c8b4ed4b4a3947296f",
+  "2026-12-29"
  ],
  "zh/scan-buddy/retail.html": [
-  "31ed44b1b6d83fdae9931aceb8895210a5d563be",
-  "2026-12-24"
+  "24675f9538b133682fcdeb5ab07d3d53c0207c97",
+  "2026-12-29"
  ],
  "zh/scan-buddy/salon.html": [
-  "8566b253a7023ac9f6bd4f8bce5e023510e53388",
-  "2026-12-24"
+  "f24be683c736057c9b2d5fbd55aae2b994caed1f",
+  "2026-12-29"
  ],
  "zh/scan-buddy/spa.html": [
-  "1b0d9ed2e265b0b4c1ff8b90ddc8a92e01fbcc8e",
-  "2026-12-24"
+  "3f5340ab7192b1596ad0fca111498254401b77ca",
+  "2026-12-29"
  ],
  "zh/sg.html": [
-  "2fe73092678a43eeae1cd8ce6800b470500ad2d0",
-  "2026-12-24"
+  "ac89ad5bcd2fb98d0b5e34da52f1335ef47893d2",
+  "2026-12-29"
  ],
  "zh/sg/ai-classes.html": [
-  "7e2c59672fc86fb934ec26f6893d378bab82bbe4",
-  "2026-12-24"
+  "73c503028130fbea9bac60c0814e680567f2b241",
+  "2026-12-29"
  ],
  "zh/sg/marketing-services.html": [
-  "e545a00887b2c5f8052a91e18383669145e1face",
-  "2026-12-24"
+  "97ddd40e5ea4c2ba026962d4d4ebd6df025a7f7a",
+  "2026-12-29"
  ],
  "zh/sg/membership.html": [
-  "c00692eed66aa83340a11952a916785d6948a0e4",
-  "2026-12-24"
+  "a1293a345e44bdb664e5f1f421ad2cf98dc7aa28",
+  "2026-12-29"
  ],
  "zh/sg/scan-buddy.html": [
-  "c78d3981bd38a5bad38effc5871e6b949096ba7d",
-  "2026-12-24"
+  "d31d864637790add1812b67ac570e2c9f591d9d0",
+  "2026-12-29"
  ],
  "zh/sg/scan-buddy/reseller.html": [
   "d4a59c1733b2a904bc10c669bd7a663cfdd61adb",
@@ -368,11 +384,11 @@
   "2026-12-24"
  ],
  "zh/tools/google-review-qr.html": [
-  "af4a17465d81c3c53e3d28ab268661f4de825431",
-  "2026-12-24"
+  "a3000349adfa34cc913d2056c81727215367750b",
+  "2026-12-29"
  ],
  "zh/webinar.html": [
-  "5a5a8efbe4cc49add0bdab3b89c6c4c533deb7fe",
-  "2026-12-24"
+  "a78f8dcf21e801deaf7232a3dad76c77536b7c6d",
+  "2026-12-29"
  ]
 }

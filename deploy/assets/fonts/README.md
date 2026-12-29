@@ -11,3 +11,7 @@ Until the file is here, the Chinese pages use 思源宋体 (Noto Serif SC), whic
 
 Update (Dec 2026): the Chinese pages now use a sans stack (Noto Sans SC, then the system sans fonts) for
 legibility, so this serif display font is no longer referenced by site.css.
+
+## smiley-dfy.woff2
+
+Subset of Smiley Sans (得意黑) 2.0.1 by atelierAnchor, SIL Open Font License 1.1, https://github.com/atelier-anchor/smiley-sans. Used only for titles and prices on /marketing-services. It holds Latin plus the characters in the package names; add characters when a new service is named.
