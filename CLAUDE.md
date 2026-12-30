@@ -32,6 +32,16 @@ Skill 列表（名字加一行说明）本来就一直在上下文里，不需�
 
 模型和 skills 都不能凌驾于 repo 的安全规则（正式上线、数据库 migration、隐私、不准用好处换好评）或 owner 的明确指示。
 
+## Marketing skills（ads、ad-creative、seo-audit、ai-seo、offers、cro）
+
+这 6 个是通用的英文方法（来源见 `.claude/skills/MARKETING-SKILLS.md`），不懂马来西亚行情。和下面 owner 的规矩冲突时，一律照 owner 的：
+
+- Meta 广告：年龄 28–55 岁（硬限制），只用简体中文，只投 FB 和 IG（不投 Marketplace、Audience Network）。
+- 开广告、改线上广告、花任何钱或 credits：先问 owner，等她答应。
+- 文案不夸大、不保证效果，不承诺"学不会就一对一辅导"。
+- 不装这些 skill 提到的外部工具、CLI 或 connector，不填任何 API key。
+- 规矩以后有变，以 owner 最新的指示为准。
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
