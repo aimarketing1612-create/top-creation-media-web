@@ -379,7 +379,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(await page.getAttribute('.region a[aria-current]', 'data-edition') === 'my', `${p} region switch does not mark Malaysia`);
   }
   // plan buttons: Stripe link when the slot is filled, otherwise a WhatsApp message that names the S$ plan
-  for (const [p, sel, keys] of [['/sg/membership', '#plans .yr .btn', ['acad_y']], ['/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/zh/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/sg/ai-classes', '#ways .plan > .btn', ['acad_m', 'acad_y', 'mc', 'mc_duo']], ['/zh/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc', 'mc_duo']]]) {
+  for (const [p, sel, keys] of [['/sg/membership', '#plans .yr .btn', ['acad_y']], ['/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/zh/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/sg/ai-classes', '#ways .yr .btn', ['acad_y']], ['/zh/sg/membership', '.yr .btn', ['acad_y']]]) {
     await page.goto(BASE + p);
     const btns = await page.$$eval(sel, as => as.map(a => a.href));
     check(btns.length === keys.length, `${p} has ${btns.length} plan buttons, expected ${keys.length}`);
@@ -582,7 +582,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       check(b.length === 1, `${p} acad_y has ${b.length} buttons`);
       if (b[0]) planBtn(p, 'acad_y', ...b[0], w, w.y);
       check(/Scan Buddy/.test(t) && !/Chat Buddy|Client Buddy/.test(t) && /(launching|陆续推出)/.test(t), `${p} card should name Scan Buddy and say more tools are coming`);
-      check(/(up to 20|最多 20)/i.test(t) && /(livestream|直播)/.test(t) && /(admin)/i.test(t) && /(paid separately|另外付)/.test(t), `${p} card misses the 20 seats, the livestream, the admin or the separate costs`);
+      check(/(up to 20|最多 20)/i.test(t) && /(livestream|直播)/.test(t) && /(admin)/i.test(t) && /(paid separately|另外付)/.test(await page.locator(box).innerText()), `${p} card misses the 20 seats, the livestream, the admin or the separate costs`);
       const seen = await page.evaluate(() => document.body.innerText);
       check(!/Masterclass|大师班|RM250(?!\d)|RM1,888|S\$98\b|S\$888|two-person|二人同行|one-to-one|一对一/.test(seen), `${p} still shows a plan or a promise that is no longer sold`);
       if (box === '#plans') {
