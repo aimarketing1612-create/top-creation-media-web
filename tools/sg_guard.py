@@ -58,6 +58,8 @@ GUARD_EN = {
     'insights/whatsapp-chatbot-malaysia': 'sg/ai-classes',
     'insights/ai-automation-small-business-malaysia': 'sg/ai-classes',
     'insights/what-is-n8n': 'sg/ai-classes',
+    'insights/whatsapp-business-app-vs-api-malaysia': 'sg/ai-classes',
+    'insights/ai-content-calendar-malaysia': 'sg/ai-classes',
     'insights/xiaohongshu-marketing-malaysia': 'sg/ai-classes',
     'insights/chatgpt-for-small-business-malaysia': 'sg/ai-classes',
     'insights/google-ads-small-business-malaysia': 'sg/ai-classes',
