@@ -86,8 +86,8 @@ async function ctx(browser, geo) {   // geo: 'SG' | 'MY' | 'fail' | {slow: ms, c
 }
 const visibleRM = page => page.evaluate(() => {
   const hold = document.documentElement.hasAttribute('data-geo-hold');
-  const shown = [...document.querySelectorAll('.rmp, .plan-price')].filter(e => getComputedStyle(e).visibility !== 'hidden' && (e.classList.contains('rmp') || e.getClientRects().length)).length;   // .rmp is display:contents (no box of its own)
-  return { hold, shown, total: document.querySelectorAll('.rmp, .plan-price').length };
+  const shown = [...document.querySelectorAll('.rmp, .plan-price, .nc-price')].filter(e => getComputedStyle(e).visibility !== 'hidden' && (e.classList.contains('rmp') || e.getClientRects().length)).length;   // .rmp is display:contents (no box of its own)
+  return { hold, shown, total: document.querySelectorAll('.rmp, .plan-price, .nc-price').length };
 });
 
 (async () => {

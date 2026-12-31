@@ -7,7 +7,7 @@ One table, used by both layers:
   * browser: every guarded page gets a tiny inline script in <head> that asks /api/geo (or reads the answer cached
     for the session as sessionStorage 'tcm-geo', the key site.js already uses) and, for Singapore, replaces the page
     with its Singapore twin, keeping ?query and #hash. Until the answer is known, the RM prices (wrapped by the build
-    in <span class="rmp">, plus the .plan-price boxes) are invisible; they show as soon as the country is known not
+    in <span class="rmp">, plus the .plan-price and .nc-price boxes) are invisible; they show as soon as the country is known not
     to be Singapore, or after 1.5 s at most. Without JavaScript nothing is hidden (the server layer covers that).
 
 Which pages are guarded: every page outside the Singapore edition that shows one of TCM's own prices in ringgit
@@ -156,7 +156,7 @@ def write_vercel(paths):
 def head_snippet(to):
     """Inline <head> guard. ES5, no storage beyond the session's country answer."""
     return ('<meta name="tcm-sg-to" content="' + to + '">\n'
-            '  <style>.rmp{display:contents}html[data-geo-hold] .rmp,html[data-geo-hold] .plan-price{visibility:hidden}</style>\n'
+            '  <style>.rmp{display:contents}html[data-geo-hold] .rmp,html[data-geo-hold] .plan-price,html[data-geo-hold] .nc-price{visibility:hidden}</style>\n'
             '  <script>(function(d,to){var c=null,t;try{c=sessionStorage.getItem("tcm-geo")}catch(e){}'
             'function go(){d.setAttribute("data-geo-hold","");window.__tcmSgGo=1;location.replace(to+location.search+location.hash)}'
             'function lift(){clearTimeout(t);d.removeAttribute("data-geo-hold")}'
@@ -185,6 +185,7 @@ def visible_rm_left(html):
     body = re.sub(r'<span class="rmp"><span class="[\w-]*">RM</span>[\d,.]+</span>', '', body)
     body = re.sub(r'<span class="rmp">.*?</span>', '', body)
     body = re.sub(r'<div class="plan-price">.*?</div>', '', body, flags=re.S)
+    body = re.sub(r'<p class="nc-price[^"]*">.*?</p>', '', body, flags=re.S)
     body = re.sub(r'<(script|style|template|textarea)\b.*?</\1>', '', body, flags=re.S | re.I)
     text = re.sub(r'<[^>]+>', '', body)
     return re.findall(r'.{0,30}(?:RM\s?\d|RM$).{0,20}', text, re.M)

@@ -1,6 +1,6 @@
 # Terms & payment policy page (/terms). exec'd inside build_site.py, so Z(), esc(), wa() and the price
 # dicts (ACAD, MC, SB, and the Singapore region SG) are available. Each Z(en, zh) registers its Chinese for the /zh build.
-TERMS_UPDATED = Z('Last updated: 28 December 2026', '最后更新：2026 年 12 月 28 日')
+TERMS_UPDATED = Z('Last updated: 31 December 2026', '最后更新：2026 年 12 月 31 日')
 TERMS_TITLE = 'Terms & Payment Policy | Top Creation Media'
 TERMS_DESC = Z('Terms for the TCM AI Academy, the Masterclass, Scan Buddy and marketing services: prices, subscriptions, cancelling '
                'and learning promise.',
@@ -12,22 +12,25 @@ def _terms_acad(rg):
     two-person pass), with the systems each one includes."""
     A, M, c, sby = rg.acad, rg.mc, rg.cur, rg.cur + rg.sb['yf']
     n = A['stages']
-    if A.get('renew'):   # Malaysia: one yearly plan; people who bought an earlier plan keep it
+    if A.get('renew'):   # one yearly plan in each edition; people who bought an earlier plan keep it
+        where, where_zh = ('Singapore', '新加坡') if rg is SG else ('Malaysia', '马来西亚')
         return [
+            Z(f"AI Academy Yearly is the only AI Academy plan we sell in Singapore: {c}{A['ytotal']} a year. It is paid once a year and renews automatically at {c}{A['renew']} until you cancel. One plan is for one person.",
+              f"AI 学院年付是我们在新加坡销售的唯一 AI 学院配套：每年 {c}{A['ytotal']}。每年付一次，以 {c}{A['renew']} 自动续订，直到你取消为止。一个配套供一人使用。") if rg is SG else
             Z(f"AI Academy Yearly is the only AI Academy plan we sell in Malaysia: {c}{A['ytotal']} for the first year, then {c}{A['renew']} for each year after that, for the first {A['first']} members. From member {A['first'] + 1}, the first year is {c}{A['later']}. It is paid once a year and renews automatically at {c}{A['renew']} until you cancel. One plan is for one person.",
               f"AI 学院年付是我们在马来西亚销售的唯一 AI 学院配套：第一年 {c}{A['ytotal']}，之后每年 {c}{A['renew']}，适用于首 {A['first']} 位会员。第 {A['first'] + 1} 位起，第一年 {c}{A['later']}。每年付一次，以 {c}{A['renew']} 自动续订，直到你取消为止。一个配套供一人使用。"),
-            Z('It includes, for as long as your yearly plan is active: every online course from the first day, new courses released during your year, Scan Buddy, the marketing guide with ready-made prompts and templates, AI system and guide updates, a monthly livestream, and a monthly hands-on class in Kuala Lumpur.',
-              '年付有效期间包含：第一天就开放的全部线上课程、期间推出的新课程、Scan Buddy、Marketing Guide（含现成指令和模板）、AI 系统和指南的更新、每月一场线上直播，以及每月开班的吉隆坡线下实操。'),
+            Z(f'It includes, for as long as your yearly plan is active: every online course from the first day, new courses released during your year, Scan Buddy, the marketing guide with ready-made prompts and templates, AI system and guide updates, a monthly livestream, and {"a hands-on class in Singapore once every 2 months" if rg is SG else "a monthly hands-on class in Kuala Lumpur"}.',
+              f'年付有效期间包含：第一天就开放的全部线上课程、期间推出的新课程、Scan Buddy、Marketing Guide（含现成指令和模板）、AI 系统和指南的更新、每月一场线上直播，以及{A["cls"][1]}。'),
             Z('Chat Buddy and Client Buddy are not open yet. They, and other AI tools we launch for AI Academy members, are included at no extra charge once they open. We do not promise a date.',
               'Chat Buddy 和 Client Buddy 还没有开放。它们和我们之后为 AI 学院会员推出的其他 AI 工具，开放后都包含在内，不另外收费。我们不承诺开放日期。'),
             Z('Hands-on classes: we announce the date and venue in advance, and you book your seat on WhatsApp before you come. Each class has up to 20 seats. If a class is full or you cannot come, you can book a later one. If we must move or cancel a class, we give you a new date.',
-              '线下实操：我们会提前公布日期和地点，来之前请先在 WhatsApp 订位，每班最多 20 位。如果满座或你那个月没空，可以订之后的班。如需改期或取消，我们会提供新的日期。'),
+              '线下实操：我们会提前公布日期和地点，来之前请先在 WhatsApp 订位，每班最多 20 位。如果满座或你那次没空，可以订之后的班。如需改期或取消，我们会提供新的日期。'),
             Z('Subscriptions to AI tools (such as Claude) and advertising spend are not included. You pay those providers directly.',
               'AI 工具（例如 Claude）的订阅费和广告费不包含在内，由你直接付给这些平台。'),
             Z('Access depends on an active subscription. When it stops (cancelled, not renewed or unpaid), the systems stop, every course is locked and new content cannot be opened.',
               '使用权取决于有效订阅。订阅停止（取消、没有续订或扣款失败）后，系统随之停用，全部课程锁上，也无法观看新内容。'),
-            Z(f"AI Academy Monthly ({c}{A['m']} a month), the Masterclass, the two-person pass and the single Kuala Lumpur class are no longer sold in Malaysia. If you already have one of them, or joined AI Academy Yearly before this change, you keep the price, contents and refund terms you joined under.",
-              f"AI 学院月付（每月 {c}{A['m']}）、大师班、二人同行和单买的吉隆坡线下课已在马来西亚停止销售。如果你已经报名其中一项，或在这次调整之前加入 AI 学院年付，会保留你报名时的价格、内容和退款条款。"),
+            Z(f"AI Academy Monthly ({c}{A['m']} a month), the Masterclass{" and" if rg is SG else ","} the two-person pass{"" if rg is SG else " and the single Kuala Lumpur class"} are no longer sold in {where}. If you already have one of them, or joined AI Academy Yearly before this change, you keep the price, contents and refund terms you joined under.",
+              f"AI 学院月付（每月 {c}{A['m']}）、{"大师班和二人同行" if rg is SG else "大师班、二人同行和单买的吉隆坡线下课"}已在{where_zh}停止销售。如果你已经报名其中一项，或在这次调整之前加入 AI 学院年付，会保留你报名时的价格、内容和退款条款。"),
         ]
     online = [
         Z(f"Online, AI Academy Monthly: {c}{A['m']} a month. It includes every system (Scan Buddy, Chat Buddy, Client Buddy) from the first month, the monthly live class and free previews of the stages not yet unlocked. Courses are unlocked in stages. Each successfully paid month unlocks the next stage: one stage a month for months 1 to {n}. From month {n + 1}, every course is open.",
