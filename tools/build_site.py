@@ -1033,7 +1033,7 @@ def ai_course_faq(rg=None):
     rg = rg or MY
     A, M, c, sg = rg.acad, rg.mc, rg.cur, rg is not MY
     where, where_zh = ('Singapore', '新加坡') if sg else ('Malaysia', '马来西亚')
-    yo = A.get('renew')   # Malaysia sells the yearly plan only
+    yo = A.get('renew')   # one yearly plan in both editions
     sgd = (' All prices are in Singapore dollars.', '所有价格都以新加坡元计算。') if sg else ('', '')
     items = [
         (Z('Is this only about making AI videos?', '这门课只是教做 AI 视频吗？'),
@@ -1076,11 +1076,11 @@ def ai_course_faq(rg=None):
          Z(f'Yes. Our AI Academy is an AI class built for complete beginners in {where}, online {"and in person" if yo else "or offline"}. You learn ChatGPT, Claude and Gemini first, then AI video, graphics, websites and automation, using your own business as the practice example. No coding is needed.',
            f'有。TCM AI 学院就是为{where_zh}零基础学员设计的 AI 课程，{"线上和线下都有" if yo else "可以线上学，也可以线下学"}。先学 ChatGPT、Claude 和 Gemini，再学 AI 视频、设计、网站和自动化，并用你自己的生意来练习。不需要会写程序。')),
     ]
-    if yo:   # Malaysia: one yearly plan. Same ten places in the list, new questions where the old plans were compared.
+    if yo:   # one yearly plan. Same ten places in the list, new questions where the old plans were compared.
         mine = {1: (Z('Can two people share one plan?', '两个人可以共用一个配套吗？'), Z('No. AI Academy Yearly is for one person. If a partner or colleague joins too, each of you needs a plan.', '不可以。AI 学院年付是一人使用。伙伴或同事也要上课的话，每人各报一个。')),
-                2: (items[2][0], Z(acad_line(rg) + f". That is about {c}{A['per']} a month in the first year, paid yearly. AI tool subscriptions and ad spend are separate.", acad_line(rg, True) + f"。第一年平均每月约 {c}{A['per']}，一次付一年。AI 工具订阅费和广告费另外算。")),
-                4: (Z('Is the course online or in person?', '课程是线上还是线下？'), Z('Both, in one plan. You learn from short video lessons on your own time, join a livestream with Q&A every month, and come to monthly hands-on classes in Kuala Lumpur.', '一个配套两样都有。平时用自己的时间看短视频课程，每个月有一场可以提问的直播，还有一场吉隆坡线下实操。')),
-                5: None, 6: KL_CLASS_QA, 10: STUCK_QA,
+                2: (items[2][0], Z(acad_line(rg) + f". That is about {c}{A['per']} a month{'' if sg else ' in the first year'}, paid yearly. AI tool subscriptions and ad spend are separate.{sgd[0]}", acad_line(rg, True) + f"。{'' if sg else '第一年'}平均每月约 {c}{A['per']}，一次付一年。AI 工具订阅费和广告费另外算。{sgd[1]}")),
+                4: (Z('Is the course online or in person?', '课程是线上还是线下？'), Z(f"Both, in one plan. You learn from short video lessons on your own time, join a livestream with Q&A every month, and come to {A['cls'][0]}.", '一个配套两样都有。平时用自己的时间看短视频课程，每个月有一场可以提问的直播，' + ('每 2 个月还有一场新加坡线下实操。' if sg else '还有一场吉隆坡线下实操。'))),
+                5: None, 6: class_qa(rg), 10: STUCK_QA,
                 11: (items[11][0], Z('You can cancel at any time so that the plan does not renew, and you keep access until the end of the year you paid for. Refunds follow our Terms.', '随时可以取消，不再续订，已付款的那一年结束前仍可使用。退款按照我们的条款。'))}
         items = [mine.get(i, x) for i, x in enumerate(items) if mine.get(i, x)]
     return items
@@ -1151,7 +1151,7 @@ def ai_glance(sg=False):
              img('samples/poster-boba', 'AI-made poster for a bubble tea promotion', 640, 803), ''),
             ('web', 'Websites and automation', 'Build a site, get found on Google, auto-reply on WhatsApp.', 's-web', 'See website samples',
              img('samples/site-skin', 'AI-made sample home page for a skincare brand', 640, 400), ''),
-            ('how', *(('Online or in person', 'Learn online at your own pace, or in a live class with a trainer.') if sg else (Z('Online and in person', '线上加线下'), Z('Learn online at your own pace, and come to monthly hands-on classes in Kuala Lumpur.', '平时线上自己学，每个月再来一场吉隆坡线下实操。'))), '', 'See the plans',
+            ('how', *((Z('Online and in person', '线上加线下'), Z('Learn online at your own pace, and come to a hands-on class in Singapore once every 2 months.', '平时线上自己学，每 2 个月再来一场新加坡线下实操。')) if sg else (Z('Online and in person', '线上加线下'), Z('Learn online at your own pace, and come to monthly hands-on classes in Kuala Lumpur.', '平时线上自己学，每个月再来一场吉隆坡线下实操。'))), '', 'See the plans',
              img('img/mem-class', 'Marketing trainer teaching a full class of students', 640, 359), '')]
     cells = ''
     for i, (k, t, d, tab, link, im, cap) in enumerate(rows, 1):
@@ -1379,9 +1379,8 @@ MEM_INSIDE = [
     (Z('A live class every month', '每月一堂直播课'), Z('Every month we go live with the newest tools and tactics, and you ask your questions on the spot.', '每个月我们都会开直播，带来最新的工具和做法，你可以当场提问。'), '#plans', 'photo', 'mem-live', Z('Instructor running a live online class with students on screen', '导师正在进行线上直播课，屏幕上是学员')),
     (Z('Systems for your shop', '给店铺用的系统'), Z('Scan Buddy, Chat Buddy and Client Buddy (early access): while you are subscribed online, or for 3 months with the Masterclass.', 'Scan Buddy、Chat Buddy 和 Client Buddy（优先体验）：线上订阅期间都可以用，大师班则包含 3 个月。'), '/ai-tools', 'photo', 'mem-tools', 'Customer scanning a review QR code at a counter beside a laptop running an AI video tool'),
 ]
-MEM_INSIDE_BOTH = list(MEM_INSIDE)   # an edition that sells Monthly and Yearly (Singapore)
 _c, _l, _s = MEM_INSIDE
-MEM_INSIDE = [   # Malaysia: yearly only
+MEM_INSIDE = [   # one yearly plan
     (_c[0], Z('Every marketing platform and all 7 AI modules, in short episodes you can finish. Everything is open from day one, and new courses are included.', '每个营销平台和全部 7 个 AI 单元，都是看得完的短集数。第一天就开放全部，新课程也包含在内。'), *_c[2:]),
     (Z('A hands-on class and a livestream every month', '每个月有线下实操，也有直播'), Z('Come to a hands-on class in Kuala Lumpur and do the work with us, then join the livestream for new tools and your questions.', '来吉隆坡线下实操，跟我们一起动手做；再加一场直播，学新的工具、问你的问题。'), *_l[2:]),
     (_s[0], Z('Scan Buddy for 12 months. Chat Buddy and Client Buddy are included once they open.', '包含 12 个月 Scan Buddy。Chat Buddy 和 Client Buddy 开放后也包含在内。'), *_s[2:]),
@@ -1392,8 +1391,9 @@ MEM_PROMISES = [
     (Z('Help when you get stuck', '卡住时有人帮你'), Z('Ask your questions in the monthly live class, or choose the Masterclass to learn in person with a trainer. No paying for a few lessons and watching the trainer disappear.', '在每月直播课里提问，或选择大师班，到现场和导师面对面学。不会付了钱、上几堂课，导师就不见了。')),
     (Z('Marketing on autopilot', '营销自动化'), Z('Our goal is your marketing running with AI: content, replies and follow-ups set up and working for you.', '我们的目标是让你的营销用 AI 跑起来：内容、回复和跟进都设置好，替你工作。')),
 ]
-MEM_PROMISES_BOTH = list(MEM_PROMISES)   # Singapore still has the Masterclass
 MEM_PROMISES[2] = (MEM_PROMISES[2][0], Z('Ask in the monthly livestream, or book the next hands-on class in Kuala Lumpur and do it with us there.', '在每月直播里提问，或订下一场吉隆坡线下实操，到现场和我们一起做。'))
+MEM_INSIDE_SG = [MEM_INSIDE[0], (Z('Hands-on classes and a monthly livestream', '线下实操，加上每月直播'), Z('Come to a hands-on class in Singapore once every 2 months and do the work with us. Every month there is a livestream for new tools and your questions.', '每 2 个月来一次新加坡线下实操，跟我们一起动手做；每个月还有一场直播，学新的工具、问你的问题。'), *MEM_INSIDE[1][2:]), MEM_INSIDE[2]]
+MEM_PROMISES_SG = [*MEM_PROMISES[:2], (MEM_PROMISES[2][0], Z('Ask in the monthly livestream, or book the next hands-on class in Singapore and do it with us there.', '在每月直播里提问，或订下一场新加坡线下实操，到现场和我们一起做。')), *MEM_PROMISES[3:]]
 # Sections shared by the Malaysian plans page and the Singapore one (tools/blocks_sg.py)
 def mem_inside(rows=None):
     return f'''    <section class="tile tile-raise mem" id="inside">
@@ -1421,7 +1421,7 @@ def acad_plans_section(rg=None):
     """The plans section of the plans page: the three cards, the comparison and how to join."""
     rg = rg or MY
     S = rg.sb
-    h2 = YEAR_H if rg is MY else esc(Z('Choose your plan,', '选择你的配套，')) + ' <span class="accent">' + esc(Z('in Singapore dollars.', '以新加坡元计算。')) + '</span>'
+    h2 = YEAR_H
     return f'''    <section class="tile tile-raise mem" id="plans">
       <div class="wrap">
         {head(h2, 'Pricing', esc(learn_lede(rg)))}
@@ -1440,8 +1440,8 @@ def acad_plans_section(rg=None):
 def acad_hero_lede(rg=None):
     rg = rg or MY
     A, M, c = rg.acad, rg.mc, rg.cur
-    if A.get('renew'):   # Malaysia: yearly only
-        return Z(f"One yearly plan: {c}{A['ytotal']} for the first year, then {c}{A['renew']} a year. Online courses, monthly hands-on classes in Kuala Lumpur, and every system are included.", f"一个年付配套：第一年 {c}{A['ytotal']}，第二年起每年 {c}{A['renew']}。线上课程、每月开班的吉隆坡线下实操和全部系统都包含。")
+    if A.get('renew'):   # one yearly plan
+        return Z(f"One yearly plan: {acad_terms(c, A)}. Online courses, {A['cls'][0]}, and every system are included.", f"一个年付配套：{acad_terms(c, A, True)}。线上课程、{A['cls'][1]}和全部系统都包含。")
     return Z(f"Learn online or offline. Online: Monthly {c}{A['m']} a month or Yearly {c}{A['ytotal']} a year, with Scan Buddy, Chat Buddy and Client Buddy. Offline: the Masterclass, {c}{M['price']}, two classes in person, then 3 months online.",
              f"可以线上学，也可以线下学。线上：月付每月 {c}{A['m']} 或年付每年 {c}{A['ytotal']}，包含 Scan Buddy、Chat Buddy 和 Client Buddy。线下：大师班 {c}{M['price']}，两堂线下课，接着 3 个月线上学习。")
 
@@ -1452,9 +1452,7 @@ ACAD_SLOGAN = Z('Learn AI your way.', '用你喜欢的方式学 AI。')
 def acad_h1(rg=None):
     """Keyword-led h1 of the plans page; the slogan (ACAD_SLOGAN) sits under it."""
     first = Z('AI Academy Malaysia:', '马来西亚 AI 课程配套：') if (rg or MY) is MY else Z('AI Academy Singapore:', '新加坡 AI 课程配套：')
-    if (rg or MY) is MY:
-        return esc(first) + ' <span class="accent">' + esc(Z('Online and In Person', '线上加线下')) + '</span>'
-    return esc(first) + ' <span class="accent">' + esc(Z('Online or Offline', '线上或线下')) + '</span>'
+    return esc(first) + ' <span class="accent">' + esc(Z('Online and In Person', '线上加线下')) + '</span>'
 mem_body = f'''    <section class="hero">
       <div class="hero-grid">
         <div>
@@ -2013,15 +2011,13 @@ def build_seo_files(pages):
 {ans(sb_faq_items())}
 ## Singapore edition (prices in Singapore dollars, SGD)
 Visitors in Singapore use the pages under {SITE}sg, where every price is in Singapore dollars (S$). The prices above this section are the Malaysian prices in ringgit.
-- Online, AI Academy Monthly (Singapore): S${SG.acad['m']} a month. Includes every system from the first month while subscribed: Scan Buddy (live), Chat Buddy and Client Buddy (early access). The courses unlock in stages: each successfully paid month unlocks the next stage (months 1 to {SG.acad['stages']}); from month {SG.acad['stages'] + 1}, every course video is open. Monthly live class with Q&A. Cancel anytime.
-- Online, AI Academy Yearly (Singapore): S${SG.acad['ytotal']} a year (saves S${SG.acad['save']:,} against 12 monthly payments). Every course and every system (Scan Buddy, Chat Buddy, Client Buddy) from day one, for the 12 months, new courses included, plus the monthly live class.
-- Online access depends on an active subscription: when a Monthly or Yearly subscription stops, the systems stop, every course is locked and new content cannot be opened.
-- Offline, Masterclass (Singapore): S${SG.mc['price']}, one payment. One month with {SG.mc['classes']} in-person classes of {SG.mc['hours']} hours each, plus {SG.mc['months']} months of online AI Academy access, a monthly livestream for Masterclass students during those months, and {SG.mc['months']} months of Scan Buddy, Chat Buddy and Client Buddy. The online access and the systems end after the {SG.mc['months']} months (students can then subscribe to the AI Academy). A class starts at 20 paid students; if no class opens within 90 days of payment, full refund.
-- Offline, two-person pass (Singapore): S${SG.mc['duo']} for two Masterclass seats in one payment (save S${SG.mc['duo_save']}). Each person gets everything in the Masterclass. The second person's details are given within 30 days.
+- AI Academy Yearly (Singapore, the only plan): S${SG.acad['ytotal']} a year (about S${SG.acad['per']} a month, paid yearly), renewing at S${SG.acad['renew']} a year. Includes every online course from day one, new courses, Scan Buddy for 12 months, ready-made prompts and templates, a monthly livestream with Q&A, and a hands-on class in Singapore once every 2 months (up to 20 seats each). Chat Buddy and Client Buddy are included once they open. AI tool subscriptions and ad spend are separate.
+- AI Academy Monthly, the Masterclass and the two-person pass are no longer sold in Singapore. People who already joined keep the terms they joined under.
+- Access depends on an active subscription: when it stops, the systems stop, every course is locked and new content cannot be opened.
 - Chat Buddy uses the customer's own Twilio and Meta accounts; message fees are paid by the customer directly.
-- Scan Buddy (Singapore): S${SGS['m']} a month; S${SGS['hf']} every 6 months (about S${SGS['hper']} a month, normally S${SGS['hfull']}, save S${SGS['hsave']}; comes with the members' WhatsApp Community and 2 free table QR stands); or S${SGS['yf']} a year (about S${SGS['yper']} a month, normally S${SGS['full']}, save S${SGS['save']}; comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training). Singapore has no shop video shoot or video promotion. Also included in the AI Academy (online, while subscribed) and the Masterclass (3 months). Cancel anytime.
+- Scan Buddy (Singapore): S${SGS['m']} a month; S${SGS['hf']} every 6 months (about S${SGS['hper']} a month, normally S${SGS['hfull']}, save S${SGS['hsave']}; comes with the members' WhatsApp Community and 2 free table QR stands); or S${SGS['yf']} a year (about S${SGS['yper']} a month, normally S${SGS['full']}, save S${SGS['save']}; comes with 5 free table QR stands, the yearly members' WhatsApp Community and live training). Singapore has no shop video shoot or video promotion. Also included in AI Academy Yearly. Cancel anytime.
 - Payment is in Singapore dollars. Contact for Singapore: WhatsApp +{PHONE}.
-- The learning promise (free retake or one-to-one coaching) belongs to the Masterclass (sold in Singapore; Malaysian students who already joined keep it).
+- The learning promise (free retake or one-to-one coaching) belongs to the Masterclass, which is no longer sold; students who already joined keep it.
 - Scan Buddy sign-up for shops in Singapore needs only the business name; no registration number or document is asked for.
 - Top Creation Media is registered in Malaysia and works with brands in Malaysia and Singapore; its crew regularly shoots in Singapore. For customers in Singapore, personal data is also handled in line with Singapore's Personal Data Protection Act (PDPA).
 
