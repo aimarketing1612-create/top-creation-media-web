@@ -190,7 +190,7 @@ $('.kl-wa').addEventListener('click',ask);})();"""
         {_kl_h(Z('Join now', '马上报名'), Z('One year.', '一年，'), Z('Everything included.', '全部都包。'))}
         <form class="kl-f" id="kl-form" data-rv {cfg} novalidate>
           {hid}
-          <div class="yr yr-f">{year_offer(MY)}</div>
+          <div class="yr yr-f nc">{year_offer(MY)}</div>
           <div class="kl-dy"><span>{t('Your first hands-on class: which day?', '第一场线下实操，你来哪一天？')}</span>
             <label class="kl-dc"><input type="radio" name="dy" value="16" checked><span>{t('16 Jan (Sat)', '1 月 16 日（周六）')}</span></label>
             <label class="kl-dc"><input type="radio" name="dy" value="17"><span>{t('17 Jan (Sun)', '1 月 17 日（周日）')}</span></label>

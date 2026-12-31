@@ -1,12 +1,12 @@
 # Singapore edition (/sg, /sg/ai-classes, /sg/membership, /sg/scan-buddy and their /zh/sg mirrors).
 # exec'd inside build_site.py after the Malaysian pages, so every shared block is available.
 #
-# Prices and payment links come from the SG region in tools/blocks_v2.py (ACAD_SG, MC_SG, SB_SG, PAY_SG).
+# Prices and payment links come from the SG region in tools/blocks_v2.py (ACAD_SG, SB_SG, PAY_SG).
 # Rules for this edition: Singapore dollars only (no RM anywhere), no launch offer, no venue, dates or
 # timetable (they are confirmed on WhatsApp), no client names, results or testimonials.
 # The Masterclass learning promise applies in Singapore too (owner confirmed with the AI Academy offer).
 # Scan Buddy in Singapore needs only the business name: never ask for a registration number or document.
-SGA, SGS, SGK = SG.acad, SG.sb, SG.mc
+SGA, SGS = SG.acad, SG.sb
 SG_URL = SITE + 'sg'
 SG_COUNTRY = {'@type': 'Country', 'name': 'Singapore'}
 
@@ -90,16 +90,14 @@ def sg_pay_answer():
     if SG.paid:
         return Z('Yes. Every plan on this page is charged in Singapore dollars, by credit or debit card through Stripe. You never pay in another currency.',
                  '可以。本页每个配套都以新加坡元扣款，通过 Stripe 用信用卡或扣账卡付款，不会以其他货币收费。')
-    return Z('Yes. Every price on this page is in Singapore dollars. Scan Buddy is paid by credit or debit card through Stripe, charged in S$. For the AI Academy plans and the Masterclass, tap the plan to message us on WhatsApp, and our team arranges payment in S$ with you.',
-             '可以。本页所有价格都以新加坡元计算。Scan Buddy 通过 Stripe 用信用卡或扣账卡付款，以新币扣款。AI 学院配套和大师班点击后会通过 WhatsApp 联络我们，由我们的团队和你安排以新币付款。')
+    return Z('Yes. Every price on this page is in Singapore dollars. Scan Buddy is paid by credit or debit card through Stripe, charged in S$. For AI Academy Yearly, tap the plan to message us on WhatsApp, and our team arranges payment in S$ with you.',
+             '可以。本页所有价格都以新加坡元计算。Scan Buddy 通过 Stripe 用信用卡或扣账卡付款，以新币扣款。AI 学院年付点击后会通过 WhatsApp 联络我们，由我们的团队和你安排以新币付款。')
 
 
 SG_Q_PAY = Z('Can I pay in Singapore dollars?', '可以用新加坡元付款吗？')
-# The Masterclass in Singapore: the same format as in Malaysia. No venue, dates or timetable on the site: they are
-# confirmed with each student on WhatsApp.
-SG_VENUE = Z('Pay to hold your seat. A class starts once it has 20 students; we then confirm the venue and dates with your class on WhatsApp. ' + CLASS_POLICY_EN,
-             '付款即可留位。满 20 人就开班，届时我们会通过 WhatsApp 和你这一班确认上课地点与日期。' + CLASS_POLICY_ZH)
-SG_T = acad_text(SG)
+# No dates or venue on the site: each class is announced in advance and seats are booked on WhatsApp.
+SG_VENUE = Z('Hands-on class in Singapore once every 2 months, up to 20 people. We announce the date and venue in advance, and you book your seat on WhatsApp.',
+             '每 2 个月一次新加坡线下实操，每班最多 20 位。日期和地点会提前公布，你在 WhatsApp 订位。')
 
 
 # =================================================================== /sg : the Singapore front page
@@ -130,26 +128,22 @@ def sg_skyline():
 
 SG_OFFERS = [
     dict(key='acad_y', href='/sg/membership', big=True,
-         kick=Z('Best value · Online', '最划算 · 线上'), name=Z('AI Academy Yearly', 'AI 学院年付'), price=SGA['ytotal'], unit=Z('a year', '每年'),
-         sub=Z('Every system included for 12 months', '包含 12 个月全部系统'),
-         desc=Z('Online. Every AI and marketing course from day one, a live class every month, and every system for your shop. No coding needed.',
-                '线上。第一天就开放全部 AI 与营销课程，每月一堂直播课，还有给店铺用的全部系统。不需要写程序。'),
-         ticks=SG_T['y_get'], btn=Z('See the yearly plan', '查看年付配套')),
-    dict(key='acad_m', href='/sg/membership', big=False,
-         kick=Z('Online · Cancel anytime', '线上 · 随时取消'), name=Z('AI Academy Monthly', 'AI 学院月付'), price=str(SGA['m']), unit=Z('a month', '每月'),
-         sub=Z('Every system while subscribed', '订阅期间可用全部系统'),
-         desc=Z('Scan Buddy from day one, and Chat Buddy and Client Buddy once they open. The courses open one stage each paid month, with a live class every month.', '第一天就可以用 Scan Buddy，Chat Buddy 和 Client Buddy 开放后也包含在内。课程每付款 1 个月开放一个阶段，每月还有一堂直播课。'),
-         ticks=[], btn=Z('See the monthly plan', '了解月付配套')),
-    dict(key='mc', href='/sg/ai-classes#live', big=False,
-         kick=Z('Offline · In person + 3 months online', '线下 · 面对面 + 3 个月线上'), name=Z('TCM Masterclass', 'TCM 大师班'), price=SGK['price'], unit=Z('one payment', '一次付清'),
-         sub=Z('Every system for 3 months', '包含 3 个月全部系统'),
-         desc=Z('Two in-person classes of 3 hours each within one month, then 3 months of online Academy access: all courses, new courses, replays and a monthly Masterclass livestream.', '1 个月内 2 堂线下课，每堂 3 小时，接着 3 个月线上学院使用期：全部课程、新课程、回放，以及每月一场大师班专属直播。'),
-         ticks=[], btn=Z('See the Masterclass', '了解大师班')),
+         kick=Z('Online + in person', '线上 + 线下'), name=Z('AI Academy Yearly', 'AI 学院年付'), price=SGA['ytotal'], unit=Z('a year', '每年'),
+         sub=Z('Scan Buddy included for the whole year', '包含一整年 Scan Buddy'),
+         desc=Z('One plan with everything in it: every AI and marketing course from day one, and a hands-on class in Singapore once every 2 months. No coding needed.',
+                '一个配套全部都包：第一天就开放全部 AI 与营销课程，每 2 个月还有一场新加坡线下实操。不需要写程序。'),
+         ticks=[Z('Every online course, new courses included', '全部线上课程，新课程也包含'), Z('A hands-on class in Singapore every 2 months', '每 2 个月一场新加坡线下实操'),
+                Z('A monthly livestream with Q&A', '每月一场直播，可以提问'), Z('Ready-made prompts and templates', '现成指令和模板')], btn=Z('See the yearly plan', '查看年付配套')),
     dict(key='sb', href='/sg/scan-buddy', big=False,
          kick=Z('AI tool for shops', '给店家的 AI 工具'), name='Scan Buddy', price=str(SGS['m']), unit=Z('a month', '每月'),
          sub=Z('or S$' + SGS['hf'] + ' for 6 months, or S$' + SGS['yf'] + ' a year (about S$' + str(SGS['yper']) + ' a month)', '或每 6 个月 S$' + SGS['hf'] + '，或每年 S$' + SGS['yf'] + '（约每月 S$' + str(SGS['yper']) + '）'),
          desc=Z('One QR code on your counter that turns walk-in customers into Google and Xiaohongshu reviews, followers and stamp-card members.', '柜台放一个二维码，把上门的顾客变成 Google 和小红书好评、粉丝和集章卡会员。'),
          ticks=[], btn=Z('See Scan Buddy', '了解 Scan Buddy')),
+    dict(key='dfy', href='/sg/marketing-services', big=False,
+         kick=Z('Done for you', '我们替你做'), name=Z('Marketing services', '营销服务'), price=DFY_PRICE['sg']['gads'], unit=Z('a month, and up', '每月起'),
+         sub=Z('Ad spend is paid separately', '广告费另计'),
+         desc=Z('Google Ads, Meta and Instagram ads, your website and SEO, done by our team at fixed prices.', 'Google 广告、Meta / Instagram 广告、网站和 SEO，由我们的团队替你做，收费固定。'),
+         ticks=[], btn=Z('See packages and prices', '看配套与价格')),
 ]
 
 SG_WHY = [
@@ -165,18 +159,15 @@ SG_WHY = [
 ]
 
 SG_Q_CANCEL = (Z('Can I cancel anytime?', '可以随时取消吗？'),
-               Z('Yes, for subscriptions. AI Academy Monthly, AI Academy Yearly and Scan Buddy have no lock-in and no cancellation fee, and you keep access until the end of the period you paid for. The Masterclass is a single payment, not a subscription.',
-                 '订阅可以随时取消。AI 学院月付、AI 学院年付和 Scan Buddy 没有绑约，也没有取消费用，已付款的期间结束前仍可使用。大师班是一次付清，不是订阅。'))
-SG_Q_ATTEND = (Z('Can I attend the Masterclass from Singapore?', '我在新加坡，可以参加大师班吗？'),
-               Z('Yes. The Masterclass is two in-person classes of 3 hours each within one month, followed by 3 months of online Academy access with a monthly livestream just for Masterclass students. You pay to hold your seat, and a class starts once it has 20 students; we then confirm the venue and the dates with your class on WhatsApp. ' + CLASS_POLICY_EN + ' If in-person classes do not suit you, AI Academy Monthly and Yearly are fully online.',
-                 '可以。大师班是 1 个月内 2 堂线下课，每堂 3 小时，接着 3 个月线上学院使用期，每月还有一场大师班学员专属直播。付款即可留位，满 20 人就开班，届时我们会通过 WhatsApp 和你这一班确认上课地点与日期。' + CLASS_POLICY_ZH + '如果线下上课不方便，AI 学院月付和年付是完全线上的。'))
+               Z('Yes. AI Academy Yearly and Scan Buddy have no lock-in and no cancellation fee, and you keep access until the end of the period you paid for.',
+                 '可以。AI 学院年付和 Scan Buddy 没有绑约，也没有取消费用，已付款的期间结束前仍可使用。'))
 SG_AFAQ = acad_faq(SG)
 SG_FAQ = [
     (SG_Q_PAY, sg_pay_answer()),
     (Z('How much do TCM classes and tools cost in Singapore?', 'TCM 的课程和工具在新加坡多少钱？'),
      Z(acad_line(SG)[0].upper() + acad_line(SG)[1:] + '. Scan Buddy is S$' + str(SGS['m']) + ' a month, S$' + SGS['hf'] + ' every 6 months (about S$' + str(SGS['hper']) + ' a month) or S$' + SGS['yf'] + ' a year (about S$' + str(SGS['yper']) + ' a month).',
        acad_line(SG, True) + '。Scan Buddy 每月 S$' + str(SGS['m']) + '，每 6 个月 S$' + SGS['hf'] + '（约每月 S$' + str(SGS['hper']) + '），或每年 S$' + SGS['yf'] + '（约每月 S$' + str(SGS['yper']) + '）。')),
-    SG_AFAQ[1], SG_Q_ATTEND, SG_Q_CANCEL,
+    SG_AFAQ[1], SG_CLASS_QA, SG_Q_CANCEL,
     (Z('Is Top Creation Media a Singapore company?', 'Top Creation Media 是新加坡公司吗？'),
      Z('No. Top Creation Media is registered in Malaysia (SSM 202303107067) and works with brands in Malaysia and Singapore. Our crew regularly shoots in Singapore, and the Singapore pages are priced in Singapore dollars.',
        '不是。Top Creation Media 在马来西亚注册（SSM 202303107067），服务马来西亚和新加坡的品牌。我们的团队经常到新加坡拍摄，新加坡版页面的价格以新加坡元计算。')),
@@ -185,17 +176,17 @@ SG_FAQ = [
        f'有。Meta / Instagram 广告每月 S${DFY_PRICE["sg"]["meta"]}，只做 Google 广告每月 S${DFY_PRICE["sg"]["gads"]}，网站 S${DFY_PRICE["sg"]["web"]} 一次付清，SEO / AEO / GEO + Google 广告每月 S${DFY_PRICE["sg"]["seo"]}。广告费由你直接付给 Meta 或 Google。视频、直播和 KOL 项目会按每个项目报价。')),
 ]
 
-SG_HUB_TITLE = 'AI Academy, Masterclass & Scan Buddy in Singapore | TCM'
-SG_HUB_DESC = (f'Top Creation Media, Singapore edition, in S$: AI Academy Monthly S${SGA["m"]}, Yearly S${SGA["ytotal"]} with Scan Buddy, '
-               f'Masterclass S${SGK["price"]}, Scan Buddy S${SGS["m"]}/month.')
-Z(SG_HUB_TITLE, 'AI 学院、大师班与 Scan Buddy 新加坡版 | TCM')
-Z(SG_HUB_DESC, f'TCM 新加坡版，以新币计价：AI 学院月付 S${SGA["m"]}、年付 S${SGA["ytotal"]}（含 Scan Buddy）、大师班 S${SGK["price"]}、Scan Buddy 每月 S${SGS["m"]}。')
+SG_HUB_TITLE = 'AI Academy, Scan Buddy & Marketing Services in Singapore | TCM'
+SG_HUB_DESC = (f'Top Creation Media, Singapore edition, in S$: AI Academy S${SGA["ytotal"]} a year with a hands-on class every 2 months, '
+               f'Scan Buddy S${SGS["m"]}/month, and marketing services.')
+Z(SG_HUB_TITLE, 'AI 学院、Scan Buddy 与营销服务新加坡版 | TCM')
+Z(SG_HUB_DESC, f'TCM 新加坡版，以新币计价：AI 学院每年 S${SGA["ytotal"]}（含 Scan Buddy 和每 2 个月一次线下实操）、Scan Buddy 每月 S${SGS["m"]}，还有营销服务。')
 SG_ASK = Z("Hi, I'm in Singapore. I'd like to know which TCM class, plan or tool suits my business.", '你好，我在新加坡，想知道哪个 TCM 课程、配套或工具适合我的生意。')
 
 
 def sg_offer(o):
     price = f'''<p class="sgx-price"><span class="sgx-cur">S$</span><b>{o['price']}</b><span class="sgx-unit">{esc(o['unit'])}</span></p>
-            <p class="sgx-sub{' sgx-gift' if o['key'] in ('acad_y', 'mc') else ''}">{esc(o['sub'])}</p>'''
+            <p class="sgx-sub{' sgx-gift' if o['key'] == 'acad_y' else ''}">{esc(o['sub'])}</p>'''
     go = f'<span class="sgx-go">{esc(o["btn"])} {ARROW}</span>'
     if o['big']:   # the lead offer: what it is on the left, what it costs on the right
         return f'''<a class="sgx-offer sgx-offer-big" href="{o['href']}" data-rv>
@@ -248,24 +239,23 @@ def sg_hub_body():
         <div class="crumbs rise"><a href="/sg">Home</a> / Singapore</div>
         {edition_bar('sg')}
         <h1 class="h1 rise" style="animation-delay:.05s">{esc(Z('AI marketing, made for', 'AI 营销，'))} <span class="accent">{esc(Z('Singapore businesses.', '为新加坡企业而设。'))}</span></h1>
-        <p class="lede rise" style="animation-delay:.15s">{esc(Z('Learn AI online month by month, get every course for a year, join a Masterclass in person, or put one QR code on your counter for more reviews. Every price on these pages is in Singapore dollars.', '在线上一个月一个月学 AI、一次拿到一整年的全部课程、到现场上大师班，或在柜台放一个二维码收集更多好评。这些页面的所有价格都以新加坡元计算。'))}</p>
+        <p class="lede rise" style="animation-delay:.15s">{esc(Z('Learn AI online and in person with one yearly plan, put one QR code on your counter for more reviews, or let our team do your marketing. Every price on these pages is in Singapore dollars.', '一个年付配套，线上线下都能学 AI；在柜台放一个二维码收集更多好评；或直接让我们的团队替你做营销。这些页面的所有价格都以新加坡元计算。'))}</p>
         <div class="btn-row rise" style="animation-delay:.25s">
-          <a class="btn btn-primary btn-lg" href="#offers">{esc(Z('See the four offers', '看看四个选择'))} {ARROW}</a>
+          <a class="btn btn-primary btn-lg" href="#offers">{esc(Z('See the three offers', '看看三个选择'))} {ARROW}</a>
           <a class="btn btn-ghost btn-lg" href="{wa(SG_ASK)}" onclick="{CONV}" target="_blank" rel="noopener">{esc(Z('WhatsApp us', 'WhatsApp 我们'))}</a>
         </div>
       </div>
       <div class="sgx-horizon">{sg_skyline()}</div>
-      <nav class="sgx-rail sgx-rail-4 rise" style="animation-delay:.4s" aria-label="{esc(Z('Singapore prices', '新加坡价格'))}">{rail}</nav>
+      <nav class="sgx-rail rise" style="animation-delay:.4s" aria-label="{esc(Z('Singapore prices', '新加坡价格'))}">{rail}</nav>
     </section>
 
     <section class="tile tile-raise" id="offers">
       <div class="wrap">
-        {head(esc(Z('Four ways to start,', '四种开始的方式，')) + ' <span class="accent">' + esc(Z('priced in S$.', '以新币计价。')) + '</span>', esc(Z('What we offer in Singapore', '我们在新加坡提供什么')), esc(Z('Learn online, learn in a classroom, or start with one tool for your shop.', '在线上学、到课堂学，或先从一个店铺工具开始。')))}
-        <div class="sgx-offers sgx-offers-4">
+        {head(esc(Z('Three ways to start,', '三种开始的方式，')) + ' <span class="accent">' + esc(Z('priced in S$.', '以新币计价。')) + '</span>', esc(Z('What we offer in Singapore', '我们在新加坡提供什么')), esc(Z('Learn it, start with one tool for your shop, or have us do it for you.', '自己学、先从一个店铺工具开始，或交给我们做。')))}
+        <div class="sgx-offers">
           {sg_offer(SG_OFFERS[0])}
           {sg_offer(SG_OFFERS[1])}
           {sg_offer(SG_OFFERS[2])}
-          {sg_offer(SG_OFFERS[3])}
         </div>
         {sg_chat_buddy()}
       </div>
@@ -302,10 +292,7 @@ sg_hub_ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': SG_URL + '#page', 'name': Z('Top Creation Media: Singapore edition', 'Top Creation Media：新加坡版'), 'url': SG_URL, 'inLanguage': 'en-SG',
      'description': SG_HUB_DESC, 'isPartOf': {'@id': SITE + '#website'}, 'about': {'@id': ORG_ID}},
     {'@type': 'OfferCatalog', 'name': Z('TCM prices in Singapore (SGD)', 'TCM 新加坡价格（新币）'), 'url': SG_URL + '#offers', 'itemListElement': [
-        sg_offer_ld(Z('AI Academy Monthly', 'AI 学院月付'), SGA['m'], 'sg/membership'),
         sg_offer_ld(Z('AI Academy Yearly, with every system for 12 months', 'AI 学院年付，含 12 个月全部系统'), SGA['y'], 'sg/membership'),
-        sg_offer_ld(Z('TCM Masterclass, two in-person classes and 3 months online', 'TCM 大师班，两堂线下课加 3 个月线上'), SGK['price'], 'sg/ai-classes'),
-        sg_offer_ld(Z('TCM Masterclass two-person pass', 'TCM 大师班二人同行'), SGK['duo'], 'sg/ai-classes'),
         sg_offer_ld(Z('Scan Buddy, monthly', 'Scan Buddy，月付'), SGS['m'], 'sg/scan-buddy'),
         sg_offer_ld(Z('Scan Buddy, 6 months', 'Scan Buddy，半年'), SGS['h'], 'sg/scan-buddy'),
         sg_offer_ld(Z('Scan Buddy, yearly', 'Scan Buddy，年付'), SGS['yf'], 'sg/scan-buddy')]},
@@ -313,14 +300,14 @@ sg_hub_ld = {'@context': 'https://schema.org', '@graph': [
 
 
 # =================================================================== /sg/membership
-SG_MEM_TITLE = 'AI Academy Singapore | Monthly, Yearly & Masterclass | TCM'
-SG_MEM_DESC = (f'TCM AI Academy in Singapore dollars. Online: Monthly S${SGA["m"]} or Yearly S${SGA["ytotal"]}, with every system. '
-               f'Offline: Masterclass S${SGK["price"]}. Compare the plans.')
-Z(SG_MEM_TITLE, '新加坡 AI 课程配套 | 月付、年付与大师班 | TCM AI 学院')
-Z(SG_MEM_DESC, f'以新加坡元计价的 TCM AI 学院。线上：月付 S${SGA["m"]} 或年付 S${SGA["ytotal"]}，含全部系统。线下：大师班 S${SGK["price"]}。比较配套，立即报名。')
-SG_MEM_FAQ = SG_AFAQ[:5] + [(SG_Q_PAY, sg_pay_answer()), SG_Q_CANCEL, SG_Q_ATTEND, SG_AFAQ[5], MEM_FAQ[1]]
+SG_MEM_TITLE = 'AI Academy Singapore | One Yearly Plan, Online + In Person | TCM'
+SG_MEM_DESC = (f'TCM AI Academy in Singapore: one yearly plan, S${SGA["ytotal"]}. Online courses, a hands-on class every 2 months, '
+               f'a monthly livestream and Scan Buddy.')
+Z(SG_MEM_TITLE, '新加坡 AI 课程配套 | 一个年付，线上加线下 | TCM AI 学院')
+Z(SG_MEM_DESC, f'新加坡 TCM AI 学院，一个年付配套 S${SGA["ytotal"]}：线上课程、每 2 个月一次线下实操、每月直播和 Scan Buddy 全部都包。')
+SG_MEM_FAQ = SG_AFAQ + [(SG_Q_PAY, sg_pay_answer()), SG_Q_CANCEL, MEM_FAQ[1]]
 sg_mem_ld = {'@context': 'https://schema.org', '@graph': [acad_ld(SG), faq_ld(SG_MEM_FAQ)]}
-SG_MEM_INSIDE = [(t, d, {'/scan-buddy': '/sg/scan-buddy', '/ai-classes': '/sg/ai-classes', '/ai-tools': '/sg#chat-buddy'}.get(h, h), k, src, alt) for t, d, h, k, src, alt in MEM_INSIDE_BOTH]
+SG_MEM_INSIDE = [(t, d, {'/scan-buddy': '/sg/scan-buddy', '/ai-classes': '/sg/ai-classes', '/ai-tools': '/sg#chat-buddy'}.get(h, h), k, src, alt) for t, d, h, k, src, alt in MEM_INSIDE_SG]
 
 
 def sg_mem_body():
@@ -346,42 +333,40 @@ def sg_mem_body():
 
 {mem_inside(SG_MEM_INSIDE)}
 
-{mem_why(MEM_PROMISES_BOTH)}
+{mem_why(MEM_PROMISES_SG)}
 
 {guarantee('lessons', SG)}
 
 {faq_section(SG_MEM_FAQ, 'tile-raise')}
 
-{cta(esc(Z('Start this month.', '这个月就开始。')), esc(Z('Online or offline: we help you choose on WhatsApp.', '线上还是线下？WhatsApp 我们帮你选。')), Z('Ask us on WhatsApp', 'WhatsApp 我们'), SG.msg['acad_y'])}'''
+{cta(esc(Z('Start this month.', '这个月就开始。')), esc(Z('Ask us anything about the plan on WhatsApp.', '对配套有任何问题，WhatsApp 问我们。')), Z('Ask us on WhatsApp', 'WhatsApp 我们'), SG.msg['acad_y'])}'''
 
 
 # =================================================================== /sg/ai-classes : the AI Academy and the Masterclass, in S$
 SG_AI_TITLE = 'AI Course Singapore | Hands-On AI Classes, No Coding | TCM'
-SG_AI_DESC = (f'AI course in Singapore for business owners and teams: 7 hands-on modules, no coding. AI Academy from S${SGA["m"]}/month, '
-              f'or the Masterclass at S${SGK["price"]}.')
+SG_AI_DESC = (f'AI course in Singapore for business owners and teams: 7 hands-on modules, no coding. S${SGA["ytotal"]} a year: online courses '
+              f'and an in-person class every 2 months.')
 Z(SG_AI_TITLE, '新加坡 AI 课程 | 动手实战，不需要写程序 | TCM')
-Z(SG_AI_DESC, f'给新加坡老板和团队的 AI 课程：7 个实战单元，不需要写程序。AI 学院每月 S${SGA["m"]} 起，或报名大师班 S${SGK["price"]}。')
+Z(SG_AI_DESC, f'给新加坡老板和团队的 AI 课程：7 个实战单元，不需要写程序。每年 S${SGA["ytotal"]}，线上课程加每 2 个月一次线下实操。')
 SG_AI_FAQ = ai_course_faq(SG)
 SG_AI_TEACHES = ['ChatGPT, Claude and Gemini for business', 'AI video', 'AI graphics', 'AI captions and copywriting', 'AI websites and SEO', 'AI automation', 'AI marketing']
 sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'Course', 'name': Z('AI Course for Singapore Businesses: TCM AI Academy and Masterclass', '给新加坡企业的 AI 课程：TCM AI 学院与大师班'),
-     'description': Z('Hands-on AI course with no coding, priced in Singapore dollars: ChatGPT, Claude and Gemini, AI video, AI graphics, AI websites and SEO, AI captions, AI automation and AI marketing. Learn online with AI Academy Monthly or Yearly, or join the Masterclass: two in-person classes of 3 hours each within one month, then 3 months of online access.',
-                      '以新加坡元计价、不需要写程序的 AI 实战课程：ChatGPT、Claude 和 Gemini，AI 视频、AI 设计、AI 网站与 SEO、AI 文案、AI 自动化和 AI 营销。可以通过 AI 学院月付或年付在线上学，或报名大师班：1 个月内 2 堂线下课，每堂 3 小时，接着 3 个月线上使用期。'),
+    {'@type': 'Course', 'name': Z('AI Course for Singapore Businesses: TCM AI Academy', '给新加坡企业的 AI 课程：TCM AI 学院'),
+     'description': Z('Hands-on AI course with no coding, priced in Singapore dollars: ChatGPT, Claude and Gemini, AI video, AI graphics, AI websites and SEO, AI captions, AI automation and AI marketing. One yearly plan: online courses, a monthly livestream and a hands-on class in Singapore once every 2 months.',
+                      '以新加坡元计价、不需要写程序的 AI 实战课程：ChatGPT、Claude 和 Gemini，AI 视频、AI 设计、AI 网站与 SEO、AI 文案、AI 自动化和 AI 营销。一个年付配套：线上课程、每月直播，加上每 2 个月一次的新加坡线下实操。'),
      'provider': {'@id': ORG_ID}, 'url': SITE + 'sg/ai-classes', 'inLanguage': ['en', 'zh'], 'educationalLevel': 'Beginner', 'teaches': SG_AI_TEACHES,
      'isAccessibleForFree': False, 'audience': {'@type': 'Audience', 'audienceType': 'Business owners, marketing teams and staff in Singapore'},
-     'offers': [dict(sg_offer_ld(Z('TCM Masterclass', 'TCM 大师班'), SGK['price'], 'sg/ai-classes', '#live'), category='Paid'),
-                dict(sg_offer_ld(Z('AI Academy Monthly', 'AI 学院月付'), SGA['m'], 'sg/membership', '#plans'), category='Subscription'),
-                dict(sg_offer_ld(Z('AI Academy Yearly, with every system for 12 months', 'AI 学院年付，含 12 个月全部系统'), SGA['y'], 'sg/membership', '#plans'), category='Subscription')],
+     'offers': [dict(sg_offer_ld(Z('AI Academy Yearly, with every system for 12 months', 'AI 学院年付，含 12 个月全部系统'), SGA['y'], 'sg/membership', '#plans'), category='Subscription')],
      'hasCourseInstance': [{'@type': 'CourseInstance', 'courseMode': 'Blended',
-                            'description': Z('Masterclass: two in-person classes of 3 hours each within one month, then 3 months of online access with a monthly Masterclass livestream. The venue and dates are confirmed on WhatsApp.', '大师班：1 个月内 2 堂线下课，每堂 3 小时，接着 3 个月线上使用期，每月一场大师班专属直播。地点和日期通过 WhatsApp 确认。')}]},
+                            'description': Z('Online courses all year, a monthly livestream, and a hands-on class in Singapore once every 2 months. Each date and venue is announced in advance.', '全年线上课程、每月直播，加上每 2 个月一次的新加坡线下实操。每次的日期和地点会提前公布。')}]},
     faq_ld(SG_AI_FAQ)]}
 
 
 def sg_ai_body():
     top = ai_banner(SG, [("Singapore", "/sg"), ("AI Classes", "")],
                     esc(Z('A practical AI course', '动手实战的 AI 课程，')) + ' <span class="accent">' + esc(Z('for Singapore businesses.', '为新加坡企业而设。')) + '</span>',
-                    esc(Z('Learn to use AI for video, graphics, captions, websites and automation. No coding, no tech background. Join the AI Academy from S$' + str(SGA['m']) + ' a month, or the Masterclass for S$' + SGK['price'] + ': two classes in person, then 3 months online.',
-                          '学会用 AI 做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。AI 学院每月 S$' + str(SGA['m']) + ' 起，或报名大师班 S$' + SGK['price'] + '：两堂线下课，接着 3 个月线上学习。')),
+                    esc(Z('Learn to use AI for video, graphics, captions, websites and automation. No coding, no tech background. One yearly plan, S$' + SGA['ytotal'] + ', with online courses and a hands-on class in Singapore once every 2 months.',
+                          '学会用 AI 做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。一个年付配套 S$' + SGA['ytotal'] + '，包含线上课程和每 2 个月一次的新加坡线下实操。')),
                     esc(Z('AI Academy · Singapore', 'AI 学院 · 新加坡')),
                     [(Z('See the plans and prices', '查看配套与价格'), '#ways'), ('See the 7 modules', '#curriculum')],
                     top=edition_bar('sg/ai-classes'), below=f'<p class="sgx-when rise" style="animation-delay:.3s">{esc(SG_VENUE)}</p>', live_section=False)
@@ -403,7 +388,7 @@ def sg_ai_body():
 
 {faq_section(SG_AI_FAQ, 'tile-raise')}
 
-{cta('Ready to put AI to work?', esc(Z('Tell us about your business and we will share the next class dates and venue.', '告诉我们你的生意情况，我们会告诉你下一期的上课日期和地点。')), Z('WhatsApp us about the Masterclass', 'WhatsApp 询问大师班'), SG.msg['mc'])}'''
+{cta('Ready to put AI to work?', esc(Z('Tell us about your business and we will share the next class date and venue.', '告诉我们你的生意情况，我们会告诉你下一场的日期和地点。')), Z('WhatsApp us about the AI Academy', 'WhatsApp 询问 AI 学院'), SG.msg['acad_y'])}'''
 
 
 # =================================================================== /sg/scan-buddy
@@ -438,7 +423,7 @@ SG_PAGES = [
     ('sg/terms.html', 'sg/terms', TERMS_TITLE, TERMS_DESC, 'terms', {}, terms_body(TERMS_SG, home='/sg'), ()),
 ]
 
-# The Insights article "AI courses in Singapore" quotes the Masterclass price: stop the build if the two drift apart.
+# The Insights article "AI courses in Singapore" quotes the AI Academy price: stop the build if the two drift apart.
 import insights as _INS_SG
-assert f"S${SGK['price']}" in str(next(a for a in _INS_SG.ARTICLES if a['slug'] == 'ai-course-singapore')), \
-    'tools/insights.py: the ai-course-singapore article no longer matches the Singapore Masterclass price'
+assert f"S${SGA['ytotal']}" in str(next(a for a in _INS_SG.ARTICLES if a['slug'] == 'ai-course-singapore')), \
+    'tools/insights.py: the ai-course-singapore article no longer matches the Singapore AI Academy price'

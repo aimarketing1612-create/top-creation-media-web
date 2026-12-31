@@ -106,54 +106,62 @@ DFY_ROW_IC = {
 }
 
 
-# Malaysia: what a customer sees without opening anything: (number or '' for a tick, what it is, one short detail)
-DFY_FBIG = ('', Z('Facebook + Instagram ads', 'Facebook + Instagram 广告'), Z('Set up and managed by us', '我们设置和管理'))
-DFY_GOOG = ('', Z('Google Ads', 'Google 广告'), Z('Set up and managed by us', '我们设置和管理'))
-DFY_KEY = {
-    'lite': [('2', Z('AI videos', '支 AI 视频'), Z('Every month, about 30 seconds each', '每月，每支约 30 秒')), ('12', Z('image posts', '篇图文'), Z('Every month', '每月')), DFY_FBIG],
-    'meta': [('4', Z('videos', '支视频'), Z('Every month, real people + AI, within 1 minute each', '每月，真人拍摄 + AI，每支 1 分钟内')), ('4', Z('image posts', '篇图文'), Z('Every month', '每月')), DFY_FBIG],
-    'gads': [DFY_GOOG, ('', DFY_REPORT, Z('What was spent, what came back', '花了多少，带来什么'))],
-    'web': [('8–10', Z('website pages', '个网站分页'), Z('Designed in your brand colours', '配合你的品牌颜色')), ('8', Z('SEO articles', '篇 SEO 文章'), Z('Every month, for a full year', '每月，包一整年')),
-            ('', Z('Domain + hosting', '域名 + 主机'), Z('One year included', '包一年'))],
-    'seo': [('15', Z('SEO articles', '篇 SEO 文章'), Z('Every month', '每月')), ('', Z('AI search', 'AI 搜索优化'), 'SEO / AEO / GEO'), DFY_GOOG],
+# What a customer sees on the card: (icon, number or '', what it is, one short detail)
+def dfy_key(rg, key):
+    sg = rg is SG
+    every = Z('Every month', '每月')
+    fbig = ('ads', '', Z('Facebook + Instagram ads', 'Facebook + Instagram 广告'), Z('Set up and managed by us', '我们设置和管理'))
+    goog = ('search', '', Z('Google Ads', 'Google 广告'), Z('Set up and managed by us', '我们设置和管理'))
+    rep = ('report', '', DFY_REPORT, Z('What was spent, what came back', '花了多少，带来什么'))
+    return {
+        'lite': [('video', '2', Z('AI videos', '支 AI 视频'), Z('Every month, about 30 seconds each', '每月，每支约 30 秒')), ('image', '12', Z('image posts', '篇图文'), every), fbig, rep],
+        'meta': ([('video', '4', Z('edited videos', '支视频剪辑'), Z('Every month. You film, we edit', '每月，你拍摄，我们剪辑')), ('ai', '2', Z('AI videos', '支 AI 视频'), every),
+                  ('image', '2', Z('sets of posters', '套平面海报'), every), fbig, rep] if sg else
+                 [('video', '4', Z('videos', '支视频'), Z('Every month, real people + AI, within 1 minute each', '每月，真人拍摄 + AI，每支 1 分钟内')), ('image', '4', Z('image posts', '篇图文'), every), fbig, rep]),
+        'gads': [goog, rep],
+        'web': [('site', '5–8' if sg else '8–10', Z('website pages', '个网站分页'), Z('Designed in your brand colours', '配合你的品牌颜色')), ('doc', '8', Z('SEO articles', '篇 SEO 文章'), Z('Every month, for a full year', '每月，包一整年')),
+                ('globe', '', Z('Domain + hosting', '域名 + 主机'), Z('One year included', '包一年')), rep],
+        'seo': [('doc', '15', Z('SEO articles', '篇 SEO 文章'), every), ('ai', '', Z('AI search', 'AI 搜索优化'), 'SEO / AEO / GEO'), goog, rep],
+    }[key]
+
+
+# The outlined box on each card: why this package, in a few words
+DFY_BOX = {
+    'lite': (Z('No filming needed', '不用拍摄'), Z('Send us your product photos and we do the rest.', '你给产品照片，其他交给我们。')),
+    'meta': (Z('We film for you', '我们来帮你拍'), Z('AI videos, posts and the ads are done together.', 'AI 视频、图文和广告一起做。')),
+    'meta-sg': (Z('Ads and content together', '广告和内容一起做'), Z('You film with our ideas and scripts. We do the rest.', '我们给点子和剧本，你拍摄，其他交给我们。')),
+    'gads': (Z('Show up when they search', '顾客一搜就看到你'), Z('Only Google Ads, managed for you. No SEO articles.', '只做 Google 广告，由我们管理，不含 SEO 文章。')),
+    'web': (Z('One price, one full year', '一个价钱，包一整年'), Z('Website, domain, hosting and SEO.', '网站、域名、主机和 SEO。')),
+    'seo': (Z('Google and AI answers', 'Google 和 AI 都找到你'), Z('SEO articles, with Google Ads managed alongside.', 'SEO 文章，加上 Google 广告一起管理。')),
 }
-DFY_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-
-
-def dfy_card_my(rg, p):
-    g, key, name, lead, price, unit, term, feats, fine, msg = p
-    Z(rg.cur + price, rg.cur + price)
-    keys = ''.join(f'<li>{DFY_TICK}<span><strong>{f"<b>{esc(n)}</b> " if n else ""}{esc(w)}</strong><small>{esc(d)}</small></span></li>' for n, w, d in DFY_KEY[key])
-    flag = f'<em class="dk-new">{esc(Z("New", "新配套"))}</em>' if key == 'lite' else ''
-    sub = f'<p class="dk-s">{esc(lead)}</p>' if key in ('lite', 'meta') else ''
-    li = ''.join(f'<li>{esc(x)}</li>' for x in feats)
-    return f'''<article class="dk" id="pkg-{key}" data-pkg="{key}" data-rv>
-            <div class="dk-h"><h3>{esc(name)}</h3>{flag}</div>{sub}
-            <p class="dk-p"><b><span class="rmp"><i>{rg.cur}</i>{price}</span></b><span>{esc(unit)}</span><small>{esc(term)}</small></p>
-            <ul class="dk-k">{keys}</ul>
-            <a class="btn dk-b" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask on WhatsApp', 'WhatsApp 询问'))}</span></a>
-            <details class="dk-d"><summary>{esc(Z('See everything included', '看全部内容'))}</summary><ul class="ticks">{li}</ul><p>{esc(fine)}</p></details>
-          </article>'''
 
 
 def dfy_card(rg, p):
+    """One package as a neon card (.nc in site.css), each service in its own colour. The full list stays in a plain
+    <details>, so it works without JavaScript."""
     g, key, name, lead, price, unit, term, feats, fine, msg = p
     Z(rg.cur + price, rg.cur + price)   # a price reads the same in Chinese
+    big, line = DFY_BOX.get(f'{key}-{rg.key}') or DFY_BOX[key]
+    pay_to = '' if key == 'web' else esc(Z('Ad spend is paid separately.', '广告费另计。'))
+    items = [(ic, f'{f"<em>{esc(n)}</em> " if n else ""}{esc(w)}', d) for ic, n, w, d in dfy_key(rg, key)]
+    rib = f'<span class="nc-rib">{STAR}{esc(Z("New", "新配套"))}</span>' if key == 'lite' else ''
     li = ''.join(f'<li>{esc(x)}</li>' for x in feats)
-    # One row per service, its own colour (site.css .dfy-row). Closed: icon, name, term, price. Tap to open the features. Plain <details>, so it works without JavaScript.
-    return f'''<details class="dfy-row" id="pkg-{key}" data-pkg="{key}" name="dfy-pkg">
-            <summary><span class="dfy-row-ic">{DFY_ROW_IC[key]}</span><span class="dfy-row-n"><strong>{esc(name)}</strong><small>{esc(term)}</small></span><span class="dfy-row-p"><b>{rg.cur}{price}</b><small>{esc(unit)}</small></span><span class="dfy-row-x" aria-hidden="true"></span></summary>
-            <div class="dfy-row-in"><p class="dfy-row-l">{esc(lead)}</p><ul class="ticks">{li}</ul>
-              <a class="btn dfy-row-b" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask about this package', 'WhatsApp 询问这个配套'))}</span></a>
-              <p class="dfy-row-f">{esc(fine)}</p></div>
-          </details>'''
+    return f'''<article class="dk nc" id="pkg-{key}" data-pkg="{key}" data-rv>{rib}
+            <div class="nc-top"><h3 class="nc-name">{esc(name)}</h3></div>
+            {nc_price(rg.cur, price, unit, ' dk-p')}
+            <p class="nc-term">{DFY_IC['clock']}{esc(term)}</p>
+            {nc_box(big, line, pay_to)}
+            {nc_list(Z('What you get', '你得到什么'), items)}
+            <a class="btn dk-b" href="{wa(msg)}" onclick="{CONV}" target="_blank" rel="noopener">{DFY_WA_IC}<span>{esc(Z('Ask on WhatsApp', 'WhatsApp 询问'))}</span></a>
+            <details class="dk-d"><summary>{esc(Z('See everything included', '看全部内容'))}</summary><ul class="ticks">{li}</ul><p>{esc(fine)}</p></details>
+          </article>'''
 
 
 def dfy_sections(rg):
     """Chooser, packages, how to start and the report: the same structure in both editions."""
     sg, c = rg is SG, rg.cur
     pk = dfy_packages(rg)
-    all_cards = '\n          '.join((dfy_card if sg else dfy_card_my)(rg, p) for p in pk)   # phone order; on desktop three in a row and the website card across the full width
+    all_cards = '\n          '.join(dfy_card(rg, p) for p in pk)   # phone order; on desktop three in a row and the website card across the full width
     steps = [(Z('WhatsApp us', 'WhatsApp 我们'), Z('Tell us about your business and the package you are looking at.', '告诉我们你的生意，以及你在看哪个配套。')),
              (Z('Get your quotation', '收到报价单'), Z('It lists the scope, the minimum term and the price.', '报价单会列明服务范围、最少合约期和价格。')),
              (Z('We start', '开始做'), Z('Once you confirm the quotation, our team starts the work.', '你确认报价单后，我们的团队就开始做。'))]
@@ -191,7 +199,7 @@ def dfy_sections(rg):
       <div class="wrap">
         {head(esc(Z('Four packages.', '四个配套，') if sg else Z('Five packages.', '五个配套，')) + ' <span class="accent">' + esc(Z('Clear prices.', '价格讲清楚。')) + '</span>', esc(DFY_NAV_SUB), esc(Z('Take one, or more than one. Each package has its own fee and its own minimum term.', '可以只选一个，也可以选几个。每个配套有自己的收费和最少合约期。') if sg else Z('Take one, or combine them.', '选一个，或搭配几个。')), style='margin-bottom:32px')}
         <p class="dfy-spend" data-rv>{DFY_IC['coin']}<span><b>{esc(Z('Ad spend is separate.', '广告费另计。'))}</b> {esc(Z('You pay Meta and Google directly for your ad spend. It is not part of our fee.', '投放广告的费用由你直接付给 Meta 和 Google，不包含在我们的收费里。') if sg else Z('You pay Meta and Google directly.', '由你直接付给 Meta 和 Google。'))}</span></p>
-        <div class="{"dfy-rows" if sg else "dk-g"}">
+        <div class="dk-g dk-g{len(pk)}">
           {all_cards}
         </div>
         <p class="dfy-note" data-rv>{esc(Z('Results depend on your market, so we do not guarantee a number. Anything not written here is listed on your quotation.', '成效取决于市场，所以我们不保证数字。这里没写到的细节，都会在报价单上列明。'))}</p>
@@ -230,7 +238,7 @@ def dfy_hero(rg):
               'Meta / Instagram 广告、Google 广告、网站和 SEO，由我们的团队替你做，收费固定。这一页的价格全部以新加坡元计算。') if sg else
             Z('Meta and Instagram ads, Google Ads, your website and SEO, done by our team at a fixed price. Every price is on this page.',
               'Meta / Instagram 广告、Google 广告、网站和 SEO，由我们的团队替你做，收费固定。价格直接写在这一页。'))
-    rail = ''.join(f'<a href="#pkg-{key}"><span>{esc(name)}</span><b>{c}{price}</b><small>{esc(unit)}</small></a>'
+    rail = ''.join(f'<a href="#pkg-{key}" data-pkg="{key}"><span>{esc(name)}</span><b>{c}{price}</b><small>{esc(unit)}</small></a>'
                    for _, key, name, _l, price, unit, *_ in dfy_packages(rg))
     return f'''    <section class="page-hero dfy-hero dfy-sec">
       {arches('arches-side')}

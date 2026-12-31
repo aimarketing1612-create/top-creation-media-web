@@ -321,7 +321,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     // the learning promise (free retake / one-to-one coaching) belongs to the Masterclass, in Singapore too: never on the Scan Buddy page
     const promise = seen.match(/.{0,40}(retake|one-to-one|1-to-1|learning promise|learn it,? guaranteed|免费重上|一对一|学会保证|保证学会).{0,20}/i);
     if (p.endsWith('/sg/scan-buddy')) check(!promise, `${p} mentions the learning promise: "${promise && promise[0].replace(/\s+/g, ' ')}"`);
-    else if (!p.endsWith('/sg')) check(promise && /Masterclass|大师班/.test(seen), `${p} does not carry the Masterclass learning promise`);
+    else check(!promise, `${p} mentions the Masterclass learning promise, which is no longer sold`);
     // Singapore shops join Scan Buddy with just their business name
     const reg = seen.match(/.{0,40}(business registration|registration (number|document)|\bUEN\b|licen[cs]e|营业执照|注册号|商业注册).{0,20}/i);
     check(!reg, `${p} asks for a business registration: "${reg && reg[0].replace(/\s+/g, ' ')}"`);
@@ -379,7 +379,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     check(await page.getAttribute('.region a[aria-current]', 'data-edition') === 'my', `${p} region switch does not mark Malaysia`);
   }
   // plan buttons: Stripe link when the slot is filled, otherwise a WhatsApp message that names the S$ plan
-  for (const [p, sel, keys] of [['/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc', 'mc_duo']], ['/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/zh/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/sg/ai-classes', '#ways .plan > .btn', ['acad_m', 'acad_y', 'mc', 'mc_duo']], ['/zh/sg/membership', '.aps .plan > .btn', ['acad_m', 'acad_y', 'mc', 'mc_duo']]]) {
+  for (const [p, sel, keys] of [['/sg/membership', '#plans .yr .btn', ['acad_y']], ['/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/zh/sg/scan-buddy', '#plans .plans-3 > .plan > .btn', ['sb_m', 'sb_h', 'sb_y']], ['/sg/ai-classes', '#ways .yr .btn', ['acad_y']], ['/zh/sg/membership', '.yr .btn', ['acad_y']]]) {
     await page.goto(BASE + p);
     const btns = await page.$$eval(sel, as => as.map(a => a.href));
     check(btns.length === keys.length, `${p} has ${btns.length} plan buttons, expected ${keys.length}`);
@@ -564,8 +564,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8').replace(/replaces the earlier TCM Membership, Course \+ Live and Live Class/, '');
   check(!OLD_NAME.test(llms) && !OLD_PRICE.test(llms) && !NEVER.test(llms.replace(MC_UNLIMITED, '')), 'llms.txt still describes an earlier plan');
   check(!NO_REWARD.test(llms) && !/marketing-classes|Marketing Academy and AI Academy/.test(llms) && /Client Buddy/.test(llms), 'llms.txt still has a referral, a student price or the Marketing Academy, or misses Client Buddy');
-  const WANT = { my: { cur: 'RM', iso: 'MYR', y: '2,500', renew: '1,500', later: '3,200', pay: PAY_MY },
-                 sg: { cur: 'S$', iso: 'SGD', m: '98', y: '888', mc: '588', duo: '988', sb: 'S$488', save: 'S$288', pay: PAY_SG } };
+  const WANT = { my: { cur: 'RM', iso: 'MYR', y: '2,500', renew: '1,500', later: '3,200', per: 'RM208', ld: '2500MYR', pay: PAY_MY },
+                 sg: { cur: 'S$', iso: 'SGD', y: '1,000', renew: '1,000', per: 'S$83', ld: '1000SGD', pay: PAY_SG } };
   const planBtn = (p, k, h, onclick, target, w, amount) => {
     if (w.pay[k]) check(h === w.pay[k] && /begin_checkout/.test(onclick) && onclick.includes("'" + w.iso + "'") && target === '_blank', `${p} ${k} does not use its ${w.iso} payment link with checkout tracking (${h})`);
     else check(isWa(h, w.cur + amount) && !/begin_checkout/.test(onclick), `${p} ${k} has no payment link and no WhatsApp fallback naming ${w.cur}${amount} (${h})`);
@@ -573,68 +573,22 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   for (const [p, rg] of [['/membership', 'my'], ['/zh/membership', 'my'], ['/sg/membership', 'sg'], ['/zh/sg/membership', 'sg'], ['/ai-classes', 'my'], ['/zh/ai-classes', 'my'], ['/sg/ai-classes', 'sg'], ['/zh/sg/ai-classes', 'sg']]) {
     await page.goto(BASE + p);
     const w = WANT[rg], zh = p.startsWith('/zh'), box = /membership$/.test(p) ? '#plans' : '#ways';
-    if (rg === 'my') {   // one card: the first-year price, the renewal, the price from member 101, and everything included
-      const one = await page.$$eval(box + ' .yr', es => es.map(e => ({ k: e.dataset.plan, t: e.innerText, price: e.querySelector('.plan-price').innerText.replace(/\s+/g, ''), b: [...e.querySelectorAll('a.btn')].map(a => [a.href, a.getAttribute('onclick') || '', a.target]) })));
+    {   // one card in each edition: the price, the renewal (Malaysia also the price from member 101), and everything included
+      const one = await page.$$eval(box + ' .yr', es => es.map(e => ({ k: e.dataset.plan, t: e.innerText, price: e.querySelector('.nc-price').innerText.replace(/\s+/g, ''), b: [...e.querySelectorAll('a.btn')].map(a => [a.href, a.getAttribute('onclick') || '', a.target]) })));
       check(one.length === 1 && one[0].k === 'acad_y' && await page.locator(box + ' .plan, ' + box + ' .acx').count() === 0, `${p} does not show exactly one plan`);
       if (one.length !== 1) continue;
       const { t, price, b } = one[0];
-      check(price === w.cur + w.y && t.includes(w.cur + w.renew) && t.includes(w.cur + w.later) && /RM208/.test(t) && /100/.test(t), `${p} yearly prices are wrong (${price})`);
+      check(price.startsWith(w.per) && t.includes(w.cur + w.y) && t.includes(w.cur + w.renew) && (rg === 'sg' ? /every 2 months|每 2 个月/i.test(t) || /once every 2 months/.test(t) : t.includes(w.cur + w.later) && /100/.test(t)), `${p} yearly prices are wrong (${price})`);
       check(b.length === 1, `${p} acad_y has ${b.length} buttons`);
       if (b[0]) planBtn(p, 'acad_y', ...b[0], w, w.y);
       check(/Scan Buddy/.test(t) && !/Chat Buddy|Client Buddy/.test(t) && /(launching|陆续推出)/.test(t), `${p} card should name Scan Buddy and say more tools are coming`);
-      check(/(up to 20|最多 20)/i.test(t) && /(livestream|直播)/.test(t) && /(admin)/i.test(t) && /(paid separately|另外付)/.test(t), `${p} card misses the 20 seats, the livestream, the admin or the separate costs`);
+      check(/(up to 20|最多 20)/i.test(t) && /(livestream|直播)/.test(t) && /(admin)/i.test(t) && /(paid separately|另外付)/.test(await page.locator(box).innerText()), `${p} card misses the 20 seats, the livestream, the admin or the separate costs`);
       const seen = await page.evaluate(() => document.body.innerText);
-      check(!/Masterclass|大师班|RM250(?!\d)|RM1,888|two-person|二人同行|one-to-one|一对一/.test(seen), `${p} still shows a plan or a promise Malaysia no longer sells`);
+      check(!/Masterclass|大师班|RM250(?!\d)|RM1,888|S\$98\b|S\$888|two-person|二人同行|one-to-one|一对一/.test(seen), `${p} still shows a plan or a promise that is no longer sold`);
       if (box === '#plans') {
         const g = JSON.parse(await page.$eval('script[type="application/ld+json"]', x => x.textContent))['@graph'].find(x => x['@type'] === 'Product' && /^TCM AI (Academy|学院)$/.test(x.name));
-        check(g && g.offers.map(o => o.price + o.priceCurrency).join() === '2500MYR', `${p} JSON-LD should have the one yearly offer`);
+        check(g && g.offers.map(o => o.price + o.priceCurrency).join() === w.ld, `${p} JSON-LD should have the one yearly offer`);
       }
-      continue;
-    }
-    // two groups: online (left / first) with Monthly and Yearly, offline (right / second) with the Masterclass and the two-person pass
-    const groups = await page.$$eval(box + ' .apg > .apg-col', gs => gs.map(g => ({ id: g.id, head: g.querySelector('.apg-head').innerText, plans: [...g.querySelectorAll(':scope > .plan')].map(e => e.dataset.plan) })));
-    check(groups.length === 2 && groups[0].plans.join() === 'acad_m,acad_y' && groups[1].plans.join() === 'mc,mc_duo' && /Online|线上/.test(groups[0].head) && /Offline|线下/.test(groups[1].head),
-      `${p} does not show Online (Monthly, Yearly) and Offline (Masterclass, two-person pass) groups (${JSON.stringify(groups)})`);
-    check(!zh || (/线上：自己的时间学/.test(groups[0] && groups[0].head) && /线下：面对面上课/.test(groups[1] && groups[1].head)), `${p} group lines are not 线上：自己的时间学 / 线下：面对面上课`);
-    const cards = await page.$$eval(box + ' .apg .plan', es => es.map(e => ({ k: e.dataset.plan, t: e.innerText, price: e.querySelector('.plan-price').innerText.replace(/\s+/g, ''),
-      lists: e.querySelectorAll(':scope > .apl').length, need: e.querySelector('.apl-need') ? e.querySelector('.apl-need').innerText : '', fine: (e.querySelector(':scope > .ap-fine') || {}).innerText || '',
-      rib: !!e.querySelector('.plan-rib'), border: getComputedStyle(e).borderTopColor,
-      b: [...e.querySelectorAll(':scope > a.btn')].map(a => [a.href, a.getAttribute('onclick') || '', a.target]) })));
-    if (cards.length !== 4) { check(false, `${p} has ${cards.length} plan cards, expected 4`); continue; }
-    const [m, y, c, d] = cards;
-    check(m.price === w.cur + w.m + (zh ? '/月' : '/month') && y.price === w.cur + w.y + (zh ? '/年' : '/year') && c.price.startsWith(w.cur + w.mc) && d.price.startsWith(w.cur + w.duo), `${p} plan prices are wrong (${cards.map(x => x.price)})`);
-    [[m, 'acad_m', w.m], [y, 'acad_y', w.y], [c, 'mc', w.mc], [d, 'mc_duo', w.duo]].forEach(([card, k, amount]) => { check(card.b.length === 1, `${p} ${k} has ${card.b.length} buttons`); if (card.b[0]) planBtn(p, k, ...card.b[0], w, amount); });
-    // the same structure on every card: ONE list "What you get", the button, one small grey footnote; no "What you need"
-    check(cards.every(x => x.lists === 1 && x.need === '' && x.fine), `${p} not every card has one list and one footnote (or a "What you need" list is back)`);
-    check([m, y, c].every(x => /Scan Buddy/.test(x.t) && /Chat Buddy/.test(x.t) && /Client Buddy/.test(x.t)), `${p} a card does not list the three systems`);
-    check(!cards.some(x => /Twilio|for life|终身|What you need|你需要什么/.test(x.t)), `${p} a card still has the Twilio line, the lifetime-notes line or a "What you need" list`);
-    check(await page.locator(box + ' .stg, .cohort-live, [data-cohort]').count() === 0, `${p} still has the stage box or the class head count`);
-    check(/from day one|第一天就能用/.test(m.t), `${p} Monthly does not say every system from day one`);
-    check([m, y].every(x => /(subscription is active|订阅有效期间可使用)/.test(x.fine)) && [c, d].every(x => /20/.test(x.fine) && /90/.test(x.fine)), `${p} footnotes miss the subscription or the class rule (${cards.map(x => x.fine)})`);
-    // colour-coded groups: online cool blue, offline warm magenta/coral
-    const tint = await page.$$eval(box + ' .apg-head', hs => hs.map(h => getComputedStyle(h).backgroundImage));
-    check(tint.length === 2 && /3, 105, 161|29, 78, 216/.test(tint[0]) && /190, 24, 93|194, 65, 12/.test(tint[1]), `${p} the online/offline groups are not colour-coded (${tint})`);
-    check(!/after 6 months.*unlock all the systems|同时解锁全部系统/.test(m.t), `${p} Monthly still says the systems unlock after 6 months`);
-    check(/12 months|12 个月/.test(y.t) && y.t.includes(w.save) && y.rib && d.rib && !m.rib && !c.rib, `${p} Yearly and the two-person pass are not the two "Best value" cards (Yearly saves ${w.save})`);
-    check([y, d].every(x => x.border === 'rgba(0, 0, 0, 0)' || /rgb\(2[45]\d, (1[6-9]\d|2\d\d)/.test(x.border)), `${p} the best-value cards have no gold outline (${[y.border, d.border]})`);
-    check(/livestream just for Masterclass students|大师班学员专属直播/.test(c.t), `${p} Masterclass card does not include the monthly Masterclass livestream`);
-    check(/3 hours|3 小时/.test(c.t) && /3 months|3 个月/.test(c.t) && /retake|免费重上/.test(c.t), `${p} Masterclass card misses the classes, the 3 months or the learning promise`);
-    check(/30/.test(d.fine) && /(Two seats|两个名额)/.test(d.t), `${p} two-person pass does not say two seats and the 30 days`);
-    check(!/retake|one-to-one|免费重上|一对一/.test(m.t + y.t), `${p} attaches the learning promise to a subscription plan`);
-    check(await page.locator(box + ' .plan s').count() === 0, `${p} a plan card has a struck-through price`);
-    check(await page.locator('.mcx, #student-refer, .refer, #refer, .sysbox').count() === 0, `${p} still has the old Masterclass offer cards or extra boxes`);
-    if (box === '#plans') {
-      const cta = await page.$$eval('.acx .cx-cta a', as => as.map(a => [a.href, a.getAttribute('onclick') || '', a.target]));
-      check(cta.length === 3, `${p} comparison table has ${cta.length} buttons`);
-      const live = await page.$$eval('.acx .cx-row', rs => rs.map(r => r.innerText).find(t => /Monthly live class|每月直播课/.test(t)) || '');
-      check(/Monthly Masterclass live \+ replays|每月大师班专属直播 \+ 回放/.test(live), `${p} comparison table does not show the monthly Masterclass live (${live.replace(/\s+/g, ' ')})`);
-      ['acad_m', 'acad_y', 'mc'].forEach((k, i) => cta[i] && planBtn(p + ' comparison', k, ...cta[i], w, [w.m, w.y, w.mc][i]));
-      const ld = (await page.$$eval('script[type="application/ld+json"]', x => x.map(z => z.textContent))).join('');
-      const prod = JSON.parse(ld)['@graph'].find(g => g['@type'] === 'Product' && /^TCM AI (Academy|学院)$/.test(g.name));
-      const offers = prod ? prod.offers : [];
-      check(offers.map(o => o.price + o.priceCurrency).join() === [w.m, w.y, w.mc, w.duo].map(x => x.replace(',', '') + w.iso).join(), `${p} JSON-LD offers are ${offers.map(o => o.price + o.priceCurrency)}`);
-      check(offers.every(o => /^https:\/\/(buy\.stripe\.com|www\.topcreationmedia\.com)\//.test(o.url)), `${p} JSON-LD offer has no usable url`);
-      check(offers[2] && /livestream|专属直播/.test(offers[2].description), `${p} JSON-LD Masterclass offer does not mention the monthly livestream`);
     }
   }
   // The "marketing with AI" section is gone (owner); the AI Academy page has 10 FAQs, closed by default, all in FAQPage JSON-LD
@@ -813,7 +767,7 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         check(errs.length === 0, `${tag} JS errors: ${errs.join(' | ')}`);
         check(await dp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${tag} sideways scroll`);
         check(await dp.locator('h1').count() === 1, `${tag} needs exactly one h1`);
-        const cards = await dp.$$eval('.dfy-row, .dk', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p, .dk-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.dfy-row-n small, .dk-p small').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
+        const cards = await dp.$$eval('.dfy-row, .dk', cs => cs.map(c => ({ key: c.dataset.pkg, price: c.querySelector('.dfy-row-p, .dk-p').textContent.replace(/\s+/g, ''), term: c.querySelector('.nc-term').textContent.trim(), ticks: c.querySelectorAll('.ticks li').length,
           wa: decodeURIComponent(c.querySelector('a.dfy-row-b, a.dk-b').href), w: Math.round(c.getBoundingClientRect().width), x: Math.round(c.getBoundingClientRect().left), y: Math.round(c.getBoundingClientRect().top) })));
         check(cards.map(c => c.key).join() === d.keys, `${tag} packages are "${cards.map(c => c.key).join()}"`);
         cards.forEach((c, i) => {
@@ -823,10 +777,10 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
         });
         check(cards.every((c, i) => !d.term[i] || c.term.includes(d.term[i])), `${tag} minimum terms are "${cards.map(c => c.term).join(' | ')}"`);
         // one tappable row per service, closed until tapped, one under the other, each its own colour
-        if (rg === 'sg' || w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
+        if (w === 390) check(cards.every(c => c.x === cards[0].x && c.w > 300) && cards.every((c, i) => !i || c.y > cards[i - 1].y), `${tag} rows do not stack in one column`);
         check(await dp.locator('.dfy-row[open], .dk-d[open]').count() === 0, `${tag} a row is open before it is tapped`);
-        const bgs = await dp.$$eval('.dfy-row, .dk', ds => ds.map(d => getComputedStyle(d).borderTopColor));
-        if (rg === 'sg') check(new Set(bgs).size === cards.length, `${tag} two services share a colour`);
+        const bgs = await dp.$$eval('.dfy-row, .dk', ds => ds.map(d => getComputedStyle(d).getPropertyValue('--n').trim()));
+        check(new Set(bgs).size === cards.length, `${tag} two services share a colour`);
         await dp.locator('#pkg-web summary').click();
         await dp.locator('#pkg-web .ticks').waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});   // the row opens with a short transition
         check(await dp.locator('#pkg-web .ticks').isVisible() && await dp.locator('#pkg-meta .ticks').isHidden(), `${tag} tapping Website does not open only its own list`);
