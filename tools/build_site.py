@@ -1777,6 +1777,7 @@ ARTICLE_CTA = {
     'get-more-google-reviews-malaysia': 'scan', 'google-review-qr-code': 'scan', 'digital-stamp-card-malaysia': 'scan',
     'what-is-notebooklm': 'ai', 'what-is-perplexity-ai': 'ai', 'what-is-heygen': 'ai', 'what-is-claude-ai': 'ai', 'chatgpt-vs-gemini-vs-claude': 'ai',
     'kling-ai-veo-3-product-video': 'ai', 'marketing-cost-malaysia': 'ai', 'ai-course-singapore': 'ai-sg',
+    'whatsapp-business-app-vs-api-malaysia': 'ai', 'ai-content-calendar-malaysia': 'ai',
     'meta-ads-manager-guide': 'mkt', 'facebook-ads-vs-google-ads-malaysia': 'mkt',
 }
 

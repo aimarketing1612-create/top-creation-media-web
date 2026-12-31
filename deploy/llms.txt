@@ -133,6 +133,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [ChatGPT vs Gemini vs Claude for Business (Malaysia)](https://www.topcreationmedia.com/insights/chatgpt-vs-gemini-vs-claude): ChatGPT, Gemini or Claude? A plain comparison for business owners in Malaysia and Singapore: what each does best, how to choose and how to use it safely.
 - [What is AEO & GEO? Get Recommended by ChatGPT & Gemini](https://www.topcreationmedia.com/insights/what-is-aeo-geo): AEO and GEO explained for businesses in Malaysia and Singapore: how ChatGPT, Gemini and Google AI Overviews pick who to recommend, and 7 steps to get there.
 - [Kling AI & Veo 3 Tutorial: Product Video Ads with AI](https://www.topcreationmedia.com/insights/kling-ai-veo-3-product-video): A step-by-step Kling AI and Veo 3 workflow: turn one product photo into short video ads, with a prompt template and what AI video still gets wrong.
+- [WhatsApp Business App vs API (Malaysia & Singapore)](https://www.topcreationmedia.com/insights/whatsapp-business-app-vs-api-malaysia): The WhatsApp Business app and the WhatsApp Business API are not the same thing. A plain comparison for Malaysian and Singapore owners, with a checklist for when to upgrade.
+- [AI Content Calendar for Small Business (Malaysia)](https://www.topcreationmedia.com/insights/ai-content-calendar-malaysia): A practical way to plan a month of Facebook, Instagram and Xiaohongshu posts with AI: the inputs to prepare, a copyable prompt, and the edits that keep it sounding like you.
 
 ## Chinese pages
 - [Digital Marketing Agency Malaysia (中文)](https://www.topcreationmedia.com/zh/)
@@ -176,6 +178,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [ChatGPT vs Gemini vs Claude for Business (Malaysia) (中文)](https://www.topcreationmedia.com/zh/insights/chatgpt-vs-gemini-vs-claude)
 - [What is AEO & GEO? Get Recommended by ChatGPT & Gemini (中文)](https://www.topcreationmedia.com/zh/insights/what-is-aeo-geo)
 - [Kling AI & Veo 3 Tutorial: Product Video Ads with AI (中文)](https://www.topcreationmedia.com/zh/insights/kling-ai-veo-3-product-video)
+- [WhatsApp Business App vs API (Malaysia & Singapore) (中文)](https://www.topcreationmedia.com/zh/insights/whatsapp-business-app-vs-api-malaysia)
+- [AI Content Calendar for Small Business (Malaysia) (中文)](https://www.topcreationmedia.com/zh/insights/ai-content-calendar-malaysia)
 
 ## Frequently asked questions
 - **Do you work with large companies and franchise brands in Malaysia?** Yes. We run marketing for multi-outlet and franchise brands and for companies with 50+ staff: one strategy for the whole brand, local ads for each outlet, and training so your in-house team can run the day-to-day work.
