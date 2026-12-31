@@ -4537,3 +4537,4 @@ html[lang^="zh"] .ncg-h h3{font-family:var(--zh-sans)}
 .kl-pc>span{padding-inline:4px}.kl-pc b{font-size:clamp(20px,6.3vw,30px)}
 @media (min-width:900px) and (max-width:1300px){.dfy-rail:has(a:nth-child(5)) a{padding-inline:18px}.dfy-rail:has(a:nth-child(5)) b{font-size:32px}}
 @media (max-width:360px){.dfy-rail:has(a:nth-child(5)) a{padding-inline:12px}.dfy-rail:has(a:nth-child(5)) b{font-size:23px}}
+.nc.dk[data-pkg=lite],.nc.dk[data-pkg=meta]{border-color:color-mix(in srgb,var(--n) 42%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--n) 9%,#1B1742),#161337 46%)}

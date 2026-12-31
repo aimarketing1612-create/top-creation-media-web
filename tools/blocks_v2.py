@@ -674,14 +674,14 @@ def acad_cards(rg=None, offers=True):
     c, n, mo = rg.cur, M['classes'], M['months']
     tools = ('ai', Z('AI tools', 'AI 工具'), Z('Scan Buddy now. Chat Buddy and Client Buddy in early access.', '现在就有 Scan Buddy，Chat Buddy 和 Client Buddy 可优先体验。'))
     live = ('live', Z('Monthly live class', '每月直播课'), Z('New AI skills, live Q&A.', '学最新 AI，现场问答。'))
-    master = card('mc', Z('In-person class', '线下课'), '', M['price'], Z('one payment', '一次付清'), esc(Z(f"{n} classes with a trainer in the room", f"{n} 堂课，导师面对面教")),
+    master = card('mc', Z('In-person Masterclass', '线下课 · 大师班'), '', M['price'], Z('one payment', '一次付清'), esc(Z(f"{n} classes with a trainer in the room", f"{n} 堂课，导师面对面教")),
         nc_box(Z(f"{mo} months online, free", f"送 {mo} 个月线上订阅"), Z('No automatic charge after that. Continue only if you want to.', '之后不会自动扣款，要不要续由你决定。')),
         [('class', Z(f"{n} in-person classes", f"{n} 堂线下课"), Z(f"{M['hours']} hours each, starting from zero.", f"每堂 {M['hours']} 小时，从零开始教。")),
-         ('course', Z(f"{mo} months of online courses", f"{mo} 个月线上课程"), Z('Every course open, watch again anytime.', '全部课程开放，随时重看。')),
+         ('course', Z(f"{mo} months of online courses", f"{mo} 个月线上课程"), Z('Every course open, plus a monthly livestream for class students.', '全部课程开放，加上每月学员专属直播。')),
          ('ai', Z(f"{mo} months of AI tools", f"{mo} 个月 AI 工具"), Z('Scan Buddy, with early access to Chat Buddy and Client Buddy.', 'Scan Buddy，加上 Chat Buddy 和 Client Buddy 优先体验。')),
          ('help', Z('Learning promise', '学会保证'), Z('Did the classes and the practice but still stuck? Free retake or 1-to-1.', '课上了、练习也做了还是不会？免费重上或一对一。'))],
         t['c_fine'], Z('Join the class', '报名线下课'))
-    duo = card('mc_duo', Z('In-person class for two', '线下课 · 二人同行'), '', M['duo'], Z('for two', '两人'), esc(Z('One payment, two seats in the same class', '一次付清，同一班两个位子')),
+    duo = card('mc_duo', Z('Masterclass for two', '线下课 · 二人同行'), '', M['duo'], Z('for two', '两人'), esc(Z('One payment, two seats in the same class', '一次付清，同一班两个位子')),
         nc_box(Z(f"Save {c}{M['duo_save']} for two", f"两人省 {c}{M['duo_save']}"), Z(f"Two single seats are {c}{M['duo_full']}.", f"分开报名要 {c}{M['duo_full']}。")),
         [('class', Z(f"{n} in-person classes each", f"每人 {n} 堂线下课"), Z('Learn side by side in the same class.', '两个人同一班，一起学。')),
          ('course', Z(f"{mo} months online each", f"每人 {mo} 个月线上订阅"), Z('Your own login for each person.', '每个人有自己的账号。')),
