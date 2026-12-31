@@ -184,7 +184,7 @@ def ms_plans_inner(rg=MY):
         </div>
         <p class="plans-terms" data-rv>Bayaran kad melalui Stripe · Kod jemputan muncul serta-merta selepas pembayaran · Batal bila-bila masa · <a href="/terms">Terma</a> · <a href="{PORTAL}" target="_blank" rel="noopener">Urus langganan saya</a></p>
         <div class="offer" data-rv>
-          <div><b>Nak kursus juga?</b><span>AI Academy Tahunan termasuk 12 bulan Scan Buddy dan semua kursus: {rg.cur}{A['ytotal']} untuk tahun pertama, kemudian {rg.cur}{A['renew']} setahun.</span></div>
+          <div><b>Nak kursus juga?</b><span>AI Academy Tahunan termasuk 12 bulan Scan Buddy dan semua kursus: {rg.cur}{A['ytotal']} setahun.</span></div>
           <a class="btn btn-ghost btn-sm" href="{rg.pre}/membership">Lihat Keahlian</a>
         </div>'''
 
