@@ -1759,6 +1759,7 @@ ARTICLE_CTA = {
     'kling-ai-veo-3-product-video': 'ai', 'marketing-cost-malaysia': 'ai', 'ai-course-singapore': 'ai-sg',
     'whatsapp-business-app-vs-api-malaysia': 'ai', 'ai-content-calendar-malaysia': 'ai',
     'meta-ads-manager-guide': 'mkt', 'facebook-ads-vs-google-ads-malaysia': 'mkt',
+    'google-ads-keywords-negative-keywords-malaysia': 'mkt', 'ai-chinese-english-malay-content-malaysia': 'ai',
 }
 
 
