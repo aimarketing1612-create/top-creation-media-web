@@ -704,7 +704,7 @@ def acad_cards(rg=None, offers=True):
     tools = ('ai', Z('AI tools', 'AI 工具'), Z('Scan Buddy now. Chat Buddy and Client Buddy in early access.', '现在就有 Scan Buddy，Chat Buddy 和 Client Buddy 可优先体验。'))
     live = ('live', Z('Monthly live class', '每月直播课'), Z('New AI skills, live Q&A.', '学最新 AI，现场问答。'))
     master = card('mc', Z('In-person Masterclass', '线下课 · 大师班'), '', M['price'], Z('one payment', '一次付清'), esc(Z(f"{n} classes with a trainer in the room", f"{n} 堂课，导师面对面教")),
-        nc_box(Z(f"{mo} months online, free", f"送 {mo} 个月线上订阅"), Z('No automatic charge after that. Continue only if you want to.', '之后不会自动扣款，要不要续由你决定。')),
+        nc_box(Z(f"{mo} months online, free", f"送 {mo} 个月线上订阅"), Z('No automatic charge after that. Continue only if you want to.', '不会自动扣款，续不续由你。')),
         [('class', Z(f"{n} in-person classes", f"{n} 堂线下课"), Z(f"{M['hours']} hours each, starting from zero.", f"每堂 {M['hours']} 小时，从零开始教。")),
          ('course', Z(f"{mo} months of online courses", f"{mo} 个月线上课程"), Z('Every course open, plus a monthly livestream for class students.', '全部课程开放，加上每月学员专属直播。')),
          ('ai', Z(f"{mo} months of AI tools", f"{mo} 个月 AI 工具"), Z('Scan Buddy, with early access to Chat Buddy and Client Buddy.', 'Scan Buddy，加上 Chat Buddy 和 Client Buddy 优先体验。')),

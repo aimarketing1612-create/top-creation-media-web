@@ -262,6 +262,42 @@
       "permanent": false
     },
     {
+      "source": "/insights/ai-chinese-english-malay-content-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/ai-chinese-english-malay-content-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/ai-chinese-english-malay-content-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/insights/ai-content-calendar-malaysia",
       "has": [
         {
@@ -547,6 +583,42 @@
         }
       ],
       "destination": "/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/insights/google-ads-keywords-negative-keywords-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/google-ads-keywords-negative-keywords-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/insights/google-ads-keywords-negative-keywords-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/sg/ai-classes",
       "permanent": false
     },
     {
@@ -1750,6 +1822,42 @@
       "permanent": false
     },
     {
+      "source": "/zh/insights/ai-chinese-english-malay-content-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/ai-chinese-english-malay-content-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/ai-chinese-english-malay-content-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
       "source": "/zh/insights/ai-content-calendar-malaysia",
       "has": [
         {
@@ -2035,6 +2143,42 @@
         }
       ],
       "destination": "/zh/sg/scan-buddy",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/google-ads-keywords-negative-keywords-malaysia",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/google-ads-keywords-negative-keywords-malaysia/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
+      "permanent": false
+    },
+    {
+      "source": "/zh/insights/google-ads-keywords-negative-keywords-malaysia.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SG"
+        }
+      ],
+      "destination": "/zh/sg/ai-classes",
       "permanent": false
     },
     {

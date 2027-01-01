@@ -137,6 +137,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Kling AI & Veo 3 Tutorial: Product Video Ads with AI](https://www.topcreationmedia.com/insights/kling-ai-veo-3-product-video): A step-by-step Kling AI and Veo 3 workflow: turn one product photo into short video ads, with a prompt template and what AI video still gets wrong.
 - [WhatsApp Business App vs API (Malaysia & Singapore)](https://www.topcreationmedia.com/insights/whatsapp-business-app-vs-api-malaysia): The WhatsApp Business app and the WhatsApp Business API are not the same thing. A plain comparison for Malaysian and Singapore owners, with a checklist for when to upgrade.
 - [AI Content Calendar for Small Business (Malaysia)](https://www.topcreationmedia.com/insights/ai-content-calendar-malaysia): A practical way to plan a month of Facebook, Instagram and Xiaohongshu posts with AI: the inputs to prepare, a copyable prompt, and the edits that keep it sounding like you.
+- [Google Ads Keywords & Negative Keywords Guide (Malaysia)](https://www.topcreationmedia.com/insights/google-ads-keywords-negative-keywords-malaysia): How broad, phrase and exact match work in Google Ads, how to use negative keywords and the search terms report, and a simple weekly routine for Malaysian and Singapore small businesses.
+- [AI for Chinese, English & Malay Content (Malaysia)](https://www.topcreationmedia.com/insights/ai-chinese-english-malay-content-malaysia): How to use AI to write and adapt posts in Chinese, English and Malay: write once, adapt per audience, give tone examples, and have a native speaker check before posting.
 
 ## Chinese pages
 - [Digital Marketing Agency Malaysia (中文)](https://www.topcreationmedia.com/zh/)
@@ -182,6 +184,8 @@ Visitors in Singapore use the pages under https://www.topcreationmedia.com/sg, w
 - [Kling AI & Veo 3 Tutorial: Product Video Ads with AI (中文)](https://www.topcreationmedia.com/zh/insights/kling-ai-veo-3-product-video)
 - [WhatsApp Business App vs API (Malaysia & Singapore) (中文)](https://www.topcreationmedia.com/zh/insights/whatsapp-business-app-vs-api-malaysia)
 - [AI Content Calendar for Small Business (Malaysia) (中文)](https://www.topcreationmedia.com/zh/insights/ai-content-calendar-malaysia)
+- [Google Ads Keywords & Negative Keywords Guide (Malaysia) (中文)](https://www.topcreationmedia.com/zh/insights/google-ads-keywords-negative-keywords-malaysia)
+- [AI for Chinese, English & Malay Content (Malaysia) (中文)](https://www.topcreationmedia.com/zh/insights/ai-chinese-english-malay-content-malaysia)
 
 ## Frequently asked questions
 - **Do you work with large companies and franchise brands in Malaysia?** Yes. We run marketing for multi-outlet and franchise brands and for companies with 50+ staff: one strategy for the whole brand, local ads for each outlet, and training so your in-house team can run the day-to-day work.
