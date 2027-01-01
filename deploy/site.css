@@ -4516,7 +4516,9 @@ html[lang^="zh"] .nc-inc li b{font-size:19px}
 .ncg-h p{margin:6px 0 0;font-size:17px;color:var(--ink-2)}
 html[lang^="zh"] .ncg-h h3{font-family:var(--zh-sans)}
 .ncg-c{display:grid;gap:26px;max-width:560px;margin:0 auto}
-.nc[data-plan=mc]{--n:#8F86F0;--n2:#7FB6F5;--num:linear-gradient(180deg,#F3F1FF 8%,#A79EFA 100%);--box:#9A92F2;--boxt:#CFCBFB;--btn-t:#120D33}
+.nc[data-plan=mc],.kl-nc{--n:#FF8A4A;--n2:#FFB067;--num:linear-gradient(180deg,#FFF4EA 8%,#FF9D5C 100%);--box:#FF9A5A;--boxt:#FFC79E;--btn-t:#2E1200}
+/* the main offer: a warmer surface and a clearer outline than the other three */
+.nc[data-plan=mc]{border:2px solid rgba(255,138,74,.85);background:linear-gradient(180deg,#43233C,#241637 52%)}
 .nc[data-plan=mc_duo]{--n:#EC6AA5;--n2:#F0929A;--num:linear-gradient(180deg,#FFF1F7 8%,#F07FB2 100%);--box:#EC78AD;--boxt:#F8BDD8;--btn-t:#3A0A22}
 .nc[data-plan=acad_m]{--n:#5B95F0;--n2:#7FB6F5;--num:linear-gradient(180deg,#F0F6FF 8%,#6FA8F7 100%);--box:#76A9F2;--boxt:#BBD6FA;--btn-t:#07193A}
 .nc[data-plan=acad_y]{--n:#EFC24A;--n2:#F1A95B;--num:linear-gradient(180deg,#FFFBEA 8%,#F3C74F 100%);--box:#EFC24A;--boxt:#F6DC93;--btn-t:#2B1E00}
