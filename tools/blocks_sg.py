@@ -378,12 +378,13 @@ sg_ai_ld = {'@context': 'https://schema.org', '@graph': [
 
 
 def sg_ai_body():
-    top = hero([("Singapore", "/sg"), ("AI Classes", "")], esc(Z('A practical AI course', '动手实战的 AI 课程，')) + ' <span class="accent">' + esc(Z('for Singapore businesses.', '为新加坡企业而设。')) + '</span>',
-               esc(Z('Learn to use AI for video, graphics, captions, websites and automation. No coding, no tech background. Join the AI Academy from S$' + str(SGA['m']) + ' a month, or the Masterclass for S$' + SGK['price'] + ': two classes in person, then 3 months online.',
-                     '学会用 AI 做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。AI 学院每月 S$' + str(SGA['m']) + ' 起，或报名大师班 S$' + SGK['price'] + '：两堂线下课，接着 3 个月线上学习。')),
-               btns((Z('See the plans and prices', '查看配套与价格'), '#ways'), ('See the 7 modules', '#curriculum')),
-               f'<p class="sgx-when rise" style="animation-delay:.42s">{esc(SG_VENUE)}</p>')
-    top = top.replace('<h1 class="h1 rise"', edition_bar('sg/ai-classes') + '\n      <h1 class="h1 rise"', 1)
+    top = ai_banner(SG, [("Singapore", "/sg"), ("AI Classes", "")],
+                    esc(Z('A practical AI course', '动手实战的 AI 课程，')) + ' <span class="accent">' + esc(Z('for Singapore businesses.', '为新加坡企业而设。')) + '</span>',
+                    esc(Z('Learn to use AI for video, graphics, captions, websites and automation. No coding, no tech background. Join the AI Academy from S$' + str(SGA['m']) + ' a month, or the Masterclass for S$' + SGK['price'] + ': two classes in person, then 3 months online.',
+                          '学会用 AI 做视频、设计、文案、网站和自动化。不需要写程序，也不需要科技背景。AI 学院每月 S$' + str(SGA['m']) + ' 起，或报名大师班 S$' + SGK['price'] + '：两堂线下课，接着 3 个月线上学习。')),
+                    esc(Z('AI Academy · Singapore', 'AI 学院 · 新加坡')),
+                    [(Z('See the plans and prices', '查看配套与价格'), '#ways'), ('See the 7 modules', '#curriculum')],
+                    top=edition_bar('sg/ai-classes'), below=f'<p class="sgx-when rise" style="animation-delay:.3s">{esc(SG_VENUE)}</p>', live_section=False)
     return f'''{top}
 
 {ai_glance(True)}

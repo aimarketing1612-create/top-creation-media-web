@@ -5,6 +5,35 @@
 # This file is exec'd inside build_site.py (it uses its helpers: esc, head, ticks, tabs, wa…).
 from insights import T as Z
 
+# ---------------------------------------------------------------- key words in brand colour (.kw in site.css)
+# KW('Most happy customers *never leave a review.*', '大部分满意的顾客*从来不留评价。*') marks key words with asterisks
+# and kwh() turns them into <span class="kw">. The Chinese build translates text node by text node, so each piece
+# between asterisks is registered as its own pair: write both languages with the same pieces in the same order, and
+# keep closing punctuation inside a piece that has letters. The Malay page passes plain strings to kwh().
+KW_PAIRS = []
+
+
+def KW(en, zh):
+    a, b = en.split('*'), zh.split('*')
+    assert len(a) == len(b) and len(a) % 2, f'KW: pieces do not match: {en!r}'
+    for x, y in zip(a, b):
+        if not x.strip() and not y.strip():
+            continue
+        assert any(c.isascii() and c.isalpha() for c in x) or x.strip() == y.strip(), f'KW: piece without letters: {x!r}'
+        k = ' '.join(x.split())
+        from insights import PAIRS
+        before = PAIRS.get(k)
+        Z(x, y)
+        assert before in (None, PAIRS[k]), f'KW: piece {k!r} already has other Chinese: {before!r}'
+        KW_PAIRS.append((k, PAIRS[k]))   # as stored (T() turns straight quotes into Chinese ones)
+    return en
+
+
+def kwh(s):
+    """Escaped text with the *key words* wrapped in span.kw."""
+    return ''.join(f'<span class="kw">{esc(p)}</span>' if i % 2 else esc(p) for i, p in enumerate(s.split('*')))
+
+
 # ---------------------------------------------------------------- AI Academy offer (replaces Membership, Course + Live and Live Class)
 # Two groups, the same in Malaysia (RM) and Singapore (S$): ONLINE (left) and OFFLINE (right).
 #   Online · AI Academy Monthly   every system (Scan Buddy, Chat Buddy, Client Buddy) from day one while subscribed; the
