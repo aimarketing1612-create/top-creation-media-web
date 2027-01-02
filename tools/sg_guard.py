@@ -65,6 +65,8 @@ GUARD_EN = {
     'insights/google-ads-small-business-malaysia': 'sg/ai-classes',
     'insights/google-ads-keywords-negative-keywords-malaysia': 'sg/ai-classes',
     'insights/ai-chinese-english-malay-content-malaysia': 'sg/ai-classes',
+    'insights/facebook-instagram-ads-budget-malaysia': 'sg/ai-classes',
+    'insights/ai-prompts-for-business-malaysia': 'sg/ai-classes',
     'insights/ai-marketing-small-business-malaysia': 'sg/ai-classes',
     'insights/google-business-profile-malaysia': 'sg/scan-buddy',
 }

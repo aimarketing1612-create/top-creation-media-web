@@ -1760,6 +1760,7 @@ ARTICLE_CTA = {
     'whatsapp-business-app-vs-api-malaysia': 'ai', 'ai-content-calendar-malaysia': 'ai',
     'meta-ads-manager-guide': 'mkt', 'facebook-ads-vs-google-ads-malaysia': 'mkt',
     'google-ads-keywords-negative-keywords-malaysia': 'mkt', 'ai-chinese-english-malay-content-malaysia': 'ai',
+    'facebook-instagram-ads-budget-malaysia': 'mkt', 'ai-prompts-for-business-malaysia': 'ai',
 }
 
 
